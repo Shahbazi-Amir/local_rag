@@ -12,9 +12,9 @@ DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد 
 | R0-03 | PARTIAL | حقوق و منشأ fixture، کد، مدل، dependency و hash؛ بازنشر ثالث جدا | M00.2/PILOT_RUN |
 | R0-04 | PARTIAL | preflight E5/GGUF/runtime و مدل/نسخه/API profile | K47/F07؛ E5/GGUF محلی گزارش شده |
 | R0-05 | PARTIAL | TXT→normalization→chunk→E5→NumPy، شناسه/offset و تکرارپذیری؛ دو corpus مستقل | K42/K45/K48/F01/F02؛ smoke کوچک موجود |
-| R0-06 | TODO | DTO و adapter مشترک API/Local، backend صریح، timeout و بدون fallback پنهان | K50/K51/F13/A28 |
-| R0-07 | TODO | preflight API و pilot مجاز؛ پاسخ فارسی مولد و citation واقعی، no-answer؛ usage/cost | R0-05/06 |
-| R0-08 | TODO | آزمون mismatch، نبود وزن، context، خطا و عدم تکرار درخواست؛ رسید و گیت | R0-03..07 |
+| R0-06 | PARTIAL | DTO و adapter مشترک API/Local، backend صریح، timeout و بدون fallback پنهان | K50/K51/F13/A28 |
+| R0-07 | PARTIAL | preflight API و pilot مجاز؛ پاسخ فارسی مولد و citation واقعی، no-answer؛ usage/cost | R0-05/06 |
+| R0-08 | PARTIAL | آزمون mismatch، نبود وزن، context، خطا و عدم تکرار درخواست؛ رسید و گیت | R0-03..07 |
 | R1-01 | TODO | Schema نسخه‌دار Document/Chunk/Locator؛ ID پایدار منبع و نسخه محتوا جدا | F01/K44/A36 |
 | R1-02 | TODO | TXT/HTML/PDF/DOCX/CSV مصوب؛ locator، خطا/قرنطینه؛ OCR مستقل | K42/K43/A31 |
 | R1-03 | TODO | نرمال‌سازی فارسی با map اصل متن، QC و dedup | F02/F03 |
@@ -69,3 +69,7 @@ Qwen2-1.5B قدیمی baseline کوچک است نه مدل برنده. مالک 
 preflight API: مدل/version/endpoint، tokenizer/context، شمار requestهای تازه و checkpoint، توکن ورودی/خروجی و بدبینانه، نرخ رسمی و تاریخ، هزینه pilot و سقف batch، timeout/retry محدود و usage واقعی. Secret در Git/log ممنوع؛ درخواست پولی فقط پس از مجوز همان pilot، retry در billing نامعلوم ممنوع. داده خصوصی بدون مجوز به API ارسال نشود.
 ## زمان و ترتیب
 R0 سپس R1/R2 با DTO مشترک، سپس R3/R4؛ UI/DB مستقل می‌توانند با قرارداد پایدار موازی باشند. R5 و R6 بعد از baseline API و با حفظ pilot محلی موجود؛ R7 پذیرش. برآورد قبلی Codex ۳۱–۵۴ روز کاری مربوط به طرح قبلی است و تعهد جدید نیست. بعد از pilot API و benchmark محلی زمان/هزینه مرحله‌ای به‌روزرسانی شود. پیشرفت با VERIFIED و ACCEPTED از تعداد واقعی IDهای رجیستر و ۸ گیت جدا محاسبه شود، نه تعداد تست یا فایل.
+
+## به‌روزرسانی چرخه 003
+مبنای بررسی 74b51d3fb02b3bdddf9643ea77fe48d71c50992c. R0-06/07/08 از TODO به PARTIAL: قرارداد و mock tests، preflight و خطاهای adapter موجودند؛ شبکه زنده، ledger، بودجه واقعی، داوری معنایی و integration بازند. G0A باز است. گزارش مستقل: ../reports/supervision/2026-12-14_003_FA.md.
+
