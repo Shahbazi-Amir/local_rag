@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent
 DEV = ROOT / "docs/reports/execution/2026-12-14_003_API_PREFLIGHT.json"
 RUNTIME = ROOT / ".m00-runtime"
 CANARY = "DEV-01"
+PROJECT_CEILING_IRR = 999_999
 
 
 def canonical(value):
@@ -65,6 +66,8 @@ def verify_approval(approval, manifest, cases, phase):
     if phase == "batch" and not approval.get("reviewed_canary_reference"):
         raise GenerationError("batch requires canary review evidence")
     budget = Budget(**approval["budget"])
+    if budget.approved_total_rial > PROJECT_CEILING_IRR:
+        raise GenerationError("approval exceeds the cumulative project ceiling")
     # The proof of the provider token bound must come from preflight. Wire bytes
     # are an extra conservative size limit, not a provider token count.
     if any(row["serialized_payload_bytes"] > budget.input_limit or

@@ -20,6 +20,7 @@ class Budget:
     output_per_million_rial: int
     reasoning_per_million_rial: int | None
     approved_total_rial: int
+    contingency_percent: int = 0
 
     def __post_init__(self):
         if any(type(n) is not int or n <= 0 for n in (
@@ -29,6 +30,8 @@ class Budget:
             raise ValueError("budget limits and rates must be positive integers")
         if type(self.reasoning_limit) is not int or self.reasoning_limit < 0:
             raise ValueError("invalid reasoning limit")
+        if type(self.contingency_percent) is not int or not 0 <= self.contingency_percent <= 100:
+            raise ValueError("invalid cost contingency")
         if self.reasoning_per_million_rial is not None and (
             type(self.reasoning_per_million_rial) is not int or self.reasoning_per_million_rial < 0
         ):
@@ -37,9 +40,13 @@ class Budget:
     @property
     def reservation(self):
         # Integer millionths of a rial avoid rounding at every checkpoint.
-        return (self.input_limit * self.input_per_million_rial
-                + self.output_limit * self.output_per_million_rial
-                + self.reasoning_limit * (self.reasoning_per_million_rial or 0))
+        gross = (self.input_limit * self.input_per_million_rial
+                 + self.output_limit * self.output_per_million_rial
+                 + self.reasoning_limit * (self.reasoning_per_million_rial or 0))
+        return self.with_contingency(gross)
+
+    def with_contingency(self, amount):
+        return (amount * (100 + self.contingency_percent) + 99) // 100
 
     def rated_usage(self, usage: Usage | None):
         if usage is None or usage.reasoning_tokens is None:
@@ -70,9 +77,11 @@ def run_once(path: Path, key: str, budget: Budget, dispatch, prerequisite: str |
         with db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT state, receipt FROM attempts WHERE key = ?", (key,)).fetchone()
-            if row is not None and row[0] == "complete":
-                return json.loads(row[1])
-            if db.execute("SELECT 1 FROM attempts WHERE state != 'complete'").fetchone():
+            if row is not None:
+                if row[0] == "complete":
+                    return json.loads(row[1])
+                raise GenerationError("existing failed, pending or unknown dispatch cannot be retried")
+            if db.execute("SELECT 1 FROM attempts WHERE state IN ('pending', 'unknown')").fetchone():
                 raise GenerationError("pending or unknown dispatch requires reconciliation")
             if prerequisite is not None and not db.execute(
                 "SELECT 1 FROM attempts WHERE key = ? AND state = 'complete'", (prerequisite,)
@@ -93,19 +102,48 @@ def run_once(path: Path, key: str, budget: Budget, dispatch, prerequisite: str |
                 "provider_response_id": result.provider_response_id,
                 "usage": asdict(result.usage) if result.usage else None,
                 "latency_seconds": latency,
+                "status": result.status,
+                "claims": [asdict(claim) for claim in result.claims],
             }
             rated = budget.rated_usage(result.usage)
             receipt = asdict(result)
             receipt.update(latency_seconds=latency,
                            rated_cost_rial=str(Decimal(rated) / 1_000_000),
-                           provider_charge_rial=None)
+                           provider_charge_rial=None,
+                           provisional_budget_debit_rial=str(
+                               Decimal(budget.with_contingency(rated)) / 1_000_000),
+                           tariff=asdict(budget))
             encoded = json.dumps(receipt, ensure_ascii=False)
-        except Exception:
+        except Exception as exc:
+            diagnostics = getattr(exc, "arvan_diagnostics", None)
+            if diagnostics is not None:
+                observed = {"envelope": diagnostics, "latency_seconds": monotonic() - start}
             with db:
                 db.execute("UPDATE attempts SET state = 'unknown', receipt = ? WHERE key = ?",
                            (json.dumps(observed), key))
             raise
         with db:
             db.execute("UPDATE attempts SET state = 'complete', rated = ?, receipt = ? WHERE key = ?",
-                       (rated, encoded, key))
+                       (budget.with_contingency(rated), encoded, key))
         return json.loads(encoded)
+
+
+def reconcile_unknown(path: Path, key: str, actual_charge_rial: Decimal, receipt_reference: str):
+    """Settle an unknown charge from verified billing evidence without replaying it."""
+    if not receipt_reference.strip() or not actual_charge_rial.is_finite() or actual_charge_rial < 0:
+        raise ValueError("valid billing evidence and nonnegative charge are required")
+    micro_rial = actual_charge_rial * 1_000_000
+    if micro_rial != micro_rial.to_integral_value() or micro_rial > 2**63 - 1:
+        raise ValueError("unsupported precision or charge size")
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        row = db.execute("SELECT state, receipt FROM attempts WHERE key = ?", (key,)).fetchone()
+        if row is None or row[0] != "unknown":
+            raise GenerationError("only an unknown dispatch can be reconciled")
+        receipt = {
+            "prior_observation": json.loads(row[1] or "null"),
+            "provider_charge_rial": str(actual_charge_rial),
+            "billing_receipt_reference": receipt_reference,
+        }
+        db.execute("UPDATE attempts SET state = 'reconciled', rated = ?, receipt = ? WHERE key = ?",
+                   (int(micro_rial), json.dumps(receipt), key))

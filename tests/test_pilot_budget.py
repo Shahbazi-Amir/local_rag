@@ -1,4 +1,5 @@
 from dataclasses import replace
+from decimal import Decimal
 import hashlib
 import json
 from pathlib import Path
@@ -10,7 +11,7 @@ from unittest.mock import Mock
 from arvan import ArvanGemini, ArvanSettings, MODEL
 from arvan_pilot import build_cases, canonical, verify_approval
 from generation import GenerationError, GenerationResult, Usage
-from pilot_budget import Budget, run_once
+from pilot_budget import Budget, reconcile_unknown, run_once
 from test_arvan import REQUEST, reply
 
 
@@ -91,6 +92,46 @@ class BudgetTest(unittest.TestCase):
         with self.assertRaises(GenerationError):
             verify_approval({**approval, "tariff_evidence": ""}, manifest, cases, "canary")
         adapter.send.assert_not_called()
+
+    def test_contingency_is_counted_after_completion(self):
+        guarded = replace(POLICY, contingency_percent=25)
+        self.assertEqual(guarded.reservation, POLICY.reservation * 5 // 4)
+        receipt = run_once(self.ledger, "a", guarded, Mock(return_value=RESULT))
+        self.assertEqual(receipt["rated_cost_rial"], "70.4")
+        self.assertEqual(receipt["provisional_budget_debit_rial"], "88")
+
+    def test_rejected_envelope_retains_only_diagnostic_shape(self):
+        response = reply()
+        response["choices"][0]["message"]["content"] = "unstructured private data"
+        adapter = ArvanGemini(ArvanSettings(MODEL, "fixture-only"), Mock(return_value=response))
+        with self.assertRaises(GenerationError):
+            run_once(self.ledger, "bad", POLICY, lambda: adapter.generate(REQUEST))
+        with sqlite3.connect(self.ledger) as db:
+            state, stored = db.execute("SELECT state, receipt FROM attempts").fetchone()
+        self.assertEqual(state, "unknown")
+        self.assertNotIn("unstructured private data", stored)
+        self.assertEqual(json.loads(stored)["envelope"]["usage_counts"]["prompt_tokens"], 72)
+
+    def test_reconciled_actual_charge_retained_and_same_key_never_replayed(self):
+        send = Mock(side_effect=TimeoutError)
+        with self.assertRaises(TimeoutError):
+            run_once(self.ledger, "a", POLICY, send)
+        reconcile_unknown(self.ledger, "a", Decimal("9200.25"), "verified panel fixture")
+        with self.assertRaisesRegex(GenerationError, "cannot be retried"):
+            run_once(self.ledger, "a", POLICY, send)
+        with self.assertRaisesRegex(GenerationError, "budget"):
+            run_once(self.ledger, "b", POLICY, send)
+        send.assert_called_once()
+
+    def test_exact_json_fence_keeps_citation_validation(self):
+        response = reply()
+        message = response["choices"][0]["message"]
+        message["content"] = "```json\n" + message["content"] + "\n```"
+        adapter = ArvanGemini(ArvanSettings(MODEL, "fixture-only"), Mock(return_value=response))
+        self.assertEqual(adapter.generate(REQUEST).status, "answered")
+        message["content"] = message["content"].replace("e1", "unknown")
+        with self.assertRaises(GenerationError):
+            adapter.generate(REQUEST)
 
     def test_provider_reasoning_counts_validated_without_returning_reasoning_text(self):
         response = reply()

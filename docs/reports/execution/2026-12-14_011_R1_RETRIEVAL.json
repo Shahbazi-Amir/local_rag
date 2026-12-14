@@ -1,0 +1,255 @@
+{
+  "split": "dev_smoke",
+  "e5_snapshot": "c007d7ef6fd86656326059b28395a7a03a7c5846",
+  "fixtures": {
+    "garden.txt": "f9c4accee1e1814361b6fbaf366477559d43117569b880fc04c58800a0b45b9f",
+    "library.txt": "6ce404c224deb55678163f563e03d907d9048f17e7941b9c6c2e806858de5b0e"
+  },
+  "chunks": 4,
+  "answerable_cases": 7,
+  "no_evidence_cases": 5,
+  "recall_at_1_2_3": [
+    0.7857142857142857,
+    1.0,
+    1.0
+  ],
+  "mrr_at_3": 1.0,
+  "all_gold_present_at_3": 7,
+  "elapsed_seconds_after_import": 3.313,
+  "peak_rss_bytes_macos": 835219456,
+  "results": [
+    {
+      "case": "DEV-01",
+      "expected": [
+        "library.txt:1"
+      ],
+      "hits": [
+        {
+          "locator": "library.txt:1",
+          "score": 0.948458
+        },
+        {
+          "locator": "garden.txt:1",
+          "score": 0.855191
+        },
+        {
+          "locator": "library.txt:2",
+          "score": 0.835835
+        }
+      ]
+    },
+    {
+      "case": "DEV-02",
+      "expected": [
+        "garden.txt:2"
+      ],
+      "hits": [
+        {
+          "locator": "garden.txt:2",
+          "score": 0.944493
+        },
+        {
+          "locator": "garden.txt:1",
+          "score": 0.85779
+        },
+        {
+          "locator": "library.txt:1",
+          "score": 0.766423
+        }
+      ]
+    },
+    {
+      "case": "DEV-03",
+      "expected": [],
+      "hits": [
+        {
+          "locator": "garden.txt:1",
+          "score": 0.736284
+        },
+        {
+          "locator": "library.txt:2",
+          "score": 0.733744
+        },
+        {
+          "locator": "garden.txt:2",
+          "score": 0.726691
+        }
+      ]
+    },
+    {
+      "case": "DEV-04",
+      "expected": [],
+      "hits": [
+        {
+          "locator": "garden.txt:2",
+          "score": 0.861507
+        },
+        {
+          "locator": "garden.txt:1",
+          "score": 0.841226
+        },
+        {
+          "locator": "library.txt:2",
+          "score": 0.759684
+        }
+      ]
+    },
+    {
+      "case": "DEV-05",
+      "expected": [
+        "library.txt:2"
+      ],
+      "hits": [
+        {
+          "locator": "library.txt:2",
+          "score": 0.896394
+        },
+        {
+          "locator": "garden.txt:1",
+          "score": 0.756807
+        },
+        {
+          "locator": "library.txt:1",
+          "score": 0.753102
+        }
+      ]
+    },
+    {
+      "case": "DEV-06",
+      "expected": [
+        "garden.txt:1"
+      ],
+      "hits": [
+        {
+          "locator": "garden.txt:1",
+          "score": 0.930277
+        },
+        {
+          "locator": "garden.txt:2",
+          "score": 0.838049
+        },
+        {
+          "locator": "library.txt:1",
+          "score": 0.837748
+        }
+      ]
+    },
+    {
+      "case": "DEV-07",
+      "expected": [
+        "garden.txt:1",
+        "library.txt:1"
+      ],
+      "hits": [
+        {
+          "locator": "garden.txt:1",
+          "score": 0.860459
+        },
+        {
+          "locator": "library.txt:1",
+          "score": 0.853021
+        },
+        {
+          "locator": "garden.txt:2",
+          "score": 0.840736
+        }
+      ]
+    },
+    {
+      "case": "DEV-08",
+      "expected": [
+        "library.txt:1",
+        "library.txt:2"
+      ],
+      "hits": [
+        {
+          "locator": "library.txt:1",
+          "score": 0.868018
+        },
+        {
+          "locator": "library.txt:2",
+          "score": 0.858544
+        },
+        {
+          "locator": "garden.txt:1",
+          "score": 0.820773
+        }
+      ]
+    },
+    {
+      "case": "DEV-09",
+      "expected": [
+        "garden.txt:1",
+        "garden.txt:2"
+      ],
+      "hits": [
+        {
+          "locator": "garden.txt:1",
+          "score": 0.882458
+        },
+        {
+          "locator": "garden.txt:2",
+          "score": 0.877641
+        },
+        {
+          "locator": "library.txt:1",
+          "score": 0.842933
+        }
+      ]
+    },
+    {
+      "case": "DEV-10",
+      "expected": [],
+      "hits": [
+        {
+          "locator": "library.txt:1",
+          "score": 0.911678
+        },
+        {
+          "locator": "garden.txt:1",
+          "score": 0.837046
+        },
+        {
+          "locator": "library.txt:2",
+          "score": 0.803511
+        }
+      ]
+    },
+    {
+      "case": "DEV-11",
+      "expected": [],
+      "hits": [
+        {
+          "locator": "garden.txt:2",
+          "score": 0.879315
+        },
+        {
+          "locator": "garden.txt:1",
+          "score": 0.829936
+        },
+        {
+          "locator": "library.txt:2",
+          "score": 0.789052
+        }
+      ]
+    },
+    {
+      "case": "DEV-12",
+      "expected": [],
+      "hits": [
+        {
+          "locator": "garden.txt:1",
+          "score": 0.807433
+        },
+        {
+          "locator": "library.txt:1",
+          "score": 0.802938
+        },
+        {
+          "locator": "library.txt:2",
+          "score": 0.753019
+        }
+      ]
+    }
+  ]
+}
