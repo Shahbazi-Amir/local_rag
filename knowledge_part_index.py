@@ -1,0 +1,43 @@
+"""Connect extracted-part locators to the shared versioned retrieval pipeline."""
+
+from dataclasses import replace
+from hashlib import sha256
+import json
+
+from knowledge import normalize_persian
+from knowledge_dense import build_prepared_index
+from knowledge_ingest import extract_source, QuarantinedSource
+from local_rag import Chunk, chunk_spans
+
+
+def build_part_index(embedder, model_revision, corpus_id, paths, previous=None, *,
+                     checkpoint=None, batch_size=32):
+    paths = sorted(paths, key=lambda path: path.name)
+    if not corpus_id.strip() or len({path.name for path in paths}) != len(paths):
+        raise ValueError("require a corpus identity and unique source names")
+    prepared, quarantined = [], []
+    for path in paths:
+        result = extract_source(path)
+        if isinstance(result, QuarantinedSource):
+            quarantined.append(result)
+            continue
+        start_count = len(prepared)
+        for number, (part, text) in enumerate(result.parts, 1):
+            for start, end in chunk_spans(text, 320, 48):
+                quote = text[start:end]
+                normalized = normalize_persian(quote).text
+                if not normalized:
+                    continue
+                identity = [corpus_id, result.source, result.source_sha256,
+                            result.extractor, part, start, end]
+                chunk_id = sha256(json.dumps(identity, ensure_ascii=False).encode()).hexdigest()
+                chunk = Chunk(chunk_id, result.source, result.source_sha256, number,
+                              start, end, quote, part, result.extractor)
+                prepared.append((chunk, replace(chunk, quote=normalized)))
+        if start_count == len(prepared):
+            quarantined.append(QuarantinedSource(result.source, result.source_sha256,
+                                                 "no_normalized_text"))
+    return (build_prepared_index(embedder, model_revision, corpus_id, prepared, previous,
+                                 checkpoint=checkpoint, batch_size=batch_size,
+                                 schema="part-membership.v1"),
+            tuple(quarantined))

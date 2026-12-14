@@ -1,0 +1,15 @@
+{
+  "base": "e501ee466bd5465a40c86108a0f7024937fab085",
+  "split": "generated_mixed_format_fixture",
+  "test_accessed": false,
+  "exit": 0,
+  "sha256": "fdeaff6238f33049fa52ef09e50c3ce1926a3891dee2ab353796f21f08361b82",
+  "membership_sha256": "f070f3b38dcf31f4f53833a5505bb53ba4d565a91cbd4eac732fe784732d271f",
+  "output_file": "2026-12-14_019_R1_PART_INDEX.json",
+  "artifacts": {
+    "dense.zip": "f23e210c3857df237780a4c03b3466c5b9bb0c5530d04a1ea44acc49f42939d8",
+    "sparse.json": "e38f0fb7048b6d009e1d687c0ef3b74f670491c5627340856c96098c68050f49",
+    "embedding.sqlite3": "7752a578db30cdb31ec32a02016b03125d5d140b57dcd9690aee892ec3485497"
+  },
+  "runtime_directory": ".m00-runtime/r1-019"
+}

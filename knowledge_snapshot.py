@@ -23,7 +23,13 @@ def _validate(index):
     if not isinstance(index.model_revision, str) or not index.model_revision.strip():
         raise ValueError("snapshot requires an encoder revision")
     verify_manifest(index.manifest)
+    schema = index.manifest["schema_version"]
     for chunk in index.chunks:
+        if schema == "part-membership.v1":
+            if not chunk.part or not chunk.extractor:
+                raise ValueError("snapshot requires an extracted-part locator")
+        elif chunk.part is not None or chunk.extractor is not None:
+            raise ValueError("TXT snapshot cannot contain extracted-part locators")
         if (type(chunk.line) is not int or chunk.line < 1
                 or type(chunk.start) is not int or type(chunk.end) is not int
                 or chunk.start < 0 or chunk.end <= chunk.start
@@ -31,7 +37,7 @@ def _validate(index):
             raise ValueError("invalid snapshot locator")
     prepared = [(chunk, replace(chunk, quote=normalize_persian(chunk.quote).text))
                 for chunk in index.chunks]
-    if manifest_for_prepared(index.manifest["corpus_id"], prepared) != index.manifest:
+    if manifest_for_prepared(index.manifest["corpus_id"], prepared, schema) != index.manifest:
         raise ValueError("snapshot chunks differ from ordered membership manifest")
     vectors = index.vectors
     if (vectors.shape != (len(index.chunks), 384) or vectors.dtype.kind != "f"

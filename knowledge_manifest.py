@@ -16,17 +16,20 @@ def build_txt_manifest(corpus_id, paths):
     return manifest_for_prepared(corpus_id, prepare_txt(corpus_id, paths))
 
 
-def manifest_for_prepared(corpus_id, prepared):
+def manifest_for_prepared(corpus_id, prepared, schema="txt-membership.v1"):
     members = []
     for original, normalized in prepared:
-        members.append({
+        member = {
             "id": original.id, "source": original.source,
             "source_sha256": original.sha256, "line": original.line,
             "start": original.start, "end": original.end,
             "normalized_sha256": sha256(normalized.quote.encode()).hexdigest(),
-        })
+        }
+        if original.part is not None:
+            member.update(part=original.part, extractor=original.extractor)
+        members.append(member)
     payload = {
-        "schema_version": "txt-membership.v1",
+        "schema_version": schema,
         "normalization": "persian.v1",
         "corpus_id": corpus_id,
         "members": members,
@@ -36,7 +39,7 @@ def manifest_for_prepared(corpus_id, prepared):
 
 def verify_manifest(manifest):
     payload = {key: value for key, value in manifest.items() if key != "version_sha256"}
-    if manifest.get("schema_version") != "txt-membership.v1":
+    if manifest.get("schema_version") not in ("txt-membership.v1", "part-membership.v1"):
         raise ValueError("unsupported membership schema")
     if _digest(payload) != manifest.get("version_sha256"):
         raise ValueError("membership hash mismatch")
@@ -49,7 +52,7 @@ def verify_manifest(manifest):
 def compare_membership(previous, candidate):
     old = verify_manifest(previous)
     new = verify_manifest(candidate)
-    if any(previous[key] != candidate[key] for key in ("corpus_id", "normalization")):
+    if any(previous[key] != candidate[key] for key in ("corpus_id", "normalization", "schema_version")):
         raise ValueError("membership comparison requires the same corpus and policy")
     return {"added": sorted(new - old), "removed": sorted(old - new),
             "unchanged": sorted(old & new)}

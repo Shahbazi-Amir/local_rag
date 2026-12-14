@@ -28,12 +28,18 @@ class DenseIndex:
 
 def build_dense_index(embedder, model_revision, corpus_id, paths, previous=None, *,
                       checkpoint=None, batch_size=32):
+    prepared = prepare_txt(corpus_id, paths) if paths else []
+    return build_prepared_index(embedder, model_revision, corpus_id, prepared,
+                                previous, checkpoint=checkpoint, batch_size=batch_size)
+
+
+def build_prepared_index(embedder, model_revision, corpus_id, prepared, previous=None, *,
+                         checkpoint=None, batch_size=32, schema="txt-membership.v1"):
     import numpy as np
 
     if not model_revision:
         raise ValueError("an encoder revision is required")
-    prepared = prepare_txt(corpus_id, paths) if paths else []
-    manifest = manifest_for_prepared(corpus_id, prepared)
+    manifest = manifest_for_prepared(corpus_id, prepared, schema)
     chunks = tuple(original for original, _ in prepared)
     reusable = {}
     if previous is not None:
@@ -47,15 +53,18 @@ def build_dense_index(embedder, model_revision, corpus_id, paths, previous=None,
             reusable = {chunk.id: vector for chunk, vector in
                         zip(previous.chunks, previous.vectors, strict=True)
                         if chunk.id in unchanged and chunk.id in matching}
-    inputs = [
-        "passage: " + normalize(copy.quote) for original, copy in prepared
-        if original.id not in reusable
-    ]
-    fresh = (encode_e5(embedder, inputs) if checkpoint is None else
-             encode_passages(embedder, inputs, model_revision, manifest["version_sha256"],
+    missing = {original.id: "passage: " + normalize(copy.quote)
+               for original, copy in prepared if original.id not in reusable}
+    # Keep every locator while sharing identical encoder inputs in mixed-format builds.
+    group_keys = {chunk_id: text if schema == "part-membership.v1" else chunk_id
+                  for chunk_id, text in missing.items()}
+    inputs = {group_keys[chunk_id]: text for chunk_id, text in missing.items()}
+    inputs_list = list(inputs.values())
+    fresh = (encode_e5(embedder, inputs_list) if checkpoint is None else
+             encode_passages(embedder, inputs_list, model_revision, manifest["version_sha256"],
                              checkpoint, batch_size))
-    encoded = iter(fresh)
-    vectors = np.stack([reusable[chunk.id] if chunk.id in reusable else next(encoded)
-                        for chunk in chunks]) if chunks else fresh
+    by_key = dict(zip(inputs, fresh, strict=True))
+    vectors = np.stack([reusable[chunk.id] if chunk.id in reusable
+                        else by_key[group_keys[chunk.id]] for chunk in chunks]) if chunks else fresh
     vectors.setflags(write=False)
     return DenseIndex(model_revision, manifest, chunks, vectors)

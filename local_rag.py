@@ -21,11 +21,28 @@ class Chunk:
     start: int
     end: int
     quote: str
+    part: str | None = None
+    extractor: str | None = None
 
 
 def normalize(text):
     text = unicodedata.normalize("NFC", text).translate(PERSIAN_LETTERS)
     return " ".join(text.split())
+
+
+def chunk_spans(text, limit, overlap):
+    left = len(text) - len(text.lstrip("\ufeff \t"))
+    right = len(text.rstrip())
+    while left < right:
+        end = min(left + limit, right)
+        if end < right:
+            boundary = text.rfind(" ", left + limit // 2, end)
+            if boundary != -1:
+                end = boundary
+        yield left, end
+        if end == right:
+            break
+        left = max(left + 1, end - overlap)
 
 
 def load_chunks(paths, limit=320, overlap=48):
@@ -42,24 +59,13 @@ def load_chunks(paths, limit=320, overlap=48):
         # including CRLF and any BOM. Normalize only the embedding copy.
         for line_number, line in enumerate(raw.decode("utf-8").splitlines(keepends=True), 1):
             text = line.removesuffix("\n").removesuffix("\r")
-            left = len(text) - len(text.lstrip("\ufeff \t"))
-            right = len(text.rstrip())
-            while left < right:
-                end = min(left + limit, right)
-                if end < right:
-                    boundary = text.rfind(" ", left + limit // 2, end)
-                    if boundary != -1:
-                        end = boundary
-                start = offset + left
-                stop = offset + end
+            for left, end in chunk_spans(text, limit, overlap):
+                start, stop = offset + left, offset + end
                 identity = f"{path.name}:{digest}:{start}:{stop}"
                 chunks.append(Chunk(
                     hashlib.sha256(identity.encode()).hexdigest(),
                     path.name, digest, line_number, start, stop, text[left:end],
                 ))
-                if end == right:
-                    break
-                left = max(left + 1, end - overlap)
             offset += len(line)
     if not chunks:
         raise ValueError("the corpus contains no nonblank TXT lines")
