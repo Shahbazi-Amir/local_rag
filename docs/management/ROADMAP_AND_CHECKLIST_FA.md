@@ -15,9 +15,9 @@ DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد 
 | R0-06 | PARTIAL | DTO و adapter مشترک API/Local، backend صریح، timeout و بدون fallback پنهان | K50/K51/F13/A28 |
 | R0-07 | PARTIAL | preflight API و pilot مجاز؛ پاسخ فارسی مولد و citation واقعی، no-answer؛ usage/cost | R0-05/06 |
 | R0-08 | PARTIAL | آزمون mismatch، نبود وزن، context، خطا و عدم تکرار درخواست؛ رسید و گیت | R0-03..07 |
-| R1-01 | TODO | Schema نسخه‌دار Document/Chunk/Locator؛ ID پایدار منبع و نسخه محتوا جدا | F01/K44/A36 |
+| R1-01 | PARTIAL | Schema نسخه‌دار Document/Chunk/Locator؛ ID پایدار منبع و نسخه محتوا جدا | F01/K44/A36 |
 | R1-02 | TODO | TXT/HTML/PDF/DOCX/CSV مصوب؛ locator، خطا/قرنطینه؛ OCR مستقل | K42/K43/A31 |
-| R1-03 | TODO | نرمال‌سازی فارسی با map اصل متن، QC و dedup | F02/F03 |
+| R1-03 | PARTIAL | نرمال‌سازی فارسی با map اصل متن، QC و dedup | F02/F03 |
 | R1-04 | TODO | chunking ساختاری در برابر کاراکتری؛ coverage و offset | F05/K45/K46 |
 | R1-05 | TODO | embedding batch/checkpoint، dense/sparse index و manifest، membership | F07/F08/F09/K47/K48 |
 | R1-06 | TODO | build افزایشی در برابر rebuild کامل؛ دو corpus مستقل | R1-01..05 |
@@ -76,4 +76,8 @@ R0 سپس R1/R2 با DTO مشترک، سپس R3/R4؛ UI/DB مستقل می‌ت�
 
 ## به‌روزرسانی چرخه 004 — تصمیم مالک
 مسیر اولیه API اکنون Arvan/Gemini است؛ OpenAI adapter صرفاً کاندیدای مقایسه باقی می‌ماند و پایلوت پولی OpenAI مجوز ندارد. حساب/اعتبار و کلید مستقل Local RAG، تأیید مدل/endpoint/auth/تعرفه در پنل جدید، adapter مشترک، mock و پیش‌پرواز ریالی قبل از مجوز پایلوت. R0-04/06/07/08 PARTIAL و G0A باز. [گزارش ناظر](../reports/supervision/2026-12-14_004_FA.md).
+
+
+## به‌روزرسانی چرخه 008/009
+مبنای بررسی 294a33b71be7022c5d70fba3737f8689cc9c0d3c. R1-01 و R1-03 به PARTIAL تغییر کردند: قرارداد اولیه TXT و نگاشت نرمال‌سازی به اصل متن موجود است؛ ادغام، تعمیم NB07/NB08، QC و Dedup باقی است. R0-04/06/07/08 همچنان PARTIAL؛ TLS، manifest، ledger و budget guard موجودند، اما تعرفه حساب، اثبات سقف توکن، مجوز و canary واقعی بازند. G0A باز. [گزارش ناظر](../reports/supervision/2026-12-14_009_FA.md).
 
