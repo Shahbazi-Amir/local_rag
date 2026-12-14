@@ -1,0 +1,121 @@
+"""Source-preserving extraction for R1, with per-file quarantine."""
+
+from dataclasses import dataclass
+import csv
+from hashlib import sha256
+from html.parser import HTMLParser
+from io import BytesIO, StringIO
+
+
+@dataclass(frozen=True)
+class ExtractedSource:
+    source: str
+    source_sha256: str
+    extractor: str
+    parts: tuple[tuple[str, str], ...]
+
+
+@dataclass(frozen=True)
+class QuarantinedSource:
+    source: str
+    source_sha256: str
+    reason: str
+
+
+class VisibleHTML(HTMLParser):
+    BLOCKS = frozenset("article aside br div footer h1 h2 h3 h4 h5 h6 header li main p section td th tr".split())
+    HIDDEN = frozenset(("script", "style", "template", "head"))
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.hidden = []
+        self.pending = []
+        self.parts = []
+
+    def boundary(self):
+        text = "".join(self.pending).strip()
+        if text:
+            self.parts.append((f"block:{len(self.parts) + 1}", text))
+        self.pending.clear()
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.HIDDEN:
+            self.hidden.append(tag)
+        elif not self.hidden and tag in self.BLOCKS:
+            self.boundary()
+
+    def handle_endtag(self, tag):
+        if self.hidden:
+            if tag == self.hidden[-1]:
+                self.hidden.pop()
+        elif tag in self.BLOCKS:
+            self.boundary()
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.pending.append(data)
+
+
+def _html(raw):
+    parser = VisibleHTML()
+    parser.feed(raw.decode("utf-8-sig"))
+    parser.close()
+    parser.boundary()
+    return tuple(parser.parts)
+
+
+def _csv(raw):
+    stream = StringIO(raw.decode("utf-8-sig"), newline="")
+    return tuple((f"row:{row_number}:column:{column}", value)
+                 for row_number, row in enumerate(csv.reader(stream, strict=True), 1)
+                 for column, value in enumerate(row, 1))
+
+
+def _pdf(raw):
+    import fitz
+
+    with fitz.open(stream=raw, filetype="pdf") as doc:
+        if doc.needs_pass:
+            raise ValueError("encrypted PDF")
+        return tuple((f"page:{number}", page.get_text())
+                     for number, page in enumerate(doc, 1))
+
+
+def _docx(raw):
+    from docx import Document
+
+    doc = Document(BytesIO(raw))
+    paragraphs = tuple((f"paragraph:{i}", p.text) for i, p in enumerate(doc.paragraphs, 1))
+    cells = tuple((f"table:{t}:row:{r}:column:{c}", cell.text)
+                  for t, table in enumerate(doc.tables, 1)
+                  for r, row in enumerate(table.rows, 1)
+                  for c, cell in enumerate(row.cells, 1))
+    return paragraphs + cells
+
+
+def _txt(raw):
+    return (("text:1", raw.decode("utf-8")),)
+
+
+EXTRACTORS = {".txt": _txt, ".html": _html, ".htm": _html, ".csv": _csv,
+              ".pdf": _pdf, ".docx": _docx}
+
+
+def extract_source(path):
+    """Keep offsets relative to the extracted part identified by its locator."""
+    raw = path.read_bytes()
+    digest = sha256(raw).hexdigest()
+    extension = path.suffix.casefold()
+    if extension not in EXTRACTORS:
+        return QuarantinedSource(path.name, digest, "unsupported_format")
+    try:
+        parts = tuple((locator, text) for locator, text in EXTRACTORS[extension](raw)
+                      if text.strip())
+    except ImportError:
+        return QuarantinedSource(path.name, digest, "missing_parser")
+    except Exception:
+        # A corrupt third-party document must not terminate a mixed batch.
+        return QuarantinedSource(path.name, digest, "invalid_document")
+    if not parts:
+        return QuarantinedSource(path.name, digest, "no_extractable_text")
+    return ExtractedSource(path.name, digest, f"{extension[1:]}.v1", parts)

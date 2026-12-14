@@ -1,0 +1,10 @@
+{
+  "base": "19d4e49",
+  "split": "generated_format_fixtures",
+  "execution_exit": 0,
+  "test_accessed": false,
+  "output_file": "2026-12-14_018_R1_FORMATS.json",
+  "sha256": "46f148ec3599260aee5e740455352e8b8a6d6f3607127a979cf6f5795a63a7e0",
+  "kavir_source_commit": "9d089fc598567fb637e590a1b5e665aa37ece28a",
+  "kavir_source_blob": "007d78cf08b2a10b8ad70ae22567e0781d5413d0"
+}
