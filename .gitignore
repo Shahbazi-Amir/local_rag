@@ -1,2 +1,15 @@
+# Local runtime
 /.m00-runtime/
 __pycache__/
+
+# Secrets: never commit local environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# macOS metadata
+.DS_Store
+
+# Local copy of the archived reports (contents already tracked)
+/AMIR_RAG_PROJECT_REPORTS.zip
