@@ -66,21 +66,30 @@ def load_chunks(paths, limit=320, overlap=48):
     return chunks
 
 
-def retrieve(embedder, chunks, questions, top_k):
+def encode_e5(embedder, inputs):
     import numpy as np
 
+    if not inputs:
+        return np.empty((0, 384), dtype=np.float32)
     vectors = embedder.encode(
-        ["passage: " + normalize(c.quote) for c in chunks] +
-        ["query: " + normalize(q) for q in questions],
-        normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False,
+        inputs, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False,
     )
-    if vectors.shape != (len(chunks) + len(questions), 384) or not np.isfinite(vectors).all():
+    if vectors.shape != (len(inputs), 384) or not np.isfinite(vectors).all():
         raise ValueError("unexpected E5 embedding shape or non-finite values")
-    passages = vectors[:len(chunks)]
-    for query in vectors[len(chunks):]:
+    return vectors
+
+
+def rank_dense(chunks, passages, queries, top_k):
+    for query in queries:
         scores = passages @ query
         indices = sorted(range(len(chunks)), key=lambda i: (-scores[i], chunks[i].id))
         yield [(chunks[i], round(float(scores[i]), 6)) for i in indices[:top_k]]
+
+
+def retrieve(embedder, chunks, questions, top_k):
+    vectors = encode_e5(embedder, ["passage: " + normalize(c.quote) for c in chunks] +
+                        ["query: " + normalize(q) for q in questions])
+    yield from rank_dense(chunks, vectors[:len(chunks)], vectors[len(chunks):], top_k)
 
 
 def prompt_text(text):

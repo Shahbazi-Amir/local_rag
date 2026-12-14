@@ -13,8 +13,12 @@ def _digest(value):
 
 
 def build_txt_manifest(corpus_id, paths):
+    return manifest_for_prepared(corpus_id, prepare_txt(corpus_id, paths))
+
+
+def manifest_for_prepared(corpus_id, prepared):
     members = []
-    for original, normalized in prepare_txt(corpus_id, paths):
+    for original, normalized in prepared:
         members.append({
             "id": original.id, "source": original.source,
             "source_sha256": original.sha256, "line": original.line,
