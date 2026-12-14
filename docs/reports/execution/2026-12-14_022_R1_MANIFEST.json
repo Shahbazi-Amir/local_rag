@@ -1,0 +1,10 @@
+{
+  "base": "2adca7e0f57a11fa87dd39f057b6843597182e0e",
+  "test_accessed": false,
+  "execution_exit": 0,
+  "split": "generated_office_fixtures",
+  "output_file": "2026-12-14_022_R1_OFFICE_INDEX.json",
+  "sha256": "5f826758b7ee7672e733cbbb4160a43527f62adacd4ce2d319f99cdedb126bac",
+  "runtime_directory": ".m00-runtime/r1-022",
+  "membership_sha256": "bb8b34dd34497a8dfbed5e60c75500b8ff039902600e497314094fef91718048"
+}

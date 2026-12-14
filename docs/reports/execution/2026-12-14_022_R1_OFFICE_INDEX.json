@@ -1,0 +1,84 @@
+{
+  "exit": 0,
+  "revision": "c007d7ef6fd86656326059b28395a7a03a7c5846",
+  "parts_verified": 4,
+  "hybrid_top1_checks": [
+    {
+      "source": "handbook.pdf",
+      "part": "page:2",
+      "quote": "Octopus archive is open on Friday.",
+      "chunk_id": "33c7fe547f97527d4ae4aa0593e200a409729542b76662c7a6736ec27705708d",
+      "offset": [
+        0,
+        34
+      ]
+    },
+    {
+      "source": "فهرست.docx",
+      "part": "table:1:row:1:column:1",
+      "quote": "مرمت نسخهٔ خطی چهارشنبه آغاز می‌شود.",
+      "chunk_id": "f076551a75363ee8953a5e85d9cd693e9eb9ef414d5c58cd4d0247bb3659354a",
+      "offset": [
+        0,
+        36
+      ]
+    }
+  ],
+  "manifest": {
+    "corpus_id": "office-dev",
+    "members": [
+      {
+        "end": 26,
+        "extractor": "pdf.v1",
+        "id": "4241c9fc7f978498681ee6d39aa382e52b7c9735a55c7a71358c930e216976d1",
+        "line": 1,
+        "normalized_sha256": "60e09ab8ed34260216fc0ae1a52c81f6814b47e6452a87e91365cb044e0a8d2d",
+        "part": "page:1",
+        "source": "handbook.pdf",
+        "source_sha256": "e92e16b7e5bdbf6b51dc4d4846f5da854927e8197faa1b78a429d8c9577da60b",
+        "start": 0
+      },
+      {
+        "end": 34,
+        "extractor": "pdf.v1",
+        "id": "33c7fe547f97527d4ae4aa0593e200a409729542b76662c7a6736ec27705708d",
+        "line": 2,
+        "normalized_sha256": "358970a9bd2324a58f563fe85d33517ef3b260981c4499dd6df9834f8408a782",
+        "part": "page:2",
+        "source": "handbook.pdf",
+        "source_sha256": "e92e16b7e5bdbf6b51dc4d4846f5da854927e8197faa1b78a429d8c9577da60b",
+        "start": 0
+      },
+      {
+        "end": 14,
+        "extractor": "docx.v1",
+        "id": "44735847cf59b677eeeb36f10c33fa464b6147255c45d9786fe2148c1a85def5",
+        "line": 1,
+        "normalized_sha256": "d6792a5d9deec0206caa9755f60f8278a72b364e8b62d797883fc350c0dcaec9",
+        "part": "paragraph:1",
+        "source": "فهرست.docx",
+        "source_sha256": "03b974083d2f9e2ab59f8578a0b58dfee263dcb0b26e0d7517f1acc919c4c752",
+        "start": 0
+      },
+      {
+        "end": 36,
+        "extractor": "docx.v1",
+        "id": "f076551a75363ee8953a5e85d9cd693e9eb9ef414d5c58cd4d0247bb3659354a",
+        "line": 2,
+        "normalized_sha256": "3fa6ca32dcb9c5eeb55df2a7ab3f37e29e9469fb9aca21d306417d06dbbd5dea",
+        "part": "table:1:row:1:column:1",
+        "source": "فهرست.docx",
+        "source_sha256": "03b974083d2f9e2ab59f8578a0b58dfee263dcb0b26e0d7517f1acc919c4c752",
+        "start": 0
+      }
+    ],
+    "normalization": "persian.v1",
+    "schema_version": "part-membership.v1",
+    "version_sha256": "bb8b34dd34497a8dfbed5e60c75500b8ff039902600e497314094fef91718048"
+  },
+  "artifacts": {
+    "dense.zip": "7f9c77f2cd3991e42935860d4459c924d52821fddc9693d81a33b5785458320b",
+    "sparse.json": "b984f255d567eb70fbb761fd232128143da1598c6d2f45999a9d511200f38608",
+    "embedding.sqlite3": "b83a5b3eafbb81cab202de574e01fa398e0da64a8f1e813e5a8c0baaa3642c11"
+  }
+}
