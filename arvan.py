@@ -127,6 +127,43 @@ def _envelope_diagnostics(response):
     }
 
 
+def _answer_object(content):
+    fence = re.fullmatch(r"```json[ \t]*\r?\n(.*?)\r?\n```", content.strip(), re.S)
+    try:
+        return json.loads(fence[1] if fence else content)
+    except ValueError:
+        raise GenerationError("Arvan answer content is not valid JSON") from None
+
+
+def _decode_usage(doc, output_limit):
+    usage = doc.get("usage")
+    if not isinstance(usage, dict):
+        raise GenerationError("missing or invalid Arvan token usage")
+    prompt, completion = usage.get("prompt_tokens"), usage.get("completion_tokens")
+    if any(type(n) is not int or n < 0 for n in (prompt, completion)):
+        raise GenerationError("invalid Arvan token usage")
+    details = usage.get("completion_tokens_details", {})
+    if not isinstance(details, dict):
+        raise GenerationError("invalid Arvan reasoning usage")
+    counts = [part["reasoning_tokens"] for part in (details, usage)
+              if "reasoning_tokens" in part]
+    if any(type(n) is not int or n < 0 for n in counts) or len(set(counts)) > 1:
+        raise GenerationError("invalid or conflicting Arvan reasoning usage")
+    reasoning = counts[0] if counts else None
+    included = True if "reasoning_tokens" in details else None
+    if included and reasoning > completion:
+        raise GenerationError("Arvan nested reasoning exceeds completion usage")
+    total = usage.get("total_tokens", prompt + completion)
+    allowed_totals = {prompt + completion}
+    if included is None and reasoning is not None:
+        allowed_totals.add(prompt + completion + reasoning)
+    if type(total) is not int or total not in allowed_totals:
+        raise GenerationError("inconsistent Arvan total token usage")
+    if completion > output_limit:
+        raise GenerationError("Arvan exceeded requested output token cap")
+    return Usage(prompt, completion, reasoning, included)
+
+
 @dataclass(frozen=True)
 class ArvanGemini:
     settings: ArvanSettings
@@ -159,54 +196,40 @@ class ArvanGemini:
         if monotonic() - start >= req.timeout_seconds:
             raise GenerationTimeout("Arvan deadline exceeded; dispatch may be unknown")
         try:
-            model, response_id = response["model"], response["id"]
+            if not isinstance(response, dict):
+                raise GenerationError("Arvan envelope must be an object")
+            model, response_id = response.get("model"), response.get("id")
             if not isinstance(model, str) or model.casefold() != self.settings.model.casefold():
-                raise GenerationError("unexpected Arvan response model")
+                raise GenerationError("missing or unexpected Arvan response model")
             if not isinstance(response_id, str) or not response_id.strip():
                 raise GenerationError("missing Arvan response ID")
-            choices = response["choices"]
-            if not isinstance(choices, list) or len(choices) != 1:
-                raise GenerationError("expected one Arvan choice")
+            choices = response.get("choices")
+            if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
+                raise GenerationError("expected one Arvan choice object")
             choice = choices[0]
-            if choice["finish_reason"] != "stop" or choice["message"].get("refusal"):
+            message = choice.get("message")
+            if not isinstance(message, dict):
+                raise GenerationError("missing or invalid Arvan assistant message")
+            if choice.get("finish_reason") != "stop" or message.get("refusal"):
                 raise GenerationError("Arvan answer did not finish normally")
-            message = choice["message"]
+            if message.get("role", "assistant") != "assistant":
+                raise GenerationError("unexpected Arvan message role")
             if any(message.get(name) not in (None, "")
-                   for name in ("reasoning", "reasoning_content", "thinking")):
+                   for name in ("reasoning", "reasoning_content", "thinking", "reasoning_details")):
                 raise GenerationError("Arvan exposed reasoning content")
-            content = message["content"]
-            if not isinstance(content, str):
-                raise GenerationError("invalid Arvan answer content")
-            # Refuse a reflected credential instead of returning it to the caller.
+            content = message.get("content")
+            if not isinstance(content, str) or not content.strip():
+                raise GenerationError("missing or invalid Arvan answer content")
             if any(self.settings.api_key in value for value in (content, response_id)):
                 raise GenerationError("unexpected credential in Arvan response")
             if re.search(r"<\s*/?\s*(think|thinking|reasoning)\b", content, re.I):
                 raise GenerationError("Arvan exposed reasoning markup")
-            fence = re.fullmatch(r"```json[ \t]*\r?\n(.*?)\r?\n```", content.strip(), re.S)
-            payload = json.loads(fence[1] if fence else content)
-            usage = response["usage"]
-            counts = usage["prompt_tokens"], usage["completion_tokens"]
-            if any(type(n) is not int or n < 0 for n in counts):
-                raise GenerationError("invalid Arvan token usage")
-            details = usage.get("completion_tokens_details", {})
-            if not isinstance(details, dict):
-                raise GenerationError("invalid Arvan reasoning usage")
-            reported = [part["reasoning_tokens"] for part in (details, usage)
-                        if "reasoning_tokens" in part]
-            if any(type(n) is not int or n < 0 for n in reported) or len(set(reported)) > 1:
-                raise GenerationError("invalid or conflicting Arvan reasoning usage")
-            reasoning = reported[0] if reported else None
-            if counts[1] > req.max_output_tokens:
-                raise GenerationError("Arvan exceeded requested output token cap")
+            payload = _answer_object(content)
+            usage = _decode_usage(response, req.max_output_tokens)
             status, claims = resolve_claims(payload, req)
             if any(self.settings.api_key in claim.text for claim in claims):
                 raise GenerationError("unexpected credential in Arvan response")
         except GenerationError as exc:
             exc.arvan_diagnostics = _envelope_diagnostics(response)
             raise
-        except (KeyError, TypeError, ValueError, AttributeError):
-            failure = GenerationError("invalid Arvan response envelope")
-            failure.arvan_diagnostics = _envelope_diagnostics(response)
-            raise failure from None
-        return GenerationResult("arvan", model, status, claims, "generative",
-                                Usage(*counts, reasoning), response_id)
+        return GenerationResult("arvan", model, status, claims, "generative", usage, response_id)

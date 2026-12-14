@@ -76,6 +76,7 @@ class Usage:
     input_tokens: int
     output_tokens: int
     reasoning_tokens: int | None = None
+    reasoning_in_completion: bool | None = None
 
 
 @dataclass(frozen=True)

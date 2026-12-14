@@ -57,11 +57,12 @@ class Budget:
             (usage.reasoning_tokens, self.reasoning_limit),
         )):
             raise GenerationError("reported usage exceeds the approved envelope")
-        if self.reasoning_per_million_rial is None and usage.reasoning_tokens > usage.output_tokens:
+        included = usage.reasoning_in_completion is True or self.reasoning_per_million_rial is None
+        if included and usage.reasoning_tokens > usage.output_tokens:
             raise GenerationError("reasoning exceeds completion tokens under inclusive billing")
         return (usage.input_tokens * self.input_per_million_rial
                 + usage.output_tokens * self.output_per_million_rial
-                + usage.reasoning_tokens * (self.reasoning_per_million_rial or 0))
+                + usage.reasoning_tokens * (0 if included else self.reasoning_per_million_rial))
 
 
 def run_once(path: Path, key: str, budget: Budget, dispatch, prerequisite: str | None = None):
@@ -147,3 +148,27 @@ def reconcile_unknown(path: Path, key: str, actual_charge_rial: Decimal, receipt
         }
         db.execute("UPDATE attempts SET state = 'reconciled', rated = ?, receipt = ? WHERE key = ?",
                    (int(micro_rial), json.dumps(receipt), key))
+
+
+def checkpoint_totals(path: Path):
+    """Report aggregate ledger state without exposing payloads or credentials."""
+    if not path.exists():
+        return {"attempts": {}, "unresolved_reserve_rial": "0",
+                "accounted_budget_debit_rial": "0", "verified_panel_rial": None}
+    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        rows = db.execute("""
+            SELECT state, COUNT(*), SUM(reserved), COALESCE(SUM(rated), 0)
+            FROM attempts GROUP BY state
+        """).fetchall()
+    return {
+        "attempts": {state: count for state, count, _, _ in rows},
+        "unresolved_reserve_rial": str(Decimal(sum(
+            reserved for state, _, reserved, _ in rows if state in ("unknown", "pending")
+        )) / 1_000_000),
+        "accounted_budget_debit_rial": str(Decimal(sum(rated for _, _, _, rated in rows)) / 1_000_000),
+        "verified_panel_rial": (
+            str(Decimal(sum(rated for state, _, _, rated in rows if state == "reconciled"))
+                / 1_000_000)
+            if any(state == "reconciled" for state, _, _, _ in rows) else None
+        ),
+    }

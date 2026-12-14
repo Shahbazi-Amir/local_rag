@@ -11,7 +11,7 @@ from unittest.mock import Mock
 from arvan import ArvanGemini, ArvanSettings, MODEL
 from arvan_pilot import build_cases, canonical, verify_approval
 from generation import GenerationError, GenerationResult, Usage
-from pilot_budget import Budget, reconcile_unknown, run_once
+from pilot_budget import Budget, checkpoint_totals, reconcile_unknown, run_once
 from test_arvan import REQUEST, reply
 
 
@@ -122,6 +122,41 @@ class BudgetTest(unittest.TestCase):
         with self.assertRaisesRegex(GenerationError, "budget"):
             run_once(self.ledger, "b", POLICY, send)
         send.assert_called_once()
+
+    def test_unknown_reserve_not_confused_with_verified_billing(self):
+        send = Mock(side_effect=TimeoutError)
+        with self.assertRaises(TimeoutError):
+            run_once(self.ledger, "a", POLICY, send)
+        totals = checkpoint_totals(self.ledger)
+        self.assertEqual(totals["attempts"], {"unknown": 1})
+        self.assertIsNone(totals["verified_panel_rial"])
+        self.assertNotEqual(totals["unresolved_reserve_rial"], "0")
+        reconcile_unknown(self.ledger, "a", Decimal("12.34"), "verified panel fixture")
+        totals = checkpoint_totals(self.ledger)
+        self.assertEqual(totals["unresolved_reserve_rial"], "0")
+        self.assertEqual(totals["verified_panel_rial"], "12.34")
+
+    def test_finance_nested_reasoning_not_charged_twice(self):
+        response = reply()
+        response["usage"].update(total_tokens=84, completion_tokens_details={"reasoning_tokens": 2})
+        adapter = ArvanGemini(ArvanSettings(MODEL, "fixture-only"), Mock(return_value=response))
+        usage = adapter.generate(REQUEST).usage
+        self.assertTrue(usage.reasoning_in_completion)
+        separate_reservation = replace(POLICY, reasoning_per_million_rial=1280000)
+        self.assertEqual(separate_reservation.rated_usage(usage), POLICY.rated_usage(usage))
+        response["usage"]["completion_tokens_details"]["reasoning_tokens"] = 13
+        with self.assertRaisesRegex(GenerationError, "nested reasoning exceeds"):
+            adapter.generate(REQUEST)
+
+    def test_error_identifies_missing_field_or_invalid_json_without_raw_content(self):
+        bad = reply()
+        bad.pop("id")
+        adapter = ArvanGemini(ArvanSettings(MODEL, "fixture-only"), Mock(return_value=bad))
+        with self.assertRaisesRegex(GenerationError, "missing Arvan response ID"):
+            adapter.generate(REQUEST)
+        adapter.send.return_value = reply("not JSON")
+        with self.assertRaisesRegex(GenerationError, "content is not valid JSON"):
+            adapter.generate(REQUEST)
 
     def test_exact_json_fence_keeps_citation_validation(self):
         response = reply()

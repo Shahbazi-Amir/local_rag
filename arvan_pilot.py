@@ -10,12 +10,13 @@ from time import monotonic
 from arvan import ArvanGemini, ArvanSettings, ENDPOINT, MODEL, post_arvan
 from generation import GenerationError, GenerationRequest, VERSION
 from local_rag import load_chunks
-from pilot_budget import Budget, run_once
+from pilot_budget import Budget, checkpoint_totals, run_once
 
 
 ROOT = Path(__file__).resolve().parent
 DEV = ROOT / "docs/reports/execution/2026-12-14_003_API_PREFLIGHT.json"
 RUNTIME = ROOT / ".m00-runtime"
+LEDGER = RUNTIME / "arvan-dev-checkpoints.sqlite3"
 CANARY = "DEV-01"
 PROJECT_CEILING_IRR = 999_999
 
@@ -83,14 +84,13 @@ def execute(approval_path, phase):
     manifest, cases = build_cases(adapter)
     budget = verify_approval(approval, manifest, cases, phase)
     RUNTIME.mkdir(mode=0o700, exist_ok=True)
-    ledger = RUNTIME / "arvan-dev-checkpoints.sqlite3"
     canary = next(row["payload_sha256"] for row, _ in cases if row["id"] == CANARY)
     for row, req in cases:
         is_canary = row["id"] == CANARY
         if is_canary != (phase == "canary"):
             continue
         start = monotonic()
-        result = run_once(ledger, row["payload_sha256"], budget,
+        result = run_once(LEDGER, row["payload_sha256"], budget,
                           lambda: adapter.generate(req), None if is_canary else canary)
         print(json.dumps({"case": row["id"], "elapsed_seconds": monotonic() - start,
                           "receipt": result}, ensure_ascii=False), flush=True)
@@ -98,10 +98,15 @@ def execute(approval_path, phase):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--status", action="store_true", help="read only local budget state")
     parser.add_argument("--approval", type=Path)
     parser.add_argument("--phase", choices=("canary", "batch"))
     args = parser.parse_args()
-    if args.approval is None and args.phase is None:
+    if args.status:
+        if args.approval is not None or args.phase is not None:
+            parser.error("--status cannot be combined with dispatch options")
+        print(json.dumps(checkpoint_totals(LEDGER), indent=2))
+    elif args.approval is None and args.phase is None:
         # No auth file is consulted in preflight mode.
         manifest, _ = build_cases(ArvanGemini(ArvanSettings(MODEL, "offline-only"), None))
         print(json.dumps({"manifest_sha256": sha256(canonical(manifest)).hexdigest(),
