@@ -35,3 +35,14 @@ def select_context(question, ranked_chunks, timeout_seconds, output_tokens, cont
     request = (GenerationRequest(question, tuple(selected), timeout_seconds, output_tokens)
                if selected else None)
     return ContextSelection(request, prompt_tokens, tuple(dropped))
+
+
+def select_local_context(llm, question, ranked_chunks):
+    """Use the tokenizer and context limit of the actual local backend."""
+    from local_rag import render_evidence_prompt
+
+    return select_context(
+        question, ranked_chunks, 30, 8, llm.n_ctx(),
+        render=lambda q, chunks: render_evidence_prompt(q, [(chunk, 0) for chunk in chunks]),
+        count_tokens=lambda prompt: len(llm.tokenize(prompt.encode(), special=True)),
+    )

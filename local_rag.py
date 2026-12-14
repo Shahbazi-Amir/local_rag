@@ -138,14 +138,24 @@ def answer(llm, question, candidates):
     hits = [{"id": chunk.id, "score": score} for chunk, score in candidates]
     if llm is None:
         return {"status": "retrieval_only", "answer": None, "citations": [], "hits": hits}
-    choice = select_evidence(llm, question, candidates)
+    from generation_context import select_local_context
+
+    context = select_local_context(llm, question, (chunk for chunk, _ in candidates))
+    if context.request is None:
+        return {"status": "no_evidence", "answer": None, "citations": [], "hits": hits}
+    selected = context.request.evidence
+    choice = select_evidence(llm, question, [(chunk, 0) for chunk in selected])
     if choice == "NONE":
         return {"status": "no_evidence", "answer": None, "citations": [], "hits": hits}
-    chunk = candidates[int(choice) - 1][0]
+    chunk = selected[int(choice) - 1]
     citation = {
         "source": chunk.source, "source_sha256": chunk.sha256, "line": chunk.line,
         "start": chunk.start, "end": chunk.end, "chunk_id": chunk.id,
     }
+    if chunk.part is not None:
+        citation.update(part=chunk.part, extractor=chunk.extractor)
+    if chunk.part_bbox is not None:
+        citation["part_bbox"] = list(chunk.part_bbox)
     return {"status": "answered", "answer": chunk.quote, "citations": [citation], "hits": hits}
 
 

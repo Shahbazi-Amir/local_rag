@@ -1,0 +1,40 @@
+{
+  "exit": 0,
+  "context_limit": 256,
+  "reserved_output": 8,
+  "selected_prompt_tokens": 113,
+  "selected_ids": [
+    "f076551a75363ee8953a5e85d9cd693e9eb9ef414d5c58cd4d0247bb3659354a"
+  ],
+  "dropped_ids": [
+    "oversized"
+  ],
+  "overflow_only_status": "no_evidence",
+  "generation_seconds": 3.2381042579982022,
+  "result": {
+    "status": "answered",
+    "answer": "مرمت نسخهٔ خطی چهارشنبه آغاز می‌شود.",
+    "citations": [
+      {
+        "source": "فهرست.docx",
+        "source_sha256": "03b974083d2f9e2ab59f8578a0b58dfee263dcb0b26e0d7517f1acc919c4c752",
+        "line": 2,
+        "start": 0,
+        "end": 36,
+        "chunk_id": "f076551a75363ee8953a5e85d9cd693e9eb9ef414d5c58cd4d0247bb3659354a",
+        "part": "table:1:row:1:column:1",
+        "extractor": "docx.v1"
+      }
+    ],
+    "hits": [
+      {
+        "id": "oversized",
+        "score": 1
+      },
+      {
+        "id": "f076551a75363ee8953a5e85d9cd693e9eb9ef414d5c58cd4d0247bb3659354a",
+        "score": 0.9
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "base": "2b73a3ec791792d121cbbcd4d5b3629998c27f4e",
+  "exit": 0,
+  "test_accessed": false,
+  "output_file": "2026-12-14_026_R2_CONTEXT_RUN.json",
+  "sha256": "2ddbbcc255ce07386745131828bb519b77ad8f5bf0507fd059ba0e5baf535624",
+  "candidate_receipt_sha256": "5f826758b7ee7672e733cbbb4160a43527f62adacd4ce2d319f99cdedb126bac",
+  "f12_blob": "3f8cee1ad69ffc613f7752227b56433d545b9e3c",
+  "api_requests": 0
+}

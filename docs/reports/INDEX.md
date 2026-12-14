@@ -24,3 +24,10 @@
 - [۰۲۰ — پوشش ساختاری در برابر پنجرهٔ ثابت](execution/2026-12-14_020_FA.md)
 - [۰۲۱ — بودجهٔ Context و وضعیت تجمیعی ادامه](execution/2026-12-14_021_FA.md)
 - [۰۲۲ — PDF و DOCX تا بازیابی و نقطهٔ ادامه](execution/2026-12-14_022_FA.md)
+
+## ادامه از checkpoint ۰۲۲
+
+- [۰۲۳ — ساختار و locator PDF واقعی فارسی](execution/2026-12-14_023_FA.md)
+- [۰۲۴ — QC، قرنطینه و Dedup بین revisionها](execution/2026-12-14_024_FA.md)
+- [۰۲۵ — reranking نامزدهای ذخیره‌شده](execution/2026-12-14_025_FA.md)
+- [۰۲۶ — بودجهٔ Context عملیاتی و نقطهٔ ادامه](execution/2026-12-14_026_FA.md)
