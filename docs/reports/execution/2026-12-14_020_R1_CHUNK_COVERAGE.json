@@ -1,0 +1,178 @@
+{
+  "document_revision": "b6ca7805faba0a3adf2256bfa66542a3f63afb4f",
+  "qrels_sha256": "e64f7ace2a074040f1138dfb4a696dca265c23e68036c1fda27d3e5bdca4322f",
+  "split": "diagnostic_dev",
+  "limit": 320,
+  "overlap": 48,
+  "summary": {
+    "fixed": {
+      "chunks": 89,
+      "nonblank": 19866,
+      "covered_nonblank": 19866,
+      "duplicated_nonblank": 3340,
+      "cross_paragraph_windows": 54,
+      "anchors": 14,
+      "anchors_contained": 14
+    },
+    "structure": {
+      "chunks": 132,
+      "nonblank": 19866,
+      "covered_nonblank": 19866,
+      "duplicated_nonblank": 1957,
+      "cross_paragraph_windows": 0,
+      "anchors": 14,
+      "anchors_contained": 14
+    }
+  },
+  "documents": {
+    "project-architecture": [
+      {
+        "path": "PROJECT_BRIEF.md",
+        "sha256": "5d3277f616bd83d0033334a112cd88fe0f3a5ddfe7d0747fcc1844e4acb766a8",
+        "fixed": {
+          "chunks": 15,
+          "nonblank": 3190,
+          "covered_nonblank": 3190,
+          "duplicated_nonblank": 557,
+          "cross_paragraph_windows": 8,
+          "median_chars": 320,
+          "anchors": 5,
+          "anchors_contained": 5
+        },
+        "structure": {
+          "chunks": 21,
+          "nonblank": 3190,
+          "covered_nonblank": 3190,
+          "duplicated_nonblank": 278,
+          "cross_paragraph_windows": 0,
+          "median_chars": 283,
+          "anchors": 5,
+          "anchors_contained": 5
+        }
+      },
+      {
+        "path": "README.md",
+        "sha256": "f4b00e2b88a890f2ae7aa90b25af51ccd0ecdf4d1ba6bb247e8b50f4e76d547b",
+        "fixed": {
+          "chunks": 17,
+          "nonblank": 3972,
+          "covered_nonblank": 3972,
+          "duplicated_nonblank": 667,
+          "cross_paragraph_windows": 16,
+          "median_chars": 320,
+          "anchors": 1,
+          "anchors_contained": 1
+        },
+        "structure": {
+          "chunks": 30,
+          "nonblank": 3972,
+          "covered_nonblank": 3972,
+          "duplicated_nonblank": 249,
+          "cross_paragraph_windows": 0,
+          "median_chars": 143.5,
+          "anchors": 1,
+          "anchors_contained": 1
+        }
+      },
+      {
+        "path": "docs/m00/EXECUTION_PLAN.md",
+        "sha256": "2c04182e49827ebf955f2fe55e160d4bc09b31c683ad7debe96d43b6dc7d6aef",
+        "fixed": {
+          "chunks": 16,
+          "nonblank": 3537,
+          "covered_nonblank": 3537,
+          "duplicated_nonblank": 589,
+          "cross_paragraph_windows": 5,
+          "median_chars": 320.0,
+          "anchors": 1,
+          "anchors_contained": 1
+        },
+        "structure": {
+          "chunks": 21,
+          "nonblank": 3537,
+          "covered_nonblank": 3537,
+          "duplicated_nonblank": 431,
+          "cross_paragraph_windows": 0,
+          "median_chars": 303,
+          "anchors": 1,
+          "anchors_contained": 1
+        }
+      }
+    ],
+    "project-execution": [
+      {
+        "path": "docs/reports/execution/2026-12-14_014_FA.md",
+        "sha256": "2825b0ef9d2d291f436c93673ed655f9625c54295737ea9413b6ed736fa12ede",
+        "fixed": {
+          "chunks": 12,
+          "nonblank": 2692,
+          "covered_nonblank": 2692,
+          "duplicated_nonblank": 444,
+          "cross_paragraph_windows": 7,
+          "median_chars": 320.0,
+          "anchors": 2,
+          "anchors_contained": 2
+        },
+        "structure": {
+          "chunks": 18,
+          "nonblank": 2692,
+          "covered_nonblank": 2692,
+          "duplicated_nonblank": 281,
+          "cross_paragraph_windows": 0,
+          "median_chars": 258.0,
+          "anchors": 2,
+          "anchors_contained": 2
+        }
+      },
+      {
+        "path": "docs/reports/execution/2026-12-14_015_FA.md",
+        "sha256": "1c45d37e74cd6aa73ea4eb4bb0328e738143c1e693aa75e008a7689ddd4a15d0",
+        "fixed": {
+          "chunks": 14,
+          "nonblank": 3132,
+          "covered_nonblank": 3132,
+          "duplicated_nonblank": 526,
+          "cross_paragraph_windows": 7,
+          "median_chars": 320.0,
+          "anchors": 3,
+          "anchors_contained": 3
+        },
+        "structure": {
+          "chunks": 19,
+          "nonblank": 3132,
+          "covered_nonblank": 3132,
+          "duplicated_nonblank": 367,
+          "cross_paragraph_windows": 0,
+          "median_chars": 272,
+          "anchors": 3,
+          "anchors_contained": 3
+        }
+      },
+      {
+        "path": "docs/reports/execution/2026-12-14_016_FA.md",
+        "sha256": "4f7e9442eecebe70e8782b878051ee8dea851151b3484374d2a4efb21204e8a4",
+        "fixed": {
+          "chunks": 15,
+          "nonblank": 3343,
+          "covered_nonblank": 3343,
+          "duplicated_nonblank": 557,
+          "cross_paragraph_windows": 11,
+          "median_chars": 320,
+          "anchors": 2,
+          "anchors_contained": 2
+        },
+        "structure": {
+          "chunks": 23,
+          "nonblank": 3343,
+          "covered_nonblank": 3343,
+          "duplicated_nonblank": 351,
+          "cross_paragraph_windows": 0,
+          "median_chars": 220,
+          "anchors": 2,
+          "anchors_contained": 2
+        }
+      }
+    ]
+  },
+  "exit": 0
+}
