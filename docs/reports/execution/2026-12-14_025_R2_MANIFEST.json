@@ -1,0 +1,9 @@
+{
+  "base": "c4373fc",
+  "exit": 0,
+  "test_accessed": false,
+  "split": "diagnostic_dev",
+  "output_file": "2026-12-14_025_R2_RERANK.json",
+  "sha256": "7f0ce347844b538be634742a8b3a2428bf90fd05830cd3cbf39d7fcd6e9dbd94",
+  "f11_blob": "8efa6fa4b15a07de8a1ad71d13939d53e95e8a0b"
+}
