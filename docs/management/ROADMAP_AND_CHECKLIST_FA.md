@@ -1,0 +1,71 @@
+# نقشه راه اجرایی و پژوهشی Local RAG — v1.0
+۱۴ دسامبر ۲۰۲۶ | مبنا: e99d015cbfe0498031189df7e73a45fecb68b219
+## تصمیم مالک
+ترتیب توسعه: retrieval محلی + generation API، سپس مدل بومی روی مک، سپس runtime بومی روی سرور مستقل. نمونه آفلاین کوچک موجود حفظ شود. هدف نهایی اجرای کاملاً آفلاین، فارسی دقیق و Factory عمومی است. این ترتیب، بخش generation در PROJECT_BRIEF و docs/m00/EXECUTION_PLAN را اصلاح می‌کند؛ سایر معیارها معتبرند. هیچ API پولی بدون preflight و مجوز همان اجرا، هیچ انتقال داده حساس بدون مجوز، هیچ نصب/استقرار روی مقصد بدون اختیار. سه مخزن مرجع فقط خواندنی.
+ماتریس ۵۵ دارایی مبنای استخراج است؛ قبل از ساخت هر قابلیت، شناسه و فایل/تابع موجود بررسی شود؛ ممیزی تکراری یا بازنویسی کلی ممنوع. در صورت استفاده مستقیم، SHA/blob، حقوق و تست ثبت شود. Codex مالک اجرای محلی، ناظر مالک بازبینی مستقل و ثبت وضعیت، مالک پروژه صاحب پذیرش است.
+## رجیستر
+DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد مفقود، VERIFIED=اجرای واقعی در محیط مشخص با رسید، ACCEPTED=پذیرش مالک. وضعیت‌های اولیه مستندند و نه پذیرش نهایی؛ گزارش اجرا e99d015 و رسید pilot مبناست.
+| ID | وضعیت | خروجی و شرط خروج | مبنای استخراج |
+|---|---|---|---|
+| R0-01 | DOCUMENTED | Brief، ماتریس ۵۵ دارایی، موجودی مک، اختلاف SHA و حقوق | M00.1 |
+| R0-02 | DOCUMENTED | نقشه، گیت و گزارش فارسی | این سند |
+| R0-03 | PARTIAL | حقوق و منشأ fixture، کد، مدل، dependency و hash؛ بازنشر ثالث جدا | M00.2/PILOT_RUN |
+| R0-04 | PARTIAL | preflight E5/GGUF/runtime و مدل/نسخه/API profile | K47/F07؛ E5/GGUF محلی گزارش شده |
+| R0-05 | PARTIAL | TXT→normalization→chunk→E5→NumPy، شناسه/offset و تکرارپذیری؛ دو corpus مستقل | K42/K45/K48/F01/F02؛ smoke کوچک موجود |
+| R0-06 | TODO | DTO و adapter مشترک API/Local، backend صریح، timeout و بدون fallback پنهان | K50/K51/F13/A28 |
+| R0-07 | TODO | preflight API و pilot مجاز؛ پاسخ فارسی مولد و citation واقعی، no-answer؛ usage/cost | R0-05/06 |
+| R0-08 | TODO | آزمون mismatch، نبود وزن، context، خطا و عدم تکرار درخواست؛ رسید و گیت | R0-03..07 |
+| R1-01 | TODO | Schema نسخه‌دار Document/Chunk/Locator؛ ID پایدار منبع و نسخه محتوا جدا | F01/K44/A36 |
+| R1-02 | TODO | TXT/HTML/PDF/DOCX/CSV مصوب؛ locator، خطا/قرنطینه؛ OCR مستقل | K42/K43/A31 |
+| R1-03 | TODO | نرمال‌سازی فارسی با map اصل متن، QC و dedup | F02/F03 |
+| R1-04 | TODO | chunking ساختاری در برابر کاراکتری؛ coverage و offset | F05/K45/K46 |
+| R1-05 | TODO | embedding batch/checkpoint، dense/sparse index و manifest، membership | F07/F08/F09/K47/K48 |
+| R1-06 | TODO | build افزایشی در برابر rebuild کامل؛ دو corpus مستقل | R1-01..05 |
+| R2-01 | TODO | Dense/Sparse/Hybrid با candidate pool ثابت، سنجش پوشش و rank | F09/F10/F18/F19 |
+| R2-02 | TODO | reranking/ablation، تنظیم فقط Dev، latency/RSS | F11/M03 |
+| R2-03 | TODO | Context builder، tokenizer واقعی، حفظ source/locator | F12/F19 |
+| R2-04 | TODO | generation API، Claim/Citation ساختاری و معنایی، no-answer/clarify/safety | F13/F14/A28/A29 |
+| R2-05 | TODO | Golden/qrel جدید، شاهد و داوری مستقل؛ split Dev/Test گروه‌بندی‌شده | F06/F21 |
+| R2-06 | TODO | Recall/MRR/nDCG، پوشش Hybrid، کیفیت citation/claim، فارسی و no-answer | F15/F16 |
+| R2-07 | TODO | پژوهش گلوگاه و آزمایش منفی؛ regression مالی مجاز؛ گیت کیفیت | F16/F17 |
+| R3-01 | TODO | registry پیکره/نسخه، Stage/Confirm، job/checkpoint و idempotency | A30/A32/F16 |
+| R3-02 | TODO | افزودن/اصلاح/حذف، delta و cache invalidation | R1-06 |
+| R3-03 | TODO | publish اتمیک، job رقیب، شکست stage و حفظ active | R3-01/02 و G2 |
+| R3-04 | TODO | حذف از dense/sparse/context/citation/cache؛ retention و منع rollback داده ممنوع | R3-02/03 |
+| R3-05 | TODO | rollback مجاز و restore، consistency manifest | R3-03/04 |
+| R4-01 | TODO | API/DTO نسخه‌دار، errors، health/readiness/capability | A27/A28/F17 |
+| R4-02 | TODO | DB/migration/ledger، ownership/auth مطابق دامنه مصوب | A27/A32/A41 |
+| R4-03 | TODO | UI چت RTL، تاریخچه، استناد، retry/cancel، mobile/keyboard | A24–A29 |
+| R4-04 | TODO | پنل ورود گروهی، پیشرفت واقعی، Stage/Confirm، dashboard و نسخه | A30/A31/R3 |
+| R4-05 | TODO | journey browser→API→engine→citation→DB؛ خطا و isolation | R4-01..04 |
+| R5-01 | PARTIAL | backend بومی Mac، GGUF و مدل کاندیدا، hash/license/CPU؛ Qwen smoke موجود | K50/K51/PILOT_RUN |
+| R5-02 | PARTIAL | benchmark Mac: TTFT، tokens/s، p50/p95، RSS، context و فشار حافظه؛ دو اجرای کوچک قبلی کافی نیست | R5-01 |
+| R5-03 | TODO | مقایسه API/Local با evidence و سؤال مشترک، generation آزاد فارسی و داوری مستقل | R2-04..07 |
+| R5-04 | PARTIAL | air-gap واقعی extraction/retrieval/generation/eval/UI؛ فقط CLI شاهد کوچک موجود | R5-01..03/R4 |
+| R6-01 | TODO | workload/هزینه و مشخصات سرور از benchmark؛ تصویب مالک قبل از خرید/اجاره | R5-02/03 |
+| R6-02 | TODO | بسته نصب مستقل، pin platform، model manifest، native/container benchmark | A35–A38 |
+| R6-03 | TODO | نصب مجاز سرور مستقل، امنیت، backup/restore؛ سرور مالی دست‌نخورده | R6-01/02 |
+| R6-04 | TODO | کیفیت/ظرفیت/latency/هزینه روی سرور؛ همان Test و حالت API | R6-03 |
+| R7-01 | TODO | پیکره A صد مقاله: ingest از UI، ارزیابی، انتشار بدون تغییر کد | R1..R4/R6 |
+| R7-02 | TODO | اضافه کردن B صد مقاله، حذف A، فعال‌سازی B؛ cache/locator و شکست gate | R7-01/R3 |
+| R7-03 | TODO | restore روی مقصد خالی، rollback مجاز، قطع اینترنت و re-run | R7-02/R5/R6 |
+| R7-04 | TODO | گزارش جامع علمی، نصب، راهنما، هزینه واقعی و پذیرش مالک | R7-01..03 |
+
+## گیت‌ها (همه باز؛ فقط smoke محلی محدود گزارش شده)
+| Gate | شرط |
+|---|---|
+| G0A | pilot API واقعی و مجاز: پاسخ grounded فارسی مولد و abstention، receipt قابل بازتولید |
+| G1 | schema/ID/lineage/locator بدون نقص، دو پیکره و rebuild مقایسه‌شده |
+| G2 | معیار علمی مصوب پیش از holdout: مرجع پیشنهادی فاز دو Recall@10≥0.85، nDCG@10≥0.75، Citation correctness≥0.95، claim coverage≥0.90، No-answer F1≥0.85، critical unsupported=0، critical safety pass=100%؛ تغییر تنها با تصمیم مالک و بدون تنظیم روی Test |
+| G3 | publish اتمیک، شکست بدون تغییر active، حذف کامل در مسیر فعال و rollback مجاز |
+| G4 | UI/API/DB یکپارچه، امنیت و مالکیت مطابق دامنه |
+| G5 | اجرای واقعی Local روی Mac و نتیجه benchmark؛ اگر ظرفیت نامناسب بود صریح FAIL/BLOCKED، نه ادعای PASS |
+| G6 | local runtime روی سرور مستقل، egress خارجی قطع، کیفیت و ظرفیت/هزینه و restore طبق مصوبه |
+| G7 | سناریوی A+B→B، نصب، گزارش پژوهش و پذیرش مالک |
+
+## پژوهش فارسی و API
+Qwen2-1.5B قدیمی baseline کوچک است نه مدل برنده. مالک سنگینی و فارسی ضعیف تاریخی را گزارش کرده. نتیجه اخیر فقط انتخاب یک شناسه شاهد یا NONE و نقل‌قول عینی است؛ توان تولید آزاد یا چندشاهدی ثابت نشده. وضعیت مدل‌های جدید Qwen یا سایر خانواده‌ها اینجا بررسی نشده و انتخاب قطعی نیست. Gemini تاریخی اپ مالی نیز انتخاب فعلی محسوب نمی‌شود.
+مدل‌های API و محلی را روی evidence ثابت، prompt هم‌هدف و سؤال یکسان مقایسه کن: روانی فارسی، دقت مفهومی، اعداد/اصطلاحات، استناد معنایی و locator، claim coverage، چندشاهدی، no-answer، ابهام و injection. داوری فارسی و صحت علمی جدا؛ انسانی و ماشینی تفکیک و داور مستقل؛ خطاها، حجم نمونه و عدم قطعیت ثبت شود. Dev برای تنظیم، Test قفل‌شده برای سنجش نهایی. retrieval metrics مستقل از generation. آستانه و بودجه قبل از آزمون نهایی تصویب شوند.
+preflight API: مدل/version/endpoint، tokenizer/context، شمار requestهای تازه و checkpoint، توکن ورودی/خروجی و بدبینانه، نرخ رسمی و تاریخ، هزینه pilot و سقف batch، timeout/retry محدود و usage واقعی. Secret در Git/log ممنوع؛ درخواست پولی فقط پس از مجوز همان pilot، retry در billing نامعلوم ممنوع. داده خصوصی بدون مجوز به API ارسال نشود.
+## زمان و ترتیب
+R0 سپس R1/R2 با DTO مشترک، سپس R3/R4؛ UI/DB مستقل می‌توانند با قرارداد پایدار موازی باشند. R5 و R6 بعد از baseline API و با حفظ pilot محلی موجود؛ R7 پذیرش. برآورد قبلی Codex ۳۱–۵۴ روز کاری مربوط به طرح قبلی است و تعهد جدید نیست. بعد از pilot API و benchmark محلی زمان/هزینه مرحله‌ای به‌روزرسانی شود. پیشرفت با VERIFIED و ACCEPTED از تعداد واقعی IDهای رجیستر و ۸ گیت جدا محاسبه شود، نه تعداد تست یا فایل.
