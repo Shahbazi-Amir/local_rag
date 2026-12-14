@@ -1,0 +1,32 @@
+{
+  "schema": "dense-snapshot.v1",
+  "model_revision": "c007d7ef6fd86656326059b28395a7a03a7c5846",
+  "snapshot_sha256": [
+    "45e23a88adbf38193fd14ad7330ceb36f40288df393e07432228642b24ea6a59",
+    "8cf17829d5e3d3112bc71420a3c231d805815e266493b23e2a3c2671175e26f6"
+  ],
+  "membership_sha256": [
+    "7c4cdf572e009d122436d221bc010038aef6b65d18b69194a7d60be8949bc7e2",
+    "bc0973e00857e5dfe39d5a6978944fa181a29fb34e86bc528c38f3853561e9cc"
+  ],
+  "independent_process_exit": 0,
+  "queries_exactly_preserved": 2,
+  "updated_queries_exactly_preserved": 2,
+  "negative_checks": [
+    "existing_snapshot",
+    "revision",
+    "truncation",
+    "vector_digest",
+    "chunk_order"
+  ],
+  "base_commit": "feb2b2d2b20dc9e821021cfc735a06b2439e83ef",
+  "test_exit": 0,
+  "local_checkpoint": {
+    "path": ".m00-runtime/dense-synthetic-dev-014.zip",
+    "sha256": "fb0b116d635ea7583d1b385a59f7872ca2c5890f8e760ee28dfc65e500a5d1cd",
+    "bytes": 9297,
+    "chunks": 4,
+    "model_revision": "c007d7ef6fd86656326059b28395a7a03a7c5846",
+    "membership_sha256": "2b5527cfe89e372c79530d0cc602bfbe9ce5573c9f92717e6c416a776ccea9ad"
+  }
+}

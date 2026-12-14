@@ -29,4 +29,15 @@ sandbox-exec -p '(version 1) (allow default) (deny network*)' \
 
 آزمون ابتدا رد اتصال loopback را کنترل می‌کند. سپس در دو فرایند مستقل، صحت پاسخ و استناد، رفتار بی‌شاهد و برابری بایتی خروجی JSON را می‌سنجد. برای سنجش زمان و RSS از `/usr/bin/time -lp` استفاده می‌کند. تنظیمات offline کتابخانه‌ها هم داخل CLI اعمال می‌شوند. اجرای CLI بدون پروفایل سطح سیستم همان شاهد قطع شبکه را فراهم نمی‌کند.
 
+## ذخیره و بازیابی ایندکس Dense
+
+`save_dense_snapshot(index, path)` از ماژول `knowledge_snapshot` یک فایل ZIP نسخه‌دار منتشر می‌کند و SHA-256 کل فایل را برمی‌گرداند. پوشهٔ مقصد باید از قبل وجود داشته باشد. برای هر نسخه مسیر تازه‌ای در `.m00-runtime` انتخاب کنید و SHA بازگشتی را به‌عنوان checkpoint نگه دارید. snapshot متن قطعات و بردارها را هم دربر دارد و باید بیرون Git بماند.
+
+`load_dense_snapshot(path, model_revision, expected_sha256)` فایل را با SHA ثبت‌شده و revision مورد انتظار باز می‌کند. خروجی برای جست‌وجو و به‌عنوان `previous` در `build_dense_index` قابل استفاده است. برای آزمون رفت‌وبرگشت، بدون اجرای تولید GGUF:
+
+```bash
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 \
+  python3 -B tests/check_r1_dense_snapshot.py --e5 "$E5_SNAPSHOT"
+```
+
 [شرح پروژه](PROJECT_BRIEF.md) · [رسید اجرای M00](docs/m00/PILOT_RUN.md) · [ماتریس دارایی‌ها](docs/m00/ASSET_MATRIX.md)
