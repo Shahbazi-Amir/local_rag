@@ -1,0 +1,17 @@
+# فهرست مستندات Local RAG
+
+- [ممیزی اولیه کویر و اپ مالی](KAVIR_RAG_REUSE_AUDIT_FA_2026-12-14.md)
+- [گزارش جامع انتقال Factory](previous/LOCAL_RAG_FACTORY_HANDOFF_FA_2026-12-13%281%29.md)
+- [دستور چهار چت فاز سه](previous/PHASE3_FOUR_CHAT_DELIVERY_FA.md)
+- [ابرپرامپت فاز سه](previous/PHASE3_MASTER_PROMPT_FA.md)
+- دو گزارش متنی نوت‌بوک در previous/.
+
+پنج فایل previous/ استخراج بایت‌به‌بایت از محتوای فایل ZIP قبلی هستند؛ Git blob SHA هر پنج با فایل اصلی تطبیق داده شده است. ZIP باینری اصلی جداگانه در این commit ذخیره نشده است. SHA256 آرشیو اصلی: 8b64fa1b7129013b887203e1cf7b19e87323f008d42d8dab7ba429e15e838c9d.
+
+- LOCAL_RAG_FACTORY_HANDOFF_FA_2026-12-13(1).md — 9376e43f06863f2ca01013670c830edbfcad9f13
+- PHASE3_FOUR_CHAT_DELIVERY_FA.md — 0e97ad688a2eb7c7bb4a9d03ac2a6867bd052915
+- PHASE3_MASTER_PROMPT_FA.md — f6f97ef04784675d0282c6aa259a4e2cbc53434f
+- درخواست خروجی نوت‌بوک.txt — f8757ae914ccb810076a0aa8908bfd834e7d2048
+- نوت بوک چک.txt — b7d6cca2666b0ce4fa1dbe8f701e4bbb8fa03f41
+
+گزارش‌های تاریخی، دستور اجرای جاری برای مخازن مرجع نیستند. AGENTS.md مرز اختیار را تعیین می‌کند.
