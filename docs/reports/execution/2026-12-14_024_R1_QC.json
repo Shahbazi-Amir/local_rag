@@ -1,0 +1,35 @@
+{
+  "exit": 0,
+  "source_pdf": "a8548af81be228f988215019a611d87fcbb009599f6419bd3be8dad12687cc1c",
+  "pdf_parts_accepted": 751,
+  "pdf_parts_rejected": 0,
+  "pdf_mixed_direction": 437,
+  "pdf_duplicate_pairs": 104,
+  "pdf_chunks_retained_without_encoding": 758,
+  "changed_revision_encoder_rows": 1,
+  "changed_revision_embedding_rows_reused": 2,
+  "fixture_audit": {
+    "source": "source.html",
+    "source_sha256": "74af0d924da3ff090f37d2ce8bac854d0daf04527490f72efcbf8e99cdf1872e",
+    "accepted_parts": [
+      "block:1",
+      "block:2",
+      "block:3"
+    ],
+    "rejected_parts": [],
+    "mixed_direction_parts": [
+      "block:3"
+    ],
+    "pages_without_text": [],
+    "duplicate_parts": [
+      [
+        "block:2",
+        "block:1"
+      ]
+    ]
+  },
+  "fixture_quarantine": {
+    "bad.html": "quality_rejected",
+    "gone.csv": "source_unreadable"
+  }
+}

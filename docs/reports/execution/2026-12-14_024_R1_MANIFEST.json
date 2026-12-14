@@ -1,0 +1,9 @@
+{
+  "base": "bbe5ddf93332432d818e0c9628338ad9299c48fb",
+  "exit": 0,
+  "test_accessed": false,
+  "output_file": "2026-12-14_024_R1_QC.json",
+  "sha256": "1b9c40582d886b4c0f59439fa70307334918839a6dfcf345ad426cb992c031d8",
+  "pdf_checkpoint_sha256": "48b2ae5f2b6d007f93eb7615538ecf2cade5994fd59fe9b04e755e0eab27fe14",
+  "f03_blob": "0a5e07401f8752761f7f980afb04d18316f19650"
+}

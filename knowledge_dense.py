@@ -53,6 +53,13 @@ def build_prepared_index(embedder, model_revision, corpus_id, prepared, previous
             reusable = {chunk.id: vector for chunk, vector in
                         zip(previous.chunks, previous.vectors, strict=True)
                         if chunk.id in unchanged and chunk.id in matching}
+    if previous is not None and previous.model_revision == model_revision and schema == "part-membership.v1":
+        previous_by_text = {normalize(normalize_persian(chunk.quote).text): vector
+                            for chunk, vector in zip(previous.chunks, previous.vectors, strict=True)}
+        for original, copy in prepared:
+            key = normalize(copy.quote)
+            if original.id not in reusable and key in previous_by_text:
+                reusable[original.id] = previous_by_text[key]
     missing = {original.id: "passage: " + normalize(copy.quote)
                for original, copy in prepared if original.id not in reusable}
     # Keep every locator while sharing identical encoder inputs in mixed-format builds.

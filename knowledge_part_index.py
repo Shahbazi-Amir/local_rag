@@ -7,11 +7,12 @@ import json
 from knowledge import Document, TextChunk, normalize_persian
 from knowledge_dense import build_prepared_index
 from knowledge_ingest import extract_source, QuarantinedSource
+from knowledge_quality import inspect_source
 from local_rag import Chunk, chunk_spans
 
 
 def build_part_index(embedder, model_revision, corpus_id, paths, previous=None, *,
-                     checkpoint=None, batch_size=32):
+                     checkpoint=None, batch_size=32, quality_report=None):
     paths = sorted(paths, key=lambda path: path.name)
     if not corpus_id.strip() or len({path.name for path in paths}) != len(paths):
         raise ValueError("require a corpus identity and unique source names")
@@ -21,9 +22,15 @@ def build_part_index(embedder, model_revision, corpus_id, paths, previous=None, 
         if isinstance(result, QuarantinedSource):
             quarantined.append(result)
             continue
+        quality = inspect_source(result)
+        if quality_report is not None:
+            quality_report(quality)
+        accepted = set(quality.accepted_parts)
         start_count = len(prepared)
         bounds = dict(result.bounds)
         for number, (part, text) in enumerate(result.parts, 1):
+            if part not in accepted:
+                continue
             document = Document.from_extracted_part(
                 corpus_id, result.source, result.source_sha256, result.extractor, part, text,
             ) if part in bounds else None
@@ -43,7 +50,7 @@ def build_part_index(embedder, model_revision, corpus_id, paths, previous=None, 
                 prepared.append((chunk, replace(chunk, quote=normalized)))
         if start_count == len(prepared):
             quarantined.append(QuarantinedSource(result.source, result.source_sha256,
-                                                 "no_normalized_text"))
+                                                 "quality_rejected"))
     return (build_prepared_index(embedder, model_revision, corpus_id, prepared, previous,
                                  checkpoint=checkpoint, batch_size=batch_size,
                                  schema="part-membership.v1"),

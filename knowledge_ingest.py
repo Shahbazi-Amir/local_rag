@@ -21,7 +21,7 @@ class ExtractedSource:
 @dataclass(frozen=True)
 class QuarantinedSource:
     source: str
-    source_sha256: str
+    source_sha256: str | None
     reason: str
 
 
@@ -120,7 +120,10 @@ EXTRACTORS = {".txt": _txt, ".html": _html, ".htm": _html, ".csv": _csv,
 
 def extract_source(path):
     """Keep offsets relative to the extracted part identified by its locator."""
-    raw = path.read_bytes()
+    try:
+        raw = path.read_bytes()
+    except OSError:
+        return QuarantinedSource(path.name, None, "source_unreadable")
     digest = sha256(raw).hexdigest()
     extension = path.suffix.casefold()
     if extension not in EXTRACTORS:
