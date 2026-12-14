@@ -1,0 +1,1656 @@
+{
+  "split": "dev_smoke",
+  "qrels_sha256": "6943dcd7a577b5d770c982f0960e9ca4801e8c951c69127c1e6352cf6c857a96",
+  "checkpoint_receipt_sha256": "8da4bb13057b70f55f6d38ec9aecfa3f33787a7befd3791a786554462ab2765f",
+  "membership_sha256": "2b5527cfe89e372c79530d0cc602bfbe9ce5573c9f92717e6c416a776ccea9ad",
+  "artifacts": {
+    "dense.zip": "6f5eec2b2ffc292618d72610f1e2e8f5721549f0d9c99d6e06c7eb982068d2ff",
+    "sparse.json": "31383fa32d3cbca86999be8faf3bb019e4c6e1815598950418b8cf7ab766599c",
+    "embedding.sqlite3": "ac7f0c0017ecd325f48034af83afcda1cd9860f9f6b84844fc36aa1a736df572"
+  },
+  "revision": "c007d7ef6fd86656326059b28395a7a03a7c5846",
+  "fixtures": {
+    "garden.txt": "f9c4accee1e1814361b6fbaf366477559d43117569b880fc04c58800a0b45b9f",
+    "library.txt": "6ce404c224deb55678163f563e03d907d9048f17e7941b9c6c2e806858de5b0e"
+  },
+  "candidate_k": 4,
+  "rrf_k": 60,
+  "latency_repeats": 3,
+  "lineage_checked": 4,
+  "answerable": 7,
+  "no_evidence": 5,
+  "summary": {
+    "dense": {
+      "metrics": {
+        "1": {
+          "recall": 0.7857142857142857,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "2": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "3": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "10": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      "latency_ms": {
+        "p50": 16.423817,
+        "p95": 24.11407125,
+        "n": 36
+      },
+      "empty_no_evidence_queries": 0
+    },
+    "sparse": {
+      "metrics": {
+        "1": {
+          "recall": 0.7857142857142857,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "2": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "3": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "10": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      "latency_ms": {
+        "p50": 0.1069125,
+        "p95": 0.1892375,
+        "n": 36
+      },
+      "empty_no_evidence_queries": 0
+    },
+    "hybrid": {
+      "metrics": {
+        "1": {
+          "recall": 0.7857142857142857,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "2": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "3": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "10": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      "latency_ms": {
+        "p50": 16.559994,
+        "p95": 24.203970499999997,
+        "n": 36
+      },
+      "empty_no_evidence_queries": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "DEV-01",
+      "expected": [
+        "library.txt:1"
+      ],
+      "arms": {
+        "dense": {
+          "hits": [
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.948458
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.855191
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.835835
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.777497
+            }
+          ],
+          "latency_ms": [
+            24.882768,
+            15.876419,
+            19.270861
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "sparse": {
+          "hits": [
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 4.647972916371596
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 3.4247302632836907
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 1.4145220743553635
+            }
+          ],
+          "latency_ms": [
+            0.129109,
+            0.108921,
+            0.117779
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "hybrid": {
+          "hits": [
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.03278688524590164
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.03225806451612903
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.031746031746031744
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.015625
+            }
+          ],
+          "latency_ms": [
+            117.368659,
+            30.33794,
+            16.367258
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "DEV-02",
+      "expected": [
+        "garden.txt:2"
+      ],
+      "arms": {
+        "dense": {
+          "hits": [
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.944493
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.85779
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.766423
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.752457
+            }
+          ],
+          "latency_ms": [
+            19.608247,
+            15.345128,
+            15.04003
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "sparse": {
+          "hits": [
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 6.4332697697080485
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 1.3698921053134763
+            }
+          ],
+          "latency_ms": [
+            0.090711,
+            0.105056,
+            0.103887
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "hybrid": {
+          "hits": [
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.03278688524590164
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.03225806451612903
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.015873015873015872
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.015625
+            }
+          ],
+          "latency_ms": [
+            15.938075,
+            19.82445,
+            16.316658
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "DEV-03",
+      "expected": [],
+      "arms": {
+        "dense": {
+          "hits": [
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.736284
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.733744
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.726691
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.725741
+            }
+          ],
+          "latency_ms": [
+            19.616917,
+            15.21684,
+            14.232216
+          ],
+          "metrics": null
+        },
+        "sparse": {
+          "hits": [
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 1.2488310366858262
+            }
+          ],
+          "latency_ms": [
+            0.092204,
+            0.053941,
+            0.092604
+          ],
+          "metrics": null
+        },
+        "hybrid": {
+          "hits": [
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.032266458495966696
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.01639344262295082
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.016129032258064516
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.015625
+            }
+          ],
+          "latency_ms": [
+            15.979988,
+            15.716977,
+            13.666842
+          ],
+          "metrics": null
+        }
+      }
+    },
+    {
+      "id": "DEV-04",
+      "expected": [],
+      "arms": {
+        "dense": {
+          "hits": [
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.861507
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.841226
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.759684
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.737966
+            }
+          ],
+          "latency_ms": [
+            17.210459,
+            16.596512,
+            14.790412
+          ],
+          "metrics": null
+        },
+        "sparse": {
+          "hits": [
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 1.4379456229647438
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 1.3698921053134763
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 1.2284880876719393
+            }
+          ],
+          "latency_ms": [
+            0.089561,
+            0.052348,
+            0.089382
+          ],
+          "metrics": null
+        },
+        "hybrid": {
+          "hits": [
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.03278688524590164
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.03225806451612903
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.031746031746031744
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.015625
+            }
+          ],
+          "latency_ms": [
+            17.013003,
+            13.481178,
+            13.552653
+          ],
+          "metrics": null
+        }
+      }
+    },
+    {
+      "id": "DEV-05",
+      "expected": [
+        "library.txt:2"
+      ],
+      "arms": {
+        "dense": {
+          "hits": [
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.896394
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.756807
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.753102
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.740213
+            }
+          ],
+          "latency_ms": [
+            16.065603,
+            12.660222,
+            13.929635
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "sparse": {
+          "hits": [
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 4.3927253001935
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 1.2488310366858262
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.6639961309102279
+            }
+          ],
+          "latency_ms": [
+            0.083942,
+            0.053347,
+            0.092767
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "hybrid": {
+          "hits": [
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.03278688524590164
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.031754032258064516
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.031746031746031744
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.016129032258064516
+            }
+          ],
+          "latency_ms": [
+            13.856586,
+            16.484467,
+            15.44793
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "DEV-06",
+      "expected": [
+        "garden.txt:1"
+      ],
+      "arms": {
+        "dense": {
+          "hits": [
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.930276
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.838048
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.837748
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.744298
+            }
+          ],
+          "latency_ms": [
+            15.569629,
+            23.857839,
+            19.516156
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "sparse": {
+          "hits": [
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 4.6144579906084
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 1.9919883927306836
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 1.4379456229647438
+            }
+          ],
+          "latency_ms": [
+            0.109876,
+            0.066696,
+            0.118892
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "hybrid": {
+          "hits": [
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.03278688524590164
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.03200204813108039
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.03200204813108039
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.015625
+            }
+          ],
+          "latency_ms": [
+            13.806372,
+            22.159314,
+            16.84952
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "DEV-07",
+      "expected": [
+        "garden.txt:1",
+        "library.txt:1"
+      ],
+      "arms": {
+        "dense": {
+          "hits": [
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.860459
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.853021
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.840736
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.814059
+            }
+          ],
+          "latency_ms": [
+            22.972186,
+            16.272208,
+            15.152566
+          ],
+          "metrics": {
+            "1": {
+              "recall": 0.5,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "sparse": {
+          "hits": [
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 2.0548381579702144
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 1.9919883927306836
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.7189728114823719
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.7072610371776817
+            }
+          ],
+          "latency_ms": [
+            0.118766,
+            0.141333,
+            0.112055
+          ],
+          "metrics": {
+            "1": {
+              "recall": 0.5,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "hybrid": {
+          "hits": [
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.03278688524590164
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.03225806451612903
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.031746031746031744
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.03125
+            }
+          ],
+          "latency_ms": [
+            19.580519,
+            20.871785,
+            16.762936
+          ],
+          "metrics": {
+            "1": {
+              "recall": 0.5,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "DEV-08",
+      "expected": [
+        "library.txt:1",
+        "library.txt:2"
+      ],
+      "arms": {
+        "dense": {
+          "hits": [
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.868019
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.858543
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.820773
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.771765
+            }
+          ],
+          "latency_ms": [
+            21.869893,
+            17.467639,
+            17.236432
+          ],
+          "metrics": {
+            "1": {
+              "recall": 0.5,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "sparse": {
+          "hits": [
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 3.3199806545511397
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 3.1642372125215603
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 2.7397842106269525
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 1.2488310366858262
+            }
+          ],
+          "latency_ms": [
+            0.161718,
+            0.130226,
+            0.162298
+          ],
+          "metrics": {
+            "1": {
+              "recall": 0.5,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "hybrid": {
+          "hits": [
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.03278688524590164
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.03225806451612903
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.031746031746031744
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.03125
+            }
+          ],
+          "latency_ms": [
+            20.091003,
+            18.997376,
+            18.700312
+          ],
+          "metrics": {
+            "1": {
+              "recall": 0.5,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "DEV-09",
+      "expected": [
+        "garden.txt:1",
+        "garden.txt:2"
+      ],
+      "arms": {
+        "dense": {
+          "hits": [
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.882458
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.877641
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.842933
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.764594
+            }
+          ],
+          "latency_ms": [
+            17.740785,
+            16.525287,
+            16.322347
+          ],
+          "metrics": {
+            "1": {
+              "recall": 0.5,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "sparse": {
+          "hits": [
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 5.714296958225677
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 3.9295119379516614
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 1.9919883927306836
+            }
+          ],
+          "latency_ms": [
+            0.126305,
+            0.111383,
+            0.125313
+          ],
+          "metrics": {
+            "1": {
+              "recall": 0.5,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        },
+        "hybrid": {
+          "hits": [
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.03252247488101534
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.03252247488101534
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.031746031746031744
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.015625
+            }
+          ],
+          "latency_ms": [
+            18.543245,
+            16.635521,
+            16.679119
+          ],
+          "metrics": {
+            "1": {
+              "recall": 0.5,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "DEV-10",
+      "expected": [],
+      "arms": {
+        "dense": {
+          "hits": [
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.911678
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.837046
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.803511
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.763958
+            }
+          ],
+          "latency_ms": [
+            15.265622,
+            14.486974,
+            13.861665
+          ],
+          "metrics": null
+        },
+        "sparse": {
+          "hits": [
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 6.29065365356246
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 3.4247302632836907
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.7072610371776817
+            }
+          ],
+          "latency_ms": [
+            0.106515,
+            0.072639,
+            0.10731
+          ],
+          "metrics": null
+        },
+        "hybrid": {
+          "hits": [
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.03278688524590164
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.03225806451612903
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.031746031746031744
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.015625
+            }
+          ],
+          "latency_ms": [
+            14.926565,
+            15.292527,
+            16.016047
+          ],
+          "metrics": null
+        }
+      }
+    },
+    {
+      "id": "DEV-11",
+      "expected": [],
+      "arms": {
+        "dense": {
+          "hits": [
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.879315
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.829936
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.789052
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.786322
+            }
+          ],
+          "latency_ms": [
+            28.857512,
+            20.152134,
+            20.029595
+          ],
+          "metrics": null
+        },
+        "sparse": {
+          "hits": [
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 5.714296958225677
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.6849460526567381
+            }
+          ],
+          "latency_ms": [
+            0.32235,
+            0.185413,
+            0.200711
+          ],
+          "metrics": null
+        },
+        "hybrid": {
+          "hits": [
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.03278688524590164
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.03225806451612903
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.015873015873015872
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.015625
+            }
+          ],
+          "latency_ms": [
+            20.493993,
+            17.903803,
+            19.118577
+          ],
+          "metrics": null
+        }
+      }
+    },
+    {
+      "id": "DEV-12",
+      "expected": [],
+      "arms": {
+        "dense": {
+          "hits": [
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.807433
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.802938
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.753019
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.740296
+            }
+          ],
+          "latency_ms": [
+            17.110463,
+            15.081734,
+            14.941881
+          ],
+          "metrics": null
+        },
+        "sparse": {
+          "hits": [
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 1.2488310366858262
+            },
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.6849460526567381
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.6639961309102279
+            }
+          ],
+          "latency_ms": [
+            0.069789,
+            0.041058,
+            0.067287
+          ],
+          "metrics": null
+        },
+        "hybrid": {
+          "hits": [
+            {
+              "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+              "locator": "garden.txt:1",
+              "score": 0.03252247488101534
+            },
+            {
+              "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+              "locator": "garden.txt:2",
+              "score": 0.032018442622950824
+            },
+            {
+              "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+              "locator": "library.txt:1",
+              "score": 0.03200204813108039
+            },
+            {
+              "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+              "locator": "library.txt:2",
+              "score": 0.015873015873015872
+            }
+          ],
+          "latency_ms": [
+            14.126975,
+            13.076183,
+            12.704266
+          ],
+          "metrics": null
+        }
+      }
+    }
+  ]
+}

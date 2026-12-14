@@ -1,0 +1,28 @@
+{
+  "schema": "dev-retrieval-evaluation.v1",
+  "base_commit": "6ca2137d84b5a45de8d2a409ea9a77bd87dbf7c2",
+  "execution_exit": 0,
+  "test_accessed": false,
+  "split": "dev_smoke",
+  "qrels_sha256": "6943dcd7a577b5d770c982f0960e9ca4801e8c951c69127c1e6352cf6c857a96",
+  "checkpoint_015_receipt_sha256": "8da4bb13057b70f55f6d38ec9aecfa3f33787a7befd3791a786554462ab2765f",
+  "membership_sha256": "2b5527cfe89e372c79530d0cc602bfbe9ce5573c9f92717e6c416a776ccea9ad",
+  "model_revision": "c007d7ef6fd86656326059b28395a7a03a7c5846",
+  "artifacts": {
+    "dense.zip": "6f5eec2b2ffc292618d72610f1e2e8f5721549f0d9c99d6e06c7eb982068d2ff",
+    "sparse.json": "31383fa32d3cbca86999be8faf3bb019e4c6e1815598950418b8cf7ab766599c"
+  },
+  "candidate_limit_per_arm": 4,
+  "rrf_k": 60,
+  "metric_depths": [
+    1,
+    2,
+    3,
+    10
+  ],
+  "rank_metric_crosschecks": 84,
+  "ndcg_crosscheck": "scikit-learn 1.6.1",
+  "output_file": "2026-12-14_016_R1_HYBRID_DEV.json",
+  "output_sha256": "b6c17171fcf478d76dfef95e60657f16d351784680e84dc90501f3cc1832c03a",
+  "g1": "OPEN_PARTIAL_EVIDENCE"
+}

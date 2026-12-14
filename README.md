@@ -56,4 +56,15 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 \
   --output .m00-runtime/r1-015
 ```
 
+## بازیابی Hybrid و ارزیابی DEV
+
+`HybridIndex(dense, sparse)` ایندکس‌های هم‌عضویت را با Reciprocal Rank Fusion ترکیب می‌کند. `candidate_k` سقف نامزد هر بازو و `top_k` سقف خروجی نهایی است. ادغام بر پایهٔ رتبه انجام می‌شود و در امتیاز برابر، شناسهٔ قطعه ترتیب را تعیین می‌کند.
+
+ارزیابی زیر snapshotهای پین‌شدهٔ چرخهٔ ۰۱۵ و qrels مصنوعی DEV را می‌خواند. embedding سند دوباره ساخته نمی‌شود. گزارش JSON شامل رتبه، locator، امتیاز، معیارهای رتبه و زمان هر پرسش است.
+
+```bash
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 \
+  python3 -B tests/evaluate_r1_hybrid.py --e5 "$E5_SNAPSHOT"
+```
+
 [شرح پروژه](PROJECT_BRIEF.md) · [رسید اجرای M00](docs/m00/PILOT_RUN.md) · [ماتریس دارایی‌ها](docs/m00/ASSET_MATRIX.md)
