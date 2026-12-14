@@ -73,3 +73,7 @@ R0 سپس R1/R2 با DTO مشترک، سپس R3/R4؛ UI/DB مستقل می‌ت�
 ## به‌روزرسانی چرخه 003
 مبنای بررسی 74b51d3fb02b3bdddf9643ea77fe48d71c50992c. R0-06/07/08 از TODO به PARTIAL: قرارداد و mock tests، preflight و خطاهای adapter موجودند؛ شبکه زنده، ledger، بودجه واقعی، داوری معنایی و integration بازند. G0A باز است. گزارش مستقل: ../reports/supervision/2026-12-14_003_FA.md.
 
+
+## به‌روزرسانی چرخه 004 — تصمیم مالک
+مسیر اولیه API اکنون Arvan/Gemini است؛ OpenAI adapter صرفاً کاندیدای مقایسه باقی می‌ماند و پایلوت پولی OpenAI مجوز ندارد. حساب/اعتبار و کلید مستقل Local RAG، تأیید مدل/endpoint/auth/تعرفه در پنل جدید، adapter مشترک، mock و پیش‌پرواز ریالی قبل از مجوز پایلوت. R0-04/06/07/08 PARTIAL و G0A باز. [گزارش ناظر](../reports/supervision/2026-12-14_004_FA.md).
+
