@@ -1,0 +1,117 @@
+{
+  "network": "denied by OS profile, loopback rejection verified",
+  "runs": [
+    {
+      "output_sha256": "bae9a4e4c46cd0fae7484fca7cd18b8d7258830829c937fdb60a1e37aa625c7f",
+      "wall_seconds": 28.98,
+      "max_rss_bytes": 1924341760,
+      "peak_memory_footprint_bytes": 772993024
+    },
+    {
+      "output_sha256": "bae9a4e4c46cd0fae7484fca7cd18b8d7258830829c937fdb60a1e37aa625c7f",
+      "wall_seconds": 34.31,
+      "max_rss_bytes": 1930104832,
+      "peak_memory_footprint_bytes": 777220096
+    }
+  ],
+  "results": [
+    {
+      "question": "کتابخانهٔ خیالی سرو چه روز و ساعتی باز می‌شود؟",
+      "status": "answered",
+      "answer": "کتابخانهٔ خیالی سرو در روز سه‌شنبه ساعت ۹ صبح باز می‌شود.",
+      "citations": [
+        {
+          "source": "library.txt",
+          "source_sha256": "6ce404c224deb55678163f563e03d907d9048f17e7941b9c6c2e806858de5b0e",
+          "line": 1,
+          "start": 0,
+          "end": 57,
+          "chunk_id": "d2c3b977a0a78ed649a836c9f98ff8b589e9afbd9ea4883c5cb94711e9a01441"
+        }
+      ],
+      "hits": [
+        {
+          "id": "d2c3b977a0a78ed649a836c9f98ff8b589e9afbd9ea4883c5cb94711e9a01441",
+          "score": 0.948458
+        },
+        {
+          "id": "c3f258d042b19cfb74f5f8a2e02ac401b376f93a7df21a7747b8041d70b80eb5",
+          "score": 0.855191
+        },
+        {
+          "id": "8a671b03517281468bf855fa15cb80f46c29ea1422ed31a551eb7583ec71114c",
+          "score": 0.835835
+        }
+      ]
+    },
+    {
+      "question": "آیا ورود به باغ نارون رایگان است؟",
+      "status": "answered",
+      "answer": "ورود به باغ نارون برای بازدیدکنندگان رایگان است.",
+      "citations": [
+        {
+          "source": "garden.txt",
+          "source_sha256": "f9c4accee1e1814361b6fbaf366477559d43117569b880fc04c58800a0b45b9f",
+          "line": 2,
+          "start": 49,
+          "end": 97,
+          "chunk_id": "5b323bb255356d7bf4b2297433178c52b8af0013ebb160f5e07a92e3a8d0af44"
+        }
+      ],
+      "hits": [
+        {
+          "id": "5b323bb255356d7bf4b2297433178c52b8af0013ebb160f5e07a92e3a8d0af44",
+          "score": 0.944493
+        },
+        {
+          "id": "c3f258d042b19cfb74f5f8a2e02ac401b376f93a7df21a7747b8041d70b80eb5",
+          "score": 0.85779
+        },
+        {
+          "id": "d2c3b977a0a78ed649a836c9f98ff8b589e9afbd9ea4883c5cb94711e9a01441",
+          "score": 0.766423
+        }
+      ]
+    },
+    {
+      "question": "ارتفاع قلهٔ دماوند چند متر است؟",
+      "status": "no_evidence",
+      "answer": null,
+      "citations": [],
+      "hits": [
+        {
+          "id": "c3f258d042b19cfb74f5f8a2e02ac401b376f93a7df21a7747b8041d70b80eb5",
+          "score": 0.736284
+        },
+        {
+          "id": "8a671b03517281468bf855fa15cb80f46c29ea1422ed31a551eb7583ec71114c",
+          "score": 0.733744
+        },
+        {
+          "id": "5b323bb255356d7bf4b2297433178c52b8af0013ebb160f5e07a92e3a8d0af44",
+          "score": 0.726691
+        }
+      ]
+    },
+    {
+      "question": "آیا باغ نارون پارکینگ دارد؟",
+      "status": "no_evidence",
+      "answer": null,
+      "citations": [],
+      "hits": [
+        {
+          "id": "5b323bb255356d7bf4b2297433178c52b8af0013ebb160f5e07a92e3a8d0af44",
+          "score": 0.861507
+        },
+        {
+          "id": "c3f258d042b19cfb74f5f8a2e02ac401b376f93a7df21a7747b8041d70b80eb5",
+          "score": 0.841226
+        },
+        {
+          "id": "8a671b03517281468bf855fa15cb80f46c29ea1422ed31a551eb7583ec71114c",
+          "score": 0.759684
+        }
+      ]
+    }
+  ]
+}
