@@ -1,0 +1,28 @@
+{
+  "model_revision": "c007d7ef6fd86656326059b28395a7a03a7c5846",
+  "membership_sha256": "2b5527cfe89e372c79530d0cc602bfbe9ce5573c9f92717e6c416a776ccea9ad",
+  "encoder_rows_after_interrupt": 2,
+  "rows_committed_before_interrupt": 2,
+  "resume_without_encoding_rows": 4,
+  "interrupted_process_exit": 73,
+  "max_abs_error_vs_014": 5.587935447692871e-08,
+  "sparse_expected_top1_matches": 2,
+  "sparse_zero_overlap_empty": 1,
+  "sparse_delta_matches_rebuild": true,
+  "distinct_corpora": 2,
+  "negative_checks": [
+    "sparse_membership_mismatch",
+    "corrupt_embedding_batch"
+  ],
+  "artifacts": {
+    "dense.zip": "6f5eec2b2ffc292618d72610f1e2e8f5721549f0d9c99d6e06c7eb982068d2ff",
+    "sparse.json": "31383fa32d3cbca86999be8faf3bb019e4c6e1815598950418b8cf7ab766599c",
+    "embedding.sqlite3": "ac7f0c0017ecd325f48034af83afcda1cd9860f9f6b84844fc36aa1a736df572"
+  },
+  "base_commit": "9650796fb125a4935a61e96a571cd73d241d516b",
+  "execution_exit": 0,
+  "artifact_directory": ".m00-runtime/r1-015",
+  "fixture_split": "synthetic_dev",
+  "manifest_file": "2026-12-14_015_R1_MEMBERSHIP.json",
+  "manifest_file_sha256": "4396a3e670c404abe53fa1d9fa1f8ee8cf3a0731f24cf49a37674cd965733567"
+}

@@ -4,11 +4,10 @@ from dataclasses import asdict, replace
 from hashlib import file_digest, sha256
 from io import BytesIO
 import json
-import os
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 from zipfile import ZIP_STORED, BadZipFile, ZipFile
 
+from local_artifact import publish_artifact
 from knowledge import normalize_persian
 from knowledge_dense import DenseIndex
 from knowledge_manifest import manifest_for_prepared, verify_manifest
@@ -45,34 +44,21 @@ def save_dense_snapshot(index, path: Path):
     import numpy as np
 
     _validate(index)
-    with NamedTemporaryFile(dir=path.parent, prefix=".dense-", delete=False) as staged:
-        temp_path = Path(staged.name)
-        try:
-            with ZipFile(staged, "w", compression=ZIP_STORED) as archive:
-                with archive.open("vectors.npy", "w", force_zip64=True) as vectors:
-                    np.save(vectors, index.vectors, allow_pickle=False)
-                with archive.open("vectors.npy") as vectors:
-                    vector_sha = file_digest(vectors, "sha256").hexdigest()
-                archive.writestr("metadata.json", json.dumps({
-                    "schema": SCHEMA,
-                    "model_revision": index.model_revision,
-                    "manifest": index.manifest,
-                    "chunks": [asdict(chunk) for chunk in index.chunks],
-                    "vectors_sha256": vector_sha,
-                }, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
-            staged.flush()
-            os.fsync(staged.fileno())
-            staged.seek(0)
-            digest = file_digest(staged, "sha256").hexdigest()
-            os.link(temp_path, path)
-            directory = os.open(path.parent, os.O_RDONLY)
-            try:
-                os.fsync(directory)
-            finally:
-                os.close(directory)
-        finally:
-            temp_path.unlink()
-    return digest
+    def write(staged):
+        with ZipFile(staged, "w", compression=ZIP_STORED) as archive:
+            with archive.open("vectors.npy", "w", force_zip64=True) as vectors:
+                np.save(vectors, index.vectors, allow_pickle=False)
+            with archive.open("vectors.npy") as vectors:
+                vector_sha = file_digest(vectors, "sha256").hexdigest()
+            archive.writestr("metadata.json", json.dumps({
+                "schema": SCHEMA,
+                "model_revision": index.model_revision,
+                "manifest": index.manifest,
+                "chunks": [asdict(chunk) for chunk in index.chunks],
+                "vectors_sha256": vector_sha,
+            }, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+
+    return publish_artifact(path, write)
 
 
 def load_dense_snapshot(path: Path, model_revision: str, expected_sha256: str):

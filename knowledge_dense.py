@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 
+from embedding_checkpoint import encode_passages
 from knowledge import normalize_persian
 from knowledge_manifest import compare_membership, manifest_for_prepared
 from knowledge_retrieval import prepare_txt
@@ -25,7 +26,8 @@ class DenseIndex:
         yield from rank_dense(self.chunks, self.vectors, queries, top_k)
 
 
-def build_dense_index(embedder, model_revision, corpus_id, paths, previous=None):
+def build_dense_index(embedder, model_revision, corpus_id, paths, previous=None, *,
+                      checkpoint=None, batch_size=32):
     import numpy as np
 
     if not model_revision:
@@ -45,10 +47,13 @@ def build_dense_index(embedder, model_revision, corpus_id, paths, previous=None)
             reusable = {chunk.id: vector for chunk, vector in
                         zip(previous.chunks, previous.vectors, strict=True)
                         if chunk.id in unchanged and chunk.id in matching}
-    fresh = encode_e5(embedder, [
+    inputs = [
         "passage: " + normalize(copy.quote) for original, copy in prepared
         if original.id not in reusable
-    ])
+    ]
+    fresh = (encode_e5(embedder, inputs) if checkpoint is None else
+             encode_passages(embedder, inputs, model_revision, manifest["version_sha256"],
+                             checkpoint, batch_size))
     encoded = iter(fresh)
     vectors = np.stack([reusable[chunk.id] if chunk.id in reusable else next(encoded)
                         for chunk in chunks]) if chunks else fresh

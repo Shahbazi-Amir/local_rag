@@ -40,4 +40,20 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 \
   python3 -B tests/check_r1_dense_snapshot.py --e5 "$E5_SNAPSHOT"
 ```
 
+## ادامهٔ ساخت embedding و بازیابی Sparse
+
+برای ساخت TXT با قابلیت ادامه پس از وقفه، مسیر پایگاه محلی را به صورت
+`build_dense_index(..., checkpoint=Path(".m00-runtime/embedding.sqlite3"), batch_size=32)`
+بدهید. batch کامل در تراکنش مستقل ذخیره می‌شود. برای ادامه، همان پیکره، revision، ترتیب ورودی رمزگذار و اندازهٔ batch را به کار ببرید. فایل checkpoint و snapshotها در مسیر محلی ignored قرار می‌گیرند.
+
+`build_sparse_index(dense, previous=previous_sparse)` از همان manifest و locatorهای Dense استفاده می‌کند. در به‌روزرسانی، شمارش واژهٔ قطعه‌های مشترک بازاستفاده می‌شود و posting و آمار BM25 برای عضویت جدید ساخته می‌شوند. `save_sparse_index` هش فایل را برمی‌گرداند و `load_sparse_index(dense, path, expected_sha256)` پیش از بازیابی، فایل و SHA عضویت Dense را تطبیق می‌دهد.
+
+برای بررسی قطع فرایند، ادامهٔ embedding و تطبیق Dense/Sparse روی fixtureهای DEV با checkpoint محلی ۰۱۴، مسیر تازه‌ای برای خروجی انتخاب کنید:
+
+```bash
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 \
+  python3 -B tests/check_r1_index_resume.py --e5 "$E5_SNAPSHOT" \
+  --output .m00-runtime/r1-015
+```
+
 [شرح پروژه](PROJECT_BRIEF.md) · [رسید اجرای M00](docs/m00/PILOT_RUN.md) · [ماتریس دارایی‌ها](docs/m00/ASSET_MATRIX.md)

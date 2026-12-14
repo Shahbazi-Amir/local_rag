@@ -1,0 +1,44 @@
+{
+  "corpus_id": "synthetic-dev",
+  "members": [
+    {
+      "end": 48,
+      "id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+      "line": 1,
+      "normalized_sha256": "e3072ed46f47ced0737ca3252f3614b7501ff1391736d6deb64b37ebe60a03a7",
+      "source": "garden.txt",
+      "source_sha256": "f9c4accee1e1814361b6fbaf366477559d43117569b880fc04c58800a0b45b9f",
+      "start": 0
+    },
+    {
+      "end": 97,
+      "id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+      "line": 2,
+      "normalized_sha256": "8bd65761a93e6e5e5bdba9e5bc8ffa15d29ceed53a4abc06ae1e4ebc6ea3cfbd",
+      "source": "garden.txt",
+      "source_sha256": "f9c4accee1e1814361b6fbaf366477559d43117569b880fc04c58800a0b45b9f",
+      "start": 49
+    },
+    {
+      "end": 57,
+      "id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+      "line": 1,
+      "normalized_sha256": "bea65930070b8c22662c5074ebe91a60f918a89dfacd7b8ccfb372b358329a76",
+      "source": "library.txt",
+      "source_sha256": "6ce404c224deb55678163f563e03d907d9048f17e7941b9c6c2e806858de5b0e",
+      "start": 0
+    },
+    {
+      "end": 105,
+      "id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+      "line": 2,
+      "normalized_sha256": "c89b380acbcea4332acdf846d45d427909b335337e564451ecf142caaf7e3f31",
+      "source": "library.txt",
+      "source_sha256": "6ce404c224deb55678163f563e03d907d9048f17e7941b9c6c2e806858de5b0e",
+      "start": 58
+    }
+  ],
+  "normalization": "persian.v1",
+  "schema_version": "txt-membership.v1",
+  "version_sha256": "2b5527cfe89e372c79530d0cc602bfbe9ce5573c9f92717e6c416a776ccea9ad"
+}
