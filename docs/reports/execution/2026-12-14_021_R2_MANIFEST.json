@@ -1,0 +1,11 @@
+{
+  "base": "a71b0211d88a49578c49b7c4895285fa0059727f",
+  "test_accessed": false,
+  "execution_exit": 0,
+  "output_file": "2026-12-14_021_R2_CONTEXT.json",
+  "sha256": "239a726400b16a59ed27f405755c4f0012449c459adadce49a657f89eee02c99",
+  "previous_candidate_receipt_sha256": "f2490a2f052a7068e18cfea4f1bed5d7cc014ed39cb889dd881362a064d0a593",
+  "f12_blob": "3f8cee1ad69ffc613f7752227b56433d545b9e3c",
+  "g1": "OPEN",
+  "g2": "OPEN"
+}

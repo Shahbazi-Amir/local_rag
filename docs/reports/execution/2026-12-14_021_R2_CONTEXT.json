@@ -1,0 +1,26 @@
+{
+  "exit": 0,
+  "backend": "Qwen GGUF vocab_only",
+  "candidate_count": 10,
+  "unbounded_prompt_tokens": 1173,
+  "empty_prompt_tokens": 97,
+  "context_limit": 204,
+  "reserved_output": 8,
+  "selected_prompt_tokens": 196,
+  "selected_ids": [
+    "2c729201ab4f38c24b6c6dc1a034c822486043fb70f99d7c74af965dda840a10"
+  ],
+  "dropped_ids": [
+    "7a5e752ca15f97400c1a5d3acb6a7c08caaf49156b7901d7b649604841a78a3d",
+    "8a5efc4cfbc06cbd42ef8542f626b63f43956148484c2b5bb44998158d5d4dd6",
+    "ddbec3af707f81cf8e5d23de3c0a4152609998181db12638b16a4ea451038a0e",
+    "06a9a2eb316b4dd7368b10c6493686582cea98ce17c89f60daec7130593a2445",
+    "c9850a4599e368726e588e5cb32b296e77ec4c14153d70f8ceb10fafe06f2a3c",
+    "f40753efd2dd266e2f10553d2320c013f647e543b00026a5777121ff3bf46747",
+    "59441202a9476e32959e37ed876a0dff09928cb5b7c71923aa4a4c0975f514a0",
+    "c59b5eb3920115c7060bb7c04be51fac0f89820c58360e90983a245686a3dec9",
+    "5c282703c3e005bb3be2a95212ff39c953a87f4385a519315b410ee34f43de87"
+  ],
+  "no_fit_abstains": true,
+  "question_overflow_rejected": true
+}
