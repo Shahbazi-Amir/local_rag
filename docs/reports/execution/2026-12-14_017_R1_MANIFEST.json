@@ -1,0 +1,13 @@
+{
+  "base": "b6ca7805faba0a3adf2256bfa66542a3f63afb4f",
+  "split": "diagnostic_dev",
+  "exit": 0,
+  "test_accessed": false,
+  "qrels_sha256": "e64f7ace2a074040f1138dfb4a696dca265c23e68036c1fda27d3e5bdca4322f",
+  "output_sha256": "f2490a2f052a7068e18cfea4f1bed5d7cc014ed39cb889dd881362a064d0a593",
+  "runtime_directory": ".m00-runtime/r1-017",
+  "corpora": {
+    "project-architecture": "285cb80d688a46d90e9a8d3092e7ac7b15927ae11bde8fa65288634b9a76c975",
+    "project-execution": "ed18df172393ec08216b84dd523a6d7200e52a3744b6dfc71c178552b86b5f03"
+  }
+}

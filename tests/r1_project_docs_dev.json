@@ -1,0 +1,24 @@
+{
+  "split": "diagnostic_dev",
+  "grading": "Author-selected evidence anchors on public Local RAG docs. No independent adjudication or exhaustive relevance judgments.",
+  "corpora": {
+    "project-architecture": [
+      {"id":"A01","type":"semantic","question":"وقتی مدرک کافی برای سؤال پیدا نشود، خروجی مورد انتظار چیست؟","evidence":[["PROJECT_BRIEF.txt","نتیجهٔ ساختاریافتهٔ عدم پاسخ"]]},
+      {"id":"A02","type":"lexical","question":"در پروژه Frozen V4 مرجع مقایسهٔ کدام حوزه است؟","evidence":[["PROJECT_BRIEF.txt","Frozen V4 مرجع مقایسهٔ مالی است"]]},
+      {"id":"A03","type":"semantic","question":"انتشار نسخهٔ تازه چه زمانی اجازه دارد و نسخهٔ قبلی در صورت شکست چه می‌شود؟","evidence":[["PROJECT_BRIEF.txt","پس از گیت کیفیت، نسخهٔ سالم فعال می‌شود"],["EXECUTION_PLAN.txt","حفظ نسخهٔ سالم در شکست"]]},
+      {"id":"A04","type":"lexical","question":"آزمون pilot برای اندازه‌گیری زمان و بیشینه RSS از چه فرمانی استفاده می‌کند؟","evidence":[["README.txt","از `/usr/bin/time -lp` استفاده می‌کند"]]},
+      {"id":"A05","type":"semantic","question":"برای اطمینان از اینکه پیکرهٔ دوم می‌تواند وارد سامانه شود، آیا باید کد حوزه عوض شود؟","evidence":[["PROJECT_BRIEF.txt","دو پیکرهٔ مستقل و بدون تغییر کد دامنه"]]},
+      {"id":"A06","type":"semantic","question":"چه چیزی مدل بازیابی نهایی را تعیین می‌کند؟","evidence":[["PROJECT_BRIEF.txt","انتخاب نهایی مدل و ایندکس به آزمون وابسته است"]]},
+      {"id":"A07","type":"no_evidence","question":"شمارهٔ سریال کارت گرافیک سرور مقصد چیست؟","evidence":[]}
+    ],
+    "project-execution": [
+      {"id":"B01","type":"lexical","question":"در چرخه ۰۱۵ چند بردار پیش از توقف ثبت شدند؟","evidence":[["2026-12-14_015_FA.txt","۲ بردار از ۴ پیش از توقف ثبت شدند"]]},
+      {"id":"B02","type":"semantic","question":"اگر فایل بردارها در snapshot خراب شود، چه آزمونی برای شناسایی آن وجود دارد؟","evidence":[["2026-12-14_014_FA.txt","هش فایل بردار"],["2026-12-14_015_FA.txt","SHA داده، شکل و مقادیر متناهی بردار"]]},
+      {"id":"B03","type":"lexical","question":"RRF مقایسه چرخه ۰۱۶ با چه ثابتی اجرا شد؟","evidence":[["2026-12-14_016_FA.txt","هم‌وزن و ثابت ۶۰"]]},
+      {"id":"B04","type":"semantic","question":"آیا ادغام بازیاب‌ها در چرخهٔ ۰۱۶ امتیاز رتبه پرسش‌های شاهددار را تغییر داد؟","evidence":[["2026-12-14_016_FA.txt","هیچ تغییر در معیارهای رتبهٔ ۷ پرسش شاهددار دیده نشد"]]},
+      {"id":"B05","type":"semantic","question":"آیا در چرخهٔ ۰۱۴ خروجی یک فرایند دیگر با نتیجهٔ قبل از ذخیره همسان بود؟","evidence":[["2026-12-14_014_FA.txt","پس از بارگذاری در فرایند مستقل دقیقاً برابر بودند"]]},
+      {"id":"B06","type":"lexical","question":"برای BM25 در چرخه ۰۱۵ چه مقادیری برای k1 و b استفاده شد؟","evidence":[["2026-12-14_015_FA.txt","k1=1.2 و b=0.30"]]},
+      {"id":"B07","type":"no_evidence","question":"شناسهٔ تراکنش بانکی خرید سرور مستقل چیست؟","evidence":[]}
+    ]
+  }
+}
