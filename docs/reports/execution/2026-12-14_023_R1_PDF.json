@@ -1,0 +1,20 @@
+{
+  "exit": 0,
+  "source_sha256": "a8548af81be228f988215019a611d87fcbb009599f6419bd3be8dad12687cc1c",
+  "extractor": "pdf.v2",
+  "pymupdf": "1.26.4",
+  "text_pages": 26,
+  "pages_without_text": [],
+  "text_blocks": 751,
+  "blocks_with_arabic_script": 672,
+  "validated_chunk_locators": 758,
+  "legacy_snapshot_read": true,
+  "membership_sha256": "10260e90622862f8bbae514eac3e69754efa5b22e62b36088f34c5119be4dcdf",
+  "encoder_revision": "c007d7ef6fd86656326059b28395a7a03a7c5846",
+  "elapsed_seconds": 19.244,
+  "artifacts": {
+    "dense.zip": "629cb09f1cc9dc89fd8b5c0a28ebe9075e3972ff5278ae33dc166fbf33fa510e",
+    "sparse.json": "db007baa710f80f5a11d6d1b70aa1f01b763126dcf86af83213348b3ffaf5dc7",
+    "embedding.sqlite3": "d73dd8a9ece90dd38ce72675d003090ac7b892073002487a125430c57c8ec4fb"
+  }
+}

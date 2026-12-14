@@ -1,0 +1,12 @@
+{
+  "base": "d9f32358def077d8b615eb331af2057ed272c8cc",
+  "test_accessed": false,
+  "source_repo": "Shahbazi-Amir/RAG_finance",
+  "source_revision": "46ec5a4fc078919f8f2508e8695bd62cb03e2021",
+  "source_path": "data/Road_Maps/RAG_finance_phase2_modular_notebooks_execution_plan.pdf",
+  "source_blob": "f1628bff684560d177b4922ef1e642ea4515f581",
+  "source_sha256": "a8548af81be228f988215019a611d87fcbb009599f6419bd3be8dad12687cc1c",
+  "output_file": "2026-12-14_023_R1_PDF.json",
+  "sha256": "48b2ae5f2b6d007f93eb7615538ecf2cade5994fd59fe9b04e755e0eab27fe14",
+  "runtime_directory": ".m00-runtime/r1-023"
+}

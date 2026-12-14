@@ -5,6 +5,7 @@ import csv
 from hashlib import sha256
 from html.parser import HTMLParser
 from io import BytesIO, StringIO
+from math import isfinite
 
 
 @dataclass(frozen=True)
@@ -13,6 +14,8 @@ class ExtractedSource:
     source_sha256: str
     extractor: str
     parts: tuple[tuple[str, str], ...]
+    bounds: tuple[tuple[str, tuple[float, float, float, float]], ...] = ()
+    pages_without_text: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -74,11 +77,25 @@ def _csv(raw):
 def _pdf(raw):
     import fitz
 
+    parts, bounds, without_text = [], [], []
     with fitz.open(stream=raw, filetype="pdf") as doc:
         if doc.needs_pass:
             raise ValueError("encrypted PDF")
-        return tuple((f"page:{number}", page.get_text())
-                     for number, page in enumerate(doc, 1))
+        for number, page in enumerate(doc, 1):
+            count = len(parts)
+            # Native content order avoids imposing a left-to-right column sort.
+            for x0, y0, x1, y1, text, block, kind in page.get_text("blocks", sort=False):
+                if kind != 0 or not text.strip():
+                    continue
+                bbox = (x0, y0, x1, y1)
+                if not all(isfinite(value) for value in bbox) or not (x0 < x1 and y0 < y1):
+                    raise ValueError("invalid PDF text block bounds")
+                part = f"page:{number}:block:{block + 1}"
+                parts.append((part, text))
+                bounds.append((part, bbox))
+            if len(parts) == count:
+                without_text.append(number)
+    return tuple(parts), tuple(bounds), tuple(without_text)
 
 
 def _docx(raw):
@@ -109,8 +126,12 @@ def extract_source(path):
     if extension not in EXTRACTORS:
         return QuarantinedSource(path.name, digest, "unsupported_format")
     try:
-        parts = tuple((locator, text) for locator, text in EXTRACTORS[extension](raw)
-                      if text.strip())
+        if extension == ".pdf":
+            parts, bounds, without_text = _pdf(raw)
+        else:
+            parts = tuple((locator, text) for locator, text in EXTRACTORS[extension](raw)
+                          if text.strip())
+            bounds, without_text = (), ()
     except ImportError:
         return QuarantinedSource(path.name, digest, "missing_parser")
     except Exception:
@@ -118,4 +139,5 @@ def extract_source(path):
         return QuarantinedSource(path.name, digest, "invalid_document")
     if not parts:
         return QuarantinedSource(path.name, digest, "no_extractable_text")
-    return ExtractedSource(path.name, digest, f"{extension[1:]}.v1", parts)
+    revision = "pdf.v2" if extension == ".pdf" else f"{extension[1:]}.v1"
+    return ExtractedSource(path.name, digest, revision, parts, bounds, without_text)

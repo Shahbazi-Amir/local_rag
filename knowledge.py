@@ -15,6 +15,8 @@ class Document:
     content_sha256: str
     text: str
     schema_version: str = "document.v1"
+    part: str | None = None
+    extractor: str | None = None
 
     @classmethod
     def from_txt(cls, corpus_id, source_path, raw):
@@ -26,10 +28,17 @@ class Document:
         return cls(corpus_id, source_path, source_id, sha256(raw).hexdigest(),
                    raw.decode("utf-8"))
 
+    @classmethod
+    def from_extracted_part(cls, corpus_id, source, source_sha256, extractor, part, text):
+        source_doc = cls.from_txt(corpus_id, source, b"")
+        identity = sha256(f"{source_doc.source_id}\0{extractor}\0{part}".encode()).hexdigest()
+        return cls(corpus_id, source, identity, source_sha256, text,
+                   part=part, extractor=extractor)
+
     def locate(self, start, end):
         if not 0 <= start < end <= len(self.text):
             raise ValueError("invalid original character span")
-        return Locator(self.source_id, self.content_sha256, start, end)
+        return Locator(self.source_id, self.content_sha256, start, end, self.part, self.extractor)
 
 
 @dataclass(frozen=True)
@@ -39,8 +48,12 @@ class Locator:
     start: int
     end: int
 
+    part: str | None = None
+    extractor: str | None = None
+
     def quote(self, document):
-        if (self.source_id, self.content_sha256) != (document.source_id, document.content_sha256):
+        if (self.source_id, self.content_sha256, self.part, self.extractor) != (
+                document.source_id, document.content_sha256, document.part, document.extractor):
             raise ValueError("locator belongs to a different source or revision")
         if not 0 <= self.start < self.end <= len(document.text):
             raise ValueError("invalid original character span")

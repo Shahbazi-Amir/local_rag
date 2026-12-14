@@ -27,6 +27,8 @@ def manifest_for_prepared(corpus_id, prepared, schema="txt-membership.v1"):
         }
         if original.part is not None:
             member.update(part=original.part, extractor=original.extractor)
+        if original.part_bbox is not None:
+            member["part_bbox"] = list(original.part_bbox)
         members.append(member)
     payload = {
         "schema_version": schema,

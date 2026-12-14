@@ -58,7 +58,7 @@ def main():
         hybrid = HybridIndex(restored, sparse)
         results = []
         for query, source, part in (
-            ("Octopus archive Friday", pdf.name, "page:2"),
+            ("Octopus archive Friday", pdf.name, "page:2:block:1"),
             ("مرمت نسخهٔ خطی چه روزی آغاز می‌شود؟", docx.name, "table:1:row:1:column:1"),
         ):
             hits = hybrid.search(model, revision, query, 4, candidate_k=4)

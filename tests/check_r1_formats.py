@@ -31,7 +31,7 @@ def main():
             pdf.new_page().insert_text((72, 72), "First page")
             pdf.new_page().insert_text((72, 72), "Second page")
             pdf.save(root / "valid.pdf")
-        entries["valid.pdf"] = ("", "page:2", "Second page")
+        entries["valid.pdf"] = ("", "page:2:block:1", "Second page")
         doc = Document()
         doc.add_paragraph("یک پاراگراف")
         doc.add_table(rows=1, cols=1).cell(0, 0).text = "سلول فارسی"

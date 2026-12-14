@@ -23,6 +23,7 @@ class Chunk:
     quote: str
     part: str | None = None
     extractor: str | None = None
+    part_bbox: tuple[float, float, float, float] | None = None
 
 
 def normalize(text):

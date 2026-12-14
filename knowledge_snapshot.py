@@ -4,6 +4,7 @@ from dataclasses import asdict, replace
 from hashlib import file_digest, sha256
 from io import BytesIO
 import json
+from math import isfinite
 from pathlib import Path
 from zipfile import ZIP_STORED, BadZipFile, ZipFile
 
@@ -30,6 +31,13 @@ def _validate(index):
                 raise ValueError("snapshot requires an extracted-part locator")
         elif chunk.part is not None or chunk.extractor is not None:
             raise ValueError("TXT snapshot cannot contain extracted-part locators")
+        if chunk.extractor == "pdf.v2":
+            bbox = chunk.part_bbox
+            if (bbox is None or len(bbox) != 4 or not all(isfinite(n) for n in bbox)
+                    or not (bbox[0] < bbox[2] and bbox[1] < bbox[3])):
+                raise ValueError("invalid PDF snapshot bounds")
+        elif chunk.part_bbox is not None:
+            raise ValueError("unexpected snapshot bounds")
         if (type(chunk.line) is not int or chunk.line < 1
                 or type(chunk.start) is not int or type(chunk.end) is not int
                 or chunk.start < 0 or chunk.end <= chunk.start
@@ -88,8 +96,12 @@ def load_dense_snapshot(path: Path, model_revision: str, expected_sha256: str):
                 if sha256(raw_vectors).hexdigest() != metadata["vectors_sha256"]:
                     raise ValueError("snapshot vector SHA-256 mismatch")
                 vectors = np.load(BytesIO(raw_vectors), allow_pickle=False)
-                index = DenseIndex(model_revision, metadata["manifest"],
-                                   tuple(Chunk(**row) for row in metadata["chunks"]), vectors)
+                chunks = []
+                for row in metadata["chunks"]:
+                    if row.get("part_bbox") is not None:
+                        row["part_bbox"] = tuple(row["part_bbox"])
+                    chunks.append(Chunk(**row))
+                index = DenseIndex(model_revision, metadata["manifest"], tuple(chunks), vectors)
                 _validate(index)
         except (BadZipFile, EOFError, KeyError, TypeError, AttributeError) as exc:
             raise ValueError("invalid dense snapshot") from exc

@@ -4,7 +4,7 @@ from dataclasses import replace
 from hashlib import sha256
 import json
 
-from knowledge import normalize_persian
+from knowledge import Document, TextChunk, normalize_persian
 from knowledge_dense import build_prepared_index
 from knowledge_ingest import extract_source, QuarantinedSource
 from local_rag import Chunk, chunk_spans
@@ -22,7 +22,11 @@ def build_part_index(embedder, model_revision, corpus_id, paths, previous=None, 
             quarantined.append(result)
             continue
         start_count = len(prepared)
+        bounds = dict(result.bounds)
         for number, (part, text) in enumerate(result.parts, 1):
+            document = Document.from_extracted_part(
+                corpus_id, result.source, result.source_sha256, result.extractor, part, text,
+            ) if part in bounds else None
             for start, end in chunk_spans(text, 320, 48):
                 quote = text[start:end]
                 normalized = normalize_persian(quote).text
@@ -31,8 +35,11 @@ def build_part_index(embedder, model_revision, corpus_id, paths, previous=None, 
                 identity = [corpus_id, result.source, result.source_sha256,
                             result.extractor, part, start, end]
                 chunk_id = sha256(json.dumps(identity, ensure_ascii=False).encode()).hexdigest()
+                if document is not None:
+                    span = TextChunk.from_span(document, start, end)
+                    chunk_id, quote = span.id, span.text
                 chunk = Chunk(chunk_id, result.source, result.source_sha256, number,
-                              start, end, quote, part, result.extractor)
+                              start, end, quote, part, result.extractor, bounds.get(part))
                 prepared.append((chunk, replace(chunk, quote=normalized)))
         if start_count == len(prepared):
             quarantined.append(QuarantinedSource(result.source, result.source_sha256,
