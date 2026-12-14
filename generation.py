@@ -75,6 +75,7 @@ class Claim:
 class Usage:
     input_tokens: int
     output_tokens: int
+    reasoning_tokens: int | None = None
 
 
 @dataclass(frozen=True)

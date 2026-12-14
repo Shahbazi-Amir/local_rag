@@ -1,0 +1,106 @@
+from dataclasses import replace
+import hashlib
+import json
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+from unittest.mock import Mock
+
+from arvan import ArvanGemini, ArvanSettings, MODEL
+from arvan_pilot import build_cases, canonical, verify_approval
+from generation import GenerationError, GenerationResult, Usage
+from pilot_budget import Budget, run_once
+from test_arvan import REQUEST, reply
+
+
+POLICY = Budget(3000, 512, 512, 320000, 1280000, None, 10000)
+RESULT = GenerationResult("arvan", MODEL, "no_evidence", (), "generative", Usage(100, 30, 10))
+
+
+class BudgetTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.ledger = Path(temp.name) / "ledger.sqlite"
+
+    def test_completed_checkpoint_reused_and_cost_exact(self):
+        send = Mock(return_value=RESULT)
+        first = run_once(self.ledger, "a", POLICY, send)
+        self.assertEqual(first, run_once(self.ledger, "a", POLICY, send))
+        self.assertEqual(first["rated_cost_rial"], "70.4")
+        self.assertIsNone(first["provider_charge_rial"])
+        send.assert_called_once()
+
+    def test_separate_reasoning_and_reservation(self):
+        separate = replace(POLICY, reasoning_per_million_rial=1280000)
+        self.assertEqual(separate.rated_usage(RESULT.usage), 83_200_000)
+        self.assertGreater(separate.reservation, POLICY.reservation)
+
+    def test_billing_unknown_blocks_new_dispatch(self):
+        for usage in (None, Usage(10, 10), Usage(10, 10, 11), Usage(3001, 1, 0)):
+            with self.subTest(usage=usage), tempfile.TemporaryDirectory() as root:
+                ledger = Path(root) / "ledger.sqlite"
+                send = Mock(return_value=replace(RESULT, usage=usage))
+                with self.assertRaises(GenerationError):
+                    run_once(ledger, "a", POLICY, send)
+                with self.assertRaisesRegex(GenerationError, "pending or unknown"):
+                    run_once(ledger, "b", POLICY, send)
+                send.assert_called_once()
+                with sqlite3.connect(ledger) as db:
+                    state, data = db.execute("SELECT state, receipt FROM attempts").fetchone()
+                self.assertEqual(state, "unknown")
+                self.assertIn("usage", json.loads(data))
+
+    def test_pending_blocks_concurrent_dispatch_and_timeout_keeps_checkpoint(self):
+        other = Mock()
+
+        def dispatch():
+            with self.assertRaisesRegex(GenerationError, "pending or unknown"):
+                run_once(self.ledger, "b", POLICY, other)
+            raise TimeoutError
+
+        with self.assertRaises(TimeoutError):
+            run_once(self.ledger, "a", POLICY, dispatch)
+        with self.assertRaises(GenerationError):
+            run_once(self.ledger, "a", POLICY, other)
+        other.assert_not_called()
+
+    def test_canary_and_total_budget_gate(self):
+        other = Mock()
+        with self.assertRaisesRegex(GenerationError, "canary"):
+            run_once(self.ledger, "b", POLICY, other, prerequisite="a")
+        with self.assertRaisesRegex(GenerationError, "budget"):
+            run_once(self.ledger, "a", replace(POLICY, approved_total_rial=1), other)
+        other.assert_not_called()
+
+    def test_manifest_binds_budget_and_requires_evidence(self):
+        adapter = ArvanGemini(ArvanSettings(MODEL, "fixture-only"), Mock())
+        manifest, cases = build_cases(adapter)
+        approval = {
+            "manifest_sha256": hashlib.sha256(canonical(manifest)).hexdigest(),
+            "phase": "canary", "billing_unit": "IRR",
+            "tariff_evidence": "test", "token_bound_evidence": "test",
+            "owner_approval_reference": "test",
+            "budget": dict(vars(POLICY)),
+        }
+        self.assertEqual(len(cases), 12)
+        self.assertEqual(verify_approval(approval, manifest, cases, "canary"), POLICY)
+        with self.assertRaises(GenerationError):
+            verify_approval(approval, manifest, cases, "batch")
+        with self.assertRaises(GenerationError):
+            verify_approval({**approval, "tariff_evidence": ""}, manifest, cases, "canary")
+        adapter.send.assert_not_called()
+
+    def test_provider_reasoning_counts_validated_without_returning_reasoning_text(self):
+        response = reply()
+        response["usage"]["completion_tokens_details"] = {"reasoning_tokens": 2}
+        response["usage"]["reasoning_tokens"] = 2
+        adapter = ArvanGemini(ArvanSettings(MODEL, "fixture-only"), Mock(return_value=response))
+        self.assertEqual(adapter.generate(REQUEST).usage.reasoning_tokens, 2)
+        response["usage"]["reasoning_tokens"] = 3
+        with self.assertRaisesRegex(GenerationError, "reasoning"):
+            adapter.generate(REQUEST)
+        response["choices"][0]["message"]["reasoning_content"] = "private work"
+        with self.assertRaisesRegex(GenerationError, "exposed reasoning"):
+            adapter.generate(REQUEST)

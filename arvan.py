@@ -138,17 +138,31 @@ class ArvanGemini:
             choice = choices[0]
             if choice["finish_reason"] != "stop" or choice["message"].get("refusal"):
                 raise GenerationError("Arvan answer did not finish normally")
-            content = choice["message"]["content"]
+            message = choice["message"]
+            if any(message.get(name) not in (None, "")
+                   for name in ("reasoning", "reasoning_content", "thinking")):
+                raise GenerationError("Arvan exposed reasoning content")
+            content = message["content"]
             if not isinstance(content, str):
                 raise GenerationError("invalid Arvan answer content")
             # Refuse a reflected credential instead of returning it to the caller.
             if any(self.settings.api_key in value for value in (content, response_id)):
                 raise GenerationError("unexpected credential in Arvan response")
+            if re.search(r"<\s*/?\s*(think|thinking|reasoning)\b", content, re.I):
+                raise GenerationError("Arvan exposed reasoning markup")
             payload = json.loads(content)
             usage = response["usage"]
             counts = usage["prompt_tokens"], usage["completion_tokens"]
             if any(type(n) is not int or n < 0 for n in counts):
                 raise GenerationError("invalid Arvan token usage")
+            details = usage.get("completion_tokens_details", {})
+            if not isinstance(details, dict):
+                raise GenerationError("invalid Arvan reasoning usage")
+            reported = [part["reasoning_tokens"] for part in (details, usage)
+                        if "reasoning_tokens" in part]
+            if any(type(n) is not int or n < 0 for n in reported) or len(set(reported)) > 1:
+                raise GenerationError("invalid or conflicting Arvan reasoning usage")
+            reasoning = reported[0] if reported else None
             if counts[1] > req.max_output_tokens:
                 raise GenerationError("Arvan exceeded requested output token cap")
         except (KeyError, TypeError, ValueError, AttributeError):
@@ -157,4 +171,4 @@ class ArvanGemini:
         if any(self.settings.api_key in claim.text for claim in claims):
             raise GenerationError("unexpected credential in Arvan response")
         return GenerationResult("arvan", model, status, claims, "generative",
-                                Usage(*counts), response_id)
+                                Usage(*counts, reasoning), response_id)
