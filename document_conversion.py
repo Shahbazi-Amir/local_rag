@@ -234,6 +234,14 @@ def convert_document(path, source, check=None, page_progress=None):
             pages_without_text = list(extracted.pages_without_text)
             if pages_without_text:
                 warnings.add("ocr_review_required")
+        # Do not publish even table fragments from pages lacking native text.
+        # Raw OCR / layout errors remain review warnings, never inferred text.
+        if suffix == ".pdf":
+            skipped = set(pages_without_text)
+            rejected = {part for part, _ in quality.rejected_parts}
+            parts = tuple((part, text) for part, text in parts
+                          if part not in rejected and
+                          not (part.startswith("page:") and int(part.split(":")[1]) in skipped))
         blocks = list(structured_parts(parts, bounds))
         md = render_blocks(blocks)
     for index, block in enumerate(blocks, 1):

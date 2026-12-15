@@ -17,6 +17,8 @@ from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
 
 from conversion_archive import ArchiveLimits, BLOCK, SUPPORTED, stage_zip
 from document_conversion import SCHEMA, markdown_blocks
+from factory_validation import (check_embedding_limits, has_unconverted_office_math,
+                                source_name, verify_private_file)
 from light_runtime import ResourceStop, checkpoint, close_group
 
 LIMITS = ArchiveLimits()
@@ -367,6 +369,9 @@ class FactoryJobs:
         sidecar = read_json(sidecar_path)
         if digest(md) != sidecar["markdown_sha256"]:
             raise ValueError("markdown_sha_mismatch")
+        if sidecar["source"] != doc["source"]:
+            raise ValueError("source_metadata_mismatch")
+        verify_private_file(self.root, doc["stored"], doc["source"]["sha256"])
         return doc, sidecar, md
 
     def review(self, ident, expected, *, edited=None, reviewer="", note="", approve=False):
@@ -402,6 +407,9 @@ class FactoryJobs:
                 doc.update(revision=revision, sidecar_sha256=digest(new_sidecar), approved=None,
                            status="review_required", blocks=len(blocks))
             elif approve:
+                if "office_math_requires_review" in sidecar["warnings"] and (
+                        expected == 0 or has_unconverted_office_math(sidecar["blocks"])):
+                    raise ValueError("office_math_correction_required")
                 if not sidecar["blocks"] or (doc["status"] == "review_required" and not note.strip()):
                     raise ValueError("review_note_required")
                 doc.update(approved={"sha256": doc["sidecar_sha256"], "reviewer": reviewer,
@@ -449,9 +457,9 @@ class FactoryJobs:
         from knowledge_snapshot import save_dense_snapshot
         from knowledge_sparse import build_sparse_index, save_sparse_index
         from knowledge_versions import active_dense_index, stage_version
-        from local_rag import Chunk, chunk_spans
+        from local_rag import Chunk, chunk_spans, normalize
 
-        prepared, lineage = [], {}
+        prepared, lineage, seen_sources = [], {}, set()
         for ident, ref in sorted(job["membership"].items()):
             self._check()
             path = self._doc_path(ident)
@@ -459,10 +467,18 @@ class FactoryJobs:
             if digest(data) != ref["sha256"]:
                 raise ValueError("sidecar_sha_mismatch")
             sidecar = read_json(data)
+            doc = read_json(path)
             source = sidecar["source"]
-            name = source["name"] if "archive_name" not in source else source["archive_name"] + "/" + source["name"]
+            if doc["corpus"] != job["corpus"] or source != doc["source"]:
+                raise ValueError("source_metadata_mismatch")
+            verify_private_file(self.root, doc["stored"], source["sha256"])
+            if digest(path.parent / f'{ref["revision"]}.md') != sidecar["markdown_sha256"]:
+                raise ValueError("markdown_sha_mismatch")
+            name = source_name(source, seen_sources)
             lineage[name] = name
+            before = len(prepared)
             for n, block in enumerate(sidecar["blocks"], 1):
+                self._check()
                 text = block["text"]
                 spans = [(0, len(text))] if block["type"] in ("table", "formula", "code") or "$" in text else chunk_spans(text, 320, 48)
                 offset = (block.get("original_range") or block.get("revision_range") or [0])[0]
@@ -472,17 +488,24 @@ class FactoryJobs:
                     if not text_for_search:
                         continue
                     part = block["part"] + (f':review:{ref["revision"]}' if ref["revision"] else "")
+                    if block.get("original_range") is None and not ref["revision"]:
+                        part += ":derived-markdown"
                     cid = sha256(f"{job['corpus']}:{ident}:{ref['revision']}:{block['id']}:{start}:{end}".encode()).hexdigest()
                     box = block.get("bbox")
                     chunk = Chunk(cid, name, source["sha256"], n, offset + start, offset + end, quote,
                                   part, sidecar["parser"], tuple(box) if box else None)
                     prepared.append((chunk, replace(chunk, quote=text_for_search)))
+            if len(prepared) == before:
+                raise ValueError("empty_document")
         if not prepared:
             raise ValueError("empty_knowledge")
         self._check()
         if self.embedder is None:
             self._mark(job, step="loading_model", chunks=len(prepared))
             self.embedder = self.loader()
+        self._mark(job, step="validating_token_lengths", chunks=len(prepared))
+        check_embedding_limits(self.embedder, ("passage: " + normalize(copy.quote) for _, copy in prepared),
+                               check=self._check)
         previous = active_dense_index(self.db, job["corpus"])
         if previous is not None and (previous.manifest["schema_version"] != "part-membership.v1"
                                      or previous.manifest["normalization"] != "persian.v2"):

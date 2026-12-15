@@ -9,6 +9,17 @@
   const phases = {receiving:'دریافت فایل', extracting:'بررسی و استخراج', converting:'تبدیل به Markdown', converted:'آمادهٔ بازبینی', building:'ساخت دانش', staging:'ثبت پیش‌نویس', staged:'پیش‌نویس ثبت شد', failed:'ناموفق', cancelled:'لغوشده', interrupted:'متوقف‌شده', pending:'در صف'};
   const confidence = {approved:'تأییدشده', converted:'آمادهٔ تأیید', review_required:'نیازمند بازبینی', quarantined:'قرنطینه'};
   const errors = {invalid_or_over_limit_zip:'ZIP خراب، ناایمن یا خارج از محدودیت است.', document_invalid_or_limit:'فایل خراب یا خارج از ظرفیت مبدل است.', unsupported_format:'فرمت فایل پشتیبانی نمی‌شود.', no_converted_documents:'هیچ سندی برای بازبینی تولید نشد.', duplicate_filename:'نام فایل تکراری است.', upload_size_limit:'حجم فایل از سقف مجاز بیشتر است.', upload_batch_limit:'سقف تعداد یا حجم دسته رعایت نشده است.', private_quota:'سهمیهٔ فضای خصوصی کافی نیست.', archive_sha_mismatch:'هش آرشیو تغییر کرده است.', incomplete_upload:'ارسال فایل ناتمام ماند.', upload_timeout:'مهلت دریافت فایل پایان یافت.', expanded_batch_limit:'سقف بازشدهٔ دسته رعایت نشده است.', document_timeout:'مهلت تبدیل سند پایان یافت.', resource_limit:'شرایط منابع مک اجازهٔ ادامه نداد.', factory_busy:'یک پردازش دیگر در حال اجراست.', stale_revision:'نسخهٔ بازبینی تغییر کرده است. صفحه را تازه کنید.', stale_active_version:'نسخهٔ فعال تغییر کرده است. صفحه را تازه کنید.', document_not_approved:'تأیید تبدیل یکی از سندها ثبت نشده است.', explicit_membership_required:'نوع تغییر و سندهای موردنظر را مشخص کنید.', empty_or_unchanged_membership:'عضویت باید تغییر کند و دست‌کم یک سند بماند.', review_note_required:'شمارهٔ شاهد، اصلاح یا دلیل تأیید را در یادداشت ثبت کنید.', invalid_revision:'متن اصلاحی و دلیل تغییر را ثبت کنید.', reviewer_required:'نام بازبین لازم است.', index_model_unconfigured:'مدل E5 برای ساخت دانش پیکربندی نشده است.', legacy_seed_requires_explicit_replace:'این نسخه از پایلوت قبلی است. برای تغییر آن جایگزینی صریح لازم است.', ocr_review_required:'صفحهٔ اسکن به بازبینی انسانی نیاز دارد.', pdf_layout_and_formula_require_review:'ترتیب صفحه، جدول و فرمول را با اصل مقابله کنید.', office_math_requires_review:'فرمول Office Math نیاز به بازبینی دارد.', embedded_visual_or_math_requires_review:'تصویر یا فرمول تعبیه‌شده نیاز به بازبینی دارد.', merged_table_cells_require_review:'سلول‌های ادغام‌شده نیاز به مقابله دارند.'};
+  Object.assign(errors, {
+    original_sha_mismatch:'فایل اصلی تغییر کرده است. سند را دوباره از منبع معتبر وارد کنید.',
+    invalid_private_path:'فایل اصلی در فضای خصوصی پروژه یافت نشد.',
+    source_metadata_mismatch:'اطلاعات منشأ سند ناسازگار است.',
+    duplicate_source_membership:'دو سند با مسیر منبع یکسان انتخاب شده‌اند. فقط نسخهٔ مدنظر را نگه دارید.',
+    embedding_block_too_long:'یک بلوک از ظرفیت توکن مدل بزرگ‌تر است. ابتدا جدول یا متن را با حفظ ساختار در بازبینی بخش‌بندی کنید.',
+    index_tokenizer_unavailable:'توکن‌ساز مدل برای کنترل طول بلوک در دسترس نیست.',
+    office_math_correction_required:'فرمول Office Math هنوز به LaTeX تبدیل نشده است. ابتدا متن اصلاحی و یادداشت بازبینی ثبت کنید.',
+    empty_document:'یکی از سندها قطعهٔ قابل ایندکس ندارد.',
+    markdown_sha_mismatch:'Markdown ذخیره‌شده با هش ثبت‌شده مطابقت ندارد.'
+  });
   const msg = code => errors[code] || `عملیات کامل نشد (${code}).`;
   const n = value => count.format(value);
   function el(tag, attrs, ...children) {
@@ -151,7 +162,7 @@
   function buildPage(state) {
     banner('ساخت دانش RAG','تأیید Markdown و ساخت دانش دو عملیات جدا هستند. نسخهٔ فعال تا تأیید آزمایشی تغییر نمی‌کند.',link('نسخه‌ها','/versions','button quiet'));
     const selected=qs.get('corpus');
-    const select=corpusSelect(state,selected), modes={append:'افزودن به عضویت فعال',replace:'جایگزینی کامل عضویت',remove:'حذف از عضویت فعال'};
+    const select=corpusSelect(state,selected), modes={append:'افزودن به عضویت فعال',replace:'جایگزینی کامل عضویت',remove:'حذف از عضویت نسخهٔ بعدی (نه حذف دائمی)'};
     const mode=el('select',{id:'membership-mode',required:true},el('option',{value:''},'انتخاب عملیات'),Object.entries(modes).map(([v,t])=>el('option',{value:v},t)));
     const options=el('div',{id:'available-docs'}), work=panel(p('پس از درخواست صریح، نتیجهٔ ساخت در اینجا دیده می‌شود.','empty'));work.classList.add('job');
     const err=p('','error');err.setAttribute('role','status');

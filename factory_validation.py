@@ -1,0 +1,64 @@
+"""Fail-closed checks for DF-01 originals, membership and E5 input length."""
+from hashlib import file_digest
+from pathlib import Path
+import re
+from unicodedata import normalize
+
+
+def verify_private_file(root, relative, expected):
+    root = Path(root).resolve()
+    name = Path(relative)
+    if name.is_absolute() or '..' in name.parts:
+        raise ValueError('invalid_private_path')
+    target = (root / name).resolve()
+    if not target.is_relative_to(root) or not target.is_file():
+        raise ValueError('invalid_private_path')
+    with target.open('rb') as stream:
+        if file_digest(stream, 'sha256').hexdigest() != expected:
+            raise ValueError('original_sha_mismatch')
+    return target
+
+
+def source_name(source, seen):
+    name = source['name']
+    if 'archive_name' in source:
+        name = source['archive_name'] + '/' + name
+    key = normalize('NFC', name).casefold()
+    if key in seen:
+        raise ValueError('duplicate_source_membership')
+    seen.add(key)
+    return name
+
+
+def check_embedding_limits(embedder, inputs, check=None):
+    """Reject an overlength passage instead of silently embedding a prefix.
+
+    This is deliberately not a formula/table splitter: a human or a future
+    structural adapter must choose safe boundaries for an oversized block.
+    """
+    tokenizer = getattr(embedder, 'tokenizer', None)
+    limit = getattr(embedder, 'max_seq_length', None)
+    if not callable(tokenizer) or type(limit) is not int or limit <= 0:
+        raise ValueError('index_tokenizer_unavailable')
+    seen = set()
+    for passage in inputs:
+        if check is not None:
+            check()
+        if passage in seen:
+            continue
+        seen.add(passage)
+        if len(passage) > 65536:
+            raise ValueError('embedding_block_too_long')
+        tokens = tokenizer(passage, add_special_tokens=True, truncation=False,
+                           return_attention_mask=False, return_token_type_ids=False,
+                           verbose=False)['input_ids']
+        if len(tokens) > limit:
+            raise ValueError('embedding_block_too_long')
+
+
+def has_unconverted_office_math(blocks):
+    return any(
+        ':office-math:' in block.get('part', '') or
+        re.search(r'<(?:[\w.-]+:)?oMath(?:Para)?(?:\s|>)', block.get('text', '')) is not None
+        for block in blocks
+    )
