@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright, expect
 
 from factory_http import FactoryServer, factory_application
 from factory_jobs import FactoryJobs
-from registry_api import LocalRequestHandler, application
+from registry_api import LocalRequestHandler, application, local_http_boundary
 
 MD = "# فرمول\n\n$$x^2$$\n\n| عدد | واحد |\n| --- | --- |\n| ۱۲ | kg |\n\n<script>window.fixtureInjected=true</script>\n"
 
@@ -42,7 +42,7 @@ def main():
         db = base / "registry.sqlite3"
         service = FactoryJobs(base / "factory", db, e5=base / "not-installed", loader=forbidden_loader)
         app = factory_application(service, application(db), None)
-        with make_server("127.0.0.1", 0, app, server_class=FactoryServer,
+        with make_server("127.0.0.1", 0, local_http_boundary(app), server_class=FactoryServer,
                          handler_class=LocalRequestHandler) as server:
             thread = Thread(target=server.serve_forever, daemon=True)
             thread.start()

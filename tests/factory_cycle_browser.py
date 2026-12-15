@@ -18,7 +18,7 @@ from generation import Claim, GenerationResult
 from knowledge_chat import chat_history
 from knowledge_versions import active_versions
 from owner_pilot import version_handler
-from registry_api import LocalRequestHandler, application
+from registry_api import LocalRequestHandler, application, local_http_boundary
 
 TEXT = "جرم آزمایش ۱۲ کیلوگرم است."
 
@@ -90,7 +90,7 @@ def main():
                               reranker=base / "fixture-reranker", reranker_loader=load_reranker)
         versions = version_handler(db, {}, before_move=service.activation_guard, allow_retirement=True)
         app = factory_application(service, application(db, generate, versions=versions), generate)
-        with make_server("127.0.0.1", 0, app, server_class=FactoryServer,
+        with make_server("127.0.0.1", 0, local_http_boundary(app), server_class=FactoryServer,
                          handler_class=LocalRequestHandler) as server:
             thread = Thread(target=server.serve_forever, daemon=True)
             thread.start()
