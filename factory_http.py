@@ -42,7 +42,7 @@ def factory_application(service, older, generator):
     token = token_urlsafe(24)
     base_headers = [("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff"),
                     ("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; "
-                     "connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")]
+                     "connect-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")]
 
     def reply(start, value, status="200 OK", media="application/json", headers=()):
         payload = json.dumps(value, ensure_ascii=False).encode() if media == "application/json" else value.encode()
@@ -181,6 +181,17 @@ def factory_application(service, older, generator):
                             output.close()
                             raise
                 if len(parts) >= 2 and parts[0] == "docs":
+                    if parts[2:]==["pdf-page"]:
+                        query=parse_qs(env.get("QUERY_STRING",""),max_num_fields=1)
+                        values=query.get("number",[])
+                        if len(values)!=1 or not values[0].isascii() or not values[0].isdigit() or len(values[0])>5:
+                            raise ValueError("pdf_preview_page_unavailable")
+                        try:
+                            png=service.pdf_page_preview(parts[1],int(values[0]))
+                        except ResourceStop:
+                            return reply(start,{"error":"resource_limit"},"503 Service Unavailable")
+                        start("200 OK",[*base_headers,("Content-Type","image/png"),("Content-Length",str(len(png)))])
+                        return [png]
                     doc, sidecar, md = service.get_document(parts[1])
                     if len(parts) == 2:
                         return reply(start, {"document": doc, "sidecar": sidecar, "markdown": md.read_bytes().decode()})

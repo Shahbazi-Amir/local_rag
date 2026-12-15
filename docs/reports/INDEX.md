@@ -141,3 +141,5 @@
 - [بازگشایی واقعی و مقاله کامل](execution/2026-12-15_FACTORY_REOPEN_FULL_ARTICLE_FA.md)
 
 - [ممیزی مقاله و پرسش از چکیده مستقل ناشر](execution/2026-12-15_Q02_Q04_PUBLISHER_REVIEW_FA.md)
+
+- [مقابله اصل صفحه PDF در محصول](execution/2026-12-15_Q02_PDF_PAGE_COMPARISON_FA.md)

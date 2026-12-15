@@ -642,6 +642,45 @@ class FactoryJobs:
         write_json(self.root / "memberships" / f'{draft["id"]}.json', job["membership"])
         return {"phase": "staged", "draft": draft}
 
+    def pdf_page_preview(self,ident,number):
+        """One user-requested page from the hash-verified immutable original."""
+        from factory_preview import MAX_PNG,PNG
+        if type(number) is not int or not 1<=number<=10000:
+            raise ValueError("pdf_preview_page_unavailable")
+        with self.lock:
+            if self.closed or self.current is not None:
+                raise ValueError("factory_busy")
+            doc,_,_=self.get_document(ident)
+            if Path(doc["source"]["name"]).suffix.lower()!=".pdf":
+                raise ValueError("pdf_preview_requires_pdf")
+            original=verify_private_file(self.root,doc["stored"],doc["source"]["sha256"])
+            self.stop.clear()
+            with self.work(),TemporaryDirectory(prefix=".preview-",dir=self.root) as temp:
+                self._check()
+                target=Path(temp)/"page.png"
+                process=subprocess.Popen([sys.executable,"-B",str(ROOT/"factory_preview.py"),
+                    str(original),str(number),str(target)],start_new_session=True,
+                    stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                try:
+                    deadline=monotonic()+15
+                    while process.poll() is None:
+                        self._check(process.pid)
+                        if monotonic()>deadline:
+                            raise ValueError("pdf_preview_timeout")
+                        self.stop.wait(.05)
+                    if process.returncode==2:
+                        raise ValueError("pdf_preview_page_unavailable")
+                    if process.returncode or not target.is_file() or target.stat().st_size>MAX_PNG:
+                        raise ValueError("pdf_preview_failed")
+                    data=target.read_bytes()
+                    if not data.startswith(PNG):
+                        raise ValueError("pdf_preview_failed")
+                    # Recheck source identity after rendering. No preview cached.
+                    verify_private_file(self.root,doc["stored"],doc["source"]["sha256"])
+                    return data
+                finally:
+                    close_group(process)
+
     def search_evidence(self, corpus, question, mode="sparse", top_k=5):
         """Explicit local evidence search; never call a generator or fall back."""
         from knowledge_versions import search_active

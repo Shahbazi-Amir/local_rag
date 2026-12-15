@@ -202,6 +202,13 @@ def convert_document(path, source, check=None, page_progress=None):
     if sha256(raw).hexdigest() != source["sha256"]:
         raise ValueError("original_sha_mismatch")
     warnings, pages_without_text = set(), []
+    pdf_page_count = None
+
+    def report_pages(done,total):
+        nonlocal pdf_page_count
+        pdf_page_count=total
+        if page_progress:
+            page_progress(done,total)
     office_math_count = 0
     excluded_parts, quality_audit = [], {}
     if suffix in (".md", ".markdown"):
@@ -219,10 +226,10 @@ def convert_document(path, source, check=None, page_progress=None):
             if b":drawing" in docxml:
                 warnings.add("embedded_visual_or_math_requires_review")
         extracted = extract_source(path, pdf_tables=suffix == ".pdf", quarantine_scans=True,
-                                   page_progress=page_progress, docx_structure=True, pdf_keep_empty_cells=True)
+                                   page_progress=report_pages if suffix==".pdf" else page_progress, docx_structure=True, pdf_keep_empty_cells=True)
         if not isinstance(extracted, ExtractedSource):
             return "", {"schema": SCHEMA, "parser": PARSER + ":pdf.manual-only" if suffix==".pdf" and extracted.pages else PARSER, "source": source, "blocks": [],
-                        "warnings": [extracted.reason], "pages_without_text": list(extracted.pages),
+                        "warnings": [extracted.reason], "pages_without_text": list(extracted.pages), "pdf_page_count": pdf_page_count,
                         "status": "quarantined"}
         adapter = extracted.extractor
         quality = inspect_source(extracted)
@@ -291,7 +298,7 @@ def convert_document(path, source, check=None, page_progress=None):
     return md, {"schema": SCHEMA, "parser": f"{PARSER}:{adapter}", "source": source,
                 "blocks": blocks, "warnings": sorted(warnings), "pages_without_text": pages_without_text,
                 "excluded_parts": excluded_parts, "quality_audit": quality_audit,
-                "layout_candidates": layout_candidates,
+                "layout_candidates": layout_candidates, "pdf_page_count": pdf_page_count,
                 "status": "review_required" if warnings and blocks else "converted" if blocks else "quarantined"}
 
 

@@ -213,6 +213,39 @@
       });
       preview.prepend(panel(el('h2',{},'بازخوانی جداگانه صفحات اسکن'),p('از اصل فایل، شماره صفحه را بررسی کنید. تغییر متن صفحه دیگر پوشش محسوب نمی‌شود. متن دستی فقط منشأ در سطح صفحه دارد، نه مختصات OCR. همه صفحه‌ها را ثبت کنید.','notice'),...rows.map(r=>r.view),button('ثبت بازخوانی صفحات اسکن',()=>change(undefined,false,false,undefined,rows.map(r=>({page:r.page,text:r.area.value,attested:r.check.checked}))))));
     }
+    if(doc.source.name.toLowerCase().endsWith('.pdf')){
+      const number=el('input',{id:'pdf-page-number',type:'number',min:1,max:side.pdf_page_count||10000,step:1,value:side.pages_without_text?.[0]||1});
+      const imageBox=el('div',{class:'pdf-original'}), extracted=el('div',{class:'pdf-extracted'}), feedback=p('','error');
+      feedback.setAttribute('role','status');
+      let selected=0;
+      function showPage(){
+        const page=Number(number.value);
+        if(!Number.isInteger(page)||page<1||page>(side.pdf_page_count||10000)){feedback.textContent='شماره صفحه معتبر نیست.';return;}
+        selected=page;
+        feedback.textContent='در حال نمایش محلی صفحه '+n(page)+'…';
+        const img=el('img',{id:'pdf-page-image',alt:'تصویر اصل صفحه '+n(page),on:{
+          load:()=>{if(selected===page&&imageBox.contains(img))feedback.textContent='تصویر اصل صفحه '+n(page);},
+          error:()=>{if(selected===page&&imageBox.contains(img)){feedback.textContent='نمایش صفحه ممکن نشد؛ شماره صفحه، فایل اصلی و وضعیت پردازش را بررسی کنید.';imageBox.replaceChildren();}}
+        }});
+        imageBox.replaceChildren(img);
+        img.src=path+'/pdf-page?number='+page;
+        const blocks=side.blocks.filter(b=>b.page===page);
+        const excluded=(side.excluded_parts||[]).filter(b=>b.page===page);
+        const risks=blocks.filter(b=>/[\uFFFD\p{Co}]/u.test(b.text));
+        extracted.replaceChildren(el('h3',{},'متن و ساختار ثبت‌شده صفحه '+n(page)),
+          p('بلوک: '+n(blocks.length)+' · نویسه مشکوک: '+n(risks.length)+' · کنارگذاشته‌شده: '+n(excluded.length),'muted'),
+          side.pages_without_text?.includes(page)&&p('این صفحه لایه متن قابل استفاده نداشته است. بازخوانی دستی جداگانه لازم است.','notice'),
+          !blocks.length&&p('بلوک دارای منشأ این صفحه موجود نیست؛ در اصلاح عمومی، نگاشت صفحه لزوماً حفظ نمی‌شود.','notice'),
+          ...blocks.map(b=>el('section',{},/[\uFFFD\p{Co}]/u.test(b.text)&&badge('نویسه مشکوک','warn'),previewBlock(b))),
+          ...excluded.map(b=>el('section',{},badge('کنارگذاشته‌شده','warn'),p(b.part+' · '+b.reason,'muted'),el('pre',{},b.text))));
+      }
+      const compare=panel(el('h2',{},'مقابله با اصل صفحه PDF'),
+        p('نمایش درخواستی و محلی از فایل اصلی با هش کنترل‌شده؛ تصویر OCR یا تأیید علمی نیست. متن سمت دیگر از sidecar همین بازبینی است.','notice'),
+        field(side.pdf_page_count?'شماره صفحه (۱ تا '+n(side.pdf_page_count)+')':'شماره صفحه',number),
+        button('نمایش اصل صفحه',showPage,'quiet'),feedback,
+        el('div',{class:'pdf-review-grid'},imageBox,extracted));
+      preview.prepend(compare);
+    }
     const eligible=side.blocks.filter(b=>b.page&&b.bbox&&(['paragraph','formula'].includes(b.type)||(b.type==='table'&&b.cells?.some(c=>c.bbox))));
     if(eligible.length&&side.parser.includes(':pdf.')){
       const target=el('select',{id:'located-target'},el('option',{value:''},'انتخاب محدودهٔ موجود'),eligible.map(b=>el('option',{value:b.id},`صفحه ${n(b.page)} · ${b.part} · ${b.text.slice(0,55)}`)));

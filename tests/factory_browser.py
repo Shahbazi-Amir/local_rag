@@ -85,6 +85,35 @@ def main():
                     assert "ocr_review_required" in detail["sidecar"]["warnings"]
                     assert "42 kg" in detail["markdown"]
                     assert all(b.get("page") != 2 for b in detail["sidecar"]["blocks"])
+                    assert detail["sidecar"]["pdf_page_count"]==2
+                    page.goto(url+"/factory/review?doc="+mixed["id"])
+                    page.locator("#pdf-page-number").fill("2")
+                    with page.expect_response(lambda r:"/pdf-page?number=2" in r.url) as rendered:
+                        page.get_by_role("button",name="نمایش اصل صفحه").click()
+                    assert rendered.value.status==200
+                    assert rendered.value.headers["content-type"]=="image/png"
+                    assert rendered.value.body().startswith(b"\x89PNG\r\n\x1a\n")
+                    expect(page.locator("#pdf-page-image")).to_be_visible()
+                    page.wait_for_function("document.querySelector('#pdf-page-image').naturalWidth > 0")
+                    expect(page.locator(".pdf-extracted")).to_contain_text("این صفحه لایه متن قابل استفاده نداشته است")
+                    assert "42 kg" not in page.locator(".pdf-extracted").inner_text()
+                    page.locator("#pdf-page-number").fill("1")
+                    with page.expect_response(lambda r:"/pdf-page?number=1" in r.url) as first:
+                        page.get_by_role("button",name="نمایش اصل صفحه").click()
+                    assert first.value.status==200 and first.value.body()!=rendered.value.body()
+                    expect(page.locator(".pdf-extracted")).to_contain_text("42 kg")
+                    page.wait_for_function("document.querySelector('#pdf-page-image').naturalWidth > 0")
+                    page.screenshot(path=out/"pdf-page-comparison.png",full_page=True)
+                    path=url+"/factory/api/docs/"+mixed["id"]+"/pdf-page"
+                    for query in ("?number=0","?number=3","?number=1&number=2","?number=../../"):
+                        assert page.request.get(path+query).status==400
+                    assert page.request.get(url+"/factory/api/docs/"+md["id"]+"/pdf-page?number=1").status==400
+                    assert page.request.get(path+"?number=1",headers={"Origin":"https://not-local.example"}).status==403
+                    assert page.request.get(url+"/factory/api/docs/"+mixed["id"]).json()==detail
+                    assert not loads and not db.exists()
+                    print("PASS: real local PDF raster, page-specific sidecar, invalid/cross-site requests denied, original revision untouched",flush=True)
+                    page.goto(job_url)
+                    expect(page.get_by_text("آمادهٔ بازبینی",exact=True)).to_be_visible()
                     with page.expect_download() as downloaded:
                         page.get_by_role("link", name="دانلود ZIP مشتقات").click()
                     with ZipFile(downloaded.value.path()) as z:
