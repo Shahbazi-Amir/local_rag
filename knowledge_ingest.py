@@ -130,9 +130,17 @@ def _pdf(raw, tables=False, ocr_language=None, order="native", ocr_backend=None)
                 without_text.append(number)
             if tables and prefix == "block":
                 for t, table in enumerate(page.find_tables().tables, 1):
-                    for r, (row, texts) in enumerate(zip(table.rows, table.extract(), strict=True), 1):
-                        for c, (bbox, text) in enumerate(zip(row.cells, texts, strict=True), 1):
-                            if bbox is None or not text or not text.strip():
+                    for r, row in enumerate(table.rows, 1):
+                        for c, bbox in enumerate(row.cells, 1):
+                            if bbox is None:
+                                continue
+                            # The table detector supplies geometry; native textbox
+                            # extraction preserves RTL runs better than visual-order cells.
+                            x0, y0, x1, y1 = bbox
+                            if not all(isfinite(value) for value in bbox) or not (x0 < x1 and y0 < y1):
+                                continue
+                            text = page.get_textbox(fitz.Rect(bbox))
+                            if not text.strip():
                                 continue
                             part = f"page:{number}:table:{t}:row:{r}:column:{c}"
                             parts.append((part, text))
@@ -194,7 +202,7 @@ def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None, pdf_order="
         return QuarantinedSource(path.name, digest, "no_extractable_text")
     revision = "pdf.v2" if extension == ".pdf" else f"{extension[1:]}.v1"
     if extension == ".pdf" and (pdf_tables or pdf_ocr_language or pdf_order != "native"):
-        revision = f"pdf.v3:tables={int(pdf_tables)}:ocr={pdf_ocr_language or 'none'}"
+        revision = f"pdf.v{4 if pdf_tables else 3}:tables={int(pdf_tables)}:ocr={pdf_ocr_language or 'none'}"
     if extension == ".pdf" and pdf_order != "native":
         revision += f":order={pdf_order}"
     if extension == ".pdf" and pdf_ocr_language and pdf_ocr_backend is not None:

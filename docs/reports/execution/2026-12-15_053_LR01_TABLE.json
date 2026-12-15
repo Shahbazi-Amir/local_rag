@@ -1,0 +1,13 @@
+{
+  "exit": 0,
+  "source_sha256": "a8548af81be228f988215019a611d87fcbb009599f6419bd3be8dad12687cc1c",
+  "extractor": "pdf.v4:tables=1:ocr=none",
+  "visual_labels": 5,
+  "legacy_exact": 0,
+  "native_box_exact": 5,
+  "geometry_verified": 5,
+  "snapshot_chunks": 1063,
+  "snapshot_sha256": "aeafdac136db61d0bc10341d65b615730ca8ca74dcbf5b2004228e895fce201b",
+  "mixed_run_accuracy": "NOT_MEASURED",
+  "independent_human_review": false
+}
