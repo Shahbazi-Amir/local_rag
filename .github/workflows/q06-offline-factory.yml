@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'packaging/factory-linux-py311.txt'
+      - 'packaging/factory-linux-py311.sha256.txt'
       - 'tests/check_q06_offline_install.py'
       - '.github/workflows/q06-offline-factory.yml'
   workflow_dispatch:
@@ -32,8 +33,9 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/q06-offline"
           mkdir -p "$work/wheels"
-          python -m pip download --only-binary=:all: --no-deps --dest "$work/wheels" -r packaging/factory-linux-py311.txt
+          python -m pip download --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" -r packaging/factory-linux-py311.sha256.txt
           python -B tests/check_q06_offline_install.py prepare --work "$work"
+          diff -u packaging/factory-linux-py311.sha256.txt "$work/acquired-wheel-lock.txt"
           git rev-parse HEAD
       - name: Fresh install and packaged CLI with loopback-only kernel namespace
         shell: bash

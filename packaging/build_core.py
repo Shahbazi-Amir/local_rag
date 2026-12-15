@@ -21,7 +21,7 @@ FILES = (
     "light_runtime.py", "local_artifact.py", "local_rag.py", "release_review.py", "release_trust.py",
     "persian_ocr.py", "tesseract_page.cjs", "ocr-runtime/package.json", "ocr-runtime/package-lock.json",
     "docs/m00/e5-snapshot.sha256", "docs/m00/reranker-snapshot.sha256", "packaging/model-manifest.json", "packaging/smoke_core.py",
-    "packaging/core-macos-intel-py311.txt", "packaging/full-macos-intel-py311.txt", "packaging/factory-linux-py311.txt",
+    "packaging/core-macos-intel-py311.txt", "packaging/full-macos-intel-py311.txt", "packaging/factory-linux-py311.txt", "packaging/factory-linux-py311.sha256.txt",
     "packaging/smoke_full.py", "packaging/QUICKSTART_FA.md", "packaging/OWNER_PILOT_FA.md", "packaging/FACTORY_PILOT_FA.md",
 )
 
