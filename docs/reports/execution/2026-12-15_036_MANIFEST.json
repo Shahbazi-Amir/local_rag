@@ -1,0 +1,7 @@
+{
+  "base": "0f28b04",
+  "output_sha256": "46f85b4673375a2fd52feba8356632baedabf9c29905a5ccc57e00f7bc09bbce",
+  "execution_exit": 0,
+  "test_accessed": false,
+  "fixture_only": true
+}

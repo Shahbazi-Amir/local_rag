@@ -4,11 +4,13 @@ import argparse
 from html import escape
 import json
 from pathlib import Path
+from urllib.parse import parse_qs
+from dataclasses import asdict
 import sqlite3
 from wsgiref.simple_server import make_server
 
 from knowledge_registry import list_drafts
-from knowledge_versions import active_versions, stage_version
+from knowledge_versions import active_versions, search_active, stage_version
 
 
 def application(db_path):
@@ -19,8 +21,33 @@ def application(db_path):
         if method != "GET":
             status, body = "405 Method Not Allowed", '{"error":"method_not_allowed"}'
             headers.append(("Allow", "GET"))
-        elif path not in ("/", "/api/v1/drafts", "/api/v1/active"):
+        elif path not in ("/", "/api/v1/drafts", "/api/v1/active", "/api/v1/search"):
             status, body = "404 Not Found", '{"error":"not_found"}'
+        elif path == "/api/v1/search" or (path == "/" and environ.get("QUERY_STRING")):
+            query = parse_qs(environ.get("QUERY_STRING", ""))
+            corpus, question = query.get("corpus", [""])[0], query.get("q", [""])[0]
+            if not corpus.strip() or not question.strip() or len(question) > 1024:
+                status, body = "400 Bad Request", '{"error":"invalid_search"}'
+            else:
+                try:
+                    version, hits = search_active(db_path, corpus, question)
+                except LookupError:
+                    status, body = "404 Not Found", '{"error":"active_corpus_unavailable"}'
+                except (OSError, sqlite3.Error, ValueError):
+                    status, body = "503 Service Unavailable", '{"error":"registry_unavailable"}'
+                else:
+                    status = "200 OK"
+                    if path == "/api/v1/search":
+                        body = json.dumps({"active_id": version, "hits": [
+                            {"chunk": asdict(chunk), "score": score} for chunk, score in hits
+                        ]}, ensure_ascii=False)
+                    else:
+                        media = "text/html"
+                        parts = "".join(f"<li>{escape(chunk.quote)} — {escape(chunk.source)}"
+                                        f":{chunk.line}</li>" for chunk, _ in hits)
+                        body = ('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8">'
+                                '<title>بازیابی دانش</title><main><h1>نتایج نسخهٔ فعال</h1>'
+                                f'<ul>{parts}</ul><a href="/">بازگشت</a></main></html>')
         else:
             try:
                 active_ids = {row["active_id"] for row in active_versions(db_path)} if path == "/" else set()
@@ -49,7 +76,10 @@ def application(db_path):
                             'padding:0 1rem;color:#17233a;background:#f7f9fd}table{width:100%;'
                             'border-collapse:collapse;background:white}td,th{padding:.75rem;'
                             'text-align:start;border-bottom:1px solid #dfe5ef}</style>'
-                            '<main><h1>پیش‌نویس‌های دانش</h1><table><thead><tr>'
+                            '<main><h1>پیش‌نویس‌های دانش</h1><form action="/">'
+                            '<label>پیکره <input name="corpus" required></label> '
+                            '<label>پرسش <input name="q" required maxlength="1024"></label> '
+                            '<button>جست‌وجو در نسخهٔ فعال</button></form><table><thead><tr>'
                             '<th>پیکره</th><th>نسخهٔ مدل</th><th>قطعه‌ها</th><th>وضعیت</th>'
                             f'</tr></thead><tbody>{rows}</tbody></table></main></html>')
         headers.append(("Content-Type", f"{media}; charset=utf-8"))

@@ -12,11 +12,16 @@ from knowledge_sparse import load_sparse_index
 def stage_draft(db_path, dense_path, sparse_path, *, revision, dense_sha, sparse_sha):
     dense = load_dense_snapshot(dense_path, revision, dense_sha)
     load_sparse_index(dense, sparse_path, sparse_sha)
+    with closing(sqlite3.connect(db_path)) as db, db:
+        return register_draft(db, dense, dense_sha, sparse_sha)
+
+
+def register_draft(db, dense, dense_sha, sparse_sha):
     manifest = dense.manifest
     row = {
         "corpus_id": manifest["corpus_id"],
         "membership_sha256": manifest["version_sha256"],
-        "model_revision": revision,
+        "model_revision": dense.model_revision,
         "dense_sha256": dense_sha,
         "sparse_sha256": sparse_sha,
         "state": "draft",
@@ -24,11 +29,9 @@ def stage_draft(db_path, dense_path, sparse_path, *, revision, dense_sha, sparse
     }
     encoded = json.dumps(row, ensure_ascii=False, sort_keys=True)
     identifier = sha256(encoded.encode()).hexdigest()
-    with closing(sqlite3.connect(db_path)) as db, db:
-        db.execute("""CREATE TABLE IF NOT EXISTS knowledge_drafts_v1 (
-                   id TEXT PRIMARY KEY, receipt TEXT NOT NULL)""")
-        db.execute("INSERT OR IGNORE INTO knowledge_drafts_v1 VALUES (?, ?)",
-                   (identifier, encoded))
+    db.execute("""CREATE TABLE IF NOT EXISTS knowledge_drafts_v1 (
+               id TEXT PRIMARY KEY, receipt TEXT NOT NULL)""")
+    db.execute("INSERT OR IGNORE INTO knowledge_drafts_v1 VALUES (?, ?)", (identifier, encoded))
     return {"id": identifier, **row}
 
 

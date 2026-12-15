@@ -1,0 +1,24 @@
+{
+  "lifecycle": {
+    "exit": 0,
+    "memberships": [
+      "02f324320ea36c573d9acef8fc97921cfcce61d941b1befd91da0336486454be",
+      "f70a1aaa717bc59a1a1b7b0686b4e52884968d5e576cf349ccdf9e29bd682eca",
+      "4403a937b1ab3543fafec6c285d9832bd9e93bd606d0a2c257960ce70777b336"
+    ],
+    "active_id": "6e8304acfbdaca366afc0f89c24ef22a9e8b5ac3ef5ad121a5054396101c6331",
+    "add_and_rollback": true,
+    "interrupted_commit_rejected": true,
+    "retired_rollback_rejected": true,
+    "separate_process_reopen": true,
+    "api_corpus": "lifecycle-dev",
+    "database": ".m00-runtime/r3-036/registry.sqlite3"
+  },
+  "browser": {
+    "exit": 0,
+    "browser": "Google Chrome 150.0.7871.125",
+    "rtl_form": true,
+    "active_content_rendered": true,
+    "old_content_absent": true
+  }
+}

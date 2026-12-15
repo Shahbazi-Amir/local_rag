@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import sqlite3
 
-from knowledge_registry import stage_draft
+from knowledge_registry import register_draft
 from knowledge_snapshot import load_dense_snapshot
 from knowledge_sparse import load_sparse_index
 from local_artifact import publish_artifact
@@ -40,9 +40,9 @@ def stage_version(db_path, store, dense_path, sparse_path, *, revision, dense_sh
     artifact_names = (store / f"{dense_sha}.zip", store / f"{sparse_sha}.json")
     _pin(dense_path, artifact_names[0], dense_sha)
     _pin(sparse_path, artifact_names[1], sparse_sha)
-    draft = stage_draft(db_path, *artifact_names, revision=revision, dense_sha=dense_sha,
-                        sparse_sha=sparse_sha)
     with closing(sqlite3.connect(db_path)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        draft = register_draft(db, dense, dense_sha, sparse_sha)
         db.execute("""CREATE TABLE IF NOT EXISTS knowledge_versions_v1 (
                    id TEXT PRIMARY KEY, corpus TEXT NOT NULL, dense TEXT NOT NULL,
                    sparse TEXT NOT NULL, confirmed INTEGER NOT NULL DEFAULT 0)""")
@@ -56,7 +56,8 @@ def stage_version(db_path, store, dense_path, sparse_path, *, revision, dense_sh
     return draft
 
 
-def move_active(db_path, identifier, expected_current, review, *, rollback=False):
+def move_active(db_path, identifier, expected_current, review, *, rollback=False,
+                retire_source_hashes=()):
     """Compare-and-swap a pointer after revalidation and independent gate callback."""
     with closing(sqlite3.connect(db_path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
@@ -81,9 +82,25 @@ def move_active(db_path, identifier, expected_current, review, *, rollback=False
         if (dense.manifest["corpus_id"] != corpus
                 or dense.manifest["version_sha256"] != receipt["membership_sha256"]):
             raise ValueError("staged receipt does not match artifact")
+        db.execute("""CREATE TABLE IF NOT EXISTS knowledge_retired_sources_v1 (
+                   corpus TEXT NOT NULL, sha TEXT NOT NULL, PRIMARY KEY (corpus, sha))""")
+        retired = {sha for sha, in db.execute(
+            "SELECT sha FROM knowledge_retired_sources_v1 WHERE corpus=?", (corpus,)
+        )}
+        additions = set(retire_source_hashes)
+        if additions and (rollback or previous is None):
+            raise ValueError("retirement requires replacement of an active version")
+        if additions:
+            _, old_dense, _ = _load_active(db, corpus)
+            if not additions <= {chunk.sha256 for chunk in old_dense.chunks}:
+                raise ValueError("retirement must reference active source hashes")
+        if (retired | additions) & {chunk.sha256 for chunk in dense.chunks}:
+            raise ValueError("target version contains a retired source")
         evidence = review({"id": identifier, **receipt}, rollback)
         if not isinstance(evidence, str) or not evidence.strip():
             raise ValueError("release review evidence required")
+        db.executemany("INSERT OR IGNORE INTO knowledge_retired_sources_v1 VALUES (?, ?)",
+                       ((corpus, digest) for digest in additions))
         db.execute("UPDATE knowledge_versions_v1 SET confirmed=1 WHERE id=?", (identifier,))
         db.execute("INSERT OR REPLACE INTO knowledge_active_v1 VALUES (?, ?)", (corpus, identifier))
         db.execute("INSERT INTO knowledge_events_v1(corpus,previous,target,operation,evidence) VALUES (?,?,?,?,?)",
@@ -97,3 +114,39 @@ def active_versions(db_path):
             return []
         rows = db.execute("SELECT corpus,id FROM knowledge_active_v1 ORDER BY corpus").fetchall()
     return [{"corpus_id": corpus, "active_id": identifier} for corpus, identifier in rows]
+
+
+
+def _load_active(db, corpus):
+    row = db.execute("""SELECT a.id, v.dense, v.sparse, d.receipt
+                        FROM knowledge_active_v1 a
+                        JOIN knowledge_versions_v1 v ON v.id=a.id AND v.corpus=a.corpus
+                        JOIN knowledge_drafts_v1 d ON d.id=a.id
+                        WHERE a.corpus=? AND v.confirmed=1""", (corpus,)).fetchone()
+    if row is None:
+        raise LookupError("active corpus unavailable")
+    identifier, dense_path, sparse_path, encoded = row
+    if sha256(encoded.encode()).hexdigest() != identifier:
+        raise ValueError("active receipt SHA-256 mismatch")
+    receipt = json.loads(encoded)
+    dense = load_dense_snapshot(Path(dense_path), receipt["model_revision"], receipt["dense_sha256"])
+    sparse = load_sparse_index(dense, Path(sparse_path), receipt["sparse_sha256"])
+    if (dense.manifest["corpus_id"] != corpus
+            or dense.manifest["version_sha256"] != receipt["membership_sha256"]):
+        raise ValueError("active membership mismatch")
+    return identifier, dense, sparse
+
+
+def search_active(db_path, corpus, question, top_k=5, *, embedder=None, revision=None):
+    """Retrieve from one committed version, with optional local Hybrid encoding."""
+    from knowledge_hybrid import HybridIndex
+
+    with closing(sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        db.execute("BEGIN")
+        identifier, dense, sparse = _load_active(db, corpus)
+        if embedder is None:
+            hits = sparse.search(question, top_k)
+        else:
+            hits = HybridIndex(dense, sparse).search(embedder, revision, question, top_k,
+                                                    candidate_k=max(top_k, 20))
+        return identifier, hits
