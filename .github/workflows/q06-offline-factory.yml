@@ -1,0 +1,59 @@
+name: Q06 fresh offline Factory install
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packaging/factory-linux-py311.txt'
+      - 'tests/check_q06_offline_install.py'
+      - '.github/workflows/q06-offline-factory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fresh-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+      ARVAN_GATEWAY_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Acquire only fixed binary wheels and record pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/q06-offline"
+          mkdir -p "$work/wheels"
+          python -m pip download --only-binary=:all: --no-deps --dest "$work/wheels" -r packaging/factory-linux-py311.txt
+          python -B tests/check_q06_offline_install.py prepare --work "$work"
+          git rev-parse HEAD
+      - name: Fresh install and packaged CLI with loopback-only kernel namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/q06-offline"
+          host_ns="$(readlink /proc/self/ns/net)"
+          sudo unshare --net -- bash -c '
+            set -euo pipefail
+            ip link set lo up
+            exec runuser -u "$1" -- "$2" -B "$3" run --work "$4" --host-namespace "$5"
+          ' _ "$(id -un)" "$(command -v python)" "$GITHUB_WORKSPACE/tests/check_q06_offline_install.py" "$work" "$host_ns"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q06-offline-install-receipt
+          path: |
+            ${{ runner.temp }}/q06-offline/offline-install.json
+            ${{ runner.temp }}/q06-offline/acquired-wheel-lock.txt
+            ${{ runner.temp }}/q06-offline/wheels.json
+            ${{ runner.temp }}/q06-offline/local-rag-factory.zip
+          retention-days: 7
+          if-no-files-found: error

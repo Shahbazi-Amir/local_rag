@@ -202,3 +202,5 @@ Q04 49521448925 SUCCESS ولی focused 1/16 vs multi 8/16، رد و عدم تغ�
 گام 3/5: [مرجع مستقل بازیابی](../reports/execution/2026-12-15_Q05_RESTORE_AUTHORITY_FA.md)؛ CI NOT_RUN. ادامه: pin GGUF و نصب آزمایشی بسته.
 
 گام 4/5: [پین GGUF](../reports/execution/2026-12-15_Q06_GGUF_PINS_FA.md)؛ CI NOT_RUN. ادامه: نصب تازه بسته و تست منع egress.
+
+گام 5/5: [نصب تازه بسته با منع egress](../reports/execution/2026-12-15_Q06_OFFLINE_INSTALL_FA.md)؛ CI NOT_RUN. ادامه: جمع‌آوری نتیجه پنج گام و اصلاح، سپس Q06 وابستگی/مجوز و benchmark هدف و مک واقعی. 0/8 گیت؛ هزینه جدید API صفر.

@@ -97,3 +97,5 @@
 - [Q05 — مرجع مستقل بازیابی](execution/2026-12-15_Q05_RESTORE_AUTHORITY_FA.md)
 
 - [Q06 — احراز وزن GGUF](execution/2026-12-15_Q06_GGUF_PINS_FA.md)
+
+- [Q06 — نصب تازه بسته بدون egress](execution/2026-12-15_Q06_OFFLINE_INSTALL_FA.md)

@@ -210,3 +210,5 @@ Q05/Q04: [external guard](../reports/execution/2026-12-15_Q05_EXTERNAL_GUARD_FA.
 Q05: [مرجع مستقل restore](../reports/execution/2026-12-15_Q05_RESTORE_AUTHORITY_FA.md)، namespace امضا و سه پین و نسخه مقصد؛ CI NOT_RUN. R3/R4 PARTIAL، G3/G4 باز.
 
 Q06: [پین GGUF](../reports/execution/2026-12-15_Q06_GGUF_PINS_FA.md)، verifier قبل native و مشخصات رسمی ثبت‌شده؛ CI NOT_RUN. R5/R6 PARTIAL؛ G5 باز.
+
+Q06: [نصب Linux تازه مدل‌-آزاد](../reports/execution/2026-12-15_Q06_OFFLINE_INSTALL_FA.md)، namespace فقط loopback، wheel receipts و venv و CLI؛ CI NOT_RUN. R5/R6 PARTIAL؛ G5 باز.
