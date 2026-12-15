@@ -319,3 +319,6 @@ HEAD اجرایی 0e9a3aa764714745d00f7ba8b04db0209dafb6a5. تغییر مدیر�
 
 ## Q04 Context گسترده
 تشخیص 49564761422 SUCCESS: a2_sample رتبه sparse9 و hybrid8، بقیه مثبت‌ها در Context؛ Cross-Encoder 8/11، هنوز خطا. [نمایه اختیاری](../reports/execution/2026-12-15_Q04_EXPANDED_CHAT_CONTEXT_FA.md) فقط GGUF و سقف 9؛ CI NOT_RUN؛ بعد از نتیجه، انتخاب شاهد و امتناع متفاوت با DEV/Test مستقل. UI رقم 49565297789 SUCCESS. API صفر.
+
+## checkpoint تشخیص/رابط رقم/Context 9
+رسید 49564761422: 8/8 شاهد موجود، a2_sample rank9/8، 7/8 در Context، 0 dropped؛ window640 بی‌اثر، reranker 8/11 و یک پاسخ کاذب. 49565297789 مرورگر مخصوص رقم PASS. نمایه Context 9 صریح (پیش‌فرض 5، مدل ثابت)، 49565988668 133/134 فقط mismatch tuple/list؛ harness و script اصلاح شدند. بررسی CI جدید و 49565988683؛ کیفیت پذیرفته نیست، مقاله کامل همچنان فاقد داوری بصری؛ هزینه API صفر.

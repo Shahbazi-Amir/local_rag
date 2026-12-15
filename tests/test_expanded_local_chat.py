@@ -1,4 +1,5 @@
 """Expanded local candidate pool: exact active snapshot, context and history."""
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -50,7 +51,7 @@ class ExpandedLocalChatTests(TestCase):
                 self.assertEqual([len(c) for c in contexts],[5,9])
                 self.assertNotIn(gold.id,contexts[0])
                 self.assertIn(gold.id,contexts[1])
-                self.assertEqual(chat_history(service.db,"lab"),[before,after])
+                self.assertEqual(chat_history(service.db,"lab"),json.loads(json.dumps([before,after])))
                 html=_render("lab",[before,after],"token",None,False,9)
                 self.assertIn("کیفیت پاسخ تأیید نشده است",html)
                 self.assertIn("نمایه آزمایشی بازیابی",html)

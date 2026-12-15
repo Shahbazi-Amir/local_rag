@@ -56,7 +56,7 @@ def run(work,host_namespace,receipt):
                 assert turn["version_id"]==version and turn["retrieval_profile"]["candidate_limit"]==9
                 citations=[c for claim in turn["result"]["claims"] for c in claim["citations"]]
                 assert all(citation_exact(c,docs) for c in citations)
-                assert chat_history(service.db,corpus)==[turn]
+                assert chat_history(service.db,corpus)==json.loads(json.dumps([turn]))
                 from local_rag import Chunk
                 match=any(witness(Chunk(**c),chosen) for c in citations)
                 result={"scope":"DEV context-only comparison all 11; one new real Qwen generation on missing witness a2_sample; no held-out or full PDF claim",

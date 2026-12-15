@@ -288,3 +288,5 @@ Q04/Q03: [تشخیص Context و مرز قطعه](../reports/execution/2026-12-15
 Q02/Q01: [نمایش اختلاف رقم و آزمون مرورگر بازخوانی](../reports/execution/2026-12-15_Q02_DIGIT_RISK_BROWSER_FA.md)؛ CI NOT_RUN، R1/R4 PARTIAL.
 
 Q04/Q03: 49564761422 SUCCESS اجرایی؛ rank/context تشخیص داده شد، Cross-Encoder 8/11 علمی نامقبول. [نمایه محلی Context گسترده](../reports/execution/2026-12-15_Q04_EXPANDED_CHAT_CONTEXT_FA.md) CI NOT_RUN، R2 PARTIAL، G2 باز.
+
+Q02 49565297789 مرورگر خاص رقم SUCCESS، 132/132 regression. Q04 49564761422 تشخیص قطعه/رتبه/context و 8/11 DEV rerank؛ کیفیت رد. Q04 نمایه اختیاری 9: 49565988668 133/134، شکست harness JSON اصلاح شد؛ CI جدید نتیجه‌گیری نشده. معیارها و 0/8 گیت ثابت؛ API صفر.
