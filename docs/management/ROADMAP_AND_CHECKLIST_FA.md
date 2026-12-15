@@ -29,15 +29,15 @@ DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد 
 | R2-06 | PARTIAL | Recall/MRR/nDCG، پوشش Hybrid، کیفیت citation/claim، فارسی و no-answer | F15/F16 |
 | R2-07 | TODO | پژوهش گلوگاه و آزمایش منفی؛ regression مالی مجاز؛ گیت کیفیت | F16/F17 |
 | R3-01 | PARTIAL | registry پیکره/نسخه، Stage/Confirm، job/checkpoint و idempotency | A30/A32/F16 |
-| R3-02 | TODO | افزودن/اصلاح/حذف، delta و cache invalidation | R1-06 |
+| R3-02 | PARTIAL | افزودن/اصلاح/حذف، delta و cache invalidation | R1-06 |
 | R3-03 | PARTIAL | publish اتمیک، job رقیب، شکست stage و حفظ active | R3-01/02 و G2 |
-| R3-04 | TODO | حذف از dense/sparse/context/citation/cache؛ retention و منع rollback داده ممنوع | R3-02/03 |
+| R3-04 | PARTIAL | حذف از dense/sparse/context/citation/cache؛ retention و منع rollback داده ممنوع | R3-02/03 |
 | R3-05 | PARTIAL | rollback مجاز و restore، consistency manifest | R3-03/04 |
 | R4-01 | PARTIAL | API/DTO نسخه‌دار، errors، health/readiness/capability | A27/A28/F17 |
 | R4-02 | PARTIAL | DB/migration/ledger، ownership/auth مطابق دامنه مصوب | A27/A32/A41 |
 | R4-03 | TODO | UI چت RTL، تاریخچه، استناد، retry/cancel، mobile/keyboard | A24–A29 |
 | R4-04 | PARTIAL | پنل ورود گروهی، پیشرفت واقعی، Stage/Confirm، dashboard و نسخه | A30/A31/R3 |
-| R4-05 | TODO | journey browser→API→engine→citation→DB؛ خطا و isolation | R4-01..04 |
+| R4-05 | PARTIAL | journey browser→API→engine→citation→DB؛ خطا و isolation | R4-01..04 |
 | R5-01 | PARTIAL | backend بومی Mac، GGUF و مدل کاندیدا، hash/license/CPU؛ Qwen smoke موجود | K50/K51/PILOT_RUN |
 | R5-02 | PARTIAL | benchmark Mac: TTFT، tokens/s، p50/p95، RSS، context و فشار حافظه؛ دو اجرای کوچک قبلی کافی نیست | R5-01 |
 | R5-03 | TODO | مقایسه API/Local با evidence و سؤال مشترک، generation آزاد فارسی و داوری مستقل | R2-04..07 |
@@ -99,4 +99,8 @@ R0 سپس R1/R2 با DTO مشترک، سپس R3/R4؛ UI/DB مستقل می‌ت�
 
 ## به‌روزرسانی ناظر پس از checkpoint 034 — ۱۵ دسامبر ۲۰۲۶
 مبنا 115be5d9cdc257e861ca9038ef9643f33dbe0a1d. R3-03/05 به PARTIAL: اشاره‌گر فعال تراکنشی، کنترل نسخه مورد انتظار و rollback با snapshotهای هم‌عضویت و callback آزمایشی شاهد دارند؛ داوری واقعی، رقابت هم‌زمان، حذف و جلوگیری از بازگشت داده حذف‌شده و restore بازند. R1-03 و R2-01 همان PARTIAL: persian.v2 با نگاشت offset و آزمایش عمق RRF روی DEV تشخیصی انجام شده است. G0A/G1/G2/G3/G4 باز. [گزارش مستقل](../reports/supervision/2026-12-15_035_FA.md).
+
+
+## به‌روزرسانی ناظر پس از checkpoint 036 — ۱۵ دسامبر ۲۰۲۶
+مبنا fdb79d4dd7f272a627c17fd9ab1b53b21a279a69. R3-02/04 و R4-05 به PARTIAL: چرخه سه membership متفاوت، منع بازگشت هش بازنشسته، شکست تراکنش، restart و مسیر Chrome→HTTP→DB→Sparse روی fixture شاهد دارند. حذف فیزیکی، revision تغییرشکل‌یافته، cache/history، restore مستقل، رقابت هم‌زمان، generation و journey کامل بازند. G0A/G1/G2/G3/G4 باز. [گزارش مستقل](../reports/supervision/2026-12-15_037_FA.md).
 
