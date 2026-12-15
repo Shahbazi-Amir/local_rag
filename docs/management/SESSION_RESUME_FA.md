@@ -173,3 +173,6 @@ Q04 49521448925 SUCCESS ولی focused 1/16 vs multi 8/16، رد و عدم تغ�
 
 ## Q05 — alias closure و رقابت انتشار
 [گزارش](../reports/execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md)، closure زنجیره‌ای lineage/hash در پیکره، رد تعارض preview، منع bridge جدید Stage، ledger موثر در active و restore؛ تست زنجیره و رقابت واقعی SQLite و ABA chat افزوده شد؛ CI NOT_RUN. ادامه: نتیجه CI و اصلاح، سپس restore/retention محصول و امنیت محلی. محدودیت نام+بایت تازه بدون پیوند، aliasهای بازنشسته‌نشده در active-only و حذف فیزیکی باقی است. 0/8 گیت، هزینه جدید صفر.
+
+## Q05 — checkpoint alias closure
+کد 32f89e5df8af6846e6cfe09732c89a441eee2a9b، 49524615952 97/97 PASS، زنجیره/تعارض preview/Stage bridge/restore/رقابت و ABA chat PASS؛ مرورگر 49524615993 completed/failure. workflow مستقل q05-lifecycle برای ۴ آزمون قدیمی واقعی fixture (از جمله restore امضاشده دو پیکره) افزوده شد؛ نتیجه هنوز NOT_RUN. [گزارش](../reports/execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md). ادامه: بررسی CI جدید و مرورگر، اصلاح، سپس restore identity history/retention محصول و مرز local-only. محدودیت نام+بایت تازه بدون رابطه و حذف فیزیکی پابرجا. Q04 علمی باز، 0/8 گیت، هزینه جدید صفر.

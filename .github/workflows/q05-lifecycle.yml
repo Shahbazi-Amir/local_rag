@@ -1,0 +1,58 @@
+name: Q05 lifecycle and signed restore regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'knowledge_versions.py'
+      - 'knowledge_restore.py'
+      - 'release_review.py'
+      - 'release_trust.py'
+      - 'tests/check_r3_version_lifecycle.py'
+      - 'tests/check_r3_lineage_restore.py'
+      - 'tests/check_lr01_release_race.py'
+      - 'tests/check_lr01_restore_set.py'
+      - '.github/workflows/q05-lifecycle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: q05-lifecycle-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      ARVAN_GATEWAY_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install model-free fixture dependencies
+        run: python -m pip install numpy==1.24.3 pymupdf==1.26.4 python-docx==1.1.2 lxml==5.2.2
+      - name: Test release, fresh process, alias retirement, signed two-corpus restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python -VV
+          mkdir -p "$RUNNER_TEMP/q05-receipts"
+          python -B tests/check_r3_version_lifecycle.py --output "$RUNNER_TEMP/lifecycle" | tee "$RUNNER_TEMP/q05-receipts/lifecycle.json"
+          python -B tests/check_r3_lineage_restore.py | tee "$RUNNER_TEMP/q05-receipts/lineage.json"
+          python -B tests/check_lr01_release_race.py | tee "$RUNNER_TEMP/q05-receipts/race.json"
+          python -B tests/check_lr01_restore_set.py | tee "$RUNNER_TEMP/q05-receipts/restore.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q05-lifecycle-receipts
+          path: ${{ runner.temp }}/q05-receipts/
+          retention-days: 7
+          if-no-files-found: error
