@@ -12,3 +12,6 @@
 
 ## شاهد قطعی بسته
 SHA `982836d62dba58cc127a8533226ec767a6e6330d`: [رگرسیون 49500591427](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49500591427)، job 152389739803، ۷۱ تست OK در 2.218s؛ DOCX و اجرای واقعی از ZIP تازه PASS. بسته 128925 بایت، SHA256 3f5652ef5dee2320cde87e13d5ded313dca3ad455e235a6de385c526f275fdb8؛ [artifact 16858979511](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49500591427/artifacts/16858979511). [مرورگر 49500591528](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49500591528)، job 152389739918، هر دو journey PASS؛ [artifact 16859877444](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49500591528/artifacts/16859877444).
+
+## بسته به‌روزشده
+`b26523fbc0573ae1ff367f590fee30a23431e34b`، هر سه Run 49501049768/49501049484/49501049409 SUCCESS. [بسته نهایی کد](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49501049768/artifacts/16859996587)، 129419 بایت، SHA256 0eac920453edf0de4adde1608419119d0ce0bad9800c10e9f87f9a97b093705a. راهنما در packaging/FACTORY_PILOT_FA.md. [جزئیات اجرای مدل واقعی](2026-12-15_DF01_E5_CLOUD_FA.md). این بسته weights/deps ندارد. چت مولد واقعی در این SHA و پذیرش سخت‌افزار هنوز احراز نشده‌اند.
