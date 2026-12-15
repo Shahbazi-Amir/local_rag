@@ -127,3 +127,5 @@
 - [Q02 — کنترل revision پین‌شده اسکن](execution/2026-12-15_Q02_PINNED_SCAN_MEMBERSHIP_FA.md)
 
 - [Q09 — ممیزی رجیستر تحویل](execution/2026-12-15_Q09_MATRIX_AUDIT_FA.md)
+
+- [Q02 — نصب و OCR واقعی آفلاین](execution/2026-12-15_Q02_OFFLINE_OCR_FA.md)

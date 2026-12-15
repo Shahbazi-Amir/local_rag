@@ -252,3 +252,5 @@ Q02: [کنترل revision پین‌شده](../reports/execution/2026-12-15_Q02_P
 
 ### شواهد تازه Q07/Q08/Q09
 Q07 49532367773 SUCCESS، 10 نوبت تکراری واقعی آفلاین؛ Q08 49532657204 SUCCESS، 121/121 و 200 سند مصنوعی با fixture encoder. [ممیزی رجیستر](../reports/execution/2026-12-15_Q09_MATRIX_AUDIT_FA.md)، CI NOT_RUN. G1/G2/G5/G6/G7 باز، هیچ ارتقای پذیرش.
+
+Q02: [OCR عددی آفلاین Linux](../reports/execution/2026-12-15_Q02_OFFLINE_OCR_FA.md)؛ CI NOT_RUN، G1 باز.

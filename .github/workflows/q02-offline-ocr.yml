@@ -1,0 +1,60 @@
+name: Q02 pinned offline Persian OCR
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/q02_offline_ocr.py'
+      - '.github/workflows/q02-offline-ocr.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ocr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ARVAN_GATEWAY_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Acquire pinned dependencies into disposable cache
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/q02-ocr"
+          mkdir -p "$work/runtime" "$work/wheels"
+          cp ocr-runtime/package*.json "$work/runtime/"
+          grep '^pymupdf==' packaging/full-linux-py311.sha256.txt > "$work/python-lock.txt"
+          python -m pip download --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" -r "$work/python-lock.txt"
+          (cd "$work/runtime" && npm ci --ignore-scripts --no-audit --no-fund --cache "$work/cache")
+          rm -rf "$work/runtime/node_modules"
+      - name: Fresh offline dependency installation and real OCR
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/q02-ocr"
+          host_ns="$(readlink /proc/self/ns/net)"
+          sudo unshare --net -- bash -c '
+            set -euo pipefail
+            ip link set lo up
+            exec runuser -u "$1" -- env PATH="$2" PYTHONPATH="$3" ARVAN_GATEWAY_API_KEY="" OMP_NUM_THREADS=2 bash -c "
+              set -euo pipefail
+              \"\$1\" -m venv \"\$2/venv\"
+              \"\$2/venv/bin/python\" -m pip install --no-index --no-deps --require-hashes --find-links \"\$2/wheels\" -r \"\$2/python-lock.txt\"
+              \"\$2/venv/bin/python\" -m pip check
+              (cd \"\$2/runtime\" && npm ci --offline --ignore-scripts --no-audit --no-fund --cache \"\$2/cache\")
+              \"\$2/venv/bin/python\" -B \"\$3/tests/q02_offline_ocr.py\" --runtime \"\$2/runtime\" --host-namespace \"\$4\" --receipt \"\$2/receipt.json\"
+            " _ "$4" "$5" "$3" "$6"
+          ' _ "$(id -un)" "$PATH" "$GITHUB_WORKSPACE" "$(command -v python)" "$work" "$host_ns"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q02-ocr-receipt
+          path: ${{ runner.temp }}/q02-ocr/receipt.json
+          retention-days: 7
+          if-no-files-found: warn

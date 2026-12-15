@@ -255,3 +255,6 @@ Fast-forward main به 22b92ca2172453675c846040e41d44dff7cadcb3 موفق. [کن�
 
 ## Q09 ممیزی و رسیدهای واقعی
 Q07 49532367773 SUCCESS [رسید](../reports/execution/2026-12-15_Q07_SERIAL_LATENCY_RECEIPT.json)، Q08 49532657204 SUCCESS 121/121 [رسید](../reports/execution/2026-12-15_Q08_SYNTHETIC_LIFECYCLE_RECEIPT.json). [ممیزی ماتریس](../reports/execution/2026-12-15_Q09_MATRIX_AUDIT_FA.md)؛ CI NOT_RUN. ادامه: نتیجه Q04 49532270927 و رگرسیون/مرورگر آخر، اصلاح نقص، OCR واقعی، پیکره 100+100 کامل و Mac/مقصد مجاز. 0/8 گیت، API صفر.
+
+## Q02 OCR آفلاین Linux
+[گزارش](../reports/execution/2026-12-15_Q02_OFFLINE_OCR_FA.md)؛ CI NOT_RUN. ادامه: نتیجه Q02/Q04 و رگرسیون آخر، داوری مستقل، 200 مقاله کامل، Mac و مقصد. API صفر.
