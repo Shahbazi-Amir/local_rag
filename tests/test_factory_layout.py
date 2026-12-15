@@ -1,5 +1,7 @@
 """Q02 layout and excluded-source regressions; generated documents, no external data."""
 from io import BytesIO
+from hashlib import sha256
+from check_lr01_ocr import distance
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -52,8 +54,23 @@ class LayoutTests(TestCase):
                 self.assertEqual(len(side["layout_candidates"]), 1, side)
                 by_id = {b["id"]: b for b in side["blocks"]}
                 order = side["layout_candidates"][0]["ordered_ids"]
-                self.assertEqual(" ".join(normalize_persian(by_id[i]["text"], "persian.v2").text
-                                          for i in order), expected)
+                proposed = " ".join(normalize_persian(by_id[i]["text"], "persian.v2").text for i in order)
+                native_cer = distance(expected, native) / len(expected)
+                proposed_cer = distance(expected, proposed) / len(expected)
+                print(f"Q02 authored columns: native CER={native_cer:.6f}; proposed CER={proposed_cer:.6f}",
+                      flush=True)
+                self.assertLess(proposed_cer, native_cer)
+                self.assertLess(proposed_cer, .03)
+                # The renderer/parser can corrupt a glyph in تحلیل. Do not repair
+                # or silently normalize it away in a layout-only revision.
+                self.assertEqual(len(side["blocks"]), 4)
+                for part in {b["parent_part"] for b in side["blocks"]}:
+                    children = sorted((b for b in side["blocks"] if b["parent_part"] == part),
+                                      key=lambda b: b["parent_range"][0])
+                    joined = "".join(b["text"] for b in children)
+                    self.assertEqual(sha256(joined.encode()).hexdigest(), children[0]["parent_text_sha256"])
+                    self.assertEqual(children[0]["parent_range"][0], 0)
+                    self.assertEqual(children[-1]["parent_range"][1], len(joined))
                 original = md.read_bytes()
                 old_side = doc["sidecar_sha256"]
                 with self.assertRaisesRegex(ValueError, "review_action_required"):

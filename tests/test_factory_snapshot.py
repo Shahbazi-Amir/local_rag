@@ -19,7 +19,7 @@ class FactorySnapshotTests(TestCase):
         return DenseIndex("fixture-encoder", manifest, (chunk,), np.ones((1, 384), dtype=np.float32))
 
     def test_native_pdf_locator_and_corrected_markdown(self):
-        for version in (1, 2, 3):
+        for version in (1, 2, 3, 4):
             native = Chunk("c", "paper.pdf", "a" * 64, 1, 0, 3, "42\n",
                            "page:1:block:1", f"df-native.v{version}:pdf.v4:tables=1:ocr=none",
                            (10., 20., 50., 30.))

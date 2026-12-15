@@ -9,10 +9,10 @@ from conversion_archive import ArchiveLimits, _validate
 from knowledge_ingest import ExtractedSource, VisibleHTML, _csv, extract_source
 from knowledge_quality import inspect_source
 from scientific_conversion import (office_math_latex, reconcile_pdf_tables, pdf_superscript_candidates,
-                                   has_unmapped_glyphs, pdf_layout_candidates)
+                                   has_unmapped_glyphs, pdf_layout_candidates, split_cross_column_blocks)
 
 SCHEMA = "document-conversion.v1"
-PARSER = "df-native.v3"
+PARSER = "df-native.v4"
 CELL = re.compile(r"(?:(page:\d+):)?(?:(table:\d+):)?row:(\d+):column:(\d+)$")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 DIVIDER = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$")
@@ -273,6 +273,7 @@ def convert_document(path, source, check=None, page_progress=None):
                 warnings.add("pdf_formula_candidate_requires_review")
             if any(has_unmapped_glyphs(b["text"]) for b in blocks):
                 warnings.add("pdf_unmapped_glyphs_require_review")
+            blocks = split_cross_column_blocks(path, blocks)
         if office_math_count:
             office = [b for b in blocks if ":office-math:" in b["part"]]
             if any(b.get("math_method") == "omml-safe-v1" for b in office):

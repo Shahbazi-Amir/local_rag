@@ -311,3 +311,68 @@ def apply_layout_candidates(blocks, candidates):
         for i, ident in zip(positions, order, strict=True):
             result[i] = by_id[ident]
     return result
+
+
+def split_cross_column_blocks(path, blocks):
+    """Split only exactly aligned native text lines that span two columns.
+
+    Keep the raw parent-relative ranges so the original extractor block can
+    be reconstructed byte-for-byte, even after a later layout permutation.
+    Never split formula/table blocks or ambiguous table-overlapping text.
+    """
+    import fitz
+    from hashlib import sha256
+
+    candidates = {}
+    for block in blocks:
+        if (block["type"] == "paragraph" and block.get("page") and block.get("bbox")
+                and re.fullmatch(r"page:\d+:block:\d+", block["part"])
+                and "\n" in block["text"].rstrip("\n")):
+            candidates.setdefault(block["page"], []).append(block)
+    if not candidates:
+        return blocks
+    replacements = {}
+    with fitz.open(path) as pdf:
+        for page_number, group in candidates.items():
+            page = pdf[page_number - 1]
+            if page.rotation:
+                continue
+            split = page.rect.width / 2
+            crossing = [b for b in group if b["bbox"][0] < split - 5 and b["bbox"][2] > split + 5]
+            if not crossing:
+                continue
+            tables = [b for b in blocks if b["type"] == "table" and b.get("page") == page_number and b.get("bbox")]
+            flags = fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES
+            native = {b["number"] + 1: b for b in page.get_text("dict", flags=flags)["blocks"]
+                      if b.get("type") == 0}
+            for block in crossing:
+                if any(_overlap(block["bbox"], table["bbox"]) for table in tables):
+                    continue
+                number = int(block["part"].rsplit(":", 1)[1])
+                lines = native.get(number, {}).get("lines", [])
+                pieces, sides, start = [], set(), 0
+                for index, line in enumerate(lines, 1):
+                    box = line["bbox"]
+                    if (tuple(line["dir"]) != (1.0, 0.0) or not _inside(box, block["bbox"])
+                            or any(s["flags"] & 1 for s in line["spans"])):
+                        break
+                    if box[2] <= split - 5:
+                        sides.add("left")
+                    elif box[0] >= split + 5:
+                        sides.add("right")
+                    else:
+                        break
+                    text = "".join(s["text"] for s in line["spans"]) + "\n"
+                    if block["text"][start:start + len(text)] != text:
+                        break
+                    pieces.append(dict(block, text=text, bbox=list(box),
+                                       part=f'{block["part"]}:line:{index}',
+                                       original_range=[0, len(text)],
+                                       parent_part=block["part"],
+                                       parent_range=[start, start + len(text)],
+                                       parent_text_sha256=sha256(block["text"].encode()).hexdigest()))
+                    start += len(text)
+                else:
+                    if sides == {"left", "right"} and start == len(block["text"]):
+                        replacements[block["part"]] = pieces
+    return [piece for block in blocks for piece in replacements.get(block["part"], [block])]
