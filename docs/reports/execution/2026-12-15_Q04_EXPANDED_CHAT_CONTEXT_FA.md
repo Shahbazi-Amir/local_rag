@@ -3,3 +3,6 @@
 
 ## اصلاح harness
 [49565988668](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49565988668) 133/134: تنها شکست مقایسه تاریخچه مستقیم tuple Python با list JSON بود؛ تمام کنترل‌های قبل آن شامل حضور شاهد rank9 و استناد موفق شدند. اصلاح مقایسه در تست fixture و اسکریپت مدل واقعی با round-trip JSON، نه تغییر رفتار runtime یا معیار. اجرای 49565988683 قدیمی ممکن است همان شکست harness را داشته باشد؛ نتیجه باید از لاگ همان SHA بررسی شود. اجرای جدید با اصلاح هدفمند.
+
+## checkpoint نهایی نوبت
+کد ad7f3b3b0988ab610ded072d76222b277f8f8287. [رگرسیون 49566302663](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49566302663) 134/134 SUCCESS؛ [Chromium 49566302601](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49566302601) SUCCESS. 49565988683 قدیمی FAIL در مقایسه تاریخچه tuple/list، پس از کنترل وجود شاهد در Context9؛ اصلاح harness ثبت شد. [CI اصلاح‌شده 49566302643](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49566302643): اجرای success، حضور شاهد مثبت Context 5=7/8 و Context 9=8/8؛ a2_sample status=answered، تطابق proxy=false، citation_exact=true، history=true، زمان 21.208s. فقط همان یک تولید جدید، نه نتیجه کل 11 سؤال. محیط شبکه ENETUNREACH. مدل پیش‌فرض و معیارها تغییر نکردند. API صفر؛ آزمون علمی مستقل، مقاله کامل، مک و مقصد باز.

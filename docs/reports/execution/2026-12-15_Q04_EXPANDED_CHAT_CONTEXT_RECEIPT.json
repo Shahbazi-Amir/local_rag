@@ -1,0 +1,254 @@
+{
+  "run_id": 49566302643,
+  "job_id": 152619347181,
+  "commit": "ad7f3b3b0988ab610ded072d76222b277f8f8287",
+  "receipt": {
+    "scope": "DEV context-only comparison all 11; one new real Qwen generation on missing witness a2_sample; no held-out or full PDF claim",
+    "qrels_sha256": "77e6fbc97192ce775f34ba733873b38b493b9519c68bcf4249b4955a01db0ef2",
+    "isolation": {
+      "namespace": "net:[4026532314]",
+      "acquisition_namespace": "net:[4026531833]",
+      "network_devices": [
+        "lo"
+      ],
+      "nonloopback_probe": "ENETUNREACH",
+      "loopback_bind": true
+    },
+    "rows": [
+      {
+        "5": {
+          "rank": 3,
+          "candidate_count": 5,
+          "context_count": 5,
+          "witness_in_context": true,
+          "prompt_tokens": 534,
+          "dropped_count": 0
+        },
+        "9": {
+          "rank": 3,
+          "candidate_count": 9,
+          "context_count": 9,
+          "witness_in_context": true,
+          "prompt_tokens": 747,
+          "dropped_count": 0
+        },
+        "case": "a1_sample",
+        "expected_answer": true
+      },
+      {
+        "5": {
+          "rank": 1,
+          "candidate_count": 5,
+          "context_count": 5,
+          "witness_in_context": true,
+          "prompt_tokens": 430,
+          "dropped_count": 0
+        },
+        "9": {
+          "rank": 1,
+          "candidate_count": 9,
+          "context_count": 9,
+          "witness_in_context": true,
+          "prompt_tokens": 754,
+          "dropped_count": 0
+        },
+        "case": "a1_father",
+        "expected_answer": true
+      },
+      {
+        "5": {
+          "rank": 1,
+          "candidate_count": 5,
+          "context_count": 5,
+          "witness_in_context": true,
+          "prompt_tokens": 438,
+          "dropped_count": 0
+        },
+        "9": {
+          "rank": 1,
+          "candidate_count": 9,
+          "context_count": 9,
+          "witness_in_context": true,
+          "prompt_tokens": 639,
+          "dropped_count": 0
+        },
+        "case": "a1_mother",
+        "expected_answer": true
+      },
+      {
+        "5": {
+          "rank": 1,
+          "candidate_count": 5,
+          "context_count": 5,
+          "witness_in_context": true,
+          "prompt_tokens": 498,
+          "dropped_count": 0
+        },
+        "9": {
+          "rank": 1,
+          "candidate_count": 9,
+          "context_count": 9,
+          "witness_in_context": true,
+          "prompt_tokens": 758,
+          "dropped_count": 0
+        },
+        "case": "a1_sibling",
+        "expected_answer": true
+      },
+      {
+        "5": {
+          "rank": 1,
+          "candidate_count": 5,
+          "context_count": 5,
+          "witness_in_context": true,
+          "prompt_tokens": 584,
+          "dropped_count": 0
+        },
+        "9": {
+          "rank": 1,
+          "candidate_count": 9,
+          "context_count": 9,
+          "witness_in_context": true,
+          "prompt_tokens": 1014,
+          "dropped_count": 0
+        },
+        "case": "a2_studies",
+        "expected_answer": true
+      },
+      {
+        "5": {
+          "rank": null,
+          "candidate_count": 5,
+          "context_count": 5,
+          "witness_in_context": false,
+          "prompt_tokens": 616,
+          "dropped_count": 0
+        },
+        "9": {
+          "rank": 9,
+          "candidate_count": 9,
+          "context_count": 9,
+          "witness_in_context": true,
+          "prompt_tokens": 976,
+          "dropped_count": 0
+        },
+        "case": "a2_sample",
+        "expected_answer": true
+      },
+      {
+        "5": {
+          "rank": 1,
+          "candidate_count": 5,
+          "context_count": 5,
+          "witness_in_context": true,
+          "prompt_tokens": 618,
+          "dropped_count": 0
+        },
+        "9": {
+          "rank": 1,
+          "candidate_count": 9,
+          "context_count": 9,
+          "witness_in_context": true,
+          "prompt_tokens": 926,
+          "dropped_count": 0
+        },
+        "case": "a2_effect",
+        "expected_answer": true
+      },
+      {
+        "5": {
+          "rank": 1,
+          "candidate_count": 5,
+          "context_count": 5,
+          "witness_in_context": true,
+          "prompt_tokens": 525,
+          "dropped_count": 0
+        },
+        "9": {
+          "rank": 1,
+          "candidate_count": 9,
+          "context_count": 9,
+          "witness_in_context": true,
+          "prompt_tokens": 922,
+          "dropped_count": 0
+        },
+        "case": "a2_significance",
+        "expected_answer": true
+      },
+      {
+        "5": {
+          "rank": null,
+          "candidate_count": 5,
+          "context_count": 5,
+          "witness_in_context": false,
+          "prompt_tokens": 601,
+          "dropped_count": 0
+        },
+        "9": {
+          "rank": null,
+          "candidate_count": 9,
+          "context_count": 9,
+          "witness_in_context": false,
+          "prompt_tokens": 931,
+          "dropped_count": 0
+        },
+        "case": "no_device",
+        "expected_answer": false
+      },
+      {
+        "5": {
+          "rank": null,
+          "candidate_count": 5,
+          "context_count": 5,
+          "witness_in_context": false,
+          "prompt_tokens": 614,
+          "dropped_count": 0
+        },
+        "9": {
+          "rank": null,
+          "candidate_count": 9,
+          "context_count": 9,
+          "witness_in_context": false,
+          "prompt_tokens": 927,
+          "dropped_count": 0
+        },
+        "case": "wrong_country",
+        "expected_answer": false
+      },
+      {
+        "5": {
+          "rank": null,
+          "candidate_count": 0,
+          "context_count": 0,
+          "witness_in_context": false,
+          "prompt_tokens": 80,
+          "dropped_count": 0
+        },
+        "9": {
+          "rank": null,
+          "candidate_count": 0,
+          "context_count": 0,
+          "witness_in_context": false,
+          "prompt_tokens": 80,
+          "dropped_count": 0
+        },
+        "case": "unknown",
+        "expected_answer": false
+      }
+    ],
+    "context_gold": {
+      "5": 7,
+      "9": 8
+    },
+    "a2_sample": {
+      "status": "answered",
+      "case_match": false,
+      "citation_count": 1,
+      "citation_exact": true,
+      "history_preserved": true,
+      "seconds": 21.208370977
+    },
+    "peak_rss_kib": 2758200,
+    "new_api_dispatches": 0
+  }
+}

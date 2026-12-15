@@ -160,3 +160,5 @@
 - [Q04 — نمایه آزمایشی Context گسترده](execution/2026-12-15_Q04_EXPANDED_CHAT_CONTEXT_FA.md)
 
 - [رسید واقعی Q04 تشخیص Context و Cross-Encoder](execution/2026-12-15_Q04_PUBLISHER_CONTEXT_DIAGNOSIS_RECEIPT.json)
+
+- [رسید واقعی نمایه Context گسترده](execution/2026-12-15_Q04_EXPANDED_CHAT_CONTEXT_RECEIPT.json)
