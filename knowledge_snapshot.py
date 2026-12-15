@@ -31,7 +31,12 @@ def _validate(index):
                 raise ValueError("snapshot requires an extracted-part locator")
         elif chunk.part is not None or chunk.extractor is not None:
             raise ValueError("TXT snapshot cannot contain extracted-part locators")
-        if chunk.extractor == "pdf.v2" or (chunk.extractor or "").startswith(("pdf.v3:", "pdf.v4:")):
+        extractor = chunk.extractor or ""
+        factory_pdf = extractor.startswith(("df-native.v1:pdf.", "df-native.v2:pdf."))
+        # Reviewed Markdown has line-relative offsets, not PDF boxes.
+        page_locator = (chunk.part or "").startswith("page:")
+        if (extractor == "pdf.v2" or extractor.startswith(("pdf.v3:", "pdf.v4:"))
+                or (factory_pdf and page_locator)):
             bbox = chunk.part_bbox
             if (bbox is None or len(bbox) != 4 or not all(isfinite(n) for n in bbox)
                     or not (bbox[0] < bbox[2] and bbox[1] < bbox[3])):

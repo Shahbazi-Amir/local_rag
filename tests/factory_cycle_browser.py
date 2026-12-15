@@ -1,5 +1,6 @@
 """Real browser + real conversion/registry/index persistence; fake encoder/generator only."""
 from contextlib import contextmanager
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Event, Thread
@@ -130,10 +131,14 @@ def main():
                     for box in boxes.all():
                         box.check()
                     page.locator("#build-submit").click()
-                    expect(page.get_by_text("پیش‌نویس ثبت شد", exact=True)).to_be_visible(timeout=60000)
-                    assert loads == [1] and not calls and active_versions(db) == []
+                    expect(page.locator(".job .tag")).to_have_text(
+                        re.compile("پیش‌نویس ثبت شد|ناموفق|لغوشده|متوقف‌شده"), timeout=60000)
                     state = page.request.get(url + "/factory/api/state").json()
-                    draft = next(j["draft"] for j in state["jobs"] if j["kind"] == "index")
+                    index_job = next(j for j in state["jobs"] if j["kind"] == "index")
+                    print("Factory index terminal:", index_job["phase"], index_job.get("step"), index_job.get("error"), flush=True)
+                    assert index_job["phase"] == "staged", index_job
+                    assert loads == [1] and not calls and active_versions(db) == []
+                    draft = index_job["draft"]
                     try:
                         service.activation_guard(draft["id"], "wrong-base", False)
                     except ValueError as exc:

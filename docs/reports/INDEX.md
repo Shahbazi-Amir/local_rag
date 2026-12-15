@@ -51,3 +51,5 @@
 ## ادامهٔ LR-01 از ۰۴۸
 
 - [ماتریس فارسی ۴۳ شناسه، هشت گیت و نقطهٔ ادامه ۰۵۹](execution/2026-12-15_LR01_CONTINUATION_HANDOFF_FA.md)
+
+- [DF-01، Q01 — چرخه ابری دانش و شواهد و اصلاح snapshot](execution/2026-12-15_DF01_CLOUD_CYCLE_FA.md)
