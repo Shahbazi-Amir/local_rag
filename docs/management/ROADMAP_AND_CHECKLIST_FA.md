@@ -24,7 +24,7 @@ DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد 
 | R2-01 | PARTIAL | Dense/Sparse/Hybrid با candidate pool ثابت، سنجش پوشش و rank | F09/F10/F18/F19 |
 | R2-02 | PARTIAL | reranking/ablation، تنظیم فقط Dev، latency/RSS | F11/M03 |
 | R2-03 | PARTIAL | Context builder، tokenizer واقعی، حفظ source/locator | F12/F19 |
-| R2-04 | TODO | generation API، Claim/Citation ساختاری و معنایی، no-answer/clarify/safety | F13/F14/A28/A29 |
+| R2-04 | PARTIAL | generation API، Claim/Citation ساختاری و معنایی، no-answer/clarify/safety | F13/F14/A28/A29 |
 | R2-05 | PARTIAL | Golden/qrel جدید، شاهد و داوری مستقل؛ split Dev/Test گروه‌بندی‌شده | F06/F21 |
 | R2-06 | PARTIAL | Recall/MRR/nDCG، پوشش Hybrid، کیفیت citation/claim، فارسی و no-answer | F15/F16 |
 | R2-07 | TODO | پژوهش گلوگاه و آزمایش منفی؛ regression مالی مجاز؛ گیت کیفیت | F16/F17 |
@@ -35,7 +35,7 @@ DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد 
 | R3-05 | PARTIAL | rollback مجاز و restore، consistency manifest | R3-03/04 |
 | R4-01 | PARTIAL | API/DTO نسخه‌دار، errors، health/readiness/capability | A27/A28/F17 |
 | R4-02 | PARTIAL | DB/migration/ledger، ownership/auth مطابق دامنه مصوب | A27/A32/A41 |
-| R4-03 | TODO | UI چت RTL، تاریخچه، استناد، retry/cancel، mobile/keyboard | A24–A29 |
+| R4-03 | PARTIAL | UI چت RTL، تاریخچه، استناد، retry/cancel، mobile/keyboard | A24–A29 |
 | R4-04 | PARTIAL | پنل ورود گروهی، پیشرفت واقعی، Stage/Confirm، dashboard و نسخه | A30/A31/R3 |
 | R4-05 | PARTIAL | journey browser→API→engine→citation→DB؛ خطا و isolation | R4-01..04 |
 | R5-01 | PARTIAL | backend بومی Mac، GGUF و مدل کاندیدا، hash/license/CPU؛ Qwen smoke موجود | K50/K51/PILOT_RUN |
@@ -104,3 +104,6 @@ R0 سپس R1/R2 با DTO مشترک، سپس R3/R4؛ UI/DB مستقل می‌ت�
 ## به‌روزرسانی ناظر پس از checkpoint 036 — ۱۵ دسامبر ۲۰۲۶
 مبنا fdb79d4dd7f272a627c17fd9ab1b53b21a279a69. R3-02/04 و R4-05 به PARTIAL: چرخه سه membership متفاوت، منع بازگشت هش بازنشسته، شکست تراکنش، restart و مسیر Chrome→HTTP→DB→Sparse روی fixture شاهد دارند. حذف فیزیکی، revision تغییرشکل‌یافته، cache/history، restore مستقل، رقابت هم‌زمان، generation و journey کامل بازند. G0A/G1/G2/G3/G4 باز. [گزارش مستقل](../reports/supervision/2026-12-15_037_FA.md).
 
+
+## به‌روزرسانی ناظر پس از checkpoint 039 — ۱۵ دسامبر ۲۰۲۶
+مبنا 50ef0d3473a30691f982df845eee359c952fa6cc. R2-04/R4-03 به PARTIAL: چت POST و history مقید به نسخه، Qwen استخراجی no_evidence و استناد fixture شاهد دارند؛ پاسخ مولد درست و داوری معنایی باز. R3-04/05 همچنان PARTIAL با lineage و restore فعال. هیچ گیت بسته نشده. از این پس مأموریت جامع [LR-01](EXECUTION_MISSION_LR01_FA.md) مبنای اجرای مستقل است؛ checkpointهای داخلی به تأیید ناظر وابسته نیستند. [گزارش ناظر](../reports/supervision/2026-12-15_040_FA.md).
