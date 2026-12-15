@@ -161,3 +161,6 @@ Q03 شاهد جدول روی `f62538312154fb4fae75ed16a56e4cbb6ce76385`: Run 495
 
 ## Q04 — نتیجه واقعی و focused selector
 49516490603 SUCCESS، single 7/10 و multi 6/10، multi-source 0/2→2/2 ولی abstention و سناریوهای injection افت؛ 7/7 gold retention، نه مشکل retrieval. [رسید](../reports/execution/2026-12-15_Q04_LOCAL_GENERATION_RECEIPT.json). گزینه آزمایشی focused multi با JSON و حداقل شاهد/فرض غلط/عدم پاسخ و grammar بدون header، پیش‌فرض ثابت. [گزارش](../reports/execution/2026-12-15_Q04_FOCUSED_SELECTOR_FA.md)، CI NOT_RUN. ادامه: مقایسه 10 DEV قبلی + 6 fresh، بررسی خطا و عدم تنظیم Test، داوری مستقل 043/051 هنوز صفر؛ ۰/۸ گیت، هزینه جدید صفر.
+
+## Q04 — checkpoint focused
+کد d6dd702d9e8b559a19091710af7c105baf7c533b، 49521448874 94/94 PASS؛ مرورگر 49521448764 in_progress/pending، مدل واقعی 49521448925 in_progress/pending. [گزارش](../reports/execution/2026-12-15_Q04_FOCUSED_SELECTOR_FA.md). ادامه: بررسی خروجی مدل، تحلیل خطا و عدم تنظیم مکرر روی DEV؛ داوری مستقل 043/051، تثبیت پروتکل و پیشروی مستقل Q05 در صورت مانع داوری. 0/8 گیت، هزینه جدید صفر.

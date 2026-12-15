@@ -6,3 +6,8 @@
 
 ## آزمون
 دو بازو روی همان snapshot و پرسش/نامزد در هر run: multi قبلی و focused. 10 DEV قبلی + 6 پرسش تازه تألیفی (بازنویسی دما، دو entity، پاسخ ناقص، فرض غلط entity، رنگ و no-answer در حضور injection). fresh در همان corpus است، نه Test یا داور مستقل. exact set و حفظ gold/context و latency، 32 chat_turn، تاریخچه DB، Qwen و E5 همان پین‌ها، CPU Linux. CI NOT_RUN؛ حتی موفقیت اجرای runner به معنی بهبود کیفیت نیست. گزینه تحقیقاتی فقط پس از شواهد مستقل قابل انتخاب است. R2-04..07 PARTIAL؛ 0/8 گیت، هزینه API تازه صفر. ادامه بررسی نتیجه و ثبت خطاها؛ پس از مقایسه، از تنظیم مکرر روی DEV خودداری و پروتکل داوری مستقل را آماده کن.
+
+## وضعیت اجرایی
+SHA کد d6dd702d9e8b559a19091710af7c105baf7c533b. [Run 49521448874](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49521448874)، job 152461751474، 94/94 OK در 3.145s؛ بسته source-only 146811 bytes، SHA256 4782826ac1abcd0dafc9b96d22b6daef0a371c6071396567b4eb41d220c567fc، artifact 16868628163. [مرورگر 49521448764](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49521448764) job 152461746667، in_progress/pending؛ [Qwen واقعی 49521448925](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49521448925) job 152461747244، in_progress/pending.
+نتیجه کیفیت جدید هنوز تأیید نشده؛ در ادامه نتیجه واقعی CI بررسی شود.
+پیش‌فرض ثابت، کیفیت مستقل هنوز اثبات نشده؛ Q04 PARTIAL. 2 DOCUMENTED/39 PARTIAL/2 TODO؛ 0/8 گیت پذیرفته، هزینه تازه API صفر و debit احتیاطی تاریخی 10420.80 IRR، قبض واقعی نامعلوم. هیچ تغییر مک/مراجع/Frozen V4.
