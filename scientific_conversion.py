@@ -215,3 +215,99 @@ def pdf_superscript_candidates(path, blocks):
                              original_range=None, math_method="pdf-span-superscript.v1")
                 converted += 1
     return converted
+
+
+def suggest_rtl_page_order(blocks, split):
+    """Propose, never silently apply, a conservative geometry-only RTL order.
+
+    Both columns need Persian/Arabic-script prose and overlapping vertical
+    extent. Spanning blocks are accepted only as nonoverlapping band boundaries.
+    Ambiguous geometry, same-column overlaps, and mixed-direction pages abstain.
+    """
+    from knowledge_ingest import _rtl_two_columns
+
+    if len(blocks) < 4 or any(not b.get("bbox") for b in blocks):
+        return None
+    gap = 5
+    left, right, spanning = [], [], []
+    for block in blocks:
+        x0, y0, x1, y1 = block["bbox"]
+        if x1 <= split - gap:
+            left.append(block)
+        elif x0 >= split + gap:
+            right.append(block)
+        elif x0 < split - gap and x1 > split + gap:
+            spanning.append(block)
+        else:
+            return None
+    if min(len(left), len(right)) < 2:
+        return None
+
+    def rtl_prose(column):
+        directions = Counter(unicodedata.bidirectional(c) for b in column
+                             if b["type"] in ("paragraph", "heading") for c in b["text"])
+        rtl = directions["R"] + directions["AL"]
+        return rtl >= 20 and rtl >= 2 * directions["L"]
+
+    if not rtl_prose(left) or not rtl_prose(right):
+        return None
+    if (max(min(b["bbox"][1] for b in left), min(b["bbox"][1] for b in right))
+            >= min(max(b["bbox"][3] for b in left), max(b["bbox"][3] for b in right))):
+        return None
+    for column in (left, right, spanning):
+        ordered = sorted(column, key=lambda b: b["bbox"][1])
+        if any(a["bbox"][3] > b["bbox"][1] + 1 for a, b in zip(ordered, ordered[1:])):
+            return None
+    if any(s["bbox"][1] < b["bbox"][3] and s["bbox"][3] > b["bbox"][1]
+           for s in spanning for b in left + right):
+        return None
+    native = [(*b["bbox"], b["text"], i, 0) for i, b in enumerate(blocks)]
+    ordered = [blocks[b[5]]["id"] for b in _rtl_two_columns(native, split)]
+    current = [b["id"] for b in blocks]
+    if len(ordered) != len(current) or set(ordered) != set(current):
+        return None
+    return ordered if ordered != current else None
+
+
+def pdf_layout_candidates(path, blocks):
+    """Only unrotated PDF pages with an unambiguous alternative get a proposal."""
+    import fitz
+
+    pages = {}
+    for block in blocks:
+        if block.get("page"):
+            pages.setdefault(block["page"], []).append(block)
+    if not any(len(group) >= 4 for group in pages.values()):
+        return []
+    result = []
+    with fitz.open(path) as pdf:
+        for page, group in sorted(pages.items()):
+            native = pdf[page - 1]
+            if native.rotation:
+                continue
+            order = suggest_rtl_page_order(group, native.rect.width / 2)
+            if order:
+                result.append({"page": page, "ordered_ids": order,
+                               "method": "rtl-two-columns-review.v1"})
+    return result
+
+
+def apply_layout_candidates(blocks, candidates):
+    """A permutation of existing page blocks, not a transcription or text edit."""
+    if not candidates:
+        raise ValueError("layout_candidate_unavailable")
+    result = list(blocks)
+    seen = set()
+    for candidate in candidates:
+        page = candidate["page"]
+        if page in seen:
+            raise ValueError("invalid_layout_candidate")
+        seen.add(page)
+        positions = [i for i, b in enumerate(result) if b.get("page") == page]
+        by_id = {result[i]["id"]: result[i] for i in positions}
+        order = candidate["ordered_ids"]
+        if len(positions) != len(by_id) or len(order) != len(positions) or set(order) != set(by_id):
+            raise ValueError("invalid_layout_candidate")
+        for i, ident in zip(positions, order, strict=True):
+            result[i] = by_id[ident]
+    return result

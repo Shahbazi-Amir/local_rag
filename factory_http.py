@@ -150,7 +150,8 @@ def factory_application(service, older, generator):
                 if len(parts) == 3 and parts[0] == "docs" and parts[2] == "review":
                     return reply(start, service.review(parts[1], data["revision"], edited=data.get("edited"),
                                                        reviewer=data.get("reviewer", ""), note=data.get("note", ""),
-                                                       approve=data.get("approve") is True))
+                                                       approve=data.get("approve") is True,
+                                                       layout=data.get("layout", False)))
             elif method == "GET":
                 if parts == ["state"]:
                     from arvan_chat import ArvanChat

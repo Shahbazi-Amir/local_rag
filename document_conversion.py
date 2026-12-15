@@ -9,10 +9,10 @@ from conversion_archive import ArchiveLimits, _validate
 from knowledge_ingest import ExtractedSource, VisibleHTML, _csv, extract_source
 from knowledge_quality import inspect_source
 from scientific_conversion import (office_math_latex, reconcile_pdf_tables, pdf_superscript_candidates,
-                                   has_unmapped_glyphs)
+                                   has_unmapped_glyphs, pdf_layout_candidates)
 
 SCHEMA = "document-conversion.v1"
-PARSER = "df-native.v2"
+PARSER = "df-native.v3"
 CELL = re.compile(r"(?:(page:\d+):)?(?:(table:\d+):)?row:(\d+):column:(\d+)$")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 DIVIDER = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$")
@@ -203,6 +203,7 @@ def convert_document(path, source, check=None, page_progress=None):
         raise ValueError("original_sha_mismatch")
     warnings, pages_without_text = set(), []
     office_math_count = 0
+    excluded_parts, quality_audit = [], {}
     if suffix in (".md", ".markdown"):
         md = raw.decode("utf-8")
         blocks = list(markdown_blocks(md))
@@ -226,7 +227,10 @@ def convert_document(path, source, check=None, page_progress=None):
         adapter = extracted.extractor
         quality = inspect_source(extracted)
         empty_cells = {part for part, text in extracted.parts if CELL.fullmatch(part) and not text.strip()}
-        rejected_parts = {part for part, _ in quality.rejected_parts} - empty_cells
+        rejected_reasons = {part: reason for part, reason in quality.rejected_parts if part not in empty_cells}
+        rejected_parts = set(rejected_reasons)
+        quality_audit = {"duplicate_parts": [list(pair) for pair in quality.duplicate_parts],
+                         "mixed_direction_parts": list(quality.mixed_direction_parts)}
         if rejected_parts:
             warnings.add("unreadable_parts_require_review")
         parts = _csv(raw) if suffix == ".csv" else extracted.parts
@@ -247,9 +251,19 @@ def convert_document(path, source, check=None, page_progress=None):
         # Raw OCR / layout errors remain review warnings, never inferred text.
         if suffix == ".pdf":
             skipped = set(pages_without_text)
-            parts = tuple((part, text) for part, text in parts
-                          if part not in rejected_parts and
-                          not (part.startswith("page:") and int(part.split(":")[1]) in skipped))
+            retained = []
+            for part, text in parts:
+                page = int(part.split(":")[1]) if part.startswith("page:") else None
+                reason = "ocr_page_excluded" if page in skipped else rejected_reasons.get(part)
+                if reason:
+                    excluded_parts.append({"part": part, "page": page, "text": text,
+                                           "bbox": bounds.get(part), "original_range": [0, len(text)],
+                                           "reason": reason})
+                else:
+                    retained.append((part, text))
+            if any(has_unmapped_glyphs(text) for _, text in parts):
+                warnings.add("pdf_unmapped_glyphs_require_review")
+            parts = tuple(retained)
         blocks = list(structured_parts(parts, bounds))
         if suffix == ".pdf":
             blocks, ambiguous = reconcile_pdf_tables(blocks)
@@ -270,8 +284,13 @@ def convert_document(path, source, check=None, page_progress=None):
         if check:
             check()
         block["id"] = sha256(f"{source['sha256']}:{PARSER}:{index}:{block['part']}".encode()).hexdigest()
+    layout_candidates = pdf_layout_candidates(path, blocks) if suffix == ".pdf" else []
+    if layout_candidates:
+        warnings.add("pdf_reading_order_candidate")
     return md, {"schema": SCHEMA, "parser": f"{PARSER}:{adapter}", "source": source,
                 "blocks": blocks, "warnings": sorted(warnings), "pages_without_text": pages_without_text,
+                "excluded_parts": excluded_parts, "quality_audit": quality_audit,
+                "layout_candidates": layout_candidates,
                 "status": "review_required" if warnings and blocks else "converted" if blocks else "quarantined"}
 
 

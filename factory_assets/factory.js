@@ -23,6 +23,10 @@
     pdf_unmapped_glyphs_require_review:'نویسه‌های نامعتبر یا نگاشت‌نشده در PDF؛ تصحیح Markdown الزامی است.',
     pdf_glyph_correction_required:'پیش از تأیید، نویسه‌های نامعتبر را با اصل سند مقابله و تصحیح کنید.',
     office_math_transcribed_review_required:'فرمول ساختاری Office Math به LaTeX تبدیل شده؛ مقابله با اصل لازم است.',
+    pdf_reading_order_candidate:'ترتیب جایگزین راست‌به‌چپ پیشنهاد شده؛ با صفحه اصلی مقایسه کنید.',
+    unreadable_parts_correction_required:'بخش ناخوانا حذف شده است؛ ابتدا Markdown را با اصل سند مقابله و اصلاح کنید.',
+    layout_candidate_unavailable:'پیشنهاد ترتیب خواندن موجود نیست.',
+    invalid_layout_candidate:'ترتیب پیشنهادی معتبر نیست.',
     active_corpus_unavailable:'ابتدا یک نسخهٔ آزمایشی برای این پیکره فعال کنید.',
     incomplete_factory_publication:'ثبت پیش‌نویس کامل نشده است. وضعیت ساخت دانش را بررسی کنید.',
     invalid_question:'پرسش کوتاه و غیرخالی وارد کنید.',
@@ -175,7 +179,18 @@
     if(!side.blocks.length) preview.append(p('بلوک قابل استفاده در این سند پیدا نشد.','notice'));
     const err=p('','error');err.setAttribute('role','status');
     const reviewer=el('input',{id:'reviewer',maxlength:120,placeholder:'نام بازبین'}), note=el('textarea',{id:'review-note',maxlength:2000,placeholder:'صفحه، محدوده، دلیل یا اصلاح انجام‌شده'});
-    async function change(edited,approve){try{await api(`docs/${id}/review`,{revision:doc.revision,reviewer:reviewer.value,note:note.value,...(edited===undefined?{approve}:{edited})});location.reload();}catch(e){showError(err,e);}}
+    async function change(edited,approve,layout=false){try{await api(`docs/${id}/review`,{revision:doc.revision,reviewer:reviewer.value,note:note.value,layout,...(edited===undefined?{approve}:{edited})});location.reload();}catch(e){showError(err,e);}}
+    if(side.layout_candidates?.length){
+      const byId=new Map(side.blocks.map(b=>[b.id,b]));
+      const alternatives=side.layout_candidates.map(candidate=>el('section',{},el('h3',{},`صفحه ${n(candidate.page)}`),...candidate.ordered_ids.map(id=>previewBlock(byId.get(id)))));
+      preview.append(el('details',{},el('summary',{},'پیشنهاد ترتیب خواندن راست‌به‌چپ'),p('این پیشنهاد متن یا مختصات را تغییر نمی‌دهد. پس از مقابله با اصل، نام و یادداشت بازبین را وارد کنید.','notice'),alternatives,button('ثبت ترتیب پیشنهادی به‌عنوان بازبینی جدید',()=>change(undefined,false,true),'quiet')));
+    }
+    if(side.excluded_parts?.length){
+      preview.append(el('details',{},el('summary',{},`بخش‌های کنارگذاشته‌شده (${n(side.excluded_parts.length)})`),p('این متن‌ها در Markdown و دانش وارد نشده‌اند. برای اصلاح به اصل سند مراجعه کنید.','notice'),
+        ...side.excluded_parts.slice(0,30).map(b=>el('section',{},p(b.part,'muted'),p(b.reason,'muted'),el('pre',{},b.text))),
+        side.excluded_parts.length>30&&p('همه موارد در پرونده منشأ موجودند.','muted')));
+    }
+    if(side.quality_audit?.duplicate_parts?.length) preview.append(p(`${n(side.quality_audit.duplicate_parts.length)} تکرار متنی شناسایی شد؛ برای حفظ منشأ حذف نشده است.`,'muted'));
     const edit=el('textarea',{id:'markdown-editor',class:'markdown-input',dir:'ltr'});edit.value=data.markdown;
     preview.append(el('details',{},el('summary',{},'متن Markdown و ثبت اصلاح'),field('Markdown',edit),button('ذخیرهٔ بازبینی جدید',()=>change(edit.value,false),'quiet')));
     const info=panel(el('h2',{},'منشأ و کیفیت'),badge(confidence[doc.status],doc.status==='approved'?'':'warn'),p(`مبدل ${side.parser}`),p('SHA-256 اصل'),hash(doc.source.sha256),p('SHA-256 Markdown'),hash(side.markdown_sha256),doc.source.archive_name&&p(`${doc.source.archive_name} / ${doc.source.original_member}`),doc.source.archive_sha256&&hash(doc.source.archive_sha256),side.pages_without_text?.length&&p(`صفحات فاقد متن: ${side.pages_without_text.map(n).join('، ')}`,'notice'),side.warnings?.map(w=>p(msg(w),'notice')),field('بازبین',reviewer),field('یادداشت بازبینی',note),button('تأیید تبدیل',()=>change(undefined,true)),err,doc.approved&&p(`تأیید ثبت‌شده: ${doc.approved.reviewer}`),link('ساخت دانش پیکره',`/factory/build?corpus=${encodeURIComponent(doc.corpus)}`));
