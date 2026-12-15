@@ -191,6 +191,20 @@ class LocatedCorrectionTests(TestCase):
             with self.assertRaisesRegex(ValueError,"ocr_page_transcription_required"):
                 service.build("fixture","replace",[ident],None)
             self.assertFalse(service.db.exists())
+            # Recreate an old unsafe staged draft in the disposable test only.
+            from unittest.mock import patch
+            from knowledge_versions import active_versions
+            legacy_doc,legacy_side,legacy_md=service.get_document(ident)
+            legacy_doc["approved"]={"sha256":legacy_doc["sidecar_sha256"],"reviewer":"legacy fixture"}
+            write_json(legacy_md.parent/"doc.json",legacy_doc)
+            with patch("factory_jobs.require_scan_transcription",lambda *_:None):
+                legacy=service.build("fixture","replace",[ident],None)
+                service.worker.join(timeout=60)
+                legacy_state=service.get(legacy["id"])
+                self.assertEqual(legacy_state["phase"],"staged",legacy_state)
+            with self.assertRaisesRegex(ValueError,"ocr_page_transcription_required"):
+                service.activation_guard(legacy_state["draft"]["id"],None,False)
+            self.assertFalse(active_versions(service.db))
             pages=[{"page":2,"text":"Missing scanned measurement: 999 kg","attested":True}]
             for bad in ([],[dict(pages[0],page=1)],[dict(pages[0],attested=False)]):
                 with self.assertRaisesRegex(ValueError,"scan_page_coverage_required"):
@@ -218,7 +232,10 @@ class LocatedCorrectionTests(TestCase):
             self.assertEqual(md.read_text()[witness.start:witness.end],witness.quote)
             self.assertEqual(witness.sha256,digest(path))
             # Generic correction creates a new revision without coverage.
-            service.review(ident,2,edited=md.read_text()+"\nExtra note.",reviewer="fixture",note="new text")
+            with self.assertRaisesRegex(ValueError,"scan_base_edit_required"):
+                service.review(ident,2,edited=md.read_text()+"\nExtra note.",reviewer="fixture",note="old appendix")
+            service.review(ident,2,edited=md.read_text()[:side["scan_coverage"]["base_end"]]+"\nExtra note.",
+                reviewer="fixture",note="new text")
             with self.assertRaisesRegex(ValueError,"ocr_page_transcription_required"):
                 service.review(ident,3,approve=True,reviewer="fixture",note="old coverage invalid")
             service.close()

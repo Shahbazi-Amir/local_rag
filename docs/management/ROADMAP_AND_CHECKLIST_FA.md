@@ -261,3 +261,5 @@ Q02: [OCR عددی آفلاین Linux](../reports/execution/2026-12-15_Q02_OFFLI
 Q01/Q05: [رفع race پایان کار](../reports/execution/2026-12-15_FACTORY_TERMINAL_HANDOFF_FA.md)؛ CI NOT_RUN. Q04 49532270927 اجرای موفق، 3/12 exact هر دو مدل محدود، کیفیت رد. G2/G3/G4 باز.
 
 Q02: [پوشش صریح صفحه اسکن](../reports/execution/2026-12-15_FACTORY_EXPLICIT_SCAN_COVERAGE_FA.md)؛ CI NOT_RUN، G1/G3/G4 باز.
+
+Q02: 49546407611 126/126 PASS؛ [رابط و منع میراثی](../reports/execution/2026-12-15_FACTORY_SCAN_UI_LEGACY_FA.md)، CI NOT_RUN، G1 باز.

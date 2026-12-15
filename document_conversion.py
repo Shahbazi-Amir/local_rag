@@ -221,7 +221,7 @@ def convert_document(path, source, check=None, page_progress=None):
         extracted = extract_source(path, pdf_tables=suffix == ".pdf", quarantine_scans=True,
                                    page_progress=page_progress, docx_structure=True, pdf_keep_empty_cells=True)
         if not isinstance(extracted, ExtractedSource):
-            return "", {"schema": SCHEMA, "parser": PARSER, "source": source, "blocks": [],
+            return "", {"schema": SCHEMA, "parser": PARSER + ":pdf.manual-only" if suffix==".pdf" and extracted.pages else PARSER, "source": source, "blocks": [],
                         "warnings": [extracted.reason], "pages_without_text": list(extracted.pages),
                         "status": "quarantined"}
         adapter = extracted.extractor

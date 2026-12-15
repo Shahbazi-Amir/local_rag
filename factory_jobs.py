@@ -430,6 +430,13 @@ class FactoryJobs:
                     if not isinstance(edited, str) or not edited.strip() or len(edited.encode()) > 2 * 1024**2:
                         raise ValueError("invalid_revision")
                     previous_text = md.read_bytes().decode()
+                    if sidecar.get("scan_coverage"):
+                        require_scan_transcription(sidecar,expected,previous_text)
+                        boundary=sidecar["scan_coverage"]["base_end"]
+                        appendix=previous_text[boundary:].strip()
+                        if appendix and appendix in edited:
+                            raise ValueError("scan_base_edit_required")
+                        previous_text=previous_text[:boundary]
                     if edited == previous_text:
                         raise ValueError("unchanged_correction")
                     if sidecar["source"]["name"].lower().endswith(".pdf"):

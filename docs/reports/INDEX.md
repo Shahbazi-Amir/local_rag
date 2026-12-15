@@ -135,3 +135,5 @@
 - [رفع race پایان کار Factory](execution/2026-12-15_FACTORY_TERMINAL_HANDOFF_FA.md)
 
 - [پوشش صریح صفحه اسکن](execution/2026-12-15_FACTORY_EXPLICIT_SCAN_COVERAGE_FA.md)
+
+- [رابط بازخوانی و منع نسخه میراثی](execution/2026-12-15_FACTORY_SCAN_UI_LEGACY_FA.md)

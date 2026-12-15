@@ -26,6 +26,7 @@
     pdf_glyph_correction_required:'پیش از تأیید، نویسه‌های نامعتبر را با اصل سند مقابله و تصحیح کنید.',
     office_math_transcribed_review_required:'فرمول ساختاری Office Math به LaTeX تبدیل شده؛ مقابله با اصل لازم است.',
     pdf_reading_order_candidate:'ترتیب جایگزین راست‌به‌چپ پیشنهاد شده؛ با صفحه اصلی مقایسه کنید.',
+    scan_base_edit_required:'برای اصلاح متن عمومی، فقط بخش قبل از بازخوانی صفحات اسکن را تغییر دهید. صفحه‌ها جدا ثبت می‌شوند.',
     scan_page_coverage_required:'برای هر صفحهٔ بی‌متن، متن همان صفحه و تأیید مقابله با اصل را ثبت کنید.',
     scan_retranscription_required:'برای تغییر متن عمومی، بازبینی جدید Markdown را ثبت و همه صفحات اسکن را دوباره جداگانه مقابله و ثبت کنید.',
     ocr_page_transcription_required:'صفحهٔ بدون متن از دانش کنار گذاشته شده است. ابتدا متن کامل صفحه را با اصل سند مقابله و در Markdown ثبت کنید؛ سپس دوباره تأیید کنید.',
@@ -235,8 +236,8 @@
         side.excluded_parts.length>30&&p('همه موارد در پرونده منشأ موجودند.','muted')));
     }
     if(side.quality_audit?.duplicate_parts?.length) preview.append(p(`${n(side.quality_audit.duplicate_parts.length)} تکرار متنی شناسایی شد؛ برای حفظ منشأ حذف نشده است.`,'muted'));
-    const edit=el('textarea',{id:'markdown-editor',class:'markdown-input',dir:'ltr'});edit.value=data.markdown;
-    preview.append(el('details',{},el('summary',{},'متن Markdown و ثبت اصلاح'),field('Markdown',edit),button('ذخیرهٔ بازبینی جدید',()=>change(edit.value,false),'quiet')));
+    const edit=el('textarea',{id:'markdown-editor',class:'markdown-input',dir:'ltr'});edit.value=side.scan_coverage?data.markdown.slice(0,side.scan_coverage.base_end):data.markdown;
+    preview.append(el('details',{},el('summary',{},'متن Markdown و ثبت اصلاح'),side.scan_coverage&&p('ویرایش متن پایه، بازخوانی صفحات اسکن را در نسخه جدید حذف می‌کند. پس از ذخیره، متن هر صفحه را دوباره ثبت کنید.','notice'),field('Markdown',edit),button('ذخیرهٔ بازبینی جدید',()=>change(edit.value,false),'quiet')));
     const info=panel(el('h2',{},'منشأ و کیفیت'),badge(confidence[doc.status],doc.status==='approved'?'':'warn'),p(`مبدل ${side.parser}`),p('SHA-256 اصل'),hash(doc.source.sha256),p('SHA-256 Markdown'),hash(side.markdown_sha256),doc.source.archive_name&&p(`${doc.source.archive_name} / ${doc.source.original_member}`),doc.source.archive_sha256&&hash(doc.source.archive_sha256),side.pages_without_text?.length&&p(`صفحات فاقد متن: ${side.pages_without_text.map(n).join('، ')}`,'notice'),side.warnings?.map(w=>p(msg(w),'notice')),field('بازبین',reviewer),field('یادداشت بازبینی',note),field('در صورت تغییر اعداد، توالی و مقدار را با اصل سند مقابله کرده‌ام.',numberCheck),button('تأیید تبدیل',()=>change(undefined,true)),err,doc.approved&&p(`تأیید ثبت‌شده: ${doc.approved.reviewer}`),link('ساخت دانش پیکره',`/factory/build?corpus=${encodeURIComponent(doc.corpus)}`));
     root.append(downloads,el('div',{class:'grid review-grid'},preview,info));
   }

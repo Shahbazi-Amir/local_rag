@@ -148,6 +148,9 @@ def require_scan_transcription(sidecar, revision, markdown=None):
             or not isinstance(coverage.get("pages"),list) or len(coverage["pages"])!=len(pages)
             or len(blocks)!=len(pages)):
         raise ValueError("ocr_page_transcription_required")
+    cursor=coverage.get("base_end")
+    if type(cursor) is not int or not 0<=cursor<=len(markdown):
+        raise ValueError("ocr_page_transcription_required")
     for page,row,block in zip(pages,coverage["pages"],blocks,strict=True):
         text=block.get("text")
         bounds=block.get("revision_range")
@@ -156,8 +159,12 @@ def require_scan_transcription(sidecar, revision, markdown=None):
                 or block.get("original_range") is not None or not isinstance(text,str) or not text.strip()
                 or row.get("block_id")!=block.get("id") or row.get("text_sha256")!=sha256(text.encode()).hexdigest()
                 or not isinstance(bounds,list) or len(bounds)!=2 or any(type(n) is not int for n in bounds)
-                or not 0<=bounds[0]<bounds[1]<=len(markdown) or markdown[bounds[0]:bounds[1]]!=text):
+                or bounds[0]!=cursor or not 0<=bounds[0]<bounds[1]<=len(markdown) or markdown[bounds[0]:bounds[1]]!=text
+                or markdown[bounds[1]:bounds[1]+2]!="\n\n"):
             raise ValueError("ocr_page_transcription_required")
+        cursor=bounds[1]+2
+    if cursor!=len(markdown):
+        raise ValueError("ocr_page_transcription_required")
 
 
 def scan_transcription(sidecar, markdown, pages, revision, confirmed):
@@ -179,8 +186,7 @@ def scan_transcription(sidecar, markdown, pages, revision, confirmed):
     if old:
         # Only remove the exact, previously generated appendix. Never guess a range.
         require_scan_transcription(sidecar,revision-1,markdown)
-        start=old[0]["revision_range"][0]
-        markdown=markdown[:start].rstrip()+"\n\n"
+        markdown=markdown[:sidecar["scan_coverage"]["base_end"]]
         blocks=[b for b in blocks if b.get("manual_scan_transcription") is not True]
     base=markdown
     if base and not base.endswith("\n\n"):
@@ -198,5 +204,5 @@ def scan_transcription(sidecar, markdown, pages, revision, confirmed):
         md+=text+"\n\n"
     audit=numeric_audit(" ".join(b["text"] for b in old)," ".join(by_page[p] for p in missing),confirmed)
     coverage={"schema":"scan-coverage.v1","source_sha256":sidecar["source"]["sha256"],"revision":revision,
-              "markdown_sha256":sha256(md.encode()).hexdigest(),"pages":rows}
+              "markdown_sha256":sha256(md.encode()).hexdigest(),"base_end":len(base),"pages":rows}
     return blocks,md,coverage,{"numbers":audit}
