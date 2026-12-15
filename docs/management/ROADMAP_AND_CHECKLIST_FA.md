@@ -206,3 +206,5 @@ Q05: 905433d8e521c0f8c9d1238cdf290b9ce0b5fbb3، 49526340083 99/99 PASS؛ CLI ret
 Q05: [مرز HTTP](../reports/execution/2026-12-15_Q05_LOCAL_HTTP_FA.md) همه routeهای serve؛ CI NOT_RUN؛ R4 PARTIAL، G4 باز.
 
 Q05/Q04: [external guard](../reports/execution/2026-12-15_Q05_EXTERNAL_GUARD_FA.md) رد split table پیش از dispatch، اعتبار cache؛ CI NOT_RUN؛ R2/R4 PARTIAL.
+
+Q05: [مرجع مستقل restore](../reports/execution/2026-12-15_Q05_RESTORE_AUTHORITY_FA.md)، namespace امضا و سه پین و نسخه مقصد؛ CI NOT_RUN. R3/R4 PARTIAL، G3/G4 باز.

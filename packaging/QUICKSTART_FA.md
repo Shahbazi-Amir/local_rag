@@ -18,3 +18,5 @@
 ## پیکربندی Gemini در نصب تازه
 
 `.env.example` الگوی کلید محلی، نام مدل و URL است. `.env` را فقط در مسیر نصب خصوصی بسازید. `LOCAL_RAG_ARVAN_POLICY` و `LOCAL_RAG_ARVAN_POLICY_SHA` به سیاست بررسی‌شده اشاره می‌کنند. در نصب مستقل، `LOCAL_RAG_ARVAN_LEDGER` را به همان فایل موجود دفتر تجمعی پروژه تنظیم کنید تا canary و سابقهٔ هزینه حفظ شوند. دفتر را reset یا برای اجرای موازی کپی نکنید. `smoke_core.py` با `--arvan-policy`، `--arvan-policy-sha` و `--arvan-ledger` می‌تواند بارگذاری پیکربندی را در محیط بدون شبکه احراز کند. تولید پاسخ Gemini به شبکه نیاز دارد.
+
+برای بازیابی مورد اعتماد، API `release_trust.verified_restore_source` سند مستقل active-restore-authorization.v1 با امضای OpenSSH در namespace `local-rag-restore-v1` و پین‌های corpus/active/manifest/retirement/identity و review انتشار جداگانه را می‌پذیرد. پین جاری و signer policy باید از مرجع مستقل گرفته شوند؛ پین استخراج‌شده از backup اعتماد مستقل نیست. کلید و پذیرش واقعی مالک هنوز لازم‌اند.

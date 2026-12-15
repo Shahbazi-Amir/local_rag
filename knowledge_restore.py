@@ -103,6 +103,8 @@ class RestoreSource:
     latest_retirement_sha: str
     review: Callable[[dict, bool], str | None]
     latest_identity_sha: str | None = None
+    authorized_active_id: str | None = None
+    authorized_corpus: str | None = None
 
 
 def _checked_manifest(source):
@@ -117,6 +119,9 @@ def _checked_manifest(source):
         raise ValueError("unsupported restore schema; re-export from a trusted source with identity history")
     if set(manifest) != {"schema", "active_id", "receipt", "lineage", "retirements", "identity_edges"}:
         raise ValueError("invalid restore manifest fields")
+    if (source.authorized_active_id is not None and manifest["active_id"] != source.authorized_active_id
+            or source.authorized_corpus is not None and manifest["receipt"]["corpus_id"] != source.authorized_corpus):
+        raise ValueError("restore target differs from signed authorization")
     edges = _validate_edges(manifest["identity_edges"])
     if _identity_digest(manifest["receipt"]["corpus_id"], edges) != source.latest_identity_sha:
         raise ValueError("restore identity history does not match trusted current state")

@@ -93,3 +93,5 @@
 - [Q05 — مرز HTTP محلی](execution/2026-12-15_Q05_LOCAL_HTTP_FA.md)
 
 - [Q05 — مرز ارسال خارجی](execution/2026-12-15_Q05_EXTERNAL_GUARD_FA.md)
+
+- [Q05 — مرجع مستقل بازیابی](execution/2026-12-15_Q05_RESTORE_AUTHORITY_FA.md)

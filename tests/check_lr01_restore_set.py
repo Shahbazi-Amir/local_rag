@@ -20,7 +20,7 @@ from knowledge_restore import RestoreSource, export_active, restore_active_set, 
 from knowledge_snapshot import save_dense_snapshot
 from knowledge_sparse import build_sparse_index, save_sparse_index
 from knowledge_versions import active_versions, move_active, search_active, stage_version
-from release_trust import verified_release_review
+from release_trust import verified_release_review, verified_restore_source
 
 
 FIELDS = ("id", "corpus_id", "membership_sha256", "model_revision", "dense_sha256", "sparse_sha256")
@@ -127,7 +127,39 @@ def main():
                "SHA-256 mismatch")
         assert not destination.exists()
 
-        restored = restore_active_set([a_spec, b_spec], destination)
+        # The restore authority is separate from the release authority, and
+        # binds the exact active version plus the three independently pinned heads.
+        restore_key = root / "fixture-restore-authority"
+        subprocess.run(["ssh-keygen","-q","-t","ed25519","-N","","-f",str(restore_key)],check=True)
+        restore_signers = root / "fixture-restore-signers"
+        restore_signers.write_text('custodian namespaces="local-rag-restore-v1" '
+                                   + restore_key.with_suffix(".pub").read_text())
+        restore_policy = sha256(b"disposable signed restore authorization").hexdigest()
+        def authorize(spec, corpus, active, tag):
+            auth = root / (tag + ".json")
+            auth.write_text(json.dumps({"schema":"active-restore-authorization.v1",
+                "policy_sha256":restore_policy,"reviewer_principal":"custodian",
+                "corpus_id":corpus,"active_id":active,"manifest_sha256":spec.manifest_sha,
+                "retirement_sha256":spec.latest_retirement_sha,"identity_sha256":spec.latest_identity_sha}))
+            subprocess.run(["ssh-keygen","-Y","sign","-f",str(restore_key),"-n","local-rag-restore-v1",
+                            str(auth)],check=True,capture_output=True)
+            params=dict(authorization_sha=digest(auth),signer_policy_sha=digest(restore_signers),
+                        principal="custodian",restore_policy_sha=restore_policy,review=spec.review)
+            sig=auth.with_suffix(".json.sig")
+            reject(lambda:verified_restore_source(spec.bundle,auth,sig,restore_signers,
+                   **{**params,"authorization_sha":"0"*64}),"SHA-256 mismatch")
+            reject(lambda:verified_restore_source(spec.bundle,auth,sig,restore_signers,
+                   **{**params,"restore_policy_sha":"0"*64}),"invalid signed restore")
+            return verified_restore_source(spec.bundle,auth,sig,restore_signers,**params)
+        signed_a=authorize(a_spec,"A",a2["id"],"auth-a")
+        signed_b=authorize(b_spec,"B",b["id"],"auth-b")
+        wrong=authorize(a_spec,"A",a1["id"],"wrong-target")
+        reject(lambda:restore_active_set([wrong,signed_b],destination),"differs from signed authorization")
+        assert not destination.exists()
+        restored = restore_active_set([signed_a, signed_b], destination)
+        with closing(sqlite3.connect(restored)) as conn:
+            evidence=conn.execute("SELECT evidence FROM knowledge_events_v1").fetchall()
+            assert len(evidence)==2 and all("restore-authorization-sha256=" in e[0] for e in evidence)
         assert active_versions(restored) == [{"corpus_id": "A", "active_id": a2["id"]},
                                              {"corpus_id": "B", "active_id": b["id"]}]
         assert search_active(restored, "A", "کتابخانه")[1] and search_active(restored, "B", "موزه")[1]
@@ -140,7 +172,8 @@ def main():
         reject(lambda: move_active(restored, restaged["id"], a2["id"], a1_review), "retired source")
         reject(lambda: restore_active_set([a_spec, b_spec], destination), "restored")
         print(json.dumps({"exit": 0, "restored_corpora": active_versions(restored),
-                          "stale_manifest_rejected": True, "wrong_signed_review_rejected": True,
+                          "stale_manifest_rejected": True, "wrong_signed_review_rejected": True, "separate_restore_authority": True,
+                          "wrong_restore_target_rejected": True, "restore_authority_pins_recorded": True,
                           "no_registry_on_partial_failure": True, "retry_on_same_path": True,
                           "restored_store_accepts_staging": True, "retirement_survives_restore": True,
                           "fixture_inactive_rows_pruned": 1, "active_and_other_corpus_history_preserved": True,
