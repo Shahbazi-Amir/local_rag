@@ -57,12 +57,12 @@ def local_http_boundary(app):
     return protected
 
 
-def application(db_path, generate=None, jobs=None, *, versions=None):
+def application(db_path, generate=None, jobs=None, *, versions=None, witness_links=False):
     from arvan_chat import ArvanChat
     from chat_http import chat_handler
     from ingest_http import ingest_handler
 
-    handle_chat = chat_handler(db_path, generate)
+    handle_chat = chat_handler(db_path, generate, witness_links=witness_links)
     handle_ingest = ingest_handler(jobs)
     def app(environ, start_response):
         method, path = environ["REQUEST_METHOD"], environ["PATH_INFO"]
@@ -272,7 +272,7 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
                 versions = version_handler(args.db, getattr(generate, "versions", {}),
                                            before_move=factory_jobs.activation_guard if factory_jobs else None,
                                            allow_retirement=factory_jobs is not None)
-            app = application(args.db, generate, jobs, versions=versions)
+            app = application(args.db, generate, jobs, versions=versions, witness_links=factory_jobs is not None)
             if factory_jobs:
                 app = factory_application(factory_jobs, app, generate)
             with make_server("127.0.0.1", args.port, local_http_boundary(app), **params) as server:

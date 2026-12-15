@@ -6,7 +6,7 @@ import json
 from secrets import compare_digest, token_urlsafe
 import sqlite3
 from tempfile import TemporaryFile
-from urllib.parse import parse_qs, quote
+from urllib.parse import parse_qs, quote, urlencode
 from wsgiref.simple_server import WSGIServer
 
 from factory_jobs import LIMITS, PRIVATE_LIMIT, ROOT, corpus_id
@@ -76,11 +76,55 @@ def factory_application(service, older, generator):
         start(status, headers)
         return [raw]
 
+    def witness_route(env,start,path):
+        is_image=path.endswith("/witness-page")
+        if env["REQUEST_METHOD"]!="GET":
+            return reply(start,{"error":"method"},"405 Method Not Allowed")
+        try:
+            q=parse_qs(env.get("QUERY_STRING",""),max_num_fields=3,strict_parsing=True)
+            if set(q)!={"corpus","version","chunk"} or any(len(v)!=1 for v in q.values()):
+                raise ValueError("invalid_witness_query")
+            args=(q["corpus"][0],q["version"][0],q["chunk"][0])
+            if is_image:
+                png=service.witness_pdf_preview(*args)
+                start("200 OK",[*base_headers,("Content-Type","image/png"),("Content-Length",str(len(png)))])
+                return [png]
+            d=service.witness_detail(*args)
+            corpus=escape(q["corpus"][0],quote=True)
+            img_url=escape("/factory/api/witness-page?"+urlencode({k:v[0] for k,v in q.items()}),quote=True)
+            original=(f'<section class="panel"><h2>تصویر اصل صفحه {d["page"]}</h2>'
+                      f'<div class="pdf-original"><img alt="تصویر اصل صفحه" src="{img_url}"></div>'
+                      '<p class="muted">تصویر، فایل اصلی است؛ متن بازخوانی‌شده ممکن است تفاوت داشته باشد.</p></section>') if d["page"] else ""
+            basis={"original":"بازهٔ ثبت‌شده در اصل استخراج‌شده","reviewed_markdown":"بازهٔ Markdown بازبینی‌شده",
+                   "derived_block":"بازهٔ درون بلوک مشتق‌شده؛ نه offset اصل"}[d["offset_basis"]]
+            bbox="" if not d["bbox"] else "<p>مختصات اصل PDF: "+escape(", ".join(str(round(x,1)) for x in d["bbox"]))+"</p>"
+            body=(f'<section class="panel"><h1>منشأ شاهد در نسخهٔ فعال</h1>'
+                  '<p class="notice">صحت منشأ فنی کنترل شده است؛ این صفحه درستی پاسخ علمی را تضمین نمی‌کند.</p>'
+                  f'<p><bdi>{escape(d["source"])}</bdi> · بازبینی {d["revision"]}</p>'
+                  f'<p>آخرین بازبینی سند: {d["current_revision"]}؛ متن زیر متعلق به بازبینی پین‌شده در نسخهٔ فعال است.</p>'
+                  f'<p><bdi>{escape(d["part"])}</bdi> · {d["start"]}–{d["end"]} · {basis}</p>{bbox}'
+                  f'<p>نسخه: <code>{escape(d["version"])}</code></p><p>SHA-256 اصل: <code>{escape(d["source_sha256"])}</code></p>'
+                  '<h2>بلوک کامل همان بازبینی</h2>'
+                  f'<pre class="witness-block" dir="auto">{escape(d["before"])}<mark>{escape(d["quote"])}</mark>{escape(d["after"])}</pre>'
+                  f'<a href="/chat?corpus={corpus}">بازگشت به چت</a> · <a href="/factory/evidence?corpus={corpus}">جست‌وجوی شواهد</a></section>{original}')
+            return reply(start,shell(path,token,body),media="text/html")
+        except (LookupError,FileNotFoundError):
+            status,message="404 Not Found","این شاهد یا نسخه فعال و منشأ پین‌شدهٔ آن در دسترس نیست."
+        except (ValueError,TypeError):
+            status,message="400 Bad Request","کنترل هویت یا منشأ شاهد موفق نبود."
+        except (OSError,sqlite3.Error,ResourceStop):
+            status,message="503 Service Unavailable","خواندن منشأ یا تصویر اصل ممکن نشد."
+        if is_image:
+            return reply(start,{"error":"witness_unavailable"},status)
+        return reply(start,shell(path,token,'<section class="panel"><h1>منشأ در دسترس نیست</h1><p>'+message+"</p></section>"),status,"text/html")
+
     def app(env, start):
         path, method = env["PATH_INFO"], env["REQUEST_METHOD"]
         host = env.get("HTTP_HOST", "").split(":")[0]
         if host not in ("127.0.0.1", "localhost"):
             return reply(start, {"error": "local_only"}, "403 Forbidden")
+        if path in ("/factory/witness","/factory/api/witness-page"):
+            return witness_route(env,start,path)
         if path == "/chat" and method == "GET" and generator is None:
             corpus = parse_qs(env.get("QUERY_STRING", "")).get("corpus", [""])[0]
             link = "/factory/evidence" + ("?corpus=" + quote(corpus, safe="") if corpus else "")

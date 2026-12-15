@@ -4,15 +4,21 @@ from html import escape
 import json
 from secrets import compare_digest, token_urlsafe
 import sqlite3
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlencode
 
 from generation import GenerationError
 from knowledge_chat import chat_history, chat_turn, local_candidate_limit
 from light_runtime import ResourceStop
 
 
-def _render(corpus, turns, token, message, external, candidate_limit=5):
+def _render(corpus, turns, token, message, external, candidate_limit=5, witness_links=False):
     sections = []
+
+    def witness_link(turn,c):
+        if not witness_links:
+            return ""
+        query=urlencode({"corpus":corpus,"version":turn["version_id"],"chunk":c["id"]})
+        return f'<a href="/factory/witness?{escape(query,quote=True)}">بررسی منشأ همین شاهد</a>'
     for turn in turns:
         blocks = []
         for claim in turn["result"]["claims"]:
@@ -20,13 +26,14 @@ def _render(corpus, turns, token, message, external, candidate_limit=5):
                 f'<li><bdi>{escape(c["source"])}</bdi> · '
                 f'{escape(c["part"] or str(c["line"]))} · {c["start"]}–{c["end"]}'
                 f'<details><summary>متن شاهد</summary><blockquote dir="auto">'
-                f'{escape(c.get("quote", ""))}</blockquote></details></li>'
+                f'{escape(c.get("quote", ""))}</blockquote></details>{witness_link(turn,c)}</li>'
                 for c in claim["citations"]
             )
             blocks.append(f'<p dir="auto">{escape(claim["text"])}</p><ul>{references}</ul>')
         sections.append(f'<article><h2 dir="auto">{escape(turn["question"])}</h2>'
                         + ('<p>نمایه آزمایشی بازیابی: ۹ نامزد واژگانی</p>' if turn.get("retrieval_profile", {}).get("policy") == "expanded-context.dev1" else "")
-                        + ("".join(blocks) or "<p>شاهد کافی پیدا نشد.</p>") + "</article>")
+                        + ("".join(blocks) or "<p>شاهد کافی در شواهد بررسی‌شده پیدا نشد.</p>")
+                        + ('<p class="notice">این نقل‌قول انتخاب‌شده از پیکره است؛ صحت ارتباط آن با پرسش نیازمند بررسی است.</p>' if witness_links and blocks and turn["result"]["mode"]=="extractive" else "") + "</article>")
     return ('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>چت دانش محلی</title><style>body{font:1rem system-ui;max-width:48rem;'
@@ -44,7 +51,7 @@ def _render(corpus, turns, token, message, external, candidate_limit=5):
             '<button>ارسال</button></form></main></html>')
 
 
-def chat_handler(db_path, generate):
+def chat_handler(db_path, generate, *, witness_links=False):
     from arvan_chat import ArvanChat
 
     token = token_urlsafe(24)
@@ -57,7 +64,7 @@ def chat_handler(db_path, generate):
 
         def reply(status, corpus="", turns=(), error=None):
             body = json.dumps({"turns": turns, "error": error}, ensure_ascii=False) if is_api else (
-                _render(corpus, turns, token, error, external, local_candidate_limit(generate))
+                _render(corpus, turns, token, error, external, local_candidate_limit(generate), witness_links)
             )
             return status, content_type, body
 

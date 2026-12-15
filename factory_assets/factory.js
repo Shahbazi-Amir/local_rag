@@ -345,6 +345,7 @@
           const c=hit.evidence;
           result.append(el('article',{class:'evidence-hit'},el('h3',{dir:'auto'},c.source),
             el('blockquote',{dir:'auto'},c.quote),
+            el('a',{href:'/factory/witness?'+new URLSearchParams({corpus:select.value,version:data.version_id,chunk:c.id}).toString()},'بررسی منشأ همین شاهد'),
             el('details',{},el('summary',{},'منشأ و محدودهٔ شاهد'),p(c.part||String(c.line)),p(`بازه: ${c.start}–${c.end}`),c.part_bbox&&p('مختصات اصل PDF: '+c.part_bbox.map(x=>Math.round(x)).join(', ')),c.part?.includes(':manual-transcription:')&&p('بازخوانی دستی صفحه؛ بازه Markdown است، بدون مختصات native.','notice'),c.part?.includes(':located-correction')&&p('بازه مربوط به Markdown بازبینی‌شده است؛ مختصات اصل سند حفظ شده‌اند.','notice'),hash(c.sha256))));
         }
       }catch(e){result.replaceChildren(p(e.message,'error'));}

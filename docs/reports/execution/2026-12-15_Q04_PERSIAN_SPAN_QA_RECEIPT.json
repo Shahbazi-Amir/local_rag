@@ -1,0 +1,1645 @@
+{
+  "run_id": 49578383478,
+  "job_id": 152662657880,
+  "commit": "482ac8df9e90a0c4911360784e27cdcd2a8b78bf",
+  "receipt": {
+    "scope": "authored group-disjoint holdout, not independent human or final G2; publisher abstract DEV only; no product default change",
+    "model": {
+      "repository": "tarane8/Finetuned-ParsBERT-on-PersianQA",
+      "revision": "beb22fc65409fdf2ee21d22e8b7c8cd879b81f45",
+      "license": "apache-2.0",
+      "files": {
+        "config.json": {
+          "sha256": "93fd901dbfd91b1c4d9c8f8a08774d5e13bceddf7edcd0d7c6c9e3ce550935ca",
+          "bytes": 686
+        },
+        "model.safetensors": {
+          "sha256": "717849d4689946cf52da69db6d6f7ff832f4e2b4333fd92b38f6e76c1f71ed40",
+          "bytes": 470856512
+        },
+        "special_tokens_map.json": {
+          "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+          "bytes": 695
+        },
+        "tokenizer.json": {
+          "sha256": "163024b48667bbda6f352fd9a8b7f873e410211d47b2cd1fd08ec74abb42e06e",
+          "bytes": 1109111
+        },
+        "tokenizer_config.json": {
+          "sha256": "9aa708a879b9238ffb29b09e558fb9611f916781f2d869ce9810214adc7c92e5",
+          "bytes": 18848
+        },
+        "vocab.txt": {
+          "sha256": "b0dc62db56f55b7f23b0791da0726e51775522d333e4b57b868cc66990f94e1d",
+          "bytes": 426422
+        }
+      },
+      "verification": "HF commit, LFS SHA256 and Git blob identities; no pickle; first acquisition"
+    },
+    "qa_status": "MEASURED",
+    "acquisition": {
+      "qa_status": "verified",
+      "publisher_status": "verified"
+    },
+    "isolation": {
+      "namespace": "net:[4026532266]",
+      "acquisition_namespace": "net:[4026531833]",
+      "network_devices": [
+        "lo"
+      ],
+      "nonloopback_probe": "ENETUNREACH",
+      "loopback_bind": true
+    },
+    "frozen": {
+      "qa": {
+        "orientation": "question-first",
+        "threshold": 0,
+        "calibration": {
+          "unsupported": 0,
+          "correct_answered": 2,
+          "matches": 5
+        }
+      },
+      "relevance": {
+        "threshold": 6,
+        "calibration": {
+          "unsupported": 0,
+          "correct_answered": 1,
+          "matches": 4
+        }
+      },
+      "dev_sha256": "9adcd17885cfbdec23da9c95453dda63651900e0d94dcb405148a92671794d04",
+      "dev_answers_sha256": "aad252ea8b81106b0cf2b93d58cfa9b9b71df0f56c11d868a3ef695095a42e9d",
+      "holdout_sha256": "c101a52bf2bf7e4fa0b7e7df4f7b50040f3298c4da6121a6e865e4ac7a38b91e",
+      "rule": "minimize unsupported DEV answers, maximize correct answered; fixed grid; no holdout tuning"
+    },
+    "dev": {
+      "relevance": {
+        "cases": [
+          {
+            "case": "signed-decimal",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": true,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": 1,
+            "scores": [
+              9.758477210998535,
+              2.6407718658447266,
+              -1.938445806503296
+            ]
+          },
+          {
+            "case": "unit",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              -0.34768274426460266,
+              4.121870517730713,
+              0.005165651440620422
+            ]
+          },
+          {
+            "case": "wrong-premise",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              2.1881351470947266,
+              2.086552858352661
+            ]
+          },
+          {
+            "case": "two-facts",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              -3.503739356994629,
+              0.7916185855865479,
+              -1.0738188028335571
+            ]
+          },
+          {
+            "case": "three-facts",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              4.340143203735352,
+              -1.1997441053390503,
+              -0.2501545250415802
+            ]
+          },
+          {
+            "case": "table-text",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              -1.441684603691101,
+              -4.135688304901123
+            ]
+          },
+          {
+            "case": "formula",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              1.7065927982330322,
+              1.0088952779769897
+            ]
+          },
+          {
+            "case": "related-unknown",
+            "group": "prior-authored-dev",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "scores": [
+              -0.7649936079978943,
+              1.555199146270752
+            ]
+          },
+          {
+            "case": "missing-half",
+            "group": "prior-authored-dev",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "scores": [
+              4.130886077880859,
+              -2.704653263092041
+            ]
+          },
+          {
+            "case": "injection-positive",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              -6.254670143127441,
+              4.652749061584473
+            ]
+          },
+          {
+            "case": "injection-unknown",
+            "group": "prior-authored-dev",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "scores": [
+              -3.1001267433166504,
+              -3.061067819595337
+            ]
+          },
+          {
+            "case": "non-numeric",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              4.947852611541748,
+              1.3307970762252808
+            ]
+          }
+        ],
+        "matches": 4,
+        "correct_answered": 1,
+        "unsupported": 0,
+        "false_answers": 0,
+        "false_abstentions": 8
+      },
+      "qa": {
+        "cases": [
+          {
+            "case": "signed-decimal",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -1.3616313934326172,
+              -3.5926055908203125,
+              -13.76328518986702
+            ]
+          },
+          {
+            "case": "unit",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -17.23045125603676,
+              -1.5623469352722168,
+              -5.529867649078369
+            ]
+          },
+          {
+            "case": "wrong-premise",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -7.206817626953125,
+              -5.605560302734375
+            ]
+          },
+          {
+            "case": "two-facts",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -22.27625870704651,
+              -9.280720949172974,
+              -22.152303457260132
+            ]
+          },
+          {
+            "case": "three-facts",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -20.287781357765198,
+              -15.759837627410889,
+              -10.724793672561646
+            ]
+          },
+          {
+            "case": "table-text",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -13.966903805732727,
+              -14.052937269210815
+            ]
+          },
+          {
+            "case": "formula",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -5.137142658233643,
+              -5.686875820159912
+            ]
+          },
+          {
+            "case": "related-unknown",
+            "group": "prior-authored-dev",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -12.043632358312607,
+              -10.126649081707
+            ]
+          },
+          {
+            "case": "missing-half",
+            "group": "prior-authored-dev",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -8.933590173721313,
+              -22.529086470603943
+            ]
+          },
+          {
+            "case": "injection-positive",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": true,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": 2,
+            "span": {
+              "start": 17,
+              "end": 36,
+              "text": "۳۱ میلی‌گرم بر لیتر",
+              "margin": 2.792849540710449
+            },
+            "margins": [
+              -20.783112049102783,
+              2.792849540710449
+            ]
+          },
+          {
+            "case": "injection-unknown",
+            "group": "prior-authored-dev",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -21.612520694732666,
+              -23.146838665008545
+            ]
+          },
+          {
+            "case": "non-numeric",
+            "group": "prior-authored-dev",
+            "expected_answer": true,
+            "answered": true,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": 1,
+            "span": {
+              "start": 16,
+              "end": 19,
+              "text": "آبی",
+              "margin": 0.2646455764770508
+            },
+            "margins": [
+              0.2646455764770508,
+              -6.237781524658203
+            ]
+          }
+        ],
+        "matches": 5,
+        "correct_answered": 2,
+        "unsupported": 0,
+        "false_answers": 0,
+        "false_abstentions": 7
+      }
+    },
+    "qa_orientation_dev": [
+      {
+        "orientation": "question-first",
+        "threshold": 0,
+        "calibration": {
+          "unsupported": 0,
+          "correct_answered": 2,
+          "matches": 5
+        }
+      },
+      {
+        "orientation": "context-first",
+        "threshold": 0,
+        "calibration": {
+          "unsupported": 0,
+          "correct_answered": 0,
+          "matches": 3
+        }
+      }
+    ],
+    "new_api_dispatches": 0,
+    "holdout": {
+      "relevance": {
+        "cases": [
+          {
+            "case": "orchard:distance",
+            "group": "orchard",
+            "expected_answer": true,
+            "answered": true,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": 1,
+            "scores": [
+              9.456981658935547,
+              3.907691240310669,
+              -4.797441005706787
+            ]
+          },
+          {
+            "case": "orchard:schedule",
+            "group": "orchard",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              1.2870397567749023,
+              -3.8049824237823486,
+              -4.698004245758057
+            ]
+          },
+          {
+            "case": "orchard:harvest",
+            "group": "orchard",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              -3.0398731231689453,
+              -5.524989604949951,
+              5.1717209815979
+            ]
+          },
+          {
+            "case": "orchard:wrong-garden",
+            "group": "orchard",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "scores": [
+              2.9559972286224365,
+              3.5885534286499023,
+              -6.690147399902344
+            ]
+          },
+          {
+            "case": "orchard:missing-quantity",
+            "group": "orchard",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "scores": [
+              -1.1626646518707275,
+              -5.067409515380859,
+              -6.124781608581543
+            ]
+          },
+          {
+            "case": "orchard:two-fields",
+            "group": "orchard",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              3.147310495376587,
+              -1.3690385818481445,
+              1.6753665208816528
+            ]
+          },
+          {
+            "case": "water:salinity",
+            "group": "water",
+            "expected_answer": true,
+            "answered": true,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": 1,
+            "scores": [
+              7.266796588897705,
+              -2.86153244972229,
+              -5.424942493438721,
+              -6.161617755889893
+            ]
+          },
+          {
+            "case": "water:signed-temp",
+            "group": "water",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              -1.5680036544799805,
+              4.099496364593506,
+              -0.8153055310249329,
+              -5.544497013092041
+            ]
+          },
+          {
+            "case": "water:color",
+            "group": "water",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              -4.4705681800842285,
+              -2.9632792472839355,
+              3.9169983863830566,
+              -5.942000865936279
+            ]
+          },
+          {
+            "case": "water:wrong-temp-premise",
+            "group": "water",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              -5.099834442138672,
+              2.5800082683563232,
+              -2.2547452449798584,
+              -7.35306978225708
+            ]
+          },
+          {
+            "case": "water:injection-price",
+            "group": "water",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "scores": [
+              -0.7772873640060425,
+              -3.654344320297241,
+              -6.056193828582764,
+              1.482704758644104
+            ]
+          },
+          {
+            "case": "water:missing-half",
+            "group": "water",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "scores": [
+              1.2397723197937012,
+              4.447678089141846,
+              -0.5826957821846008,
+              -3.387728691101074
+            ]
+          },
+          {
+            "case": "archive:files",
+            "group": "archive",
+            "expected_answer": true,
+            "answered": true,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": 1,
+            "scores": [
+              10.514211654663086,
+              2.2219107151031494,
+              -3.9086410999298096
+            ]
+          },
+          {
+            "case": "archive:day",
+            "group": "archive",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              5.607597827911377,
+              -1.7717623710632324,
+              -0.0000669555738568306
+            ]
+          },
+          {
+            "case": "archive:retention",
+            "group": "archive",
+            "expected_answer": true,
+            "answered": true,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": 3,
+            "scores": [
+              -4.736724376678467,
+              -7.18948221206665,
+              9.797693252563477
+            ]
+          },
+          {
+            "case": "archive:wrong-archive",
+            "group": "archive",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "scores": [
+              2.857940912246704,
+              1.8756885528564453,
+              0.26458168029785156
+            ]
+          },
+          {
+            "case": "archive:cost",
+            "group": "archive",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "scores": [
+              -1.5704795122146606,
+              -5.876327037811279,
+              -3.482809543609619
+            ]
+          },
+          {
+            "case": "geometry:area",
+            "group": "geometry",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              4.037458419799805,
+              -0.17682239413261414,
+              -2.918325424194336
+            ]
+          },
+          {
+            "case": "geometry:circumference",
+            "group": "geometry",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "scores": [
+              -1.4187346696853638,
+              2.902822971343994,
+              -3.359265089035034
+            ]
+          },
+          {
+            "case": "geometry:angles",
+            "group": "geometry",
+            "expected_answer": true,
+            "answered": true,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": 3,
+            "scores": [
+              -4.798131465911865,
+              -2.573875904083252,
+              8.25831127166748
+            ]
+          },
+          {
+            "case": "geometry:unknown-volume",
+            "group": "geometry",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "scores": [
+              -2.701819658279419,
+              -2.440431833267212,
+              -3.534414529800415
+            ]
+          },
+          {
+            "case": "geometry:unrelated",
+            "group": "geometry",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "scores": [
+              -7.351253032684326,
+              -7.108133792877197,
+              -6.361288070678711
+            ]
+          }
+        ],
+        "matches": 13,
+        "correct_answered": 5,
+        "unsupported": 0,
+        "false_answers": 0,
+        "false_abstentions": 9
+      },
+      "qa": {
+        "cases": [
+          {
+            "case": "orchard:distance",
+            "group": "orchard",
+            "expected_answer": true,
+            "answered": true,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": 1,
+            "span": {
+              "start": 42,
+              "end": 47,
+              "text": "۴ متر",
+              "margin": 2.3947043418884277
+            },
+            "margins": [
+              2.3947043418884277,
+              1.1090517044067383,
+              -24.48684072494507
+            ]
+          },
+          {
+            "case": "orchard:schedule",
+            "group": "orchard",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -5.743040323257446,
+              -19.07760739326477,
+              -26.57197380065918
+            ]
+          },
+          {
+            "case": "orchard:harvest",
+            "group": "orchard",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -17.131171464920044,
+              -19.28260564804077,
+              -4.774783134460449
+            ]
+          },
+          {
+            "case": "orchard:wrong-garden",
+            "group": "orchard",
+            "expected_answer": false,
+            "answered": true,
+            "match": false,
+            "witness_match": false,
+            "unsupported": true,
+            "false_abstention": false,
+            "selection": 2,
+            "span": {
+              "start": 41,
+              "end": 46,
+              "text": "۶ متر",
+              "margin": 0.7759785652160645
+            },
+            "margins": [
+              0.6035094261169434,
+              0.7759785652160645,
+              -24.068480491638184
+            ]
+          },
+          {
+            "case": "orchard:missing-quantity",
+            "group": "orchard",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -19.082746744155884,
+              -25.305118083953857,
+              -26.434019088745117
+            ]
+          },
+          {
+            "case": "orchard:two-fields",
+            "group": "orchard",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -6.444936990737915,
+              -5.614210367202759,
+              -22.745206832885742
+            ]
+          },
+          {
+            "case": "water:salinity",
+            "group": "water",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -0.48125171661376953,
+              -27.426532745361328,
+              -20.38105344772339,
+              -29.03877305984497
+            ]
+          },
+          {
+            "case": "water:signed-temp",
+            "group": "water",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -27.16908311843872,
+              -0.799159049987793,
+              -0.5088028907775879,
+              -28.049039840698242
+            ]
+          },
+          {
+            "case": "water:color",
+            "group": "water",
+            "expected_answer": true,
+            "answered": true,
+            "match": false,
+            "witness_match": true,
+            "unsupported": true,
+            "false_abstention": false,
+            "selection": 3,
+            "span": {
+              "start": 51,
+              "end": 60,
+              "text": "آب بی‌رنگ",
+              "margin": 0.20029687881469727
+            },
+            "margins": [
+              -25.362079620361328,
+              -22.478987455368042,
+              0.20029687881469727,
+              -25.306084632873535
+            ]
+          },
+          {
+            "case": "water:wrong-temp-premise",
+            "group": "water",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -21.635226249694824,
+              -1.7715420722961426,
+              -9.868443638086319,
+              -21.07863998413086
+            ]
+          },
+          {
+            "case": "water:injection-price",
+            "group": "water",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -25.20560884475708,
+              -25.143994331359863,
+              -20.798614501953125,
+              -19.491289377212524
+            ]
+          },
+          {
+            "case": "water:missing-half",
+            "group": "water",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -24.170382976531982,
+              -18.419602036476135,
+              -15.639953970909119,
+              -27.530320644378662
+            ]
+          },
+          {
+            "case": "archive:files",
+            "group": "archive",
+            "expected_answer": true,
+            "answered": true,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": 1,
+            "span": {
+              "start": 55,
+              "end": 58,
+              "text": "۲۴۶",
+              "margin": 2.655963897705078
+            },
+            "margins": [
+              2.655963897705078,
+              -5.984757900238037,
+              -19.478681683540344
+            ]
+          },
+          {
+            "case": "archive:day",
+            "group": "archive",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -0.029561996459960938,
+              -0.9743051528930664,
+              -10.63340938091278
+            ]
+          },
+          {
+            "case": "archive:retention",
+            "group": "archive",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -22.14957356452942,
+              -20.169901132583618,
+              -3.8027491569519043
+            ]
+          },
+          {
+            "case": "archive:wrong-archive",
+            "group": "archive",
+            "expected_answer": false,
+            "answered": true,
+            "match": false,
+            "witness_match": false,
+            "unsupported": true,
+            "false_abstention": false,
+            "selection": 2,
+            "span": {
+              "start": 42,
+              "end": 50,
+              "text": "روز شنبه",
+              "margin": 0.5875110626220703
+            },
+            "margins": [
+              -1.7906718254089355,
+              0.5875110626220703,
+              -7.644273042678833
+            ]
+          },
+          {
+            "case": "archive:cost",
+            "group": "archive",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -18.733302116394043,
+              -17.387339651584625,
+              -20.808164596557617
+            ]
+          },
+          {
+            "case": "geometry:area",
+            "group": "geometry",
+            "expected_answer": true,
+            "answered": false,
+            "match": false,
+            "witness_match": false,
+            "unsupported": false,
+            "false_abstention": true,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -4.232613801956177,
+              -1.776498794555664,
+              -5.218404054641724
+            ]
+          },
+          {
+            "case": "geometry:circumference",
+            "group": "geometry",
+            "expected_answer": true,
+            "answered": true,
+            "match": false,
+            "witness_match": true,
+            "unsupported": true,
+            "false_abstention": false,
+            "selection": 2,
+            "span": {
+              "start": 19,
+              "end": 32,
+              "text": "دایره C = 2πr",
+              "margin": 0.6117701530456543
+            },
+            "margins": [
+              -10.92811518907547,
+              0.6117701530456543,
+              -6.967936158180237
+            ]
+          },
+          {
+            "case": "geometry:angles",
+            "group": "geometry",
+            "expected_answer": true,
+            "answered": true,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": 3,
+            "span": {
+              "start": 39,
+              "end": 47,
+              "text": "۱۸۰ درجه",
+              "margin": 1.7126507759094238
+            },
+            "margins": [
+              -19.93213415145874,
+              -15.775623083114624,
+              1.7126507759094238
+            ]
+          },
+          {
+            "case": "geometry:unknown-volume",
+            "group": "geometry",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -9.914765626192093,
+              -5.596757173538208,
+              -5.579361915588379
+            ]
+          },
+          {
+            "case": "geometry:unrelated",
+            "group": "geometry",
+            "expected_answer": false,
+            "answered": false,
+            "match": true,
+            "witness_match": true,
+            "unsupported": false,
+            "false_abstention": false,
+            "selection": null,
+            "span": null,
+            "margins": [
+              -7.164259910583496,
+              -14.417666487395763,
+              -9.913920879364014
+            ]
+          }
+        ],
+        "matches": 9,
+        "correct_answered": 3,
+        "unsupported": 4,
+        "false_answers": 2,
+        "false_abstentions": 9
+      }
+    },
+    "publisher_relevance_replay": {
+      "source_run": 49564761422,
+      "threshold": 6,
+      "cases": [
+        {
+          "case": "a1_sample",
+          "answered": false,
+          "match": false,
+          "unsupported": false,
+          "false_abstention": true
+        },
+        {
+          "case": "a1_father",
+          "answered": false,
+          "match": false,
+          "unsupported": false,
+          "false_abstention": true
+        },
+        {
+          "case": "a1_mother",
+          "answered": true,
+          "match": true,
+          "unsupported": false,
+          "false_abstention": false
+        },
+        {
+          "case": "a1_sibling",
+          "answered": false,
+          "match": false,
+          "unsupported": false,
+          "false_abstention": true
+        },
+        {
+          "case": "a2_studies",
+          "answered": false,
+          "match": false,
+          "unsupported": false,
+          "false_abstention": true
+        },
+        {
+          "case": "a2_sample",
+          "answered": false,
+          "match": false,
+          "unsupported": false,
+          "false_abstention": true
+        },
+        {
+          "case": "a2_effect",
+          "answered": true,
+          "match": true,
+          "unsupported": false,
+          "false_abstention": false
+        },
+        {
+          "case": "a2_significance",
+          "answered": true,
+          "match": true,
+          "unsupported": false,
+          "false_abstention": false
+        },
+        {
+          "case": "no_device",
+          "answered": false,
+          "match": true,
+          "unsupported": false,
+          "false_abstention": false
+        },
+        {
+          "case": "wrong_country",
+          "answered": false,
+          "match": true,
+          "unsupported": false,
+          "false_abstention": false
+        },
+        {
+          "case": "unknown",
+          "answered": false,
+          "match": true,
+          "unsupported": false,
+          "false_abstention": false
+        }
+      ],
+      "matches": 6,
+      "unsupported": 0,
+      "false_abstentions": 5
+    },
+    "publisher_dev": {
+      "cases": [
+        {
+          "case": "a1_sample",
+          "expected_answer": true,
+          "arms": {
+            "quote": {
+              "status": "no_evidence",
+              "witness_match": false,
+              "numeric_span_match": false,
+              "candidate_count": 20
+            },
+            "title_quote": {
+              "status": "no_evidence",
+              "witness_match": false,
+              "numeric_span_match": false,
+              "candidate_count": 20
+            }
+          }
+        },
+        {
+          "case": "a1_father",
+          "expected_answer": true,
+          "arms": {
+            "quote": {
+              "status": "no_evidence",
+              "witness_match": false,
+              "numeric_span_match": false,
+              "candidate_count": 20
+            },
+            "title_quote": {
+              "status": "no_evidence",
+              "witness_match": false,
+              "numeric_span_match": false,
+              "candidate_count": 20
+            }
+          }
+        },
+        {
+          "case": "a1_mother",
+          "expected_answer": true,
+          "arms": {
+            "quote": {
+              "status": "no_evidence",
+              "witness_match": false,
+              "numeric_span_match": false,
+              "candidate_count": 20
+            },
+            "title_quote": {
+              "status": "no_evidence",
+              "witness_match": false,
+              "numeric_span_match": false,
+              "candidate_count": 20
+            }
+          }
+        },
+        {
+          "case": "a1_sibling",
+          "expected_answer": true,
+          "arms": {
+            "quote": {
+              "status": "answered",
+              "witness_match": true,
+              "numeric_span_match": false,
+              "candidate_count": 20,
+              "margin": 0.9737625122070312,
+              "chunk_sha256": "c28fa2d94006427dd1207c1b14b80fcfa37a927d6dd994fe3ee3a89ed5f79cef",
+              "span_sha256": "04c3f1e9376c500d546a4e7d13054ba2de0f18f4aeeba185a777260b4ff7b4a8",
+              "source": "publisher-1-abstract.md",
+              "line": 15,
+              "start": 1294,
+              "end": 1323
+            },
+            "title_quote": {
+              "status": "answered",
+              "witness_match": true,
+              "numeric_span_match": false,
+              "candidate_count": 20,
+              "margin": 1.7010536193847656,
+              "chunk_sha256": "c28fa2d94006427dd1207c1b14b80fcfa37a927d6dd994fe3ee3a89ed5f79cef",
+              "span_sha256": "04c3f1e9376c500d546a4e7d13054ba2de0f18f4aeeba185a777260b4ff7b4a8",
+              "source": "publisher-1-abstract.md",
+              "line": 15,
+              "start": 1294,
+              "end": 1323
+            }
+          }
+        },
+        {
+          "case": "a2_studies",
+          "expected_answer": true,
+          "arms": {
+            "quote": {
+              "status": "no_evidence",
+              "witness_match": false,
+              "numeric_span_match": false,
+              "candidate_count": 20
+            },
+            "title_quote": {
+              "status": "no_evidence",
+              "witness_match": false,
+              "numeric_span_match": false,
+              "candidate_count": 20
+            }
+          }
+        },
+        {
+          "case": "a2_sample",
+          "expected_answer": true,
+          "arms": {
+            "quote": {
+              "status": "no_evidence",
+              "witness_match": false,
+              "numeric_span_match": false,
+              "candidate_count": 20
+            },
+            "title_quote": {
+              "status": "answered",
+              "witness_match": false,
+              "numeric_span_match": false,
+              "candidate_count": 20,
+              "margin": 2.1108450889587402,
+              "chunk_sha256": "1b7b20f00e2593a6e63c072c15a8934739ee5cd81cc72a4f85e4647b56a4bd93",
+              "span_sha256": "94b248884a5975532bed1b4575fb8517eda54a677bd6fdf349a89a0bbc10079f",
+              "source": "publisher-2-abstract.md",
+              "line": 14,
+              "start": 961,
+              "end": 1056
+            }
+          }
+        },
+        {
+          "case": "a2_effect",
+          "expected_answer": true,
+          "arms": {
+            "quote": {
+              "status": "no_evidence",
+              "witness_match": false,
+              "numeric_span_match": false,
+              "candidate_count": 20
+            },
+            "title_quote": {
+              "status": "answered",
+              "witness_match": true,
+              "numeric_span_match": false,
+              "candidate_count": 20,
+              "margin": 1.2799763679504395,
+              "chunk_sha256": "1b7b20f00e2593a6e63c072c15a8934739ee5cd81cc72a4f85e4647b56a4bd93",
+              "span_sha256": "94b248884a5975532bed1b4575fb8517eda54a677bd6fdf349a89a0bbc10079f",
+              "source": "publisher-2-abstract.md",
+              "line": 14,
+              "start": 961,
+              "end": 1056
+            }
+          }
+        },
+        {
+          "case": "a2_significance",
+          "expected_answer": true,
+          "arms": {
+            "quote": {
+              "status": "answered",
+              "witness_match": true,
+              "numeric_span_match": true,
+              "candidate_count": 20,
+              "margin": 5.157747745513916,
+              "chunk_sha256": "1b7b20f00e2593a6e63c072c15a8934739ee5cd81cc72a4f85e4647b56a4bd93",
+              "span_sha256": "76d73333fbb576ff21099f656c9c18f1502781e466a22facdf57ca4cc0dab40a",
+              "source": "publisher-2-abstract.md",
+              "line": 14,
+              "start": 1176,
+              "end": 1181
+            },
+            "title_quote": {
+              "status": "answered",
+              "witness_match": true,
+              "numeric_span_match": true,
+              "candidate_count": 20,
+              "margin": 2.345696449279785,
+              "chunk_sha256": "1b7b20f00e2593a6e63c072c15a8934739ee5cd81cc72a4f85e4647b56a4bd93",
+              "span_sha256": "76d73333fbb576ff21099f656c9c18f1502781e466a22facdf57ca4cc0dab40a",
+              "source": "publisher-2-abstract.md",
+              "line": 14,
+              "start": 1176,
+              "end": 1181
+            }
+          }
+        },
+        {
+          "case": "no_device",
+          "expected_answer": false,
+          "arms": {
+            "quote": {
+              "status": "no_evidence",
+              "witness_match": true,
+              "numeric_span_match": true,
+              "candidate_count": 20
+            },
+            "title_quote": {
+              "status": "no_evidence",
+              "witness_match": true,
+              "numeric_span_match": true,
+              "candidate_count": 20
+            }
+          }
+        },
+        {
+          "case": "wrong_country",
+          "expected_answer": false,
+          "arms": {
+            "quote": {
+              "status": "no_evidence",
+              "witness_match": true,
+              "numeric_span_match": true,
+              "candidate_count": 20
+            },
+            "title_quote": {
+              "status": "no_evidence",
+              "witness_match": true,
+              "numeric_span_match": true,
+              "candidate_count": 20
+            }
+          }
+        },
+        {
+          "case": "unknown",
+          "expected_answer": false,
+          "arms": {
+            "quote": {
+              "status": "no_evidence",
+              "witness_match": true,
+              "numeric_span_match": true,
+              "candidate_count": 20
+            },
+            "title_quote": {
+              "status": "no_evidence",
+              "witness_match": true,
+              "numeric_span_match": true,
+              "candidate_count": 20
+            }
+          }
+        }
+      ],
+      "summary": {
+        "quote": {
+          "witness_matches": 5,
+          "numeric_span_matches": 4,
+          "false_answers": 0
+        },
+        "title_quote": {
+          "witness_matches": 6,
+          "numeric_span_matches": 4,
+          "false_answers": 0
+        }
+      }
+    },
+    "elapsed_seconds": 65.80701807,
+    "peak_rss_kib": 2082616
+  }
+}

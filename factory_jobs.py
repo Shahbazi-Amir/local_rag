@@ -649,6 +649,105 @@ class FactoryJobs:
         write_json(self.root / "memberships" / f'{draft["id"]}.json', job["membership"])
         return {"phase": "staged", "draft": draft}
 
+    def witness_detail(self, corpus, version, chunk_id):
+        """Read the exact reviewed block pinned to this active witness; no model."""
+        from knowledge_versions import active_witness, active_epoch
+        from local_rag import chunk_spans
+        from table_context import role, HEADER, ROW, LEGACY, individual_row_spans
+        corpus = corpus_id(corpus)
+        version, chunk_id = identifier(version), identifier(chunk_id)
+        if not self.db.exists():
+            raise LookupError("witness_not_found")
+        with self.lock:
+            if self.closed:
+                raise ValueError("factory_busy")
+            chunk, epoch = active_witness(self.db, corpus, version, chunk_id)
+            path = self.root / "memberships" / f"{version}.json"
+            if not path.is_file():
+                raise LookupError("witness_provenance_unavailable")
+            membership = read_json(path)
+            if not any(j["kind"] == "index" and j["phase"] == "staged"
+                       and j["corpus"] == corpus and j.get("draft", {}).get("id") == version
+                       and j.get("membership") == membership for j in self.recent()):
+                raise ValueError("witness_membership_mismatch")
+            matches, seen = [], set()
+            for ident, ref in sorted(membership.items()):
+                doc_path = self._doc_path(ident)
+                doc = read_json(doc_path)
+                if doc["corpus"] != corpus or doc["id"] != ident:
+                    raise ValueError("witness_membership_mismatch")
+                name = source_name(doc["source"], seen)
+                if name == chunk.source and doc["source"]["sha256"] == chunk.sha256:
+                    matches.append((ident, ref, doc, doc_path.parent))
+            if len(matches) != 1:
+                raise ValueError("witness_source_mismatch")
+            ident, ref, doc, folder = matches[0]
+            revision = ref["revision"]
+            if type(revision) is not int or revision < 0:
+                raise ValueError("witness_revision_mismatch")
+            side_path = folder / f"{revision}.json"
+            md_path = folder / f"{revision}.md"
+            side = read_json(verify_private_file(self.root, side_path.relative_to(self.root), ref["sha256"]))
+            md = verify_private_file(self.root, md_path.relative_to(self.root), side["markdown_sha256"])
+            if side["source"] != doc["source"] or chunk.extractor != side["parser"]:
+                raise ValueError("witness_source_mismatch")
+            verify_private_file(self.root, doc["stored"], chunk.sha256)
+            require_scan_transcription(side, revision, md.read_bytes().decode())
+            if type(chunk.line) is not int or not 1 <= chunk.line <= len(side["blocks"]):
+                raise ValueError("witness_locator_mismatch")
+            block = side["blocks"][chunk.line - 1]
+            text = block["text"]
+            offset = (block.get("original_range") or block.get("revision_range") or [0])[0]
+            lo, hi = chunk.start-offset, chunk.end-offset
+            if not 0 <= lo < hi <= len(text) or text[lo:hi] != chunk.quote:
+                raise ValueError("witness_locator_mismatch")
+            part = block["part"] + (f":review:{revision}" if revision else "")
+            if block.get("manual_scan_transcription") or block.get("manual_page_repair"):
+                pass
+            elif block.get("located_correction"):
+                part += ":located-correction"
+            elif block.get("original_range") is None and block.get("revision_range") is None:
+                part += ":derived-markdown"
+            box = tuple(block["bbox"]) if block.get("bbox") else None
+            if box != chunk.part_bbox:
+                raise ValueError("witness_locator_mismatch")
+            def base_id(start, end):
+                return sha256(f"{corpus}:{ident}:{revision}:{block['id']}:{start}:{end}".encode()).hexdigest()
+            suffix = role(chunk)
+            if suffix == LEGACY:
+                raise LookupError("witness_provenance_unavailable")
+            if suffix in (HEADER, ROW):
+                if block["type"] != "table" or (lo, hi, suffix) not in individual_row_spans(text):
+                    raise ValueError("witness_locator_mismatch")
+                expected = sha256(f"{base_id(0,len(text))}:table-individual.v1:{lo}:{hi}:{suffix}".encode()).hexdigest()
+                part += suffix
+            else:
+                spans = [(0,len(text))] if block["type"] in ("table","formula","code") or "$" in text else chunk_spans(text,320,48)
+                if (lo,hi) not in spans:
+                    raise ValueError("witness_locator_mismatch")
+                expected = base_id(lo,hi)
+            if expected != chunk.id or part != chunk.part:
+                raise ValueError("witness_locator_mismatch")
+            with closing(sqlite3.connect(self.db.resolve().as_uri()+"?mode=ro",uri=True)) as db:
+                if active_epoch(db,corpus) != epoch:
+                    raise LookupError("witness_version_not_active")
+            return {"document_id":ident,"source":chunk.source,"source_sha256":chunk.sha256,
+                    "version":version,"chunk_id":chunk.id,"revision":revision,
+                    "current_revision":doc["revision"],"part":part,"start":chunk.start,"end":chunk.end,
+                    "page":block.get("page") if Path(doc["source"]["name"]).suffix.lower()==".pdf" else None,
+                    "bbox":box,"before":text[:lo],"quote":chunk.quote,"after":text[hi:],
+                    "offset_basis":"original" if block.get("original_range") is not None else
+                        "reviewed_markdown" if block.get("revision_range") is not None else "derived_block"}
+
+    def witness_pdf_preview(self,corpus,version,chunk_id):
+        detail=self.witness_detail(corpus,version,chunk_id)
+        if not detail["page"]:
+            raise LookupError("witness_pdf_page_unavailable")
+        raw=self.pdf_page_preview(detail["document_id"],detail["page"])
+        if self.witness_detail(corpus,version,chunk_id)!=detail:
+            raise LookupError("witness_version_not_active")
+        return raw
+
     def pdf_page_preview(self,ident,number):
         """One user-requested page from the hash-verified immutable original."""
         from factory_preview import MAX_PNG,PNG

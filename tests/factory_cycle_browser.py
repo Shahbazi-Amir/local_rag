@@ -92,7 +92,7 @@ def main():
         service = FactoryJobs(base / "factory", db, e5=base / "fixture-encoder", work=work, loader=load,
                               reranker=base / "fixture-reranker", reranker_loader=load_reranker)
         versions = version_handler(db, {}, before_move=service.activation_guard, allow_retirement=True)
-        app = factory_application(service, application(db, generate, versions=versions), generate)
+        app = factory_application(service, application(db, generate, versions=versions, witness_links=True), generate)
         with make_server("127.0.0.1", 0, local_http_boundary(app), server_class=FactoryServer,
                          handler_class=LocalRequestHandler) as server:
             thread = Thread(target=server.serve_forever, daemon=True)
@@ -265,6 +265,21 @@ def main():
                     assert calls == [("جرم آزمایش", draft["id"])]
                     assert history[0]["result"]["backend"] == "fixture"
                     page.screenshot(path=out / "fixture-chat.png", full_page=True)
+                    page.get_by_role("link",name="بررسی منشأ همین شاهد").click()
+                    expect(page.get_by_role("heading",name="منشأ شاهد در نسخهٔ فعال")).to_be_visible()
+                    expect(page.locator("pre mark")).to_have_text(TEXT)
+                    expect(page.get_by_text("آخرین بازبینی سند: 0",exact=False)).to_be_visible()
+                    witness_url=page.url
+                    paper_doc=next(d for d in state["documents"] if d["source"]["name"] != "table.pdf")
+                    service.review(paper_doc["id"],0,edited="متن بازبینی جدید بدون انتشار.\n",
+                                   reviewer="Fixture",note="New draft only",confirm_numbers=True)
+                    page.reload()
+                    expect(page.locator("pre mark")).to_have_text(TEXT)
+                    expect(page.get_by_text("آخرین بازبینی سند: 1",exact=False)).to_be_visible()
+                    expect(page.get_by_text("متن بازبینی جدید بدون انتشار.",exact=True)).to_have_count(0)
+                    assert page.request.get(witness_url,headers={"Origin":"https://not-local.example"}).status==403
+                    page.screenshot(path=out/"pinned-witness.png",full_page=True)
+                    print("PASS: active citation opens exact pinned review even after newer draft",flush=True)
                     # Remove one document from membership, then explicitly retire it.
                     paper = next(d for d in state["documents"] if d["source"]["name"] != "table.pdf")
                     request = page.request.post(url + "/factory/api/build", headers={"X-Factory": token},
@@ -301,6 +316,8 @@ def main():
                     assert blocked.value.status == 409
                     assert active_versions(db)[0]["active_id"] == target
                     assert not chat_history(db,"fixture")
+                    retired_witness=page.request.get(witness_url)
+                    assert retired_witness.status==404 and TEXT not in retired_witness.text()
                     page.goto(url + "/factory/evidence?corpus=fixture")
                     page.locator("#evidence-question").fill("جرم آزمایش")
                     page.get_by_role("button", name="جست‌وجوی شواهد").click()
@@ -424,6 +441,13 @@ def main():
                     assert witness["part"]=="page:2:manual-transcription:block:1:review:1" and witness["part_bbox"] is None
                     assert detail["markdown"][witness["start"]:witness["end"]]==witness["quote"]
                     expect(page.locator(".evidence-hit blockquote").first).to_contain_text("1234567890")
+                    page.get_by_role("link",name="بررسی منشأ همین شاهد").first.click()
+                    expect(page.locator("pre mark")).to_have_text("1234567890")
+                    expect(page.get_by_role("heading",name="تصویر اصل صفحه 2")).to_be_visible()
+                    page.wait_for_function("document.querySelector('.pdf-original img').naturalWidth > 0")
+                    expect(page.get_by_text("1234517890",exact=True)).to_have_count(0)
+                    page.screenshot(path=out/"pinned-pdf-witness.png",full_page=True)
+                    page.goto(url+"/factory/evidence?corpus=digit-risk")
                     page.locator("#evidence-question").fill("1234517890")
                     with page.expect_response(lambda r:r.url.endswith("/api/evidence")) as absent:
                         page.get_by_role("button",name="جست‌وجوی شواهد").click()

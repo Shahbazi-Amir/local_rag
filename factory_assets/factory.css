@@ -7,3 +7,5 @@ main{margin-inline-start:15.5rem;padding:2.4rem clamp(1.25rem,4vw,4rem);max-widt
 .evidence-hit{border:1px solid var(--line);box-shadow:none;padding:.9rem;margin:.75rem 0}.evidence-hit h3{margin:.1rem 0;overflow-wrap:anywhere}.evidence-hit blockquote{white-space:pre-wrap;overflow-wrap:anywhere}.scroll{max-width:100%}.panel{min-width:0}nav a{min-height:42px}@media(max-width:690px){main{overflow-wrap:anywhere}nav{scroll-padding-inline:1rem}}
 
 .pdf-review-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start;direction:ltr}.pdf-review-grid>*{min-width:0;direction:rtl}.pdf-original img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}.pdf-extracted{max-height:62rem;overflow:auto;overflow-wrap:anywhere}.pdf-extracted section{border-bottom:1px solid var(--line);padding:.5rem 0}@media(max-width:950px){.pdf-review-grid{grid-template-columns:minmax(0,1fr)}.pdf-extracted{max-height:none}}
+
+.witness-block{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}.witness-block mark{background:#ffdf80;color:#171717;padding:0 .1em}

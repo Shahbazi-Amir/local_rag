@@ -342,6 +342,22 @@ def active_epoch(db, corpus):
     return row
 
 
+def active_witness(db_path, corpus, version, chunk_id):
+    """Resolve an exact chunk in the active, validated and non-retired snapshot."""
+    with closing(sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        db.execute("BEGIN")
+        epoch = active_epoch(db, corpus)
+        if epoch is None or epoch[0] != version:
+            raise LookupError("witness_version_not_active")
+        ident, dense, _ = _load_active(db, corpus)
+        if ident != version:
+            raise LookupError("witness_version_not_active")
+        matches = [c for c in dense.chunks if c.id == chunk_id]
+        if len(matches) != 1:
+            raise LookupError("witness_not_found")
+        return matches[0], epoch
+
+
 def search_active(db_path, corpus, question, top_k=5, *, embedder=None, revision=None,
                   with_epoch=False, mode=None, validate_query=None, include_table_headers=False, score_pairs=None, rerank_with_header=True):
     """Retrieve from one committed version. Legacy callers keep their prior policy."""
