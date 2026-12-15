@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "loopback": "http://127.0.0.1:51091",
+  "ocr_quarantined_pages": [
+    2
+  ],
+  "native_member_count": 1,
+  "activation_and_rollback": true,
+  "stale_switch_denied": true,
+  "unapproved_chat_denied": true,
+  "gemini_cached_citation_rendered": true,
+  "restore_copy": true,
+  "signal_exit": 0,
+  "port_closed": true,
+  "new_dispatches": 0
+}

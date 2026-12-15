@@ -26,6 +26,11 @@ class QuarantinedSource:
     source: str
     source_sha256: str | None
     reason: str
+    pages: tuple[int, ...] = ()
+
+
+def is_ocr_part(part):
+    return bool(part and part.startswith("page:") and ":ocr-block:" in part)
 
 
 class VisibleHTML(HTMLParser):
@@ -177,7 +182,8 @@ class OCRUnavailable(RuntimeError):
     """The configured OCR backend or language data could not be used."""
 
 
-def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None, pdf_order="native", pdf_ocr_backend=None):
+def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None, pdf_order="native",
+                   pdf_ocr_backend=None, quarantine_scans=False):
     """Keep offsets relative to the extracted part identified by its locator."""
     if pdf_order not in ("native", "rtl-two-columns"):
         raise ValueError("unsupported PDF reading order")
@@ -206,6 +212,8 @@ def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None, pdf_order="
         # A corrupt third-party document must not terminate a mixed batch.
         return QuarantinedSource(path.name, digest, "invalid_document")
     if not parts:
+        if quarantine_scans and without_text:
+            return QuarantinedSource(path.name, digest, "ocr_review_required", without_text)
         return QuarantinedSource(path.name, digest, "no_extractable_text")
     revision = "pdf.v2" if extension == ".pdf" else f"{extension[1:]}.v1"
     if extension == ".pdf" and (pdf_tables or pdf_ocr_language or pdf_order != "native"):

@@ -80,3 +80,5 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
 ```
 
 [شرح پروژه](PROJECT_BRIEF.md) · [رسید اجرای M00](docs/m00/PILOT_RUN.md) · [ماتریس دارایی‌ها](docs/m00/ASSET_MATRIX.md)
+
+راهنمای مالک برای [پایلوت یکپارچهٔ محلی](packaging/OWNER_PILOT_FA.md) شامل ورود دانش، مدیریت نسخه‌ها، چت و توقف است.

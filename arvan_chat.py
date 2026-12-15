@@ -10,6 +10,7 @@ from arvan_pilot import (CANARY, LEDGER, ROOT, build_cases, canonical, canary_ch
                          verify_approval)
 from generation import Claim, GenerationError, GenerationResult, Usage, VERSION
 from generation_context import select_context
+from knowledge_ingest import is_ocr_part
 from pilot_budget import run_once
 
 
@@ -33,6 +34,8 @@ class ArvanChat:
         evidence = tuple(chunk for chunk, _ in hits)
         if any(approved.get(chunk.id) != chunk_pin(chunk) for chunk in evidence):
             raise GenerationError("evidence differs from approved external snapshot")
+
+        evidence = tuple(chunk for chunk in evidence if not is_ocr_part(chunk.part))
 
         def render(prompt, chunks):
             request = SimpleNamespace(question=prompt, evidence=chunks, max_output_tokens=512)

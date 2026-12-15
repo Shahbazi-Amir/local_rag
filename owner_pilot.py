@@ -1,0 +1,206 @@
+"""Disposable localhost pilot for owner evaluation of the public snapshot."""
+
+import argparse
+from contextlib import contextmanager
+import fcntl
+from hashlib import sha256
+from html import escape
+import json
+from pathlib import Path
+import signal
+import sqlite3
+from urllib.parse import parse_qs, urlencode
+from secrets import compare_digest, token_urlsafe
+
+from knowledge_registry import list_drafts
+from knowledge_versions import active_versions, move_active, stage_version
+
+ROOT = Path(__file__).resolve().parent
+DB = "registry.sqlite3"
+POLICY = "chat-policy.json"
+MARKER = "pilot.json"
+SCHEMA = "local-rag-owner-pilot.v1"
+
+
+def experimental_review(_row, _rollback):
+    return "owner evaluation in disposable public pilot"
+
+
+def read_manifest(workspace):
+    config = json.loads((workspace / MARKER).read_bytes())
+    if config.get("schema") != SCHEMA or not (workspace / DB).is_file():
+        raise ValueError("a prepared disposable pilot workspace is required")
+    return config
+
+
+def prepare(workspace, artifacts, policy, policy_sha, revision):
+    raw_policy = policy.read_bytes()
+    if sha256(raw_policy).hexdigest() != policy_sha:
+        raise ValueError("pilot policy SHA-256 mismatch")
+    data = json.loads((ROOT / "docs/reports/execution/2026-12-15_073_ARVAN.json").read_bytes())
+    expected = data["version_id"]
+    if expected not in json.loads(raw_policy)["approved_versions"]:
+        raise ValueError("policy does not cover the public pilot snapshot")
+    pins = data["preflight"]["snapshot_sha256"]
+    workspace.mkdir(mode=0o700, parents=True)
+    draft = stage_version(workspace / DB, workspace / "artifacts", artifacts / "dense.zip",
+                          artifacts / "sparse.json", revision=revision, dense_sha=pins["dense.zip"],
+                          sparse_sha=pins["sparse.json"])
+    if draft["id"] != expected:
+        raise ValueError("unexpected public snapshot version")
+    move_active(workspace / DB, expected, None, experimental_review)
+    (workspace / POLICY).write_bytes(raw_policy)
+    _write_manifest(workspace, policy_sha)
+    return draft
+
+
+def _write_manifest(workspace, policy_sha):
+    with (workspace / MARKER).open("x") as stream:
+        json.dump({"schema": SCHEMA, "policy_sha256": policy_sha}, stream)
+
+
+def restore_copy(workspace, destination):
+    from tempfile import TemporaryDirectory
+    from knowledge_restore import RestoreSource, export_active, restore_active_set, retirement_head
+
+    config = read_manifest(workspace)
+    policy = (workspace / POLICY).read_bytes()
+    if sha256(policy).hexdigest() != config["policy_sha256"]:
+        raise ValueError("pilot policy SHA-256 mismatch")
+    db = workspace / DB
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with own_workspace(workspace), TemporaryDirectory(dir=destination.parent) as temp:
+        sources = []
+        for i, row in enumerate(active_versions(db)):
+            corpus, folder = row["corpus_id"], Path(temp) / str(i)
+            head = retirement_head(db, corpus)
+            digest = export_active(db, corpus, folder)
+            sources.append(RestoreSource(folder, digest, head, experimental_review))
+        restore_active_set(sources, destination)
+    (destination / POLICY).write_bytes(policy)
+    _write_manifest(destination, config["policy_sha256"])
+
+
+@contextmanager
+def own_workspace(workspace):
+    with (workspace / ".pilot.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise RuntimeError("this pilot workspace is already in use") from exc
+        yield
+
+
+def serve_foreground(server):
+    stopping = False
+
+    def stop(_signum, _frame):
+        nonlocal stopping
+        stopping = True
+
+    signals = (signal.SIGINT, signal.SIGTERM)
+    previous = {sig: signal.signal(sig, stop) for sig in signals}
+    try:
+        server.timeout = 0.5
+        print(f"http://127.0.0.1:{server.server_port}/versions", flush=True)
+        while not stopping:
+            server.handle_request()
+    finally:
+        for sig, handler in previous.items():
+            signal.signal(sig, handler)
+
+
+def version_handler(db, approved_versions):
+    token = token_urlsafe(24)
+
+    def render(message=""):
+        active = {row["corpus_id"]: row["active_id"] for row in active_versions(db)}
+        rows = []
+        for item in list_drafts(db):
+            identifier, corpus = item["id"], item["corpus_id"]
+            current = active.get(corpus, "")
+            chat = "/chat?" + urlencode({"corpus": corpus})
+            fields = f'<input type="hidden" name="token" value="{token}"><input type="hidden" name="id" value="{identifier}"><input type="hidden" name="expected" value="{current}">'
+            actions = (f'<a href="{escape(chat)}">چت</a>' if current == identifier else
+                       f'<form method="post">{fields}<button name="operation" value="confirm">فعال‌سازی آزمایشی</button> '
+                       '<button name="operation" value="rollback">بازگشت آزمایشی</button></form>')
+            rows.append(f'<tr><td>{escape(corpus)}</td><td dir="ltr"><code title="{identifier}">{identifier[:12]}</code></td>'
+                        f'<td>{item["members"]}</td><td>{"فعال" if current == identifier else "غیرفعال"}</td>'
+                        f'<td>{"مجاز" if identifier in approved_versions else "فاقد سیاست ارسال"}</td><td>{actions}</td></tr>')
+        return ('<!doctype html><html dir="rtl" lang="fa"><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width, initial-scale=1"><title>نسخه‌های پایلوت</title>'
+                '<style>body{font:1rem system-ui;max-width:65rem;margin:2rem auto;padding:0 1rem;color:#17233a}'
+                'td,th{padding:.6rem;border-bottom:1px solid #ddd;text-align:start}button{font:inherit}</style>'
+                '<main><h1>نسخه‌های پایلوت</h1><p><a href="/import">ورود دانش</a> · '
+                '<a href="/api/v1/readiness">وضعیت سرویس</a></p>'
+                '<p>این رجیستر موقت برای بررسی مالک است. برای ارسال به Gemini، نسخه و شاهد باید در سیاست ارسال پین باشند.</p>'
+                + (f'<p role="status">{escape(message)}</p>' if message else "")
+                + '<table><thead><tr><th>پیکره</th><th>نسخه</th><th>قطعه‌ها</th><th>وضعیت</th><th>ارسال</th><th>عملیات</th>'
+                '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></main></html>')
+
+    def handle(environ):
+        if environ.get("HTTP_HOST", "").split(":")[0] not in ("127.0.0.1", "localhost"):
+            return "403 Forbidden", "text/plain", "فقط دسترسی محلی مجاز است."
+        method = environ["REQUEST_METHOD"]
+        try:
+            if method == "GET":
+                return "200 OK", "text/html", render()
+            if method != "POST":
+                return "405 Method Not Allowed", "text/plain", "روش درخواست پشتیبانی نمی‌شود."
+            size = int(environ.get("CONTENT_LENGTH") or "0")
+            if not 0 < size <= 1024:
+                raise ValueError("request size")
+            data = parse_qs(environ["wsgi.input"].read(size).decode(), keep_blank_values=True, max_num_fields=4)
+            if not compare_digest(data.get("token", [""])[0].encode(), token.encode()):
+                return "403 Forbidden", "text/plain", "درخواست محلی معتبر نیست."
+            if set(data) != {"token", "id", "expected", "operation"} or any(len(x) != 1 for x in data.values()):
+                raise ValueError("form fields")
+            operation = data["operation"][0]
+            if operation not in ("confirm", "rollback"):
+                raise ValueError("operation")
+            move_active(db, data["id"][0], data["expected"][0] or None, experimental_review,
+                        rollback=operation == "rollback")
+            return "200 OK", "text/html", render("نسخهٔ فعال پایلوت تغییر کرد.")
+        except ValueError:
+            return "409 Conflict", "text/html", render("تغییر نسخه انجام نشد. وضعیت تازه و صلاحیت بازگشت را بررسی کنید.")
+        except (OSError, sqlite3.Error):
+            return "503 Service Unavailable", "text/plain", "رجیستر پایلوت در دسترس نیست."
+
+    return handle
+
+
+def main():
+    import os
+    from registry_api import main as registry_main
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    actions = parser.add_subparsers(dest="action", required=True)
+    init = actions.add_parser("prepare")
+    init.add_argument("--workspace", type=Path, required=True)
+    init.add_argument("--artifacts", type=Path, default=ROOT / ".m00-runtime/lr01-scale-050/execution")
+    init.add_argument("--policy", type=Path, required=True)
+    init.add_argument("--policy-sha", required=True)
+    init.add_argument("--revision", default="c007d7ef6fd86656326059b28395a7a03a7c5846")
+    start = actions.add_parser("start")
+    start.add_argument("--workspace", type=Path, required=True)
+    start.add_argument("--e5", type=Path, required=True)
+    start.add_argument("--port", type=int, default=8765)
+    copy = actions.add_parser("restore-copy")
+    copy.add_argument("--workspace", type=Path, required=True)
+    copy.add_argument("--destination", type=Path, required=True)
+    args = parser.parse_args()
+    if args.action == "prepare":
+        print(json.dumps(prepare(args.workspace, args.artifacts, args.policy, args.policy_sha, args.revision)))
+    elif args.action == "restore-copy":
+        restore_copy(args.workspace, args.destination)
+    else:
+        config = read_manifest(args.workspace)
+        os.environ["LOCAL_RAG_PILOT_PRESSURE"] = "1"
+        with own_workspace(args.workspace):
+            registry_main(["--db", str(args.workspace / DB), "serve", "--port", str(args.port),
+                           "--e5", str(args.e5), "--arvan-policy", str(args.workspace / POLICY),
+                           "--arvan-policy-sha", config["policy_sha256"]], owner_pilot=True)
+
+
+if __name__ == "__main__":
+    main()

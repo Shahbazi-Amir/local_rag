@@ -32,7 +32,7 @@ def _render(corpus, turns, token, message, external):
             'margin:2rem auto;padding:0 1rem;color:#17233a;background:#f7f9fd}'
             'article,form{padding:1rem;background:white;margin:1rem 0;border-radius:.6rem}'
             'label{display:block;margin:.5rem 0}textarea{width:95%;min-height:4rem}'
-            'button{padding:.5rem 1rem}</style><main><h1>چت دانش محلی</h1>'
+            'button{padding:.5rem 1rem}</style><main><h1>چت دانش محلی</h1><p><a href="/">رجیستر دانش</a></p>'
             + (f'<p role="status">{escape(message)}</p>' if message else "") + "".join(sections)
             + ('<p>پرسش و شواهد مجاز برای پاسخ به درگاه آروان ارسال می‌شوند. فقط پرسش عمومی وارد کنید.</p>'
                if external else "") + '<form action="/chat" method="post">'

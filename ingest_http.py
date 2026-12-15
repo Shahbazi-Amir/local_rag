@@ -24,10 +24,11 @@ label{display:block;margin:1rem}pre{white-space:pre-wrap}</style>
 <label>پیکره <input name="corpus" required maxlength="160"></label>
 <label>فایل‌ها <input name="files" type="file" multiple required></label>
 <button>ایجاد پیش‌نویس</button> <button type="button" id="cancel" disabled>توقف</button></form><pre id="result" role="status"></pre>
-<a href="/">رجیستر دانش</a><script>
+<a id="job-receipt" hidden>رسید این دسته</a> · <a href="/versions">نسخه‌های پایلوت</a><script>
 const form = document.querySelector('#upload');
 const result = document.querySelector('#result');
 const stop = document.querySelector('#cancel');
+const receipt = document.querySelector('#job-receipt');
 let jobId;
 stop.onclick = async () => {
   const response = await fetch('/api/v1/ingest/cancel', {method:'POST',
@@ -48,6 +49,7 @@ form.onsubmit = async ev => {
   ev.preventDefault();
   form.querySelector('button').disabled = true;
   result.textContent = '';
+  receipt.hidden = true;
   try {
     const files = Array.from(form.elements.files.files);
     if (files.length > MAX_FILES || files.reduce((total, file) => total + file.size, 0) > MAX_BYTES)
@@ -59,6 +61,8 @@ form.onsubmit = async ev => {
     if (!response.ok) throw new Error('ثبت دسته ممکن نشد.');
     let job = await response.json();
     jobId = job.id;
+    receipt.href = "/api/v1/ingest?id=" + encodeURIComponent(jobId);
+    receipt.hidden = false;
     stop.disabled = false;
     do {
       result.textContent = labels[job.phase];
@@ -69,7 +73,8 @@ form.onsubmit = async ev => {
       job = await poll.json();
     } while (true);
     if (job.result?.quarantine?.length)
-      result.textContent += '\\nقرنطینه: ' + job.result.quarantine.map(row => row.source).join('، ');
+      result.textContent += '\\nقرنطینه: ' + job.result.quarantine.map(row => row.reason === 'ocr_review_required'
+        ? row.source + ' (بازبینی OCR صفحه‌های ' + row.pages.join('، ') + ')' : row.source).join('، ');
     if (job.result?.error === 'resource_limit')
       result.textContent += '\\nکار به دلیل محدودیت منابع متوقف شد.';
   } catch (error) {

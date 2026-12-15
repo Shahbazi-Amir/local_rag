@@ -37,6 +37,22 @@ class LightRuntimeTests(unittest.TestCase):
             with (self.runtime / "heavy.lock").open("a") as contender:
                 light.fcntl.flock(contender, light.fcntl.LOCK_EX | light.fcntl.LOCK_NB)
 
+    def test_pilot_can_decline_a_busy_heavy_lock(self):
+        with patch.object(light, "host_resources", return_value=(20, 200)), (
+            self.runtime / "heavy.lock"
+        ).open("a") as holder:
+            light.fcntl.flock(holder, light.fcntl.LOCK_EX)
+            with self.assertRaisesRegex(light.ResourceStop, "already holds"):
+                with self.session.work(wait=False):
+                    self.fail("heavy work overlapped")
+
+    def test_pilot_stops_on_high_memory_pressure(self):
+        with patch.dict(light.os.environ, {"LOCAL_RAG_PILOT_PRESSURE": "1"}), patch.object(
+            light, "host_resources", return_value=(20, 200)
+        ), patch.object(light, "check_macos_pressure", return_value={"memory_free_percent": 9}):
+            with self.assertRaisesRegex(light.ResourceStop, "high host memory"):
+                self.session.sample("start")
+
     def test_missing_swap_blocks_work(self):
         with patch.object(light, "host_resources", side_effect=PermissionError):
             with self.assertRaisesRegex(light.ResourceStop, "cannot measure"):

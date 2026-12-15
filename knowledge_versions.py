@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import sqlite3
 
+from knowledge_ingest import is_ocr_part
 from knowledge_registry import register_draft
 from knowledge_snapshot import load_dense_snapshot
 from knowledge_sparse import load_sparse_index
@@ -134,6 +135,8 @@ def move_active(db_path, identifier, expected_current, review, *, rollback=False
         if (dense.manifest["corpus_id"] != corpus
                 or dense.manifest["version_sha256"] != receipt["membership_sha256"]):
             raise ValueError("staged receipt does not match artifact")
+        if any(is_ocr_part(chunk.part) for chunk in dense.chunks):
+            raise ValueError("unreviewed OCR evidence cannot become active")
         _retirement_tables(db)
         retired = {sha for sha, in db.execute(
             "SELECT sha FROM knowledge_retired_sources_v1 WHERE corpus=?", (corpus,)

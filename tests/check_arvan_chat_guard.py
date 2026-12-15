@@ -31,6 +31,9 @@ def main():
             else:
                 raise AssertionError("unapproved context accepted")
         assert chat("پرسش", [], "allowed").status == "no_evidence"
+        scanned = replace(source, part="page:1:ocr-block:1")
+        legacy = replace(chat, versions={"allowed": {"id": chunk_pin(scanned)}})
+        assert legacy("پرسش", [(scanned, 1)], "allowed").status == "no_evidence"
         transport.assert_not_called()
         assert not ledger.exists()
     print("egress guard, quote tamper, and empty evidence: exit 0")

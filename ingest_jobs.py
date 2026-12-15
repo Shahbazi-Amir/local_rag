@@ -6,7 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sqlite3
-from threading import Thread
+from threading import Event, Lock, Thread
 
 from knowledge_ingest import EXTRACTORS
 from knowledge_part_index import build_part_index
@@ -19,6 +19,20 @@ MAX_UPLOAD_FILES = 200
 MAX_UPLOAD_BYTES = 2_000_000
 
 
+class IngestCancelled(Exception):
+    pass
+
+
+class CancellableEncoder:
+    def __init__(self, encoder, check):
+        self.encoder = encoder
+        self.check = check
+
+    def encode(self, *args, **kwargs):
+        self.check()
+        return self.encoder.encode(*args, **kwargs)
+
+
 class IngestJobs:
     def __init__(self, db, runtime, embedder, revision, *, work=nullcontext):
         self.db = db
@@ -26,6 +40,11 @@ class IngestJobs:
         self.embedder = embedder
         self.revision = revision
         self.work = work
+        self._lock = Lock()
+        self._closed = False
+        self._cancelled = Event()
+        self._worker = None
+        self._identifier = None
         runtime.mkdir(mode=0o700, parents=True, exist_ok=True)
         with closing(sqlite3.connect(db)) as conn, conn:
             conn.execute("""CREATE TABLE IF NOT EXISTS ingest_jobs_v1 (
@@ -59,21 +78,27 @@ class IngestJobs:
         identity = [corpus, self.revision, [(name, sha256(raw).hexdigest())
                                              for name, raw in sorted(files.items())]]
         identifier = sha256(json.dumps(identity, ensure_ascii=False).encode()).hexdigest()
-        with closing(sqlite3.connect(self.db)) as conn, conn:
-            conn.execute("BEGIN IMMEDIATE")
-            existing = conn.execute("SELECT phase FROM ingest_jobs_v1 WHERE id=?",
-                                    (identifier,)).fetchone()
-            if existing and existing[0] in ("queued", "indexing", "staging", "cancelling", "staged"):
-                return identifier
-            if conn.execute("SELECT 1 FROM ingest_jobs_v1 WHERE phase IN ('queued','indexing','staging','cancelling')").fetchone():
-                raise RuntimeError("another import is running")
-            conn.execute("INSERT OR REPLACE INTO ingest_jobs_v1 VALUES (?, 'queued', NULL)",
-                         (identifier,))
-        Thread(target=self._run, args=(identifier, corpus, files), daemon=True).start()
+        with self._lock:
+            if self._closed:
+                raise RuntimeError("import service is stopping")
+            with closing(sqlite3.connect(self.db)) as conn, conn:
+                conn.execute("BEGIN IMMEDIATE")
+                existing = conn.execute("SELECT phase FROM ingest_jobs_v1 WHERE id=?",
+                                        (identifier,)).fetchone()
+                if existing and existing[0] in ("queued", "indexing", "staging", "cancelling", "staged"):
+                    return identifier
+                if self._worker is not None and self._worker.is_alive():
+                    raise RuntimeError("another import is running")
+                conn.execute("INSERT OR REPLACE INTO ingest_jobs_v1 VALUES (?, 'queued', NULL)",
+                             (identifier,))
+            self._cancelled.clear()
+            self._identifier = identifier
+            self._worker = Thread(target=self._run, args=(identifier, corpus, files), daemon=True)
+            self._worker.start()
         return identifier
 
     def cancel(self, identifier):
-        with closing(sqlite3.connect(self.db)) as conn, conn:
+        with self._lock, closing(sqlite3.connect(self.db)) as conn, conn:
             conn.execute("BEGIN IMMEDIATE")
             row = conn.execute("SELECT phase FROM ingest_jobs_v1 WHERE id=?", (identifier,)).fetchone()
             if row is None:
@@ -81,6 +106,20 @@ class IngestJobs:
             if row[0] not in ("queued", "indexing", "cancelling"):
                 raise RuntimeError("job no longer cancellable")
             conn.execute("UPDATE ingest_jobs_v1 SET phase='cancelling' WHERE id=?", (identifier,))
+            if identifier == self._identifier:
+                self._cancelled.set()
+
+    def close(self):
+        with self._lock:
+            self._closed = True
+            self._cancelled.set()
+            worker = self._worker
+        if worker is not None:
+            worker.join()
+
+    def _check_cancel(self):
+        if self._cancelled.is_set():
+            raise IngestCancelled
 
     def _advance(self, identifier, expected, target):
         with closing(sqlite3.connect(self.db)) as conn, conn:
@@ -108,6 +147,7 @@ class IngestJobs:
                 source = Path(work)
                 paths = []
                 for name, raw in files.items():
+                    self._check_cancel()
                     path = source / name
                     path.write_bytes(raw)
                     paths.append(path)
@@ -117,15 +157,21 @@ class IngestJobs:
                     except (OSError, sqlite3.Error, ValueError):
                         # Rebuild a draft even when the previous snapshot cannot be read.
                         previous = None
-                    dense, rejects = build_part_index(self.embedder, self.revision, corpus, paths,
+                    if previous is not None and (previous.manifest["schema_version"] != "part-membership.v1"
+                                                 or previous.manifest["normalization"] != "persian.v2"):
+                        previous = None
+                    encoder = CancellableEncoder(self.embedder, self._check_cancel)
+                    dense, rejects = build_part_index(encoder, self.revision, corpus, paths,
                                                       previous=previous,
                                                       checkpoint=self.runtime / "embedding.sqlite3",
-                                                      normalization="persian.v2")
+                                                      normalization="persian.v2", quarantine_scans=True,
+                                                      check_cancel=self._check_cancel)
                     sparse = build_sparse_index(dense) if dense.chunks else None
                 quarantine = [asdict(item) for item in rejects]
                 if not dense.chunks:
                     self._update(identifier, "failed", {"quarantine": quarantine})
                     return
+                self._check_cancel()
                 if not self._advance(identifier, "indexing", "staging"):
                     return
                 dense_path, sparse_path = source / "dense.zip", source / "sparse.json"
@@ -134,6 +180,8 @@ class IngestJobs:
                                       dense_sha=save_dense_snapshot(dense, dense_path),
                                       sparse_sha=save_sparse_index(sparse, sparse_path))
                 self._update(identifier, "staged", {"draft": draft, "quarantine": quarantine})
+        except IngestCancelled:
+            self._update(identifier, "cancelled")
         except ResourceStop:
             self._update(identifier, "failed", {"error": "resource_limit"})
         except Exception:

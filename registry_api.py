@@ -20,7 +20,7 @@ class LocalRequestHandler(WSGIRequestHandler):
         self.log_message("HTTP %s (%s bytes)", code, size)
 
 
-def application(db_path, generate=None, jobs=None):
+def application(db_path, generate=None, jobs=None, *, versions=None):
     from arvan_chat import ArvanChat
     from chat_http import chat_handler
     from ingest_http import ingest_handler
@@ -31,7 +31,9 @@ def application(db_path, generate=None, jobs=None):
         method, path = environ["REQUEST_METHOD"], environ["PATH_INFO"]
         media = "application/json"
         headers = [("Cache-Control", "no-store")]
-        if path in ("/import", "/api/v1/ingest", "/api/v1/ingest/cancel"):
+        if path == "/versions" and versions is not None:
+            status, media, body = versions(environ)
+        elif path in ("/import", "/api/v1/ingest", "/api/v1/ingest/cancel"):
             status, media, body = handle_ingest(environ)
         elif path in ("/chat", "/api/v1/chat"):
             status, media, body = handle_chat(environ)
@@ -105,7 +107,8 @@ def application(db_path, generate=None, jobs=None):
                             'padding:0 1rem;color:#17233a;background:#f7f9fd}table{width:100%;'
                             'border-collapse:collapse;background:white}td,th{padding:.75rem;'
                             'text-align:start;border-bottom:1px solid #dfe5ef}</style>'
-                            '<main><h1>پیش‌نویس‌های دانش</h1><a href="/chat">چت دانش محلی</a> <a href="/import">ورود اسناد</a><form action="/">'
+                            '<main><h1>پیش‌نویس‌های دانش</h1><a href="/chat">چت دانش محلی</a> <a href="/import">ورود اسناد</a>'
+                            + (' · <a href="/versions">نسخه‌های پایلوت</a>' if versions else '') + '<form action="/">'
                             '<label>پیکره <input name="corpus" required></label> '
                             '<label>پرسش <input name="q" required maxlength="1024"></label> '
                             '<button>جست‌وجو در نسخهٔ فعال</button></form><table><thead><tr>'
@@ -118,7 +121,7 @@ def application(db_path, generate=None, jobs=None):
     return app
 
 
-def main():
+def main(argv=None, *, owner_pilot=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, required=True)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -136,7 +139,7 @@ def main():
     backend.add_argument("--arvan-policy", type=Path)
     serve.add_argument("--arvan-policy-sha")
     serve.add_argument("--e5", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.command == "stage":
         row = stage_version(args.db, args.store or args.db.parent / "artifacts",
                             args.dense, args.sparse, revision=args.revision,
@@ -144,6 +147,7 @@ def main():
         print(json.dumps(row, ensure_ascii=False))
     else:
         from contextlib import ExitStack, closing
+        from functools import partial
 
         from light_runtime import BATCH_SIZE, SESSION, THREADS, configure_threads, configure_torch
 
@@ -154,20 +158,22 @@ def main():
         if bool(args.arvan_policy) != bool(args.arvan_policy_sha):
             parser.error("--arvan-policy and --arvan-policy-sha are required together")
         configure_threads()
+        local_work = partial(SESSION.work, wait=not owner_pilot)
         with ExitStack() as stack:
             generate = None
             jobs = None
             if args.e5:
                 from ingest_jobs import IngestJobs
 
-                with SESSION.work():
+                with local_work():
                     configure_torch()
                     from sentence_transformers import SentenceTransformer
 
                     embedder = SentenceTransformer(str(args.e5.resolve()), device="cpu",
                                                     local_files_only=True, trust_remote_code=False)
                 jobs = IngestJobs(args.db, args.db.parent / "ingest", embedder, args.e5.name,
-                                  work=SESSION.work)
+                                  work=local_work)
+                stack.callback(jobs.close)
             if args.arvan_policy:
                 from arvan_chat import load_arvan_chat
 
@@ -177,7 +183,7 @@ def main():
             if args.gguf:
                 from knowledge_chat import local_backend
 
-                with SESSION.work():
+                with local_work():
                     from llama_cpp import Llama
 
                     llm = stack.enter_context(closing(Llama(
@@ -187,12 +193,20 @@ def main():
                 local_generate = local_backend(llm, args.gguf.name)
 
                 def generate(question, hits, version):
-                    with SESSION.work():
+                    with local_work():
                         return local_generate(question, hits, version)
 
-            with make_server("127.0.0.1", args.port, application(args.db, generate, jobs),
+            versions = None
+            if owner_pilot:
+                from owner_pilot import serve_foreground, version_handler
+
+                versions = version_handler(args.db, generate.versions)
+            with make_server("127.0.0.1", args.port, application(args.db, generate, jobs, versions=versions),
                              handler_class=LocalRequestHandler) as server:
-                server.serve_forever()
+                if owner_pilot:
+                    serve_foreground(server)
+                else:
+                    server.serve_forever()
 
 
 if __name__ == "__main__":

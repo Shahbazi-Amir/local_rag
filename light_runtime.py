@@ -71,9 +71,35 @@ def host_resources():
     raise ValueError("unsupported resource measurement platform")
 
 
+def check_macos_pressure():
+    report = {}
+    if sys.platform != "darwin":
+        return report
+    try:
+        memory = subprocess.check_output(["/usr/bin/memory_pressure", "-Q"], text=True, timeout=3)
+        reported = re.search(r"free percentage:\s*(\d+)%", memory)
+        report["memory_free_percent"] = int(reported[1]) if reported else None
+    except (OSError, subprocess.SubprocessError):
+        report["memory_free_percent"] = None
+    try:
+        thermal = subprocess.check_output(["/usr/bin/pmset", "-g", "therm"], text=True, timeout=3)
+        limited = re.search(r"CPU_(?:Speed|Scheduler)_Limit\s*=\s*(\d+)", thermal)
+        warning = re.search(r"(?:Thermal|Performance) Warning Level\s*=\s*(\d+)", thermal)
+        if "failed to get" in thermal.lower() or "no cpu power status" in thermal.lower():
+            report["thermal_pressure_high"] = None
+        else:
+            report["thermal_pressure_high"] = bool((limited and int(limited[1]) < 100)
+                                                    or (warning and int(warning[1]) > 0))
+    except (OSError, subprocess.SubprocessError):
+        report["thermal_pressure_high"] = None
+    return report
+
+
 class LightSession:
     def __init__(self):
         self.identifier = os.environ.get(_SESSION) or uuid4().hex
+        self._pressure = {}
+        self._pressure_at = float("-inf")
         if not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", self.identifier):
             raise ValueError("invalid light session identifier")
 
@@ -112,20 +138,34 @@ class LightSession:
                           rss_bytes=sum(int(row[3]) for row in selected) * 1024)
         except (OSError, ValueError, subprocess.SubprocessError):
             record.update(cpu_percent=None, rss_bytes=None)
+        pressure_stop = False
+        if os.environ.get("LOCAL_RAG_PILOT_PRESSURE") == "1":
+            now = time.monotonic()
+            if phase in ("start", "finish", "waiting") or now - self._pressure_at >= 5:
+                self._pressure = check_macos_pressure()
+                self._pressure_at = now
+            record.update(self._pressure)
+            free = self._pressure.get("memory_free_percent")
+            pressure_stop = self._pressure.get("thermal_pressure_high") or (free is not None and free < 10)
         record["swap_limit_exceeded"] = state["stopped"]
         with (RUNTIME / "resources.jsonl").open("a", encoding="utf-8") as log:
             log.write(json.dumps(record) + "\n")
         if state["stopped"]:
             raise ResourceStop("swap grew by more than 1 GiB since session start")
+        if pressure_stop:
+            raise ResourceStop("high host memory or thermal pressure")
 
     @contextmanager
-    def work(self):
+    def work(self, *, wait=True):
         if managed() or getattr(_state, "session", None) is self:
             yield
             return
         self.sample("waiting")
         with (RUNTIME / "heavy.lock").open("a") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
+            except BlockingIOError as exc:
+                raise ResourceStop("another heavy task already holds the project lock") from exc
             self.sample("start")
             previous = getattr(_state, "session", None)
             _state.session = self

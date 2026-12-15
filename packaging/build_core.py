@@ -10,7 +10,7 @@ FILES = (
     ".env.example", "arvan.py", "arvan_chat.py", "arvan_pilot.py", "pilot_budget.py",
     "docs/reports/execution/2026-12-14_003_API_PREFLIGHT.json",
     "fixtures/m00/garden.txt", "fixtures/m00/library.txt",
-    "registry_api.py", "chat_http.py", "generation.py", "generation_context.py",
+    "registry_api.py", "owner_pilot.py", "docs/reports/execution/2026-12-15_073_ARVAN.json", "chat_http.py", "generation.py", "generation_context.py",
     "ingest_http.py", "ingest_jobs.py", "embedding_checkpoint.py", "knowledge.py",
     "knowledge_chat.py", "knowledge_dense.py", "knowledge_hybrid.py", "knowledge_ingest.py",
     "knowledge_manifest.py", "knowledge_part_index.py", "knowledge_quality.py",
@@ -20,7 +20,7 @@ FILES = (
     "persian_ocr.py", "tesseract_page.cjs", "ocr-runtime/package.json", "ocr-runtime/package-lock.json",
     "docs/m00/e5-snapshot.sha256", "packaging/model-manifest.json", "packaging/smoke_core.py",
     "packaging/core-macos-intel-py311.txt", "packaging/full-macos-intel-py311.txt",
-    "packaging/smoke_full.py", "packaging/QUICKSTART_FA.md",
+    "packaging/smoke_full.py", "packaging/QUICKSTART_FA.md", "packaging/OWNER_PILOT_FA.md",
 )
 
 
