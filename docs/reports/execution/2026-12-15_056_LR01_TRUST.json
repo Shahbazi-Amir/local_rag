@@ -1,0 +1,8 @@
+{
+  "exit": 0,
+  "valid_signature": true,
+  "wrong_principal_rejected": true,
+  "wrong_signer_policy_rejected": true,
+  "tampered_signature_rejected": true,
+  "authority": "isolated Ed25519 fixture"
+}
