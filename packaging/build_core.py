@@ -1,0 +1,37 @@
+"""Build the portable source-only loopback snapshot runtime bundle."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+ROOT = Path(__file__).resolve().parents[1]
+FILES = (
+    "registry_api.py", "chat_http.py", "generation.py", "generation_context.py",
+    "ingest_http.py", "ingest_jobs.py", "embedding_checkpoint.py", "knowledge.py",
+    "knowledge_chat.py", "knowledge_dense.py", "knowledge_hybrid.py", "knowledge_ingest.py",
+    "knowledge_manifest.py", "knowledge_part_index.py", "knowledge_quality.py",
+    "knowledge_registry.py", "knowledge_restore.py", "knowledge_retrieval.py",
+    "knowledge_snapshot.py", "knowledge_sparse.py", "knowledge_versions.py",
+    "local_artifact.py", "local_rag.py", "release_review.py", "packaging/smoke_core.py",
+    "packaging/core-macos-intel-py311.txt", "packaging/QUICKSTART_FA.md",
+)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    checksums = {}
+    with ZipFile(args.output, "x", compression=ZIP_DEFLATED) as archive:
+        for path in FILES:
+            raw = (ROOT / path).read_bytes()
+            checksums[path] = sha256(raw).hexdigest()
+            archive.writestr(ZipInfo(path), raw, compress_type=ZIP_DEFLATED)
+        archive.writestr(ZipInfo("SOURCE_SHA256.json"), json.dumps(checksums, sort_keys=True))
+    print(json.dumps({"zip_sha256": sha256(args.output.read_bytes()).hexdigest(),
+                      "files": len(FILES), "archive_bytes": args.output.stat().st_size}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

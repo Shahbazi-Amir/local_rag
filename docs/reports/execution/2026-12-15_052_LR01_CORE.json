@@ -1,0 +1,18 @@
+[
+  {
+    "zip_sha256": "212aaf410ca6d4bcb1affbd2de4fb2f1ec7517b2f318735b3d3216ce6efdb494",
+    "files": 27,
+    "archive_bytes": 44600
+  },
+  {
+    "exit": 0,
+    "numpy": "1.24.3",
+    "python": "3.11.3",
+    "venv": true,
+    "network_denied": true,
+    "ready_without_active": false,
+    "artifact_tamper_rejected": true,
+    "draft_members": 4,
+    "install_profile": "snapshot-core"
+  }
+]

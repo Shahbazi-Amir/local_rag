@@ -30,8 +30,18 @@ def application(db_path, generate=None, jobs=None):
         elif method != "GET":
             status, body = "405 Method Not Allowed", '{"error":"method_not_allowed"}'
             headers.append(("Allow", "GET"))
-        elif path not in ("/", "/api/v1/drafts", "/api/v1/active", "/api/v1/search"):
+        elif path not in ("/", "/api/v1/drafts", "/api/v1/active", "/api/v1/search", "/api/v1/readiness"):
             status, body = "404 Not Found", '{"error":"not_found"}'
+        elif path == "/api/v1/readiness":
+            try:
+                active = active_versions(db_path)
+            except sqlite3.Error:
+                active = None
+            status = "200 OK" if active else "503 Service Unavailable"
+            body = json.dumps({"ready": bool(active), "active_corpora": len(active or []),
+                               "profile": "local-loopback",
+                               "ingestion_configured": jobs is not None,
+                               "generation_configured": generate is not None})
         elif path == "/api/v1/search" or (path == "/" and environ.get("QUERY_STRING")):
             query = parse_qs(environ.get("QUERY_STRING", ""))
             corpus, question = query.get("corpus", [""])[0], query.get("q", [""])[0]
