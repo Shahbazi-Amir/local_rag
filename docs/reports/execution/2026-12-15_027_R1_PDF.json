@@ -1,0 +1,20 @@
+{
+  "layout": {
+    "exit": 0,
+    "source_sha256": "a8548af81be228f988215019a611d87fcbb009599f6419bd3be8dad12687cc1c",
+    "body_blocks": 751,
+    "table_cells": 305,
+    "first_page_blocks_ordered_by_y": 26,
+    "first_page_cells": 10,
+    "ocr_blank_status": "ocr_unavailable"
+  },
+  "index": {
+    "exit": 0,
+    "encoder": "contract-fixture",
+    "chunks": 1063,
+    "cell_chunks": 305,
+    "membership_sha256": "7850cedb0e73be822d0b66fccd7e9e289d3d66391c620020b422c631ce75c818",
+    "dense_sha256": "2ea09a58568ad63cf10c4de070cd4311871afa70ee270d0cd37fd90ca0085fbf",
+    "sparse_sha256": "c8618ba6d69a86cb9ddfc9ea08d1b76011748d383bf4ac1929b2e2d53102977a"
+  }
+}

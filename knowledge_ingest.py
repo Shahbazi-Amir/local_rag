@@ -74,7 +74,7 @@ def _csv(raw):
                  for column, value in enumerate(row, 1))
 
 
-def _pdf(raw):
+def _pdf(raw, tables=False, ocr_language=None):
     import fitz
 
     parts, bounds, without_text = [], [], []
@@ -84,17 +84,35 @@ def _pdf(raw):
         for number, page in enumerate(doc, 1):
             count = len(parts)
             # Native content order avoids imposing a left-to-right column sort.
-            for x0, y0, x1, y1, text, block, kind in page.get_text("blocks", sort=False):
+            blocks = page.get_text("blocks", sort=False)
+            prefix = "block"
+            if ocr_language and not any(b[6] == 0 and b[4].strip() for b in blocks):
+                try:
+                    textpage = page.get_textpage_ocr(language=ocr_language, dpi=300, full=True)
+                except (RuntimeError, ValueError) as exc:
+                    raise OCRUnavailable from exc
+                blocks = page.get_text("blocks", textpage=textpage, sort=False)
+                prefix = "ocr-block"
+            for x0, y0, x1, y1, text, block, kind in blocks:
                 if kind != 0 or not text.strip():
                     continue
                 bbox = (x0, y0, x1, y1)
                 if not all(isfinite(value) for value in bbox) or not (x0 < x1 and y0 < y1):
                     raise ValueError("invalid PDF text block bounds")
-                part = f"page:{number}:block:{block + 1}"
+                part = f"page:{number}:{prefix}:{block + 1}"
                 parts.append((part, text))
                 bounds.append((part, bbox))
             if len(parts) == count:
                 without_text.append(number)
+            if tables and prefix == "block":
+                for t, table in enumerate(page.find_tables().tables, 1):
+                    for r, (row, texts) in enumerate(zip(table.rows, table.extract(), strict=True), 1):
+                        for c, (bbox, text) in enumerate(zip(row.cells, texts, strict=True), 1):
+                            if bbox is None or not text or not text.strip():
+                                continue
+                            part = f"page:{number}:table:{t}:row:{r}:column:{c}"
+                            parts.append((part, text))
+                            bounds.append((part, tuple(bbox)))
     return tuple(parts), tuple(bounds), tuple(without_text)
 
 
@@ -118,7 +136,11 @@ EXTRACTORS = {".txt": _txt, ".html": _html, ".htm": _html, ".csv": _csv,
               ".pdf": _pdf, ".docx": _docx}
 
 
-def extract_source(path):
+class OCRUnavailable(RuntimeError):
+    """The configured OCR backend or language data could not be used."""
+
+
+def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None):
     """Keep offsets relative to the extracted part identified by its locator."""
     try:
         raw = path.read_bytes()
@@ -130,11 +152,13 @@ def extract_source(path):
         return QuarantinedSource(path.name, digest, "unsupported_format")
     try:
         if extension == ".pdf":
-            parts, bounds, without_text = _pdf(raw)
+            parts, bounds, without_text = _pdf(raw, pdf_tables, pdf_ocr_language)
         else:
             parts = tuple((locator, text) for locator, text in EXTRACTORS[extension](raw)
                           if text.strip())
             bounds, without_text = (), ()
+    except OCRUnavailable:
+        return QuarantinedSource(path.name, digest, "ocr_unavailable")
     except ImportError:
         return QuarantinedSource(path.name, digest, "missing_parser")
     except Exception:
@@ -143,4 +167,6 @@ def extract_source(path):
     if not parts:
         return QuarantinedSource(path.name, digest, "no_extractable_text")
     revision = "pdf.v2" if extension == ".pdf" else f"{extension[1:]}.v1"
+    if extension == ".pdf" and (pdf_tables or pdf_ocr_language):
+        revision = f"pdf.v3:tables={int(pdf_tables)}:ocr={pdf_ocr_language or 'none'}"
     return ExtractedSource(path.name, digest, revision, parts, bounds, without_text)

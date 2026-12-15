@@ -1,0 +1,7 @@
+{
+  "base": "97f5b068cfb1244349eb6a9e4bd2f6925cdb27d8",
+  "source_blob": "f1628bff684560d177b4922ef1e642ea4515f581",
+  "runtime": ".m00-runtime/r1-027",
+  "output_sha256": "6dad6cfdd1e8d09ddea4b0c21f969acf262e29557b275928cebe177b798d7a54",
+  "test_accessed": false
+}
