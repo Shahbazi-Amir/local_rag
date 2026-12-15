@@ -1,0 +1,1792 @@
+{
+  "run_id": 49550732208,
+  "job_id": 152563982013,
+  "commit": "d276aa5ad5a4128fe923b9d419b601eaf0bc6fe0",
+  "receipt": {
+    "scope": "two pinned complete PDFs; no automatic correction or visual adjudication",
+    "articles": [
+      {
+        "doi": "10.34172/mj.026.35318",
+        "pdf_sha256": "4972ee0de8c494188dfd88ca564a12f7bd9fe49d55021c59487b59e0fa3aae4f",
+        "pdf_bytes": 706228,
+        "pages": 10,
+        "license": "CC-BY-4.0",
+        "filename": "paper-1.pdf",
+        "acquisition": "verified",
+        "audit": {
+          "schema": "pdf-decimal-glyph-audit.v1",
+          "pages": [
+            {
+              "page": 1,
+              "trace_chars": 4298,
+              "eligible_decimal_glyphs": 0,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 160,
+              "disagreements": []
+            },
+            {
+              "page": 2,
+              "trace_chars": 4448,
+              "eligible_decimal_glyphs": 0,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 41,
+              "disagreements": []
+            },
+            {
+              "page": 3,
+              "trace_chars": 2815,
+              "eligible_decimal_glyphs": 0,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 39,
+              "disagreements": []
+            },
+            {
+              "page": 4,
+              "trace_chars": 3849,
+              "eligible_decimal_glyphs": 114,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 20,
+              "disagreements": []
+            },
+            {
+              "page": 5,
+              "trace_chars": 4186,
+              "eligible_decimal_glyphs": 69,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 0,
+              "disagreements": []
+            },
+            {
+              "page": 6,
+              "trace_chars": 2893,
+              "eligible_decimal_glyphs": 6,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 350,
+              "disagreements": []
+            },
+            {
+              "page": 7,
+              "trace_chars": 2823,
+              "eligible_decimal_glyphs": 6,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 246,
+              "disagreements": []
+            },
+            {
+              "page": 8,
+              "trace_chars": 4565,
+              "eligible_decimal_glyphs": 19,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 0,
+              "disagreements": []
+            },
+            {
+              "page": 9,
+              "trace_chars": 3399,
+              "eligible_decimal_glyphs": 25,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 59,
+              "disagreements": []
+            },
+            {
+              "page": 10,
+              "trace_chars": 5032,
+              "eligible_decimal_glyphs": 6,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 628,
+              "disagreements": []
+            }
+          ],
+          "fonts_seen": 26,
+          "mapped_fonts": 5,
+          "interpretation": "embedded cmap vs PDF texttrace; manual original-page comparison required; no correction"
+        },
+        "eligible_decimal_glyphs": 245,
+        "disagreements": 0,
+        "disagreement_pages": []
+      },
+      {
+        "doi": "10.34172/mj.2023.017",
+        "pdf_sha256": "dee86e7bd4d5d88a918acb5f1b80d32fcc1b0bab2baee44e01e12cfaefa61232",
+        "pdf_bytes": 3227218,
+        "pages": 16,
+        "license": "CC-BY-4.0",
+        "filename": "paper-2.pdf",
+        "acquisition": "verified",
+        "audit": {
+          "schema": "pdf-decimal-glyph-audit.v1",
+          "pages": [
+            {
+              "page": 1,
+              "trace_chars": 22,
+              "eligible_decimal_glyphs": 0,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 0,
+              "disagreements": []
+            },
+            {
+              "page": 2,
+              "trace_chars": 3,
+              "eligible_decimal_glyphs": 0,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 0,
+              "disagreements": []
+            },
+            {
+              "page": 3,
+              "trace_chars": 4,
+              "eligible_decimal_glyphs": 0,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 0,
+              "disagreements": []
+            },
+            {
+              "page": 4,
+              "trace_chars": 3424,
+              "eligible_decimal_glyphs": 0,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 64,
+              "disagreements": []
+            },
+            {
+              "page": 5,
+              "trace_chars": 4461,
+              "eligible_decimal_glyphs": 65,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 6,
+              "disagreements": [
+                {
+                  "page": 5,
+                  "bbox": [
+                    442.5400085449219,
+                    245.95956420898438,
+                    444.8793029785156,
+                    252.4395751953125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    444.7002868652344,
+                    245.95956420898438,
+                    447.07196044921875,
+                    252.4395751953125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    435.4599914550781,
+                    245.95956420898438,
+                    437.7992858886719,
+                    252.4395751953125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    437.6202697753906,
+                    245.95956420898438,
+                    439.9595642089844,
+                    252.4395751953125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    383.3500061035156,
+                    278.2695617675781,
+                    385.6893005371094,
+                    284.74957275390625
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    385.6299743652344,
+                    278.2695617675781,
+                    388.7987060546875,
+                    284.74957275390625
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    307.8699951171875,
+                    310.5495910644531,
+                    310.20928955078125,
+                    317.02960205078125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    348.07000732421875,
+                    342.8295593261719,
+                    350.4093017578125,
+                    349.3095703125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    350.23028564453125,
+                    342.8295593261719,
+                    353.7100524902344,
+                    349.3095703125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    389.1099853515625,
+                    391.3095703125,
+                    391.44927978515625,
+                    397.7895812988281
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    391.270263671875,
+                    391.3095703125,
+                    394.77593994140625,
+                    397.7895812988281
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 335,
+                  "mapping_sha256": "b115b0ebaaacfbe7827cf79f11623ec4013cf589346184a2a0c52de2e2325cb7"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    449.0199890136719,
+                    552.849609375,
+                    451.3592834472656,
+                    559.32958984375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    451.2999572753906,
+                    552.849609375,
+                    454.6695556640625,
+                    559.32958984375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 337,
+                  "mapping_sha256": "e54d86ca2b2d8b4629dfdba7efc44f58b8dbe529ebd6a6c7db84535915c0108b"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    329.3500061035156,
+                    633.6395874023438,
+                    332.51873779296875,
+                    640.1195678710938
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    332.3497314453125,
+                    633.6395874023438,
+                    334.7214050292969,
+                    640.1195678710938
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    318.19000244140625,
+                    633.6395874023438,
+                    321.3587341308594,
+                    640.1195678710938
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    321.3100280761719,
+                    633.6395874023438,
+                    323.6493225097656,
+                    640.1195678710938
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    486.4599914550781,
+                    682.11962890625,
+                    489.62872314453125,
+                    688.599609375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    489.459716796875,
+                    682.11962890625,
+                    492.6284484863281,
+                    688.599609375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    265.2497253417969,
+                    116.7195816040039,
+                    269.0599670410156,
+                    123.19957733154297
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 323,
+                  "mapping_sha256": "5bf775530e2e5fcd9c6ae577c52cd57a20d13ebb5f7bc3e8a8a7920d3a7ce41e"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    155.66000366210938,
+                    262.0695495605469,
+                    158.82872009277344,
+                    268.549560546875
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    158.65972900390625,
+                    262.0695495605469,
+                    162.1654052734375,
+                    268.549560546875
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 335,
+                  "mapping_sha256": "b115b0ebaaacfbe7827cf79f11623ec4013cf589346184a2a0c52de2e2325cb7"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    100.81999969482422,
+                    359.0295715332031,
+                    103.98871612548828,
+                    365.50958251953125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    103.81971740722656,
+                    359.0295715332031,
+                    107.18931579589844,
+                    365.50958251953125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 337,
+                  "mapping_sha256": "e54d86ca2b2d8b4629dfdba7efc44f58b8dbe529ebd6a6c7db84535915c0108b"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    91.94400024414062,
+                    359.0295715332031,
+                    95.11271667480469,
+                    365.50958251953125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    94.94371795654297,
+                    359.0295715332031,
+                    98.31331634521484,
+                    365.50958251953125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 338,
+                  "mapping_sha256": "129350b4e1478c21a2d90c660b8ec0194ba381aae63399d7f6d8f740c133f5c4"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    81.50399780273438,
+                    375.2295837402344,
+                    84.67271423339844,
+                    381.7095947265625
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    84.50371551513672,
+                    375.2295837402344,
+                    87.23179626464844,
+                    381.7095947265625
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 339,
+                  "mapping_sha256": "8c4f5249e5ee0030454414c099f73fd54e498356eda330357b57acebd4c81c97"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    69.14404296875,
+                    407.50958251953125,
+                    71.5157241821289,
+                    413.9895935058594
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    60.72003936767578,
+                    407.50958251953125,
+                    63.05931854248047,
+                    413.9895935058594
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    244.2500457763672,
+                    456.00958251953125,
+                    247.7298126220703,
+                    462.4895935058594
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    234.89004516601562,
+                    456.00958251953125,
+                    238.0587615966797,
+                    462.4895935058594
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    214.85003662109375,
+                    488.2895812988281,
+                    218.355712890625,
+                    494.76959228515625
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 335,
+                  "mapping_sha256": "b115b0ebaaacfbe7827cf79f11623ec4013cf589346184a2a0c52de2e2325cb7"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    69.7440414428711,
+                    520.569580078125,
+                    73.11363983154297,
+                    527.049560546875
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 338,
+                  "mapping_sha256": "129350b4e1478c21a2d90c660b8ec0194ba381aae63399d7f6d8f740c133f5c4"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    60.600040435791016,
+                    520.569580078125,
+                    63.41236114501953,
+                    527.049560546875
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 336,
+                  "mapping_sha256": "64df21ae627854b059b211cb36078ab832b88926363af3edc83adf753f85aba3"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    190.01004028320312,
+                    585.129638671875,
+                    192.7381134033203,
+                    591.609619140625
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 339,
+                  "mapping_sha256": "8c4f5249e5ee0030454414c099f73fd54e498356eda330357b57acebd4c81c97"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    177.97999572753906,
+                    585.129638671875,
+                    181.4597625732422,
+                    591.609619140625
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 5,
+                  "bbox": [
+                    181.33975219726562,
+                    585.129638671875,
+                    183.71142578125,
+                    591.609619140625
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                }
+              ]
+            },
+            {
+              "page": 6,
+              "trace_chars": 4161,
+              "eligible_decimal_glyphs": 48,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 6,
+              "disagreements": [
+                {
+                  "page": 6,
+                  "bbox": [
+                    512.1400146484375,
+                    132.79959106445312,
+                    515.6197509765625,
+                    139.27960205078125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    515.499755859375,
+                    132.79959106445312,
+                    518.66845703125,
+                    139.27960205078125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    441.9404602050781,
+                    213.55960083007812,
+                    445.7507019042969,
+                    220.03961181640625
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 323,
+                  "mapping_sha256": "5bf775530e2e5fcd9c6ae577c52cd57a20d13ebb5f7bc3e8a8a7920d3a7ce41e"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    350.4700012207031,
+                    423.5895690917969,
+                    353.94976806640625,
+                    430.069580078125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    353.82977294921875,
+                    423.5895690917969,
+                    357.1993713378906,
+                    430.069580078125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 337,
+                  "mapping_sha256": "e54d86ca2b2d8b4629dfdba7efc44f58b8dbe529ebd6a6c7db84535915c0108b"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    363.6700134277344,
+                    472.0895690917969,
+                    367.1497802734375,
+                    478.569580078125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    367.02978515625,
+                    472.0895690917969,
+                    370.3993835449219,
+                    478.569580078125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 338,
+                  "mapping_sha256": "129350b4e1478c21a2d90c660b8ec0194ba381aae63399d7f6d8f740c133f5c4"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    361.2699890136719,
+                    504.36956787109375,
+                    364.749755859375,
+                    510.8495788574219
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    364.6297607421875,
+                    504.36956787109375,
+                    367.35784912109375,
+                    510.8495788574219
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 339,
+                  "mapping_sha256": "8c4f5249e5ee0030454414c099f73fd54e498356eda330357b57acebd4c81c97"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    352.989990234375,
+                    504.36956787109375,
+                    356.49566650390625,
+                    510.8495788574219
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 335,
+                  "mapping_sha256": "b115b0ebaaacfbe7827cf79f11623ec4013cf589346184a2a0c52de2e2325cb7"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    356.34967041015625,
+                    504.36956787109375,
+                    358.7213439941406,
+                    510.8495788574219
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    388.3900146484375,
+                    536.7695922851562,
+                    391.89569091796875,
+                    543.2495727539062
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 335,
+                  "mapping_sha256": "b115b0ebaaacfbe7827cf79f11623ec4013cf589346184a2a0c52de2e2325cb7"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    391.74969482421875,
+                    536.7695922851562,
+                    394.0889892578125,
+                    543.2495727539062
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    463.17999267578125,
+                    552.849609375,
+                    466.6856689453125,
+                    559.32958984375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 335,
+                  "mapping_sha256": "b115b0ebaaacfbe7827cf79f11623ec4013cf589346184a2a0c52de2e2325cb7"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    466.65997314453125,
+                    552.849609375,
+                    469.8287048339844,
+                    559.32958984375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    389.7098388671875,
+                    552.849609375,
+                    393.52008056640625,
+                    559.32958984375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 323,
+                  "mapping_sha256": "5bf775530e2e5fcd9c6ae577c52cd57a20d13ebb5f7bc3e8a8a7920d3a7ce41e"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    350.5899963378906,
+                    666.0396118164062,
+                    354.0956726074219,
+                    672.5195922851562
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 335,
+                  "mapping_sha256": "b115b0ebaaacfbe7827cf79f11623ec4013cf589346184a2a0c52de2e2325cb7"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    353.9496765136719,
+                    666.0396118164062,
+                    356.6777648925781,
+                    672.5195922851562
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 339,
+                  "mapping_sha256": "8c4f5249e5ee0030454414c099f73fd54e498356eda330357b57acebd4c81c97"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    491.1400146484375,
+                    714.3995971679688,
+                    493.95233154296875,
+                    720.8795776367188
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 336,
+                  "mapping_sha256": "64df21ae627854b059b211cb36078ab832b88926363af3edc83adf753f85aba3"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    493.78033447265625,
+                    714.3995971679688,
+                    496.1520080566406,
+                    720.8795776367188
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    66.02400207519531,
+                    165.19955444335938,
+                    68.83631896972656,
+                    171.6795654296875
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 336,
+                  "mapping_sha256": "64df21ae627854b059b211cb36078ab832b88926363af3edc83adf753f85aba3"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    68.66432189941406,
+                    165.19955444335938,
+                    71.00360107421875,
+                    171.6795654296875
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    187.85000610351562,
+                    505.2095642089844,
+                    190.66232299804688,
+                    511.6895751953125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 336,
+                  "mapping_sha256": "64df21ae627854b059b211cb36078ab832b88926363af3edc83adf753f85aba3"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    190.6100311279297,
+                    505.2095642089844,
+                    193.77874755859375,
+                    511.6895751953125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    116.29952239990234,
+                    569.8895874023438,
+                    120.1097640991211,
+                    576.3695678710938
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 323,
+                  "mapping_sha256": "5bf775530e2e5fcd9c6ae577c52cd57a20d13ebb5f7bc3e8a8a7920d3a7ce41e"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    158.66000366210938,
+                    602.1995849609375,
+                    161.47232055664062,
+                    608.6795654296875
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 336,
+                  "mapping_sha256": "64df21ae627854b059b211cb36078ab832b88926363af3edc83adf753f85aba3"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    161.30032348632812,
+                    602.1995849609375,
+                    164.78009033203125,
+                    608.6795654296875
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    252.64999389648438,
+                    699.1596069335938,
+                    255.46231079101562,
+                    705.6395874023438
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 336,
+                  "mapping_sha256": "64df21ae627854b059b211cb36078ab832b88926363af3edc83adf753f85aba3"
+                },
+                {
+                  "page": 6,
+                  "bbox": [
+                    255.29031372070312,
+                    699.1596069335938,
+                    258.7959899902344,
+                    705.6395874023438
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 335,
+                  "mapping_sha256": "b115b0ebaaacfbe7827cf79f11623ec4013cf589346184a2a0c52de2e2325cb7"
+                }
+              ]
+            },
+            {
+              "page": 7,
+              "trace_chars": 1359,
+              "eligible_decimal_glyphs": 10,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 6,
+              "disagreements": [
+                {
+                  "page": 7,
+                  "bbox": [
+                    425.0199890136719,
+                    133.845947265625,
+                    429.00543212890625,
+                    144.8859405517578
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 7,
+                  "bbox": [
+                    428.8619079589844,
+                    133.845947265625,
+                    434.7903747558594,
+                    144.8859405517578
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 7,
+                  "bbox": [
+                    434.6247863769531,
+                    133.845947265625,
+                    438.6654357910156,
+                    144.8859405517578
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                },
+                {
+                  "page": 7,
+                  "bbox": [
+                    438.5881652832031,
+                    133.845947265625,
+                    442.6288146972656,
+                    144.8859405517578
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                },
+                {
+                  "page": 7,
+                  "bbox": [
+                    361.0299987792969,
+                    263.115966796875,
+                    365.01544189453125,
+                    274.1559753417969
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 7,
+                  "bbox": [
+                    364.8719177246094,
+                    263.115966796875,
+                    370.8003845214844,
+                    274.1559753417969
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 7,
+                  "bbox": [
+                    370.6347961425781,
+                    263.115966796875,
+                    374.6754455566406,
+                    274.1559753417969
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                },
+                {
+                  "page": 7,
+                  "bbox": [
+                    374.5981750488281,
+                    263.115966796875,
+                    378.6388244628906,
+                    274.1559753417969
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                },
+                {
+                  "page": 7,
+                  "bbox": [
+                    202.85000610351562,
+                    198.52593994140625,
+                    206.83544921875,
+                    209.56593322753906
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                }
+              ]
+            },
+            {
+              "page": 8,
+              "trace_chars": 4008,
+              "eligible_decimal_glyphs": 54,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 6,
+              "disagreements": [
+                {
+                  "page": 8,
+                  "bbox": [
+                    362.5899963378906,
+                    409.1559753417969,
+                    367.9885559082031,
+                    420.19598388671875
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    452.739990234375,
+                    441.4559631347656,
+                    458.1385498046875,
+                    452.4959716796875
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    471.1000061035156,
+                    522.2160034179688,
+                    475.891357421875,
+                    533.2559814453125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 336,
+                  "mapping_sha256": "64df21ae627854b059b211cb36078ab832b88926363af3edc83adf753f85aba3"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    353.58953857421875,
+                    538.4159545898438,
+                    358.23736572265625,
+                    549.4559326171875
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 339,
+                  "mapping_sha256": "8c4f5249e5ee0030454414c099f73fd54e498356eda330357b57acebd4c81c97"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    475.6600036621094,
+                    554.4959716796875,
+                    481.0585632324219,
+                    565.5359497070312
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    480.9395751953125,
+                    554.4959716796875,
+                    486.8680419921875,
+                    565.5359497070312
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    528.4600219726562,
+                    635.2859497070312,
+                    533.2514038085938,
+                    646.325927734375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 336,
+                  "mapping_sha256": "64df21ae627854b059b211cb36078ab832b88926363af3edc83adf753f85aba3"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    533.140380859375,
+                    635.2859497070312,
+                    539.06884765625,
+                    646.325927734375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    515.5,
+                    635.2859497070312,
+                    519.4854125976562,
+                    646.325927734375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    519.3404541015625,
+                    635.2859497070312,
+                    525.0812377929688,
+                    646.325927734375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 337,
+                  "mapping_sha256": "e54d86ca2b2d8b4629dfdba7efc44f58b8dbe529ebd6a6c7db84535915c0108b"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    362.7099914550781,
+                    667.6859741210938,
+                    366.6954345703125,
+                    678.7259521484375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    366.5519104003906,
+                    667.6859741210938,
+                    370.5925598144531,
+                    678.7259521484375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    370.5152893066406,
+                    667.6859741210938,
+                    374.5559387207031,
+                    678.7259521484375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    461.1400146484375,
+                    699.9660034179688,
+                    467.0684814453125,
+                    711.0059814453125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    466.9004821777344,
+                    699.9660034179688,
+                    472.64129638671875,
+                    711.0059814453125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 338,
+                  "mapping_sha256": "129350b4e1478c21a2d90c660b8ec0194ba381aae63399d7f6d8f740c133f5c4"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    451.8995361328125,
+                    699.9660034179688,
+                    457.8280029296875,
+                    711.0059814453125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    167.17999267578125,
+                    133.845947265625,
+                    171.16543579101562,
+                    144.8859405517578
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    171.02191162109375,
+                    133.845947265625,
+                    175.0625457763672,
+                    144.8859405517578
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    174.98526000976562,
+                    133.845947265625,
+                    179.02589416503906,
+                    144.8859405517578
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    89.30400085449219,
+                    150.04595947265625,
+                    93.28944396972656,
+                    161.08595275878906
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    204.77000427246094,
+                    229.75955200195312,
+                    207.5823211669922,
+                    236.23956298828125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 336,
+                  "mapping_sha256": "64df21ae627854b059b211cb36078ab832b88926363af3edc83adf753f85aba3"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    207.530029296875,
+                    229.75955200195312,
+                    210.34234619140625,
+                    236.23956298828125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 336,
+                  "mapping_sha256": "64df21ae627854b059b211cb36078ab832b88926363af3edc83adf753f85aba3"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    179.5399932861328,
+                    521.615966796875,
+                    185.28079223632812,
+                    532.6559448242188
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 337,
+                  "mapping_sha256": "e54d86ca2b2d8b4629dfdba7efc44f58b8dbe529ebd6a6c7db84535915c0108b"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    185.17979431152344,
+                    521.615966796875,
+                    191.1082763671875,
+                    532.6559448242188
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    244.00999450683594,
+                    553.8959350585938,
+                    249.9384765625,
+                    564.9359130859375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    107.77999877929688,
+                    570.0960083007812,
+                    113.17855834960938,
+                    581.135986328125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    113.05955505371094,
+                    570.0960083007812,
+                    117.85091400146484,
+                    581.135986328125
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 336,
+                  "mapping_sha256": "64df21ae627854b059b211cb36078ab832b88926363af3edc83adf753f85aba3"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    79.94400024414062,
+                    634.6859741210938,
+                    85.34255981445312,
+                    645.7259521484375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    85.22355651855469,
+                    634.6859741210938,
+                    91.15203857421875,
+                    645.7259521484375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 334,
+                  "mapping_sha256": "b107442a6b633a24cdc04b5ba3909491c81286553a4227df0108d10e7fe2d7a4"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    217.97000122070312,
+                    650.885986328125,
+                    221.9554443359375,
+                    661.9259643554688
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    221.81044006347656,
+                    650.885986328125,
+                    225.79588317871094,
+                    661.9259643554688
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    140.77999877929688,
+                    650.885986328125,
+                    146.17855834960938,
+                    661.9259643554688
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    146.05955505371094,
+                    650.885986328125,
+                    151.80035400390625,
+                    661.9259643554688
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 337,
+                  "mapping_sha256": "e54d86ca2b2d8b4629dfdba7efc44f58b8dbe529ebd6a6c7db84535915c0108b"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    91.94400024414062,
+                    650.885986328125,
+                    97.34255981445312,
+                    661.9259643554688
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 332,
+                  "mapping_sha256": "3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    251.4499969482422,
+                    667.0859985351562,
+                    255.43544006347656,
+                    678.1259765625
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 331,
+                  "mapping_sha256": "22e7e927f66095ec7fff4b388f9d5f02bf47db28052a3ee866a29c168d4cc4e9"
+                },
+                {
+                  "page": 8,
+                  "bbox": [
+                    255.29043579101562,
+                    667.0859985351562,
+                    261.2630615234375,
+                    678.1259765625
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 335,
+                  "mapping_sha256": "b115b0ebaaacfbe7827cf79f11623ec4013cf589346184a2a0c52de2e2325cb7"
+                }
+              ]
+            },
+            {
+              "page": 9,
+              "trace_chars": 1675,
+              "eligible_decimal_glyphs": 0,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 594,
+              "disagreements": []
+            },
+            {
+              "page": 10,
+              "trace_chars": 2454,
+              "eligible_decimal_glyphs": 0,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 93,
+              "disagreements": []
+            },
+            {
+              "page": 11,
+              "trace_chars": 4224,
+              "eligible_decimal_glyphs": 28,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 6,
+              "disagreements": [
+                {
+                  "page": 11,
+                  "bbox": [
+                    343.8699951171875,
+                    294.3495788574219,
+                    347.2395935058594,
+                    300.82958984375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 337,
+                  "mapping_sha256": "e54d86ca2b2d8b4629dfdba7efc44f58b8dbe529ebd6a6c7db84535915c0108b"
+                },
+                {
+                  "page": 11,
+                  "bbox": [
+                    347.1095886230469,
+                    294.3495788574219,
+                    349.48126220703125,
+                    300.82958984375
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 330,
+                  "mapping_sha256": "848d755e6b1ea21c8dc275203eab8ed8663140f7489e6af692bd46b19d01bd75"
+                },
+                {
+                  "page": 11,
+                  "bbox": [
+                    311.1095886230469,
+                    488.2895812988281,
+                    314.9198303222656,
+                    494.76959228515625
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 323,
+                  "mapping_sha256": "5bf775530e2e5fcd9c6ae577c52cd57a20d13ebb5f7bc3e8a8a7920d3a7ce41e"
+                },
+                {
+                  "page": 11,
+                  "bbox": [
+                    196.49000549316406,
+                    116.7195816040039,
+                    199.85960388183594,
+                    123.19957733154297
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 337,
+                  "mapping_sha256": "e54d86ca2b2d8b4629dfdba7efc44f58b8dbe529ebd6a6c7db84535915c0108b"
+                },
+                {
+                  "page": 11,
+                  "bbox": [
+                    199.72959899902344,
+                    116.7195816040039,
+                    203.0991973876953,
+                    123.19957733154297
+                  ],
+                  "font_xref": 989,
+                  "font_sha256": "e528397d90a35932235ab91b74e10860935b8a0bc9a98086e86ea699b07854ec",
+                  "glyph_id": 338,
+                  "mapping_sha256": "129350b4e1478c21a2d90c660b8ec0194ba381aae63399d7f6d8f740c133f5c4"
+                }
+              ]
+            },
+            {
+              "page": 12,
+              "trace_chars": 919,
+              "eligible_decimal_glyphs": 0,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 12,
+              "disagreements": []
+            },
+            {
+              "page": 13,
+              "trace_chars": 101,
+              "eligible_decimal_glyphs": 0,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 6,
+              "disagreements": []
+            },
+            {
+              "page": 14,
+              "trace_chars": 100,
+              "eligible_decimal_glyphs": 0,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 6,
+              "disagreements": []
+            },
+            {
+              "page": 15,
+              "trace_chars": 100,
+              "eligible_decimal_glyphs": 0,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 6,
+              "disagreements": []
+            },
+            {
+              "page": 16,
+              "trace_chars": 86,
+              "eligible_decimal_glyphs": 0,
+              "unsupported_extracted_decimal": 0,
+              "ambiguous_extracted_decimal": 6,
+              "disagreements": []
+            }
+          ],
+          "fonts_seen": 19,
+          "mapped_fonts": 3,
+          "interpretation": "embedded cmap vs PDF texttrace; manual original-page comparison required; no correction"
+        },
+        "eligible_decimal_glyphs": 205,
+        "disagreements": 117,
+        "disagreement_pages": [
+          5,
+          6,
+          7,
+          8,
+          11
+        ]
+      }
+    ],
+    "elapsed_seconds": 2.999165258000005,
+    "new_api_dispatches": 0
+  }
+}

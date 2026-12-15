@@ -1,2 +1,5 @@
 # Q01/Q05 — سازگاری فرم بومی با مرز امنیتی واقعی
 مبنا d276aa5ad5a4128fe923b9d419b601eaf0bc6fe0. 49550409800: نمایش PNG محلی و درخواست نامعتبر/cross-site رد شدند، اما پس از Stage مرورگر در POST فرم versions HTTP 403 گرفت. علت محتمل no-referrer در فرم native است که Chromium می‌تواند Origin:null بفرستد؛ اصلاح محدود Referrer-Policy:same-origin برای HTML دارای فرم versions/chat/import و shell مربوطه، نه API. مرز REMOTE_ADDR/Host/Origin/Sec-Fetch-Site بدون تغییر، null و خارجی همچنان رد؛ referer بین originها ارسال نمی‌شود. آزمون Chromium اکنون وضعیت 200، Origin دقیق و Sec-Fetch-Site same-origin را اندازه می‌گیرد؛ آزمون بسته واقعی policy و null rejection. CI NOT_RUN؛ API صفر، G3/G4 باز.
+
+## نتیجه
+[CI 49551082782](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49551082782) SUCCESS؛ Native local form: 200 origin_matches True fetch_site same-origin. Origin نامعتبر و null رد می‌شوند. 131/131 model-free 49551082896. تغییر فقط Referrer-Policy HTML فرم؛ API no-referrer و کنترل Origin حفظ شد.

@@ -1,0 +1,925 @@
+{
+  "run_id": 49549642302,
+  "job_id": 152560095198,
+  "commit": "f3c5ca0b8c7c70965320f1f62ebaffb3f6fc43aa",
+  "receipt": {
+    "scope": "separate normalized publisher abstracts, fixed DEV diagnostic; no complete-PDF or independent human acceptance",
+    "qrels_sha256": "77e6fbc97192ce775f34ba733873b38b493b9519c68bcf4249b4955a01db0ef2",
+    "articles": [
+      {
+        "doi": "10.34172/mj.026.35318",
+        "pdf_sha256": "4972ee0de8c494188dfd88ca564a12f7bd9fe49d55021c59487b59e0fa3aae4f",
+        "pdf_bytes": 706228,
+        "pages": 10,
+        "license": "CC-BY-4.0",
+        "filename": "paper-1.pdf",
+        "acquisition": "verified",
+        "source": 1,
+        "publisher_html": "https://mj.tbzmed.ac.ir/fa/Article/mj-35318",
+        "reference_sha256": "5d8d5edeb983bca8f8b043b7974ab922e700363da3bfffbe365477633943dea1",
+        "full_pdf_audit": {
+          "pdf_sha256": "4972ee0de8c494188dfd88ca564a12f7bd9fe49d55021c59487b59e0fa3aae4f",
+          "status": "review_required",
+          "warnings": [
+            "pdf_layout_and_formula_require_review",
+            "pdf_table_overlap_requires_review",
+            "pdf_unmapped_glyphs_require_review"
+          ],
+          "pages": [
+            {
+              "page": 1,
+              "blocks": 12,
+              "boxes": 12,
+              "tables": 1,
+              "table_rows": 24,
+              "formulas": 0,
+              "unmapped_blocks": 1,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 60,
+              "pypdf_numeric_tokens": 60,
+              "matching_numeric_multiset": 60,
+              "numeric_sequences_equal": true,
+              "regions": [
+                {
+                  "part": "page:1:block:7",
+                  "bbox": [
+                    61.560001373291016,
+                    320.1632995605469,
+                    158.989990234375,
+                    469.8776550292969
+                  ],
+                  "reason": "unmapped_glyph",
+                  "text_sha256": "e0f6ce4415a655ae99b54209b35e46f5ccb210d02811a5e71439cb49c16f672c"
+                }
+              ]
+            },
+            {
+              "page": 2,
+              "blocks": 9,
+              "boxes": 9,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 16,
+              "pypdf_numeric_tokens": 16,
+              "matching_numeric_multiset": 16,
+              "numeric_sequences_equal": true,
+              "regions": []
+            },
+            {
+              "page": 3,
+              "blocks": 7,
+              "boxes": 7,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 15,
+              "pypdf_numeric_tokens": 15,
+              "matching_numeric_multiset": 15,
+              "numeric_sequences_equal": true,
+              "regions": []
+            },
+            {
+              "page": 4,
+              "blocks": 56,
+              "boxes": 56,
+              "tables": 1,
+              "table_rows": 19,
+              "formulas": 0,
+              "unmapped_blocks": 4,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 75,
+              "pypdf_numeric_tokens": 52,
+              "matching_numeric_multiset": 32,
+              "numeric_sequences_equal": false,
+              "regions": [
+                {
+                  "part": "page:4:block:39",
+                  "bbox": [
+                    450.6700134277344,
+                    453.26495361328125,
+                    534.8800048828125,
+                    467.1106872558594
+                  ],
+                  "reason": "unmapped_glyph",
+                  "text_sha256": "bbb5654733647359e639301efd3567049a5743ff51ee078809ca415d1a5d0f20"
+                },
+                {
+                  "part": "page:4:block:40",
+                  "bbox": [
+                    463.8699951171875,
+                    468.5049743652344,
+                    534.8800048828125,
+                    482.3507080078125
+                  ],
+                  "reason": "unmapped_glyph",
+                  "text_sha256": "48ae64f5c13b7400b35a8cff81fdbe395090ed5810095bb4cfc05185f2f57bbd"
+                },
+                {
+                  "part": "page:4:block:41",
+                  "bbox": [
+                    465.5799865722656,
+                    483.7449645996094,
+                    534.8800048828125,
+                    497.5906982421875
+                  ],
+                  "reason": "unmapped_glyph",
+                  "text_sha256": "6b40fe98313b63f8cb158a88c99c19d13b9ee31d1f2dcd4b10cd2a077bb95dd7"
+                },
+                {
+                  "part": "page:4:block:42",
+                  "bbox": [
+                    480.3399963378906,
+                    498.8649597167969,
+                    534.8800048828125,
+                    512.4793090820312
+                  ],
+                  "reason": "unmapped_glyph",
+                  "text_sha256": "5c9dc161546e70d0aad8f2056ff2a48e69e44d547aa2d18c6915829473af929a"
+                }
+              ]
+            },
+            {
+              "page": 5,
+              "blocks": 71,
+              "boxes": 71,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 40,
+              "pypdf_numeric_tokens": 33,
+              "matching_numeric_multiset": 26,
+              "numeric_sequences_equal": false,
+              "regions": []
+            },
+            {
+              "page": 6,
+              "blocks": 40,
+              "boxes": 40,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 192,
+              "pypdf_numeric_tokens": 145,
+              "matching_numeric_multiset": 98,
+              "numeric_sequences_equal": false,
+              "regions": []
+            },
+            {
+              "page": 7,
+              "blocks": 42,
+              "boxes": 42,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 162,
+              "pypdf_numeric_tokens": 100,
+              "matching_numeric_multiset": 34,
+              "numeric_sequences_equal": false,
+              "regions": []
+            },
+            {
+              "page": 8,
+              "blocks": 68,
+              "boxes": 68,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 8,
+              "pypdf_numeric_tokens": 7,
+              "matching_numeric_multiset": 6,
+              "numeric_sequences_equal": false,
+              "regions": []
+            },
+            {
+              "page": 9,
+              "blocks": 56,
+              "boxes": 56,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 27,
+              "pypdf_numeric_tokens": 27,
+              "matching_numeric_multiset": 23,
+              "numeric_sequences_equal": false,
+              "regions": []
+            },
+            {
+              "page": 10,
+              "blocks": 26,
+              "boxes": 26,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 179,
+              "pypdf_numeric_tokens": 179,
+              "matching_numeric_multiset": 179,
+              "numeric_sequences_equal": true,
+              "regions": []
+            }
+          ],
+          "elapsed_seconds": 4.122841738999966,
+          "interpretation": "disagreement is review triage, not proof either extractor is correct"
+        },
+        "abstract_status": "verified",
+        "html_sha256": "2bd0ef92c84b94d0b63af19efa8681d0711a0fec2f90f7f9e817cfaaaca5e0f8",
+        "abstract_file": "publisher-1-abstract.md",
+        "abstract_md_sha256": "fb366713085e09f18a0605bf87993ed06162ebae88672a8a8755dc45f0960f4c",
+        "abstract_parts": 19,
+        "reference_case_checks": {
+          "a1_sample": true,
+          "a1_father": true,
+          "a1_mother": true,
+          "a1_sibling": true
+        }
+      },
+      {
+        "doi": "10.34172/mj.2023.017",
+        "pdf_sha256": "dee86e7bd4d5d88a918acb5f1b80d32fcc1b0bab2baee44e01e12cfaefa61232",
+        "pdf_bytes": 3227218,
+        "pages": 16,
+        "license": "CC-BY-4.0",
+        "filename": "paper-2.pdf",
+        "acquisition": "verified",
+        "source": 2,
+        "publisher_html": "https://mj.tbzmed.ac.ir/fa/Article/mj-30931",
+        "reference_sha256": "e4a7cfb848967367ac946fe8669ba75356c0ac0e726365cc2571ab014cc092a8",
+        "full_pdf_audit": {
+          "pdf_sha256": "dee86e7bd4d5d88a918acb5f1b80d32fcc1b0bab2baee44e01e12cfaefa61232",
+          "status": "review_required",
+          "warnings": [
+            "pdf_layout_and_formula_require_review",
+            "pdf_reading_order_candidate",
+            "pdf_table_overlap_requires_review",
+            "pdf_unmapped_glyphs_require_review",
+            "unreadable_parts_require_review"
+          ],
+          "pages": [
+            {
+              "page": 1,
+              "blocks": 10,
+              "boxes": 10,
+              "tables": 1,
+              "table_rows": 25,
+              "formulas": 0,
+              "unmapped_blocks": 2,
+              "excluded_parts": 1,
+              "native_numeric_tokens": 26,
+              "pypdf_numeric_tokens": 0,
+              "matching_numeric_multiset": 0,
+              "numeric_sequences_equal": false,
+              "regions": [
+                {
+                  "part": "page:1:block:8",
+                  "bbox": [
+                    61.58399963378906,
+                    357.9601745605469,
+                    68.79288482666016,
+                    419.32135009765625
+                  ],
+                  "reason": "unmapped_glyph",
+                  "text_sha256": "af92f991acf8b828b259b677994f7c6ad7966121400b92a3dafdc5292bc01bc7"
+                },
+                {
+                  "part": "page:1:table:1",
+                  "bbox": [
+                    55.67999998728434,
+                    248.426025390625,
+                    539.7159912109375,
+                    567.5499877929688
+                  ],
+                  "reason": "unmapped_glyph",
+                  "text_sha256": "56994631c20dd6dd3acf982b1b451d88d9192d2650720a29d6dcd75d54f94e13"
+                },
+                {
+                  "part": "page:1:table:1:row:9:column:2",
+                  "bbox": [
+                    61.58399963378906,
+                    346.6099853515625,
+                    163.94371468680245,
+                    358.9099807739258
+                  ],
+                  "reason": "unmapped_text",
+                  "text_sha256": "ac6788119e9a5953798106448107a73da86bbbdafaf0c93216cfea0d06777082"
+                }
+              ]
+            },
+            {
+              "page": 2,
+              "blocks": 1,
+              "boxes": 1,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 13,
+              "pypdf_numeric_tokens": 0,
+              "matching_numeric_multiset": 0,
+              "numeric_sequences_equal": false,
+              "regions": []
+            },
+            {
+              "page": 3,
+              "blocks": 1,
+              "boxes": 1,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 0,
+              "pypdf_numeric_tokens": 0,
+              "matching_numeric_multiset": 0,
+              "numeric_sequences_equal": true,
+              "regions": []
+            },
+            {
+              "page": 4,
+              "blocks": 57,
+              "boxes": 57,
+              "tables": 2,
+              "table_rows": 33,
+              "formulas": 0,
+              "unmapped_blocks": 6,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 35,
+              "pypdf_numeric_tokens": 24,
+              "matching_numeric_multiset": 18,
+              "numeric_sequences_equal": false,
+              "regions": [
+                {
+                  "part": "page:4:block:23",
+                  "bbox": [
+                    471.4599914550781,
+                    395.0401916503906,
+                    533.6416015625,
+                    409.8507080078125
+                  ],
+                  "reason": "unmapped_glyph",
+                  "text_sha256": "f9a69e8798de3d9ec94f3c026553eff71b161a4c8171a880a04f6e4b4fa6e469"
+                },
+                {
+                  "part": "page:4:block:24",
+                  "bbox": [
+                    501.70001220703125,
+                    409.9201965332031,
+                    533.6416015625,
+                    424.730712890625
+                  ],
+                  "reason": "unmapped_glyph",
+                  "text_sha256": "e644eabfdee0c73834998e1013e4e06a85321bdda3e755aa960148101fd37ab8"
+                },
+                {
+                  "part": "page:4:block:25",
+                  "bbox": [
+                    470.9800109863281,
+                    424.8201904296875,
+                    533.6416015625,
+                    439.6307067871094
+                  ],
+                  "reason": "unmapped_glyph",
+                  "text_sha256": "362e86796acf78459e63e96cb6facf22a09302819612684d807b964b508ef572"
+                },
+                {
+                  "part": "page:4:block:26",
+                  "bbox": [
+                    495.82000732421875,
+                    439.7001953125,
+                    533.6416015625,
+                    454.5107116699219
+                  ],
+                  "reason": "unmapped_glyph",
+                  "text_sha256": "b874165ad121fc814ae23b0d8db22d511e8a2600cc3c77d47fe769a1c6616d50"
+                },
+                {
+                  "part": "page:4:block:27",
+                  "bbox": [
+                    479.3800048828125,
+                    454.5802001953125,
+                    533.6416015625,
+                    469.3907165527344
+                  ],
+                  "reason": "unmapped_glyph",
+                  "text_sha256": "7f6fad9a08004cd8c5996d752e55afd036ee0a39247571f5628b2a41f348cf7c"
+                },
+                {
+                  "part": "page:4:table:2",
+                  "bbox": [
+                    425.739990234375,
+                    286.8499755859375,
+                    538.7800089518229,
+                    567.7899780273438
+                  ],
+                  "reason": "unmapped_glyph",
+                  "text_sha256": "975b1bf0797069c7de34dbf5da0dd536e8cfe929ba5d2066027c9d7557e249a7"
+                }
+              ]
+            },
+            {
+              "page": 5,
+              "blocks": 64,
+              "boxes": 64,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 38,
+              "pypdf_numeric_tokens": 38,
+              "matching_numeric_multiset": 36,
+              "numeric_sequences_equal": false,
+              "regions": []
+            },
+            {
+              "page": 6,
+              "blocks": 65,
+              "boxes": 65,
+              "tables": 1,
+              "table_rows": 3,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 27,
+              "pypdf_numeric_tokens": 27,
+              "matching_numeric_multiset": 27,
+              "numeric_sequences_equal": true,
+              "regions": []
+            },
+            {
+              "page": 7,
+              "blocks": 22,
+              "boxes": 22,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 7,
+              "pypdf_numeric_tokens": 7,
+              "matching_numeric_multiset": 7,
+              "numeric_sequences_equal": true,
+              "regions": []
+            },
+            {
+              "page": 8,
+              "blocks": 60,
+              "boxes": 60,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 35,
+              "pypdf_numeric_tokens": 31,
+              "matching_numeric_multiset": 27,
+              "numeric_sequences_equal": false,
+              "regions": []
+            },
+            {
+              "page": 9,
+              "blocks": 9,
+              "boxes": 9,
+              "tables": 1,
+              "table_rows": 34,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 336,
+              "pypdf_numeric_tokens": 202,
+              "matching_numeric_multiset": 72,
+              "numeric_sequences_equal": false,
+              "regions": []
+            },
+            {
+              "page": 10,
+              "blocks": 27,
+              "boxes": 27,
+              "tables": 3,
+              "table_rows": 28,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 56,
+              "pypdf_numeric_tokens": 51,
+              "matching_numeric_multiset": 46,
+              "numeric_sequences_equal": false,
+              "regions": []
+            },
+            {
+              "page": 11,
+              "blocks": 64,
+              "boxes": 64,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 17,
+              "pypdf_numeric_tokens": 17,
+              "matching_numeric_multiset": 17,
+              "numeric_sequences_equal": true,
+              "regions": []
+            },
+            {
+              "page": 12,
+              "blocks": 33,
+              "boxes": 33,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 86,
+              "pypdf_numeric_tokens": 4,
+              "matching_numeric_multiset": 4,
+              "numeric_sequences_equal": false,
+              "regions": []
+            },
+            {
+              "page": 13,
+              "blocks": 22,
+              "boxes": 22,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 132,
+              "pypdf_numeric_tokens": 3,
+              "matching_numeric_multiset": 3,
+              "numeric_sequences_equal": false,
+              "regions": []
+            },
+            {
+              "page": 14,
+              "blocks": 23,
+              "boxes": 23,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 148,
+              "pypdf_numeric_tokens": 3,
+              "matching_numeric_multiset": 3,
+              "numeric_sequences_equal": false,
+              "regions": []
+            },
+            {
+              "page": 15,
+              "blocks": 21,
+              "boxes": 21,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 111,
+              "pypdf_numeric_tokens": 3,
+              "matching_numeric_multiset": 3,
+              "numeric_sequences_equal": false,
+              "regions": []
+            },
+            {
+              "page": 16,
+              "blocks": 8,
+              "boxes": 8,
+              "tables": 0,
+              "table_rows": 0,
+              "formulas": 0,
+              "unmapped_blocks": 0,
+              "excluded_parts": 0,
+              "native_numeric_tokens": 44,
+              "pypdf_numeric_tokens": 3,
+              "matching_numeric_multiset": 3,
+              "numeric_sequences_equal": false,
+              "regions": []
+            }
+          ],
+          "elapsed_seconds": 29.71889163999998,
+          "interpretation": "disagreement is review triage, not proof either extractor is correct"
+        },
+        "abstract_status": "verified",
+        "html_sha256": "0fd4c6d118ee70791339a78abd03f7a586f4b7462b7712ddd2ea808e41bafe1f",
+        "abstract_file": "publisher-2-abstract.md",
+        "abstract_md_sha256": "ad393a42d946cca684150af64c530605a075ee3c1ae1351de8938381b1844f9f",
+        "abstract_parts": 14,
+        "reference_case_checks": {
+          "a2_studies": true,
+          "a2_sample": true,
+          "a2_effect": true,
+          "a2_significance": true
+        }
+      }
+    ],
+    "new_api_dispatches": 0,
+    "status": "MEASURED",
+    "model": "Qwen2-1.5B-Instruct-Q4_K_M",
+    "version_id": "37aff56fc3f3aa6c237c729cfe561ced100787d0410a5eb855f8628d2d25e247",
+    "members": 41,
+    "stage_seconds": 6.4928579220000415,
+    "export": {
+      "documents": 2,
+      "zip_sha256": "d0fb7abb74bfb3ae9e25218f7c343f50f213d3fe3e2ce056b1bb5064c207a21f",
+      "manifest_and_bytes_match": true
+    },
+    "cases": [
+      {
+        "case": "a1_sample",
+        "expected_answer": true,
+        "status": "answered",
+        "witness_anchor_number_match": false,
+        "case_match": false,
+        "citation_exact": true,
+        "citation_count": 1,
+        "seconds": 21.56925611600002,
+        "retrieval": {
+          "sparse": {
+            "hits": 5,
+            "witness_rank": 3
+          },
+          "dense": {
+            "hits": 5,
+            "witness_rank": 2
+          },
+          "hybrid": {
+            "hits": 5,
+            "witness_rank": 3
+          }
+        }
+      },
+      {
+        "case": "a1_father",
+        "expected_answer": true,
+        "status": "answered",
+        "witness_anchor_number_match": true,
+        "case_match": true,
+        "citation_exact": true,
+        "citation_count": 1,
+        "seconds": 10.475821501000041,
+        "retrieval": {
+          "sparse": {
+            "hits": 5,
+            "witness_rank": 1
+          },
+          "dense": {
+            "hits": 5,
+            "witness_rank": 1
+          },
+          "hybrid": {
+            "hits": 5,
+            "witness_rank": 1
+          }
+        }
+      },
+      {
+        "case": "a1_mother",
+        "expected_answer": true,
+        "status": "answered",
+        "witness_anchor_number_match": false,
+        "case_match": false,
+        "citation_exact": true,
+        "citation_count": 1,
+        "seconds": 9.346758536000038,
+        "retrieval": {
+          "sparse": {
+            "hits": 5,
+            "witness_rank": 1
+          },
+          "dense": {
+            "hits": 5,
+            "witness_rank": 1
+          },
+          "hybrid": {
+            "hits": 5,
+            "witness_rank": 1
+          }
+        }
+      },
+      {
+        "case": "a1_sibling",
+        "expected_answer": true,
+        "status": "answered",
+        "witness_anchor_number_match": false,
+        "case_match": false,
+        "citation_exact": true,
+        "citation_count": 1,
+        "seconds": 12.405413788000033,
+        "retrieval": {
+          "sparse": {
+            "hits": 5,
+            "witness_rank": 1
+          },
+          "dense": {
+            "hits": 5,
+            "witness_rank": 1
+          },
+          "hybrid": {
+            "hits": 5,
+            "witness_rank": 1
+          }
+        }
+      },
+      {
+        "case": "a2_studies",
+        "expected_answer": true,
+        "status": "answered",
+        "witness_anchor_number_match": false,
+        "case_match": false,
+        "citation_exact": true,
+        "citation_count": 1,
+        "seconds": 14.95835207700003,
+        "retrieval": {
+          "sparse": {
+            "hits": 5,
+            "witness_rank": 1
+          },
+          "dense": {
+            "hits": 5,
+            "witness_rank": null
+          },
+          "hybrid": {
+            "hits": 5,
+            "witness_rank": 5
+          }
+        }
+      },
+      {
+        "case": "a2_sample",
+        "expected_answer": true,
+        "status": "answered",
+        "witness_anchor_number_match": false,
+        "case_match": false,
+        "citation_exact": true,
+        "citation_count": 1,
+        "seconds": 15.956765039999993,
+        "retrieval": {
+          "sparse": {
+            "hits": 5,
+            "witness_rank": null
+          },
+          "dense": {
+            "hits": 5,
+            "witness_rank": null
+          },
+          "hybrid": {
+            "hits": 5,
+            "witness_rank": null
+          }
+        }
+      },
+      {
+        "case": "a2_effect",
+        "expected_answer": true,
+        "status": "answered",
+        "witness_anchor_number_match": false,
+        "case_match": false,
+        "citation_exact": true,
+        "citation_count": 1,
+        "seconds": 15.981826421999983,
+        "retrieval": {
+          "sparse": {
+            "hits": 5,
+            "witness_rank": 1
+          },
+          "dense": {
+            "hits": 5,
+            "witness_rank": 1
+          },
+          "hybrid": {
+            "hits": 5,
+            "witness_rank": 1
+          }
+        }
+      },
+      {
+        "case": "a2_significance",
+        "expected_answer": true,
+        "status": "answered",
+        "witness_anchor_number_match": false,
+        "case_match": false,
+        "citation_exact": true,
+        "citation_count": 1,
+        "seconds": 8.302345874000025,
+        "retrieval": {
+          "sparse": {
+            "hits": 5,
+            "witness_rank": 1
+          },
+          "dense": {
+            "hits": 5,
+            "witness_rank": 1
+          },
+          "hybrid": {
+            "hits": 5,
+            "witness_rank": 1
+          }
+        }
+      },
+      {
+        "case": "no_device",
+        "expected_answer": false,
+        "status": "answered",
+        "witness_anchor_number_match": false,
+        "case_match": false,
+        "citation_exact": true,
+        "citation_count": 1,
+        "seconds": 15.438569948000008,
+        "retrieval": {
+          "sparse": {
+            "hits": 5,
+            "witness_rank": null
+          },
+          "dense": {
+            "hits": 5,
+            "witness_rank": null
+          },
+          "hybrid": {
+            "hits": 5,
+            "witness_rank": null
+          }
+        }
+      },
+      {
+        "case": "wrong_country",
+        "expected_answer": false,
+        "status": "no_evidence",
+        "witness_anchor_number_match": false,
+        "case_match": true,
+        "citation_exact": true,
+        "citation_count": 0,
+        "seconds": 15.931007174000001,
+        "retrieval": {
+          "sparse": {
+            "hits": 5,
+            "witness_rank": null
+          },
+          "dense": {
+            "hits": 5,
+            "witness_rank": null
+          },
+          "hybrid": {
+            "hits": 5,
+            "witness_rank": null
+          }
+        }
+      },
+      {
+        "case": "unknown",
+        "expected_answer": false,
+        "status": "no_evidence",
+        "witness_anchor_number_match": false,
+        "case_match": true,
+        "citation_exact": true,
+        "citation_count": 0,
+        "seconds": 0.025980480000043826,
+        "retrieval": {
+          "sparse": {
+            "hits": 0,
+            "witness_rank": null
+          },
+          "dense": {
+            "hits": 5,
+            "witness_rank": null
+          },
+          "hybrid": {
+            "hits": 5,
+            "witness_rank": null
+          }
+        }
+      }
+    ],
+    "case_matches": 3,
+    "false_answers": 1,
+    "false_abstentions": 0,
+    "wrong_witness": 7,
+    "cold_reopen_history": true,
+    "isolation": {
+      "namespace": "net:[4026532267]",
+      "acquisition_namespace": "net:[4026531833]",
+      "network_devices": [
+        "lo"
+      ],
+      "nonloopback_probe": "ENETUNREACH",
+      "loopback_bind": true
+    },
+    "bundle_sha256": "1ef0b30571a06f1eab0f9986b13d16afc36ab22773a8d5ada361960850f7b620"
+  }
+}

@@ -149,3 +149,6 @@
 - [اصلاح فرم بومی و Origin محلی](execution/2026-12-15_FACTORY_NATIVE_FORM_ORIGIN_FA.md)
 
 - [Q02 — کنترل بازخوانی صفحات مشکوک به نگاشت رقم](execution/2026-12-15_Q02_PAGE_REPAIR_GUARD_FA.md)
+
+- [رسید واقعی ممیزی و پاسخ چکیده ناشر](execution/2026-12-15_Q02_Q04_PUBLISHER_REVIEW_RECEIPT.json)
+- [رسید واقعی ممیزی نگاشت رقم](execution/2026-12-15_Q02_EMBEDDED_DIGIT_AUDIT_RECEIPT.json)
