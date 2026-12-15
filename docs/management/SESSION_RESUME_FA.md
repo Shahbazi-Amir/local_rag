@@ -132,3 +132,6 @@ SHA `f274262e826d56f170dfb6bcadcaee0418a4c6e0`: [Run 49505066245](https://github
 
 ## Q03 — انتخاب صریح بازیابی
 [گزارش](../reports/execution/2026-12-15_Q03_RETRIEVAL_MODES_FA.md): Factory UI/API واژگانی/معنایی/ترکیبی با کنترل واقعی ظرفیت پرسش، بدون fallback، بدون تغییر چت. آزمون E5 تازه در سطح ردیف، Context probe و rerank fixture؛ NOT_RUN. ابتدا CI همان SHA، سپس معیارهای مستقل و Q04. شواهد واقعی rerank/Context قبلی 025/026 بازاستفاده؛ ۰/۸ گیت پذیرفته.
+
+## Q03 — checkpoint بازیابی صریح و سطح ردیف
+کد `38f1e139fb085ebb4d68218cf75ba878aa3e16a9`، Run 49508934523 (81 تست)، 49508934552 (دو Chromium)، 49508934724 (E5 واقعی) SUCCESS. [گزارش](../reports/execution/2026-12-15_Q03_RETRIEVAL_MODES_FA.md) و [رسید](../reports/execution/2026-12-15_Q03_RETRIEVAL_MODES_RECEIPT.json). 6/6 gold row chunk در top3 هر سه بازو؛ top1 Sparse 4/6، Dense/Hybrid 5/6، MRR .833/.889/.889. query overflow رد؛ Context E5 diagnostic دو نامزد حذف کرد، gold retention NOT_MEASURED، tokenizer مولد/جدول و reranker جدید NOT_RUN. شواهد 025/026/062 موجود، پیش‌فرض/چت بدون تغییر. ادامه: Context ردیفی و header/locator بدون جعل، gold-retention، tokenizer مولد و reranker اختیاری پین‌شده، سپس Q04. Q02 علمی باز؛ 2 DOCUMENTED/39 PARTIAL/2 TODO، 0/8 گیت، هزینه جدید صفر. هیچ اقدام مالک اکنون لازم نیست.
