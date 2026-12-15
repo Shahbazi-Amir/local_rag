@@ -139,3 +139,5 @@
 - [رابط بازخوانی و منع نسخه میراثی](execution/2026-12-15_FACTORY_SCAN_UI_LEGACY_FA.md)
 
 - [بازگشایی واقعی و مقاله کامل](execution/2026-12-15_FACTORY_REOPEN_FULL_ARTICLE_FA.md)
+
+- [ممیزی مقاله و پرسش از چکیده مستقل ناشر](execution/2026-12-15_Q02_Q04_PUBLISHER_REVIEW_FA.md)

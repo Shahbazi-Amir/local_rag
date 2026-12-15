@@ -1,0 +1,84 @@
+name: Q02 Q04 licensed publisher review and real abstract QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/q02_q04_article_review.py'
+      - 'tests/q02-q04-publisher-cases.json'
+      - '.github/workflows/q02-q04-publisher-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+      ARVAN_GATEWAY_API_KEY: ''
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_ETAG_TIMEOUT: '20'
+      HF_HUB_DOWNLOAD_TIMEOUT: '90'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Acquire fixed CPU binary wheels from separate indexes
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/publisher-review"
+          mkdir -p "$work/wheels"
+          grep '^torch==' packaging/full-linux-py311.sha256.txt > "$work/torch-lock.txt"
+          grep '^llama-cpp-python==' packaging/full-linux-py311.sha256.txt > "$work/llama-lock.txt"
+          grep -Ev '^(torch|llama-cpp-python)==' packaging/full-linux-py311.sha256.txt > "$work/pypi-lock.txt"
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" --index-url https://download.pytorch.org/whl/cpu -r "$work/torch-lock.txt"
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" --index-url https://abetlen.github.io/llama-cpp-python/whl/cpu -r "$work/llama-lock.txt"
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" -r "$work/pypi-lock.txt"
+          python -B tests/check_q06_full_offline.py prepare --work "$work"
+          cat "$work/full-wheel-lock.txt"
+          python -m venv "$work/acquire"
+          "$work/acquire/bin/python" -m pip install --no-index --no-deps --require-hashes --find-links "$work/wheels" -r "$work/full-wheel-lock.txt"
+          "$work/acquire/bin/python" -m pip check
+      - name: Acquire only prior approved pinned public E5 and GGUF
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/publisher-review"
+          PYTHONPATH=. "$work/acquire/bin/python" -B tests/factory_e5_cloud.py download --target "$work/model"
+          PYTHONPATH=. "$work/acquire/bin/python" -B tests/factory_q04_generation_cloud.py download --target "$work/model" --qwen "$work/qwen"
+      - name: Audit two complete licensed PDFs and verify publisher abstract references
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/publisher-review"
+          "$work/acquire/bin/python" -m pip install pypdf==5.9.0 beautifulsoup4==4.13.4 soupsieve==2.7
+          PYTHONPATH=. "$work/acquire/bin/python" -B tests/q02_q04_article_review.py prepare --work "$work"
+      - name: Fresh install and packaged real models with kernel egress denied
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/publisher-review"
+          host_ns="$(readlink /proc/self/ns/net)"
+          sudo unshare --net -- bash -c '
+            set -euo pipefail
+            ip link set lo up
+            exec runuser -u "$1" -- "$2" -B "$3" run --work "$4" --host-namespace "$5"
+          ' _ "$(id -un)" "$(command -v python)" "$GITHUB_WORKSPACE/tests/q02_q04_article_review.py" "$work" "$host_ns"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publisher-review-metrics-only
+          path: |
+            ${{ runner.temp }}/publisher-review/full-wheel-lock.txt
+            ${{ runner.temp }}/publisher-review/full-wheels.json
+            ${{ runner.temp }}/publisher-review/publisher-review.json
+            ${{ runner.temp }}/publisher-review/articles/review-manifest.json
+            ${{ runner.temp }}/publisher-review/publisher-source.zip
+          retention-days: 7
+          if-no-files-found: warn
