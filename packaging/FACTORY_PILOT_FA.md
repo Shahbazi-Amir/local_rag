@@ -10,7 +10,7 @@ python -B owner_pilot.py factory --workspace .m00-runtime/factory-pilot --port 0
 
 نشانی loopback چاپ‌شده را در مرورگر همان دستگاه باز کنید. پوشه اختصاصی جدید یا همان workspace ایجادشده توسط کارخانه لازم است. به workspace پروژه قبلی یا پایلوت مالک دست نزنید. با Ctrl-C سرور را ببندید.
 
-برای ساخت دانش و جست‌وجوی محلی، پس از بررسی مدل E5 مطابق docs/m00/e5-snapshot.sha256 و تنظیم مسیر E5_SNAPSHOT:
+برای ساخت دانش و جست‌وجوی محلی، پس از بررسی مدل E5 مطابق docs/m00/e5-snapshot.sha256 و تنظیم مسیر E5_SNAPSHOT (پوشه snapshot با نام revision پین‌شده)، از دستور زیر استفاده کنید. Factory پیش از بارگذاری E5، نسخه و هش فایل‌های پین‌شده را نیز کنترل می‌کند:
 
 ```bash
 python -B owner_pilot.py factory --workspace .m00-runtime/factory-pilot --e5 "$E5_SNAPSHOT" --port 0

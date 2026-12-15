@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 
 from factory_validation import (check_embedding_limits, has_unconverted_office_math,
-                                source_name, verify_private_file)
+                                source_name, verify_private_file, verify_encoder_pins)
 
 
 class FactoryValidationTests(unittest.TestCase):
@@ -57,6 +57,22 @@ class FactoryValidationTests(unittest.TestCase):
     def test_missing_tokenizer(self):
         with self.assertRaisesRegex(ValueError, 'index_tokenizer_unavailable'):
             check_embedding_limits(object(), ['passage: x'])
+
+    def test_encoder_pins(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "pinned"
+            path.mkdir()
+            (path / "weights").write_bytes(b"fixture")
+            pins = sha256(b"fixture").hexdigest() + "  weights"
+            verify_encoder_pins(path, "pinned", pins)
+            with self.assertRaisesRegex(ValueError, "encoder_revision_mismatch"):
+                verify_encoder_pins(path, "other", pins)
+            (path / "weights").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "encoder_sha_mismatch"):
+                verify_encoder_pins(path, "pinned", pins)
+            (path / "weights").unlink()
+            with self.assertRaisesRegex(ValueError, "encoder_file_missing"):
+                verify_encoder_pins(path, "pinned", pins)
 
     def test_cancellation(self):
         def stop():

@@ -19,7 +19,7 @@ from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
 from conversion_archive import ArchiveLimits, BLOCK, SUPPORTED, stage_zip
 from document_conversion import SCHEMA, markdown_blocks
 from factory_validation import (check_embedding_limits, has_unconverted_office_math,
-                                source_name, verify_private_file)
+                                source_name, verify_private_file, verify_encoder_pins)
 from light_runtime import ResourceStop, checkpoint, close_group
 from scientific_conversion import has_unmapped_glyphs
 
@@ -87,6 +87,8 @@ class FactoryJobs:
                 rmtree(partial)
 
     def _load_e5(self):
+        model = read_json(ROOT / 'packaging/model-manifest.json')['models']['e5']
+        verify_encoder_pins(self.e5, model['revision'], (ROOT / model['files_sha256']).read_text(), self._check)
         from light_runtime import configure_torch
         configure_torch()
         from sentence_transformers import SentenceTransformer

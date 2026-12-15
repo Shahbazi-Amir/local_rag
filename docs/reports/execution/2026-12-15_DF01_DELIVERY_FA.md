@@ -9,3 +9,6 @@
 - CI بسته source-only قابل دانلود تولید می‌کند. تست مستقل، بسته را دوبار می‌سازد، هش تک‌تک فایل‌ها را می‌سنجد، در پوشه تازه باز می‌کند، CLI واقعی را راه‌اندازی و از HTTP ورود/تبدیل/دانلود Markdown، عدم load مدل/DB و رد workspace نامرتبط را آزمایش می‌کند.
 
 نتیجه اجرای تغییرات این commit باید از CI همان SHA خوانده شود؛ در زمان ثبت این گزارش NOT_RUN است. مدل واقعی ابری، کیفیت علمی نمونه‌های نماینده، OCR کامل، فرمول پیچیده و آزمون نهایی سخت‌افزار هنوز احراز نشده‌اند. مدل‌های fixture جایگزین مدل واقعی نیستند. هیچ پذیرش مالک یا گیت جدید ثبت نشد. هزینه API تازه صفر. وضعیت مرکزی حفظ شد؛ دسترسی GitHub از connector با کنترل SHA، بدون force push.
+
+## شاهد قطعی بسته
+SHA `982836d62dba58cc127a8533226ec767a6e6330d`: [رگرسیون 49500591427](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49500591427)، job 152389739803، ۷۱ تست OK در 2.218s؛ DOCX و اجرای واقعی از ZIP تازه PASS. بسته 128925 بایت، SHA256 3f5652ef5dee2320cde87e13d5ded313dca3ad455e235a6de385c526f275fdb8؛ [artifact 16858979511](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49500591427/artifacts/16858979511). [مرورگر 49500591528](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49500591528)، job 152389739918، هر دو journey PASS؛ [artifact 16859877444](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49500591528/artifacts/16859877444).

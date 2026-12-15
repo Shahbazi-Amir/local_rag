@@ -62,3 +62,22 @@ def has_unconverted_office_math(blocks):
         re.search(r'<(?:[\w.-]+:)?oMath(?:Para)?(?:\s|>)', block.get('text', '')) is not None
         for block in blocks
     )
+
+def verify_encoder_pins(model, revision, pins, check=None):
+    """Check the audited E5 identity before loading; HF cache blob symlinks are permitted."""
+    model = Path(model)
+    if model.name != revision:
+        raise ValueError("encoder_revision_mismatch")
+    for row in pins.splitlines():
+        if not row.strip():
+            continue
+        expected, relative = row.split(maxsplit=1)
+        if check:
+            check()
+        try:
+            with (model / relative).open("rb") as stream:
+                actual = file_digest(stream, "sha256").hexdigest()
+        except OSError as exc:
+            raise ValueError("encoder_file_missing") from exc
+        if actual != expected:
+            raise ValueError("encoder_sha_mismatch")

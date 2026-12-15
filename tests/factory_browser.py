@@ -109,7 +109,13 @@ def main():
                     expect(page.get_by_text("تأییدشده", exact=True)).to_be_visible()
                     assert page.request.post(url + "/factory/api/jobs", data={"corpus": "fixture"}).status == 403
                     page.set_viewport_size({"width": 375, "height": 812})
+                    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "mobile page overflow"
                     page.screenshot(path=out / "review-mobile.png", full_page=True)
+                    page.goto(url + "/factory/corpora")
+                    expect(page.locator("nav")).to_be_visible()
+                    page.keyboard.press("Tab")
+                    expect(page.locator(".skip")).to_be_focused()
+                    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "mobile corpora overflow"
                     assert not errors, errors
                     assert not loads and service.embedder is None and not db.exists()
                     browser.close()
