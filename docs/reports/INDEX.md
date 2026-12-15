@@ -129,3 +129,5 @@
 - [Q09 — ممیزی رجیستر تحویل](execution/2026-12-15_Q09_MATRIX_AUDIT_FA.md)
 
 - [Q02 — نصب و OCR واقعی آفلاین](execution/2026-12-15_Q02_OFFLINE_OCR_FA.md)
+
+- [جمع‌بندی ۹ گام اجرایی](execution/2026-12-15_SESSION_NEXT_NINE_STEPS_FA.md)

@@ -1,0 +1,64 @@
+{
+  "scope": "authored synthetic numeric scan, not real-paper OCR or scientific acceptance",
+  "source_sha256": "506b46aed39ff8f6227a9912252e58f889991f625a494f59856e748f4983c832",
+  "language_sha256": "b5847360e25f646c55449f1fe93eee57d53e406a265ead2374e7320bf0b82025",
+  "isolation": {
+    "namespace": "net:[4026532314]",
+    "acquisition_namespace": "net:[4026531833]",
+    "network_devices": [
+      "lo"
+    ],
+    "nonloopback_probe": "ENETUNREACH",
+    "loopback_bind": true
+  },
+  "node": "v22.23.5",
+  "pymupdf": "1.26.4",
+  "arms": [
+    {
+      "order": "native",
+      "cer": 0.20833333333333334,
+      "wer": 0.375,
+      "expected_numeric_lexemes": [
+        "12٫5",
+        "منفی 3",
+        "350",
+        "83"
+      ],
+      "observed_numeric_lexemes": [
+        "12,5",
+        "2",
+        "83"
+      ],
+      "numeric_sequence_exact": false,
+      "numeric_multiset_matches": 1,
+      "locators": 3,
+      "elapsed_seconds": 0.5932171339999854
+    },
+    {
+      "order": "rtl-two-columns",
+      "cer": 0.23333333333333334,
+      "wer": 0.2916666666666667,
+      "expected_numeric_lexemes": [
+        "12٫5",
+        "منفی 3",
+        "350",
+        "83"
+      ],
+      "observed_numeric_lexemes": [
+        "12,5",
+        "منفی 3",
+        "83"
+      ],
+      "numeric_sequence_exact": false,
+      "numeric_multiset_matches": 2,
+      "locators": 3,
+      "elapsed_seconds": 0.7367815240000368
+    }
+  ],
+  "exit": 0,
+  "new_api_dispatches": 0,
+  "run_id": 49533125290,
+  "job_id": 152502356621,
+  "commit": "2005e6b31b26c3ead0caa14c19732c8f572420e9",
+  "artifact_id": 16877725595
+}

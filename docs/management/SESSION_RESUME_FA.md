@@ -258,3 +258,6 @@ Q07 49532367773 SUCCESS [رسید](../reports/execution/2026-12-15_Q07_SERIAL_LA
 
 ## Q02 OCR آفلاین Linux
 [گزارش](../reports/execution/2026-12-15_Q02_OFFLINE_OCR_FA.md)؛ CI NOT_RUN. ادامه: نتیجه Q02/Q04 و رگرسیون آخر، داوری مستقل، 200 مقاله کامل، Mac و مقصد. API صفر.
+
+## checkpoint نهایی نوبت ۹ گام
+main کد 2005e6b31b26c3ead0caa14c19732c8f572420e9؛ [جمع‌بندی](../reports/execution/2026-12-15_SESSION_NEXT_NINE_STEPS_FA.md). رگرسیون 49533125184 completed/success، browser 49533125192 completed/success، OCR 49533125290 SUCCESS و کیفیت عدد FAIL، مدل Q04 49532270927 in_progress/pending. شروع بعدی از HEAD واقعی و نتایج CI. ادامه OCR/تولید فارسی و پرسش‌های متفاوت ظرفیت، Q08 واقعی و Mac/مقصد؛ 0/8 گیت، API صفر.
