@@ -64,7 +64,7 @@ def main():
                     page.get_by_role("button", name="شروع تبدیل", exact=True).click()
                     expect(page.get_by_text("آمادهٔ بازبینی", exact=True)).to_be_visible(timeout=60000)
                     rejected = page.get_by_role("table").filter(has=page.get_by_role("columnheader", name="فایل ردشده", exact=True))
-                    rejected_row = rejected.get_by_role("row").filter(has=rejected.get_by_role("cell", name="broken.zip", exact=True))
+                    rejected_row = rejected.get_by_role("row").filter(has=page.get_by_role("cell", name="broken.zip", exact=True))
                     expect(rejected_row).to_have_count(1)
                     expect(rejected_row.get_by_role("cell", name="ZIP خراب، ناایمن یا خارج از محدودیت است.", exact=True)).to_be_visible()
                     page.screenshot(path=out / "conversion.png", full_page=True)
