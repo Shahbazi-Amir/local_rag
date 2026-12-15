@@ -44,7 +44,7 @@ jobs:
           python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" --index-url https://download.pytorch.org/whl/cpu -r "$work/torch-lock.txt"
           python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" --index-url https://abetlen.github.io/llama-cpp-python/whl/cpu -r "$work/llama-lock.txt"
           python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" -r "$work/pypi-lock.txt"
-          python -B tests/check_q06_full_offline.py acquire --work "$work"
+          python -B tests/check_q06_full_offline.py prepare --work "$work"
           cat "$work/full-wheel-lock.txt"
           python -m venv "$work/acquire"
           "$work/acquire/bin/python" -m pip install --no-index --no-deps --require-hashes --find-links "$work/wheels" -r "$work/full-wheel-lock.txt"
@@ -60,7 +60,7 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/span-qa"
           "$work/acquire/bin/python" -m pip install beautifulsoup4==4.13.4 soupsieve==2.7
-          PYTHONPATH=. "$work/acquire/bin/python" -B tests/q04_span_qa_cloud.py prepare --work "$work"
+          PYTHONPATH=. "$work/acquire/bin/python" -B tests/q04_span_qa_cloud.py acquire --work "$work"
       - name: Calibrate only DEV and score frozen group holdout offline
         shell: bash
         run: |

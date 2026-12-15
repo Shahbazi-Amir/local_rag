@@ -154,23 +154,33 @@ def choose_threshold(rows,kind):
     return threshold,result
 
 
-def cases():
+def dev_cases():
     dev=json.loads(DEV.read_text())
     answers=json.loads(DEV_ANS.read_text())
     assert set(answers)=={c["id"] for c in dev}
     dev=[{**c,"answers":answers[c["id"]],"group":"prior-authored-dev"} for c in dev]
+    for c in dev:
+        validate_case(c)
+    return dev
+
+
+def heldout_cases(dev):
     held=[]
     for group in json.loads(HOLDOUT.read_text()):
         for c in group["cases"]:
             held.append({**c,"evidence":group["evidence"],"group":group["group"],"id":group["group"]+":"+c["id"]})
-    for c in dev+held:
-        assert len(set(c["gold"]))==len(c["gold"]) and all(1<=n<=len(c["evidence"]) for n in c["gold"])
-        if len(c["gold"])==1:
-            assert any(canonical(a) in canonical(c["evidence"][c["gold"][0]-1]) for a in c["answers"])
+    for c in held:
+        validate_case(c)
     assert set(x["group"] for x in dev).isdisjoint(x["group"] for x in held)
     assert {digest(e.encode()) for c in dev for e in c["evidence"]}.isdisjoint(
            digest(e.encode()) for c in held for e in c["evidence"])
-    return dev,held
+    return held
+
+
+def validate_case(c):
+    assert len(set(c["gold"]))==len(c["gold"]) and all(1<=n<=len(c["evidence"]) for n in c["gold"])
+    if len(c["gold"])==1:
+        assert any(canonical(a) in canonical(c["evidence"][c["gold"][0]-1]) for a in c["answers"])
 
 
 def evaluate_fixed(rows,kind,threshold):
@@ -202,7 +212,7 @@ def run(work,host_namespace,receipt):
     from factory_jobs import FactoryJobs
     from knowledge_versions import search_active
     begin=perf_counter()
-    dev,held=cases()
+    dev=dev_cases()
     # Read no held-out labels until all DEV calibration choices are locked.
     cross=load_reranker(work/"reranker"/RERANK_REVISION)
     relevance_dev=[(c,cross([(c["question"],e) for e in c["evidence"]])) for c in dev]
@@ -229,6 +239,7 @@ def run(work,host_namespace,receipt):
                    "qa":evaluate_fixed(qa_rows[orientation],"qa",threshold)},
             "qa_orientation_dev":[{"orientation":o,"threshold":t,"calibration":v} for _,o,t,v in options],
             "new_api_dispatches":0}
+    held=heldout_cases(dev)
     result["holdout"]={
         "relevance":evaluate_fixed([(c,cross([(c["question"],e) for e in c["evidence"]])) for c in held],"relevance",rel_threshold),
         "qa":evaluate_fixed([(c,[propose(tokenizer,model,torch,c["question"],e,orientation) for e in c["evidence"]]) for c in held],"qa",threshold)}
