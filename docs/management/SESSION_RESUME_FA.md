@@ -354,3 +354,9 @@ HEAD اجرایی 6fd9ed48468546b1f1833024c0e77a260642ffbd. [گزارش](../repo
 
 ## Q08 مسیر 100+100
 [گزارش](../reports/execution/2026-12-15_Q08_FULL_CORPUS_INTAKE_FA.md)؛ 49586107762 SUCCESS، 20 PDF/203 صفحه همان نمونه، API صفر. اجرای scale تازه CI NOT_RUN؛ پین 20 قبلی و هدف 180 جدید، 2 DOI DEV حذف، دوره‌ها جدا، 1024MiB فقط CI، acquisition و conversion bounded، manifest فاقد attestation و build deny. بعد از دریافت نتیجه شمار واقعی، موارد رد و ظرفیت را ثبت کن؛ داوری واقعی و G2 باز.
+
+## checkpoint پایان نوبت — اجرای واقعی 100+100
+
+## checkpoint اجرایی
+SHA 31e1e274bf6b660016dfb399a972214c358e3c6a. 49588138297 SUCCESS 141/141، artifact 16902916269. Chromium 49588138256 completed/success؛ [run اصلی 49588138161](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49588138161)، job 152697678011، in_progress/pending، مرحله Acquire two bounded disjoint groups up to 100 each؛ شمار واقعی 100+100 هنوز از لاگ کامل احراز نشده. هیچ اجرای اضافی/dispatch تکراری انجام نشد. دریافت لاگ job در حال اجرا 404 BlobNotFound داد؛ نه شکست acquisition و نه شاهد موفقیت. پیش‌فرض runtime و مدل عوض نشد.
+قدم بعد: ابتدا وضعیت و نتیجه همان run اصلی 49588138161 و مرورگر 49588138256 را بخوان، در صورت پایان لاگ Q08_SCALE_ACQUIRE_CASE/ACQUISITION/CONVERT_CASE/BATCH/INTAKE را به رسید واقعی تبدیل کن و شمار/هش/مانع/فضا را ثبت کن. اگر هنوز جاری بود، همان را دوباره dispatch نکن؛ کار مستقل معنادار برای بازیابی پین‌شده و بازبینی واقعی/کیفیت علمی Q02/Q04 انجام بده. پس از نتیجه، کمبود احتمالی نامزد/تبدیل را با شواهد رفع کن، نه با تکرار کلی. هیچ تأیید علمی یا manifest جعلی، هیچ ادعای ایندکس 200. API صفر، 0/8 گیت، Mac و repoهای مرجع دست‌نخورده.
