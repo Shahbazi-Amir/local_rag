@@ -1,0 +1,79 @@
+{
+  "tested_sha": "056a2efe57f83a1a2febfb1f4f8328774309b0dc",
+  "run_id": 49515321669,
+  "job_id": 152440352271,
+  "artifact_id": 16867270358,
+  "measurement": {
+    "scope": "authored DEV only, fixed pool 20; raw versus linked header scorer",
+    "members": 109,
+    "cases": [
+      {
+        "pool_rank": 3,
+        "hybrid_rank": 3,
+        "raw_rank": 1,
+        "header_rank": 1,
+        "hybrid_seconds": 0.029630875999998807,
+        "raw_rerank_seconds": 0.16591603399996302,
+        "header_path_seconds": 0.3094980719999967
+      },
+      {
+        "pool_rank": 1,
+        "hybrid_rank": 1,
+        "raw_rank": 1,
+        "header_rank": 1,
+        "hybrid_seconds": 0.02828333700000485,
+        "raw_rerank_seconds": 0.17794740499999762,
+        "header_path_seconds": 0.3073585660000049
+      },
+      {
+        "pool_rank": 1,
+        "hybrid_rank": 1,
+        "raw_rank": 1,
+        "header_rank": 1,
+        "hybrid_seconds": 0.03548790600001439,
+        "raw_rerank_seconds": 0.21221710399998983,
+        "header_path_seconds": 0.3499896129999911
+      },
+      {
+        "pool_rank": 2,
+        "hybrid_rank": 2,
+        "raw_rank": 1,
+        "header_rank": 1,
+        "hybrid_seconds": 0.034859815000004346,
+        "raw_rerank_seconds": 0.1912375570000222,
+        "header_path_seconds": 0.32334586000001764
+      },
+      {
+        "pool_rank": 1,
+        "hybrid_rank": 1,
+        "raw_rank": 1,
+        "header_rank": 1,
+        "hybrid_seconds": 0.027946697000004406,
+        "raw_rerank_seconds": 0.1912850310000067,
+        "header_path_seconds": 0.3156968189999816
+      },
+      {
+        "pool_rank": 1,
+        "hybrid_rank": 1,
+        "raw_rank": 1,
+        "header_rank": 1,
+        "hybrid_seconds": 0.0285117309999805,
+        "raw_rerank_seconds": 0.17760197899997365,
+        "header_path_seconds": 0.3146991329999764
+      }
+    ],
+    "pins": [
+      "cc2cfe51aa3fd759d21d21acf5dfd6994aa67a3c9210636d22e143699d336c77  config.json",
+      "5daeca2481a76b5976a2bdc32f0a78532b6716da4f8cd3ff59460ef8d2f359b4  model.safetensors",
+      "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865  sentencepiece.bpe.model",
+      "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d  special_tokens_map.json",
+      "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626  tokenizer.json",
+      "e7fbfbfa6347b4e414c1cee50d142e2c2f9a895dad68b068ae83a8b564c3837e  tokenizer_config.json"
+    ],
+    "reranker_revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "load_seconds": 1.5099048690000245,
+    "stage_seconds": 6.214434778999987,
+    "elapsed_seconds": 13.62311452299997,
+    "peak_rss_kib_linux": 1606396
+  }
+}

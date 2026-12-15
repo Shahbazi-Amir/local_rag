@@ -172,3 +172,5 @@ Q03: 49510947814 روی f625383 SUCCESS؛ Context واقعی Qwen 256، gold/hea
 Q03: 340616b، 49511860357 (87 تست)، 49511860388 (دو Chromium)، 49511860391 (E5+mMARCO واقعی) PASS؛ Top1 Hybrid 4/6→6/6 raw/header، Recall@3 هر سه 6/6 در DEV تألیفی ثابت؛ شش SHA مدل تثبیت شد. [گزارش](../reports/execution/2026-12-15_Q03_RERANKER_FA.md). R2-01..03 PARTIAL، corpus نماینده و داوری مستقل و آزمون بسته نهایی باز؛ G1/G2 باز، بدون پذیرش.
 
 Q04: [مرز اعتبارسنجی پاسخ](../reports/execution/2026-12-15_Q04_CHAT_BOUNDARY_FA.md)، کنترل structural و آزمون‌های یکپارچه Q03 اضافه شد؛ CI هنوز NOT_RUN. R2-04..07/R4-05 PARTIAL، گیت‌ها باز.
+
+Q04: 4b9ef72379da81d945bf8be06f77a1b2ca3f8bb7، Run 49515436845 90/90 PASS؛ migration/چت DB fixture، رد استناد جعلی و کنترل structural، بسته نهایی. 49515321669 روی 056a2ef E5+mMARCO loader پین نهایی PASS؛ مرورگر 49515437629 in_progress/pending. [شواهد](../reports/execution/2026-12-15_Q04_CHAT_BOUNDARY_FA.md). R2-04..07/R4-05 PARTIAL؛ داوری معنایی/عدد/پوشش، مدل مولد واقعی، corpus نماینده و گیت‌ها باز.
