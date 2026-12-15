@@ -100,7 +100,8 @@ def _rtl_two_columns(blocks, split):
     return ordered + right + left
 
 
-def _pdf(raw, tables=False, ocr_language=None, order="native", ocr_backend=None, page_progress=None):
+def _pdf(raw, tables=False, ocr_language=None, order="native", ocr_backend=None, page_progress=None,
+         keep_empty_cells=False):
     import fitz
 
     parts, bounds, without_text = [], [], []
@@ -152,7 +153,7 @@ def _pdf(raw, tables=False, ocr_language=None, order="native", ocr_backend=None,
                             if not all(isfinite(value) for value in bbox) or not (x0 < x1 and y0 < y1):
                                 continue
                             text = page.get_textbox(fitz.Rect(bbox))
-                            if not text.strip():
+                            if not text.strip() and not keep_empty_cells:
                                 continue
                             part = f"page:{number}:table:{t}:row:{r}:column:{c}"
                             parts.append((part, text))
@@ -212,7 +213,8 @@ class OCRUnavailable(RuntimeError):
 
 
 def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None, pdf_order="native",
-                   pdf_ocr_backend=None, quarantine_scans=False, page_progress=None, docx_structure=False):
+                   pdf_ocr_backend=None, quarantine_scans=False, page_progress=None, docx_structure=False,
+                   pdf_keep_empty_cells=False):
     """Keep offsets relative to the extracted part identified by its locator."""
     if pdf_order not in ("native", "rtl-two-columns"):
         raise ValueError("unsupported PDF reading order")
@@ -226,7 +228,8 @@ def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None, pdf_order="
         return QuarantinedSource(path.name, digest, "unsupported_format")
     try:
         if extension == ".pdf":
-            parts, bounds, without_text = _pdf(raw, pdf_tables, pdf_ocr_language, pdf_order, pdf_ocr_backend, page_progress)
+            parts, bounds, without_text = _pdf(raw, pdf_tables, pdf_ocr_language, pdf_order, pdf_ocr_backend,
+                                                page_progress, pdf_keep_empty_cells)
         else:
             extractor = _docx_structured if docx_structure and extension == ".docx" else EXTRACTORS[extension]
             parts = tuple((locator, text) for locator, text in extractor(raw)

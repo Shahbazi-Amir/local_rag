@@ -10,3 +10,6 @@
 
 ## اصلاح پس از CI چرخه (Q01)
 Run 49498650839، job 152383140251 روی `acd5d464301757a5cda8ee0aa945fcfa9a6982fc`: journey قبلی PASS؛ چرخه جدید پس از لغو/ادامه، بازبینی و درخواست ساخت به وضعیت staged نرسید. خطای واقعی timeout assertion در انتظار پیش‌نویس، لاگ worker علت دقیق را ارائه نمی‌کرد. در کد، اعتبارسنجی snapshot مختصات PDF با parser `df-native.v1:pdf.v4...` را قطعاً رد می‌کرد؛ مسیر معتبر صفحه PDF و revision Markdown از هم تفکیک و unit test مثبت/منفی اضافه شد. آزمون مرورگر اکنون فاز نهایی و خطای امن job را فوری ثبت می‌کند. Run 49498650747 رگرسیون SUCCESS. نتیجه اصلاحیه هنوز نیازمند اجرای CI همان SHA است. مبنای این Commit `e3a08b6`، شامل مصوبه جدید ناظر، حفظ شد.
+
+## شاهد اصلاح موفق
+`a9178a59a122f502d83f6f0705a623631f5bfa48`: ۶۷ تست OK در Run 49499266015، job 152385256941. Run 49499266077 job 152385257509: staged publishing_draft None و PASS هر دو journey Chromium؛ artifact 16859692020. encoder/generator fixture، نه کیفیت واقعی مدل. ادامه [گزارش علمی](2026-12-15_DF01_SCIENCE_FA.md).

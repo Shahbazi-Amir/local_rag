@@ -58,7 +58,7 @@ def check_embedding_limits(embedder, inputs, check=None):
 
 def has_unconverted_office_math(blocks):
     return any(
-        ':office-math:' in block.get('part', '') or
+        (':office-math:' in block.get('part', '') and block.get("math_method") != "omml-safe-v1") or
         re.search(r'<(?:[\w.-]+:)?oMath(?:Para)?(?:\s|>)', block.get('text', '')) is not None
         for block in blocks
     )

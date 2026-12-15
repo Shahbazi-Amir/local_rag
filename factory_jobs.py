@@ -21,6 +21,7 @@ from document_conversion import SCHEMA, markdown_blocks
 from factory_validation import (check_embedding_limits, has_unconverted_office_math,
                                 source_name, verify_private_file)
 from light_runtime import ResourceStop, checkpoint, close_group
+from scientific_conversion import has_unmapped_glyphs
 
 LIMITS = ArchiveLimits()
 PRIVATE_LIMIT = 256 * 1024**2
@@ -411,6 +412,9 @@ class FactoryJobs:
                 if "office_math_requires_review" in sidecar["warnings"] and (
                         expected == 0 or has_unconverted_office_math(sidecar["blocks"])):
                     raise ValueError("office_math_correction_required")
+                if "pdf_unmapped_glyphs_require_review" in sidecar["warnings"] and (
+                        expected == 0 or any(has_unmapped_glyphs(b["text"]) for b in sidecar["blocks"])):
+                    raise ValueError("pdf_glyph_correction_required")
                 if not sidecar["blocks"] or (doc["status"] == "review_required" and not note.strip()):
                     raise ValueError("review_note_required")
                 doc.update(approved={"sha256": doc["sidecar_sha256"], "reviewer": reviewer,

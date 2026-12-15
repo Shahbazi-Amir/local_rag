@@ -8,9 +8,11 @@ from zipfile import ZipFile
 from conversion_archive import ArchiveLimits, _validate
 from knowledge_ingest import ExtractedSource, VisibleHTML, _csv, extract_source
 from knowledge_quality import inspect_source
+from scientific_conversion import (office_math_latex, reconcile_pdf_tables, pdf_superscript_candidates,
+                                   has_unmapped_glyphs)
 
 SCHEMA = "document-conversion.v1"
-PARSER = "df-native.v1"
+PARSER = "df-native.v2"
 CELL = re.compile(r"(?:(page:\d+):)?(?:(table:\d+):)?row:(\d+):column:(\d+)$")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 DIVIDER = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$")
@@ -146,10 +148,15 @@ def structured_parts(parts, bounds):
         kind = "heading" if ":heading:" in part else "paragraph"
         if value.strip().startswith(("$$", r"\[")):
             kind = "formula"
-        if ":office-math:" in part:
-            kind = "code"
-            value = "```xml\n" + value + "\n```"
+        native_math = value if ":office-math:" in part else None
+        latex = office_math_latex(native_math) if native_math is not None else None
+        if native_math is not None:
+            kind = "formula" if latex else "code"
+            value = "$" + latex + "$" if latex else "```xml\n" + value + "\n```"
         row = base_row(kind, value, part, bounds.get(part))
+        if native_math is not None:
+            row.update(original_range=None, native_text=native_math, native_range=[0, len(native_math)],
+                       math_method="omml-safe-v1" if latex else "omml-raw-review")
         if kind == "heading":
             row["level"] = int(part.rsplit(":", 1)[1])
         output.append(row)
@@ -195,6 +202,7 @@ def convert_document(path, source, check=None, page_progress=None):
     if sha256(raw).hexdigest() != source["sha256"]:
         raise ValueError("original_sha_mismatch")
     warnings, pages_without_text = set(), []
+    office_math_count = 0
     if suffix in (".md", ".markdown"):
         md = raw.decode("utf-8")
         blocks = list(markdown_blocks(md))
@@ -204,21 +212,22 @@ def convert_document(path, source, check=None, page_progress=None):
             with ZipFile(path) as office:
                 _validate(office.infolist(), ArchiveLimits(), check or (lambda: None))
                 docxml = office.read("word/document.xml")
-            if re.search(rb"<(?:\w+:)?oMath(?:Para)?[\s>]", docxml):
-                warnings.add("office_math_requires_review")
+            office_math_count = len(re.findall(rb"<(?:\w+:)?oMath[\s/>]", docxml))
             if any(tag in docxml for tag in (b":gridSpan", b":vMerge")):
                 warnings.add("merged_table_cells_require_review")
             if b":drawing" in docxml:
                 warnings.add("embedded_visual_or_math_requires_review")
         extracted = extract_source(path, pdf_tables=suffix == ".pdf", quarantine_scans=True,
-                                   page_progress=page_progress, docx_structure=True)
+                                   page_progress=page_progress, docx_structure=True, pdf_keep_empty_cells=True)
         if not isinstance(extracted, ExtractedSource):
             return "", {"schema": SCHEMA, "parser": PARSER, "source": source, "blocks": [],
                         "warnings": [extracted.reason], "pages_without_text": list(extracted.pages),
                         "status": "quarantined"}
         adapter = extracted.extractor
         quality = inspect_source(extracted)
-        if quality.rejected_parts:
+        empty_cells = {part for part, text in extracted.parts if CELL.fullmatch(part) and not text.strip()}
+        rejected_parts = {part for part, _ in quality.rejected_parts} - empty_cells
+        if rejected_parts:
             warnings.add("unreadable_parts_require_review")
         parts = _csv(raw) if suffix == ".csv" else extracted.parts
         if suffix in (".html", ".htm"):
@@ -238,11 +247,24 @@ def convert_document(path, source, check=None, page_progress=None):
         # Raw OCR / layout errors remain review warnings, never inferred text.
         if suffix == ".pdf":
             skipped = set(pages_without_text)
-            rejected = {part for part, _ in quality.rejected_parts}
             parts = tuple((part, text) for part, text in parts
-                          if part not in rejected and
+                          if part not in rejected_parts and
                           not (part.startswith("page:") and int(part.split(":")[1]) in skipped))
         blocks = list(structured_parts(parts, bounds))
+        if suffix == ".pdf":
+            blocks, ambiguous = reconcile_pdf_tables(blocks)
+            if ambiguous:
+                warnings.add("pdf_table_overlap_requires_review")
+            if pdf_superscript_candidates(path, blocks):
+                warnings.add("pdf_formula_candidate_requires_review")
+            if any(has_unmapped_glyphs(b["text"]) for b in blocks):
+                warnings.add("pdf_unmapped_glyphs_require_review")
+        if office_math_count:
+            office = [b for b in blocks if ":office-math:" in b["part"]]
+            if any(b.get("math_method") == "omml-safe-v1" for b in office):
+                warnings.add("office_math_transcribed_review_required")
+            if len(office) != office_math_count or any(b.get("math_method") != "omml-safe-v1" for b in office):
+                warnings.add("office_math_requires_review")
         md = render_blocks(blocks)
     for index, block in enumerate(blocks, 1):
         if check:

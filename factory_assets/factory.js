@@ -18,6 +18,11 @@
     index_tokenizer_unavailable:'توکن‌ساز مدل برای کنترل طول بلوک در دسترس نیست.',
     office_math_correction_required:'فرمول Office Math هنوز به LaTeX تبدیل نشده است. ابتدا متن اصلاحی و یادداشت بازبینی ثبت کنید.',
     empty_document:'یکی از سندها قطعهٔ قابل ایندکس ندارد.',
+    pdf_formula_candidate_requires_review:'توان از نشانهٔ صریح PDF بازسازی شده است؛ فرمول را با اصل مقابله کنید.',
+    pdf_table_overlap_requires_review:'بخشی از متن و جدول همپوشانی نامطمئن دارند؛ هر دو حفظ شده‌اند.',
+    pdf_unmapped_glyphs_require_review:'نویسه‌های نامعتبر یا نگاشت‌نشده در PDF؛ تصحیح Markdown الزامی است.',
+    pdf_glyph_correction_required:'پیش از تأیید، نویسه‌های نامعتبر را با اصل سند مقابله و تصحیح کنید.',
+    office_math_transcribed_review_required:'فرمول ساختاری Office Math به LaTeX تبدیل شده؛ مقابله با اصل لازم است.',
     active_corpus_unavailable:'ابتدا یک نسخهٔ آزمایشی برای این پیکره فعال کنید.',
     incomplete_factory_publication:'ثبت پیش‌نویس کامل نشده است. وضعیت ساخت دانش را بررسی کنید.',
     invalid_question:'پرسش کوتاه و غیرخالی وارد کنید.',
@@ -144,7 +149,16 @@
     else if(block.type==='formula'||block.type==='code') content=el('pre',{'aria-label':block.type==='formula'?'کد LaTeX':'کد'},block.text);
     else if(block.type==='heading') content=el('h3',{dir:'auto'},block.text.replace(/^#{1,6}\s+/,''));
     else content=el('p',{dir:'auto'},block.text);
-    return el('div',{},content,el('details',{},el('summary',{},'مختصات شاهد'),el('bdi',{},where)));
+    const provenance=el('details',{},el('summary',{},'مختصات شاهد'),el('bdi',{},where));
+    if(block.math_method) provenance.append(p(block.math_method,'muted'));
+    if(block.native_text) provenance.append(el('pre',{},block.native_text));
+    if(block.suppressed_text_blocks?.length) provenance.append(p(`${n(block.suppressed_text_blocks.length)} بلوک تکراری متن در پروندهٔ منشأ حفظ شده است.`,'muted'));
+    if(block.cells?.length){
+      provenance.append(p('مختصات سلول‌ها در پروندهٔ منشأ کامل موجود است.','muted'));
+      provenance.append(table(['ردیف','ستون','محل'],block.cells.slice(0,30).map(c=>[n(c.row),n(c.column),el('bdi',{},c.part+(c.bbox?' · '+c.bbox.map(x=>Math.round(x)).join(', '):''))])));
+      if(block.cells.length>30) provenance.append(p('۳۰ سلول نخست در پیش‌نمایش؛ همه در JSON.','muted'));
+    }
+    return el('div',{},content,provenance);
   }
   async function reviewPage(state) {
     if(!qs.has('doc')){

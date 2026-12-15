@@ -83,3 +83,7 @@ Run 49496933841 بر SHA 4451ce4: نصب مرورگر موفق؛ اجرای jour
 
 ## اصلاح پس از CI چرخه (Q01)
 Run 49498650839، job 152383140251 روی `acd5d464301757a5cda8ee0aa945fcfa9a6982fc`: journey قبلی PASS؛ چرخه جدید پس از لغو/ادامه، بازبینی و درخواست ساخت به وضعیت staged نرسید. خطای واقعی timeout assertion در انتظار پیش‌نویس، لاگ worker علت دقیق را ارائه نمی‌کرد. در کد، اعتبارسنجی snapshot مختصات PDF با parser `df-native.v1:pdf.v4...` را قطعاً رد می‌کرد؛ مسیر معتبر صفحه PDF و revision Markdown از هم تفکیک و unit test مثبت/منفی اضافه شد. آزمون مرورگر اکنون فاز نهایی و خطای امن job را فوری ثبت می‌کند. Run 49498650747 رگرسیون SUCCESS. نتیجه اصلاحیه هنوز نیازمند اجرای CI همان SHA است. مبنای این Commit `e3a08b6`، شامل مصوبه جدید ناظر، حفظ شد.
+
+
+## Q01/Q02 — شواهد علمی و چرخه
+روی `a9178a5`: [رگرسیون 49499266015](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49499266015) ۶۷ تست OK و [مرورگر 49499266077](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49499266077) هر دو journey PASS؛ لغو/ادامه، index fixture، Confirm، شواهد واقعی BM25 و چت fixture/SQL. [گزارش علمی](../reports/execution/2026-12-15_DF01_SCIENCE_FA.md) مقایسه واقعی سبک و پیاده‌سازی parser v2 محافظه‌کارانه را ثبت می‌کند. تست جدید علمی هنوز باید از CI همان SHA بررسی شود. ادامه: رفع نقص واقعی CI و بسته source-only/CLI مستقل؛ Q02 نمایندگی علمی و مدل پیچیده باز، گیت‌ها پذیرفته نشده‌اند.
