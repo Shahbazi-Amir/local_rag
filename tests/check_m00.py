@@ -11,6 +11,9 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from light_runtime import run_experiment
 CASES = (
     ("کتابخانهٔ خیالی سرو چه روز و ساعتی باز می‌شود؟", "library.txt", 1),
     ("آیا ورود به باغ نارون رایگان است؟", "garden.txt", 2),
@@ -80,4 +83,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

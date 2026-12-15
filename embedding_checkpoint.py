@@ -6,6 +6,7 @@ from io import BytesIO
 import json
 import sqlite3
 
+from light_runtime import checkpoint
 from local_rag import encode_e5
 
 
@@ -25,6 +26,7 @@ def encode_passages(embedder, inputs, revision, membership_sha, path, batch_size
                 )
             """)
         for start in range(0, len(inputs), batch_size):
+            checkpoint()
             batch = inputs[start:start + batch_size]
             key = sha256(json.dumps([revision, membership_sha, batch],
                                    ensure_ascii=False).encode()).hexdigest()

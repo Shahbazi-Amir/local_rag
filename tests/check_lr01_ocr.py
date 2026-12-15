@@ -10,6 +10,7 @@ from time import perf_counter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from light_runtime import run_experiment
 from knowledge import normalize_persian
 from knowledge_ingest import ExtractedSource, extract_source
 from persian_ocr import TesseractPersian
@@ -72,4 +73,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

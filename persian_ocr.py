@@ -4,7 +4,8 @@ from dataclasses import dataclass
 from hashlib import file_digest
 import json
 from pathlib import Path
-import subprocess
+
+from light_runtime import SESSION, run_ocr
 
 
 @dataclass(frozen=True)
@@ -18,6 +19,10 @@ class TesseractPersian:
         return f"tessjs6.0.1-fas-best-{self.traineddata_sha256}-{self.dpi}dpi"
 
     def __call__(self, page, language, order):
+        with SESSION.work():
+            return self._extract(page, language, order)
+
+    def _extract(self, page, language, order):
         import fitz
 
         if language != "fas":
@@ -37,11 +42,10 @@ class TesseractPersian:
         blocks = []
         for clip in clips:
             rendered = page.get_pixmap(dpi=self.dpi, alpha=False, clip=clip)
-            result = subprocess.run(["node", str(engine), str(self.runtime.resolve()), language],
-                                    input=rendered.tobytes("png"), capture_output=True,
-                                    timeout=45, check=True)
+            output = run_ocr(["node", str(engine), str(self.runtime.resolve()), language],
+                             rendered.tobytes("png"), timeout=45)
             scale = 72 / self.dpi
-            for row in json.loads(result.stdout):
+            for row in json.loads(output):
                 bounds = row["bounds"]
                 rect = fitz.Rect((bounds["x0"] + rendered.x) * scale,
                                  (bounds["y0"] + rendered.y) * scale,

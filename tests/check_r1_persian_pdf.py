@@ -11,6 +11,7 @@ from time import perf_counter
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from light_runtime import configure_torch, run_experiment
 from knowledge import Document, TextChunk
 from knowledge_ingest import extract_source, ExtractedSource
 from knowledge_part_index import build_part_index
@@ -25,10 +26,9 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     import fitz
-    import torch
+    configure_torch()
     from sentence_transformers import SentenceTransformer
 
-    torch.set_num_threads(4)
     start = perf_counter()
     source = extract_source(args.pdf)
     assert isinstance(source, ExtractedSource) and source.extractor == "pdf.v2"
@@ -78,4 +78,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

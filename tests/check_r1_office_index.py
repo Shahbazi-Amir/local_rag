@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from light_runtime import configure_torch, run_experiment
 from knowledge_hybrid import HybridIndex
 from knowledge_ingest import extract_source
 from knowledge_part_index import build_part_index
@@ -22,11 +23,10 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     import fitz
-    import torch
     from docx import Document
+    configure_torch()
     from sentence_transformers import SentenceTransformer
 
-    torch.set_num_threads(4)
     model = SentenceTransformer(str(args.e5.resolve()), device="cpu",
                                 local_files_only=True, trust_remote_code=False)
     args.output.mkdir()
@@ -75,4 +75,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

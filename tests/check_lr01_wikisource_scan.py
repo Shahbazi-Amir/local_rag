@@ -12,6 +12,7 @@ from time import perf_counter
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from light_runtime import run_experiment
 from check_lr01_ocr import distance
 from knowledge import normalize_persian
 from knowledge_ingest import ExtractedSource, extract_source
@@ -82,4 +83,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

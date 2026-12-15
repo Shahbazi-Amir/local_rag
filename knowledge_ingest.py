@@ -8,6 +8,8 @@ from io import BytesIO, StringIO
 from math import isfinite
 from subprocess import SubprocessError
 
+from light_runtime import SESSION, ResourceStop
+
 
 @dataclass(frozen=True)
 class ExtractedSource:
@@ -108,10 +110,13 @@ def _pdf(raw, tables=False, ocr_language=None, order="native", ocr_backend=None)
             if ocr_language and not any(b[6] == 0 and b[4].strip() for b in blocks):
                 try:
                     if ocr_backend is None:
-                        textpage = page.get_textpage_ocr(language=ocr_language, dpi=300, full=True)
-                        blocks = page.get_text("blocks", textpage=textpage, sort=False)
+                        with SESSION.work():
+                            textpage = page.get_textpage_ocr(language=ocr_language, dpi=300, full=True)
+                            blocks = page.get_text("blocks", textpage=textpage, sort=False)
                     else:
                         blocks = ocr_backend(page, ocr_language, order)
+                except ResourceStop:
+                    raise
                 except (OSError, RuntimeError, SubprocessError, ValueError) as exc:
                     raise OCRUnavailable from exc
                 prefix = "ocr-block"
@@ -191,6 +196,8 @@ def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None, pdf_order="
             parts = tuple((locator, text) for locator, text in EXTRACTORS[extension](raw)
                           if text.strip())
             bounds, without_text = (), ()
+    except ResourceStop:
+        raise
     except OCRUnavailable:
         return QuarantinedSource(path.name, digest, "ocr_unavailable")
     except ImportError:

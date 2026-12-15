@@ -1,7 +1,7 @@
 """Bounded local upload jobs that publish only validated drafts."""
 
 from base64 import b64decode
-from contextlib import closing
+from contextlib import closing, nullcontext
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -13,14 +13,16 @@ from knowledge_part_index import build_part_index
 from knowledge_snapshot import save_dense_snapshot
 from knowledge_sparse import build_sparse_index, save_sparse_index
 from knowledge_versions import stage_version
+from light_runtime import ResourceStop
 
 
 class IngestJobs:
-    def __init__(self, db, runtime, embedder, revision):
+    def __init__(self, db, runtime, embedder, revision, *, work=nullcontext):
         self.db = db
         self.runtime = runtime
         self.embedder = embedder
         self.revision = revision
+        self.work = work
         runtime.mkdir(mode=0o700, parents=True, exist_ok=True)
         with closing(sqlite3.connect(db)) as conn, conn:
             conn.execute("""CREATE TABLE IF NOT EXISTS ingest_jobs_v1 (
@@ -106,9 +108,11 @@ class IngestJobs:
                     path = source / name
                     path.write_bytes(raw)
                     paths.append(path)
-                dense, rejects = build_part_index(self.embedder, self.revision, corpus, paths,
-                                                  checkpoint=self.runtime / "embedding.sqlite3",
-                                                  normalization="persian.v2")
+                with self.work():
+                    dense, rejects = build_part_index(self.embedder, self.revision, corpus, paths,
+                                                      checkpoint=self.runtime / "embedding.sqlite3",
+                                                      normalization="persian.v2")
+                    sparse = build_sparse_index(dense) if dense.chunks else None
                 quarantine = [asdict(item) for item in rejects]
                 if not dense.chunks:
                     self._update(identifier, "failed", {"quarantine": quarantine})
@@ -119,7 +123,9 @@ class IngestJobs:
                 draft = stage_version(self.db, self.runtime / "artifacts", dense_path, sparse_path,
                                       revision=self.revision,
                                       dense_sha=save_dense_snapshot(dense, dense_path),
-                                      sparse_sha=save_sparse_index(build_sparse_index(dense), sparse_path))
+                                      sparse_sha=save_sparse_index(sparse, sparse_path))
                 self._update(identifier, "staged", {"draft": draft, "quarantine": quarantine})
+        except ResourceStop:
+            self._update(identifier, "failed", {"error": "resource_limit"})
         except Exception:
             self._update(identifier, "failed", {"error": "ingest_failed"})

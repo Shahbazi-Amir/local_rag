@@ -9,6 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from light_runtime import THREADS, run_experiment
 from generation_context import select_context
 from knowledge_snapshot import load_dense_snapshot
 from local_rag import render_evidence_prompt
@@ -32,7 +33,7 @@ def main():
     def render(query, evidence):
         return render_evidence_prompt(query, [(chunk, 0) for chunk in evidence])
 
-    with closing(Llama(model_path=str(args.gguf), vocab_only=True, verbose=False)) as llm:
+    with closing(Llama(model_path=str(args.gguf), vocab_only=True, n_threads=THREADS, verbose=False)) as llm:
         def count(prompt):
             return len(llm.tokenize(prompt.encode(), special=True))
 
@@ -65,4 +66,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

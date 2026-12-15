@@ -7,6 +7,7 @@ from pathlib import Path
 from statistics import mean
 from time import perf_counter_ns
 
+from light_runtime import BATCH_SIZE, configure_torch, run_experiment
 from evaluate_r1_hybrid import ROOT, metrics
 from knowledge_rerank import rerank
 from knowledge_snapshot import load_dense_snapshot
@@ -17,10 +18,9 @@ def main():
     parser.add_argument("--model", type=Path, required=True)
     args = parser.parse_args()
     import numpy as np
-    import torch
+    configure_torch()
     from sentence_transformers import CrossEncoder
 
-    torch.set_num_threads(4)
     receipt_path = ROOT / "docs/reports/execution/2026-12-14_017_R1_PROJECT_DEV.json"
     receipt_bytes = receipt_path.read_bytes()
     receipt = json.loads(receipt_bytes)
@@ -32,7 +32,7 @@ def main():
                          local_files_only=True, trust_remote_code=False)
 
     def score(pairs):
-        return model.predict(pairs, batch_size=8, show_progress_bar=False)
+        return model.predict(pairs, batch_size=BATCH_SIZE, show_progress_bar=False)
 
     out = {}
     for corpus, data in receipt["corpora"].items():
@@ -73,4 +73,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

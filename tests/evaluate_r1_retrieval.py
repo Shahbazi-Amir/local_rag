@@ -12,6 +12,7 @@ from time import monotonic
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from light_runtime import configure_torch, run_experiment
 from knowledge_retrieval import prepare_txt, retrieve_txt
 
 
@@ -24,10 +25,9 @@ def main():
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
     os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+    configure_torch()
     from sentence_transformers import SentenceTransformer
-    import torch
 
-    torch.set_num_threads(4)
     start = monotonic()
     manifest = json.loads((ROOT / "docs/reports/execution/2026-12-14_003_API_PREFLIGHT.json")
                           .read_bytes())
@@ -67,4 +67,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

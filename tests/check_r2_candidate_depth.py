@@ -5,6 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 from statistics import mean
 
+from light_runtime import configure_torch, run_experiment
 from evaluate_r1_hybrid import ROOT, metrics
 from knowledge_snapshot import load_dense_snapshot
 from knowledge_sparse import load_sparse_index
@@ -15,10 +16,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--e5", type=Path, required=True)
     args = parser.parse_args()
-    import torch
+    configure_torch()
     from sentence_transformers import SentenceTransformer
 
-    torch.set_num_threads(4)
     receipt = json.loads((ROOT / "docs/reports/execution/2026-12-14_017_R1_PROJECT_DEV.json").read_bytes())
     raw = (ROOT / "tests/r1_project_docs_dev.json").read_bytes()
     assert sha256(raw).hexdigest() == receipt["qrels_sha256"]
@@ -61,4 +61,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

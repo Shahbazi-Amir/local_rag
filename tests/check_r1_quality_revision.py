@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from light_runtime import configure_torch, run_experiment
 from knowledge_ingest import extract_source
 from knowledge_part_index import build_part_index
 from knowledge_quality import inspect_source
@@ -32,10 +33,9 @@ def main():
     parser.add_argument("--pdf", type=Path, required=True)
     parser.add_argument("--previous", type=Path, required=True)
     args = parser.parse_args()
-    import torch
+    configure_torch()
     from sentence_transformers import SentenceTransformer
 
-    torch.set_num_threads(4)
     revision = args.e5.name
     model = SentenceTransformer(str(args.e5.resolve()), device="cpu",
                                 local_files_only=True, trust_remote_code=False)
@@ -84,4 +84,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

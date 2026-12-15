@@ -3,6 +3,7 @@
 import argparse
 from html import escape
 import json
+import os
 from pathlib import Path
 from urllib.parse import parse_qs
 from dataclasses import asdict
@@ -20,6 +21,7 @@ class LocalRequestHandler(WSGIRequestHandler):
 
 
 def application(db_path, generate=None, jobs=None):
+    from arvan_chat import ArvanChat
     from chat_http import chat_handler
     from ingest_http import ingest_handler
 
@@ -47,7 +49,9 @@ def application(db_path, generate=None, jobs=None):
             body = json.dumps({"ready": bool(active), "active_corpora": len(active or []),
                                "profile": "local-loopback",
                                "ingestion_configured": jobs is not None,
-                               "generation_configured": generate is not None})
+                               "generation_configured": generate is not None,
+                               "generation_profile": "arvan-gemini" if isinstance(generate, ArvanChat)
+                               else "local-explicit" if generate is not None else "unconfigured"})
         elif path == "/api/v1/search" or (path == "/" and environ.get("QUERY_STRING")):
             query = parse_qs(environ.get("QUERY_STRING", ""))
             corpus, question = query.get("corpus", [""])[0], query.get("q", [""])[0]
@@ -141,31 +145,49 @@ def main():
     else:
         from contextlib import ExitStack, closing
 
+        from light_runtime import BATCH_SIZE, SESSION, THREADS, configure_threads, configure_torch
+
+        if not (args.gguf or args.arvan_policy or args.arvan_policy_sha):
+            if policy := os.environ.get("LOCAL_RAG_ARVAN_POLICY"):
+                args.arvan_policy = Path(policy)
+            args.arvan_policy_sha = os.environ.get("LOCAL_RAG_ARVAN_POLICY_SHA")
         if bool(args.arvan_policy) != bool(args.arvan_policy_sha):
             parser.error("--arvan-policy and --arvan-policy-sha are required together")
+        configure_threads()
         with ExitStack() as stack:
             generate = None
             jobs = None
             if args.e5:
-                import torch
-                torch.set_num_threads(2)
-                from sentence_transformers import SentenceTransformer
                 from ingest_jobs import IngestJobs
 
-                embedder = SentenceTransformer(str(args.e5.resolve()), device="cpu",
-                                                local_files_only=True, trust_remote_code=False)
-                jobs = IngestJobs(args.db, args.db.parent / "ingest", embedder, args.e5.name)
+                with SESSION.work():
+                    configure_torch()
+                    from sentence_transformers import SentenceTransformer
+
+                    embedder = SentenceTransformer(str(args.e5.resolve()), device="cpu",
+                                                    local_files_only=True, trust_remote_code=False)
+                jobs = IngestJobs(args.db, args.db.parent / "ingest", embedder, args.e5.name,
+                                  work=SESSION.work)
             if args.arvan_policy:
                 from arvan_chat import load_arvan_chat
 
                 generate = load_arvan_chat(args.arvan_policy, args.arvan_policy_sha)
             if args.gguf:
-                from llama_cpp import Llama
                 from knowledge_chat import local_backend
 
-                llm = stack.enter_context(closing(Llama(model_path=str(args.gguf), n_ctx=2048,
-                                                        n_threads=4, n_gpu_layers=0, verbose=False)))
-                generate = local_backend(llm, args.gguf.name)
+                with SESSION.work():
+                    from llama_cpp import Llama
+
+                    llm = stack.enter_context(closing(Llama(
+                        model_path=str(args.gguf.resolve()), n_ctx=2048, n_threads=THREADS,
+                        n_threads_batch=THREADS, n_batch=BATCH_SIZE, n_gpu_layers=0, verbose=False,
+                    )))
+                local_generate = local_backend(llm, args.gguf.name)
+
+                def generate(question, hits, version):
+                    with SESSION.work():
+                        return local_generate(question, hits, version)
+
             with make_server("127.0.0.1", args.port, application(args.db, generate, jobs),
                              handler_class=LocalRequestHandler) as server:
                 server.serve_forever()

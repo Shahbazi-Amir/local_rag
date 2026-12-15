@@ -8,6 +8,7 @@ from urllib.parse import parse_qs
 
 from generation import GenerationError
 from knowledge_chat import chat_history, chat_turn
+from light_runtime import ResourceStop
 
 
 def _render(corpus, turns, token, message, external):
@@ -93,6 +94,8 @@ def chat_handler(db_path, generate):
             return reply("404 Not Found", error="نسخهٔ فعالی برای پیکره پیدا نشد.")
         except (ValueError, KeyError):
             return reply("400 Bad Request", error="درخواست قابل پردازش نیست.")
+        except ResourceStop:
+            return reply("503 Service Unavailable", error="پردازش محلی به دلیل محدودیت منابع متوقف شد.")
         except (OSError, sqlite3.Error, GenerationError):
             return reply("503 Service Unavailable", error="آماده‌سازی پاسخ ممکن نشد.")
 

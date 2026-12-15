@@ -12,6 +12,7 @@ from time import perf_counter
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from light_runtime import configure_torch, run_experiment
 from knowledge_dense import build_dense_index
 from knowledge_snapshot import load_dense_snapshot, save_dense_snapshot
 from knowledge_sparse import build_sparse_index, load_sparse_index, save_sparse_index
@@ -40,10 +41,9 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     import numpy as np
-    import torch
+    configure_torch()
     from sentence_transformers import SentenceTransformer
 
-    torch.set_num_threads(4)
     model = SentenceTransformer(str(args.e5.resolve()), local_files_only=True,
                                 trust_remote_code=False, device="cpu")
     tracked = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", BASE], cwd=ROOT,
@@ -127,4 +127,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

@@ -11,6 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from light_runtime import configure_torch, run_experiment
 from knowledge_dense import build_dense_index
 from knowledge_snapshot import load_dense_snapshot, save_dense_snapshot
 from knowledge_sparse import build_sparse_index, load_sparse_index, save_sparse_index
@@ -48,10 +49,9 @@ def main():
     parser.add_argument("--interrupt", action="store_true")
     args = parser.parse_args()
     import numpy as np
-    import torch
+    configure_torch()
     from sentence_transformers import SentenceTransformer
 
-    torch.set_num_threads(4)
     model = SentenceTransformer(str(args.e5.resolve()), device="cpu",
                                 local_files_only=True, trust_remote_code=False)
     revision = args.e5.name
@@ -126,4 +126,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

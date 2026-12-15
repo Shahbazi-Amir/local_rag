@@ -6,6 +6,7 @@ from embedding_checkpoint import encode_passages
 from knowledge import normalize_persian
 from knowledge_manifest import compare_membership, manifest_for_prepared
 from knowledge_retrieval import prepare_txt
+from light_runtime import BATCH_SIZE
 from local_rag import Chunk, encode_e5, normalize, rank_dense
 
 
@@ -27,14 +28,14 @@ class DenseIndex:
 
 
 def build_dense_index(embedder, model_revision, corpus_id, paths, previous=None, *,
-                      checkpoint=None, batch_size=32):
+                      checkpoint=None, batch_size=BATCH_SIZE):
     prepared = prepare_txt(corpus_id, paths) if paths else []
     return build_prepared_index(embedder, model_revision, corpus_id, prepared,
                                 previous, checkpoint=checkpoint, batch_size=batch_size)
 
 
 def build_prepared_index(embedder, model_revision, corpus_id, prepared, previous=None, *,
-                         checkpoint=None, batch_size=32, schema="txt-membership.v1", normalization="persian.v1"):
+                         checkpoint=None, batch_size=BATCH_SIZE, schema="txt-membership.v1", normalization="persian.v1"):
     import numpy as np
 
     if not model_revision:

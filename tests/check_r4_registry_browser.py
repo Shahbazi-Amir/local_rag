@@ -14,6 +14,7 @@ from wsgiref.simple_server import make_server
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from light_runtime import BATCH_SIZE, THREADS, configure_torch, run_experiment
 from registry_api import application
 
 
@@ -41,7 +42,8 @@ def main():
                 with closing(sqlite3.connect(db)) as dst:
                     src.backup(dst)
             llm = stack.enter_context(closing(Llama(model_path=str(args.gguf), n_ctx=512,
-                                                    n_threads=4, n_gpu_layers=0, verbose=False)))
+                                                    n_threads=THREADS, n_threads_batch=THREADS,
+                                                    n_batch=BATCH_SIZE, n_gpu_layers=0, verbose=False)))
             generate = local_backend(llm, args.gguf.name)
         if args.arvan_policy:
             from arvan_chat import load_arvan_chat
@@ -54,11 +56,10 @@ def main():
                     src.backup(dst)
             generate = load_arvan_chat(args.arvan_policy, args.arvan_policy_sha)
         if args.e5_upload:
+            configure_torch()
             from sentence_transformers import SentenceTransformer
             from ingest_jobs import IngestJobs
-            import torch
 
-            torch.set_num_threads(4)
             work_root = Path(stack.enter_context(TemporaryDirectory()))
             db = work_root / "upload.sqlite3"
             model = SentenceTransformer(str(args.e5_upload.resolve()), device="cpu",
@@ -246,4 +247,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

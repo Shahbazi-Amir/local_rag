@@ -14,7 +14,7 @@ FILES = (
     "knowledge_manifest.py", "knowledge_part_index.py", "knowledge_quality.py",
     "knowledge_registry.py", "knowledge_restore.py", "knowledge_retrieval.py",
     "knowledge_snapshot.py", "knowledge_sparse.py", "knowledge_versions.py",
-    "local_artifact.py", "local_rag.py", "release_review.py", "packaging/smoke_core.py",
+    "light_runtime.py", "local_artifact.py", "local_rag.py", "release_review.py", "packaging/smoke_core.py",
     "packaging/core-macos-intel-py311.txt", "packaging/QUICKSTART_FA.md",
 )
 

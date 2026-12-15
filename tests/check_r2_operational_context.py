@@ -11,6 +11,7 @@ from time import perf_counter
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from light_runtime import BATCH_SIZE, THREADS, run_experiment
 from generation_context import select_local_context
 from knowledge_snapshot import load_dense_snapshot
 from local_rag import answer
@@ -28,7 +29,8 @@ def main():
     evidence = next(chunk for chunk in index.chunks if chunk.part == "table:1:row:1:column:1")
     oversized = replace(evidence, id="oversized", quote=("متن اضافه " * 400).strip())
     question = "مرمت نسخهٔ خطی چه روزی آغاز می‌شود؟"
-    with closing(Llama(model_path=str(args.gguf), n_ctx=256, n_threads=4,
+    with closing(Llama(model_path=str(args.gguf), n_ctx=256, n_threads=THREADS, n_threads_batch=THREADS,
+                                                    n_batch=BATCH_SIZE,
                        n_gpu_layers=0, seed=0, verbose=False)) as llm:
         request = select_local_context(llm, question, [oversized, evidence])
         assert request.request.evidence == (evidence,)
@@ -51,4 +53,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

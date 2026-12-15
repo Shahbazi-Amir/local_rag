@@ -13,6 +13,7 @@ from time import perf_counter_ns
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from light_runtime import configure_torch, run_experiment
 from knowledge import Document, TextChunk
 from knowledge_hybrid import HybridIndex, RRF_K, reciprocal_rank_fusion
 from knowledge_snapshot import load_dense_snapshot
@@ -43,10 +44,9 @@ def main():
     parser.add_argument("--e5", type=Path, required=True)
     args = parser.parse_args()
     import numpy as np
-    import torch
+    configure_torch()
     from sentence_transformers import SentenceTransformer
 
-    torch.set_num_threads(4)
     qrels_bytes = QRELS.read_bytes()
     dev = json.loads(qrels_bytes)
     checkpoint_bytes = CHECKPOINT.read_bytes()
@@ -154,4 +154,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

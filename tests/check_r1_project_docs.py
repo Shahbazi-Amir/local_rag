@@ -9,6 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
+from light_runtime import configure_torch, run_experiment
 from evaluate_r1_hybrid import ROOT, metrics
 from knowledge_dense import build_dense_index
 from knowledge_hybrid import HybridIndex
@@ -121,10 +122,9 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     import numpy as np
-    import torch
+    configure_torch()
     from sentence_transformers import SentenceTransformer
 
-    torch.set_num_threads(4)
     model = SentenceTransformer(str(args.e5.resolve()), device="cpu",
                                 local_files_only=True, trust_remote_code=False)
     revision = args.e5.name
@@ -179,4 +179,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

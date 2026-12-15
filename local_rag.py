@@ -8,6 +8,8 @@ import os
 from pathlib import Path
 import unicodedata
 
+from light_runtime import BATCH_SIZE, THREADS, checkpoint
+
 
 PERSIAN_LETTERS = str.maketrans("يك", "یک")
 
@@ -80,6 +82,7 @@ def encode_e5(embedder, inputs):
         return np.empty((0, 384), dtype=np.float32)
     vectors = embedder.encode(
         inputs, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False,
+        batch_size=BATCH_SIZE,
     )
     if vectors.shape != (len(inputs), 384) or not np.isfinite(vectors).all():
         raise ValueError("unexpected E5 embedding shape or non-finite values")
@@ -132,7 +135,18 @@ def select_evidence(llm, question, candidates):
     if len(llm.tokenize(prompt.encode(), special=True)) + 8 > llm.n_ctx():
         raise ValueError("retrieved evidence and question exceed the local model context")
     labels, grammar = evidence_grammar(len(candidates))
-    result = llm(prompt, max_tokens=8, temperature=0, grammar=grammar)
+    options = {}
+    from light_runtime import in_process_work
+
+    if in_process_work():
+        from llama_cpp import StoppingCriteriaList
+
+        def stop_if_needed(_tokens, _scores):
+            checkpoint()
+            return False
+
+        options["stopping_criteria"] = StoppingCriteriaList([stop_if_needed])
+    result = llm(prompt, max_tokens=8, temperature=0, grammar=grammar, **options)
     choice = result["choices"][0]["text"].strip()
     if choice not in labels:
         raise ValueError("GGUF returned an invalid evidence label")
@@ -187,10 +201,10 @@ def main():
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
     os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
-    from sentence_transformers import SentenceTransformer
-    import torch
+    from light_runtime import configure_torch
 
-    torch.set_num_threads(4)
+    torch = configure_torch()
+    from sentence_transformers import SentenceTransformer
     torch.manual_seed(0)
     chunks = load_chunks(args.txt)
     embedder = SentenceTransformer(
@@ -201,7 +215,8 @@ def main():
         from llama_cpp import Llama
 
         llm = Llama(
-            model_path=str(args.gguf.resolve()), n_ctx=2048, n_threads=4,
+            model_path=str(args.gguf.resolve()), n_ctx=2048, n_threads=THREADS,
+            n_threads_batch=THREADS, n_batch=BATCH_SIZE,
             n_gpu_layers=0, seed=0, verbose=False,
         )
 
@@ -219,4 +234,9 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+    from light_runtime import managed, run_managed
+
+    if not managed() and not {"-h", "--help"}.intersection(sys.argv[1:]):
+        raise SystemExit(run_managed([sys.executable, "-B", __file__, *sys.argv[1:]]))
     main()

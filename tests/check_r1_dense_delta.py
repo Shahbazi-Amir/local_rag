@@ -8,6 +8,7 @@ from time import perf_counter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from light_runtime import configure_torch, run_experiment
 from knowledge_dense import build_dense_index
 
 
@@ -16,6 +17,7 @@ def main():
     parser.add_argument("--e5", type=Path, required=True)
     args = parser.parse_args()
     import numpy as np
+    configure_torch()
     from sentence_transformers import SentenceTransformer
 
     model = SentenceTransformer(str(args.e5.resolve()), device="cpu",
@@ -58,4 +60,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

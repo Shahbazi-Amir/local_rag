@@ -8,11 +8,12 @@ from knowledge import Document, TextChunk, normalize_persian
 from knowledge_dense import build_prepared_index
 from knowledge_ingest import extract_source, QuarantinedSource
 from knowledge_quality import inspect_source
+from light_runtime import BATCH_SIZE
 from local_rag import Chunk, chunk_spans
 
 
 def build_part_index(embedder, model_revision, corpus_id, paths, previous=None, *,
-                     checkpoint=None, batch_size=32, quality_report=None, pdf_tables=False, pdf_ocr_language=None, pdf_order="native", normalization="persian.v1", pdf_ocr_backend=None):
+                     checkpoint=None, batch_size=BATCH_SIZE, quality_report=None, pdf_tables=False, pdf_ocr_language=None, pdf_order="native", normalization="persian.v1", pdf_ocr_backend=None):
     paths = sorted(paths, key=lambda path: path.name)
     if not corpus_id.strip() or len({path.name for path in paths}) != len(paths):
         raise ValueError("require a corpus identity and unique source names")

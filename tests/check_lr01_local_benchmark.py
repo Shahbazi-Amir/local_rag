@@ -12,6 +12,7 @@ from time import perf_counter_ns
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from light_runtime import BATCH_SIZE, THREADS, run_experiment
 from generation_context import select_local_context
 from knowledge_snapshot import load_dense_snapshot
 from local_rag import evidence_grammar, render_evidence_prompt
@@ -45,7 +46,8 @@ def main():
     receipt = json.loads(raw)
     qrels = json.loads((ROOT / "tests/r1_project_docs_dev.json").read_bytes())["corpora"]
     rows = []
-    with closing(Llama(model_path=str(args.gguf), n_ctx=512, n_threads=4,
+    with closing(Llama(model_path=str(args.gguf), n_ctx=512, n_threads=THREADS, n_threads_batch=THREADS,
+                                                    n_batch=BATCH_SIZE,
                        n_gpu_layers=0, seed=0, verbose=False)) as llm:
         for corpus, selected_ids in (("project-architecture", {"A01", "A03", "A07"}),
                                      ("project-execution", {"B04", "B07"})):
@@ -96,4 +98,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))

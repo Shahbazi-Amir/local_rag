@@ -10,6 +10,7 @@ from statistics import mean
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
+from light_runtime import configure_torch, run_experiment
 from evaluate_r1_hybrid import ROOT, metrics
 from knowledge_dense import build_dense_index
 from knowledge_hybrid import reciprocal_rank_fusion
@@ -24,10 +25,9 @@ def main():
     parser.add_argument("--reranker", type=Path, required=True)
     args = parser.parse_args()
     import numpy as np
-    import torch
+    configure_torch()
     from sentence_transformers import SentenceTransformer, CrossEncoder
 
-    torch.set_num_threads(2)
     provenance = json.loads((args.data / "source.json").read_bytes())
     raw = (args.data / "validation.json").read_bytes()
     if sha256(raw).hexdigest() != provenance["sha256"] or provenance["path"] != "Dataset/Validation.json":
@@ -111,4 +111,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run_experiment(main))
