@@ -196,3 +196,5 @@ Q05: 49524899206 روی e78d6fc SUCCESS چهار قرارداد restart/race/lin
 Q05: 49524954486 روی e53e2f21 SUCCESS، دو Chromium و بازنشستگی کامل journey؛ 49524954478 97/97 و 49524899206 چهار قرارداد fixture SUCCESS. [شواهد](../reports/execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md). R3-01..05/R4-04..05 PARTIAL، G3/G4 باز.
 
 Q05: [حفظ تاریخچه هویت](../reports/execution/2026-12-15_Q05_IDENTITY_RESTORE_FA.md)، v2 و پین مستقل identity، edge metadata، رد v1/backup قدیمی؛ CI NOT_RUN. R3-01..05/R4-04..05 PARTIAL، G3/G4 باز.
+
+Q05: c322a8dafad4f86cf085b04e23247b8f29de3d66، 49525769276 98/98 PASS، 49525769449 چهار قرارداد lifecycle/restore امضاشده SUCCESS، v2 identity history و freshness fixture؛ مرورگر completed/success. [شواهد](../reports/execution/2026-12-15_Q05_IDENTITY_RESTORE_FA.md). R3-01..05/R4-04..05 PARTIAL، G3/G4 باز.

@@ -185,3 +185,6 @@ Q04 49521448925 SUCCESS ولی focused 1/16 vs multi 8/16، رد و عدم تغ�
 
 ## Q05 — حفظ تاریخچه هویت در restore
 [گزارش](../reports/execution/2026-12-15_Q05_IDENTITY_RESTORE_FA.md): active-export.v2، metadata تاریخی مستقل از artifact، پین identity_head و retirement_head و manifest، رد v1 و backup قدیمی حتی بدون retirement. آزمون restore قبل retirement و حذف edge/دستکاری و چهار قرارداد قدیمی به‌روزرسانی شد؛ CI NOT_RUN. ادامه: نتیجه CI و اصلاح، سپس retention و local security. Q04 علمی و G3/G4 باز، 0/8 گیت، هزینه جدید صفر.
+
+## Q05 — checkpoint identity restore v2
+کد c322a8dafad4f86cf085b04e23247b8f29de3d66، 49525769276 98/98 PASS، 49525769449 چهار قرارداد مستقل SUCCESS؛ [رسید](../reports/execution/2026-12-15_Q05_IDENTITY_RESTORE_RECEIPT.json). مرورگر 49525769321 completed/success. [گزارش](../reports/execution/2026-12-15_Q05_IDENTITY_RESTORE_FA.md). ادامه: بررسی نهایی مرورگر، retention و audit با artifact fixture و local security. v1 رد و re-export لازم، backup کامل Factory و مرجع اعتماد مالک و شناسایی محتوای تازه بازند. Q04 علمی و G3/G4 باز، 0/8 گیت، هزینه جدید صفر.
