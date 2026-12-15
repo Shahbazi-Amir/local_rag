@@ -1,0 +1,124 @@
+{
+  "tested_sha": "f62538312154fb4fae75ed16a56e4cbb6ce76385",
+  "run_id": 49510947856,
+  "job_id": 152425234812,
+  "artifact_id": 16864692065,
+  "download_bytes": 492795290,
+  "verified_model_files": 9,
+  "measurement": {
+    "scope": "authored row-level DEV, no independent human judgement",
+    "revision": "c007d7ef6fd86656326059b28395a7a03a7c5846",
+    "members": 109,
+    "fixed_queries": 6,
+    "cutoff": 3,
+    "retrieval": {
+      "sparse": {
+        "cases": [
+          {
+            "rank": 3,
+            "seconds": 0.008759088000005022
+          },
+          {
+            "rank": 3,
+            "seconds": 0.008329507000013336
+          },
+          {
+            "rank": 2,
+            "seconds": 0.008500042999997959
+          },
+          {
+            "rank": 2,
+            "seconds": 0.008438205999993897
+          },
+          {
+            "rank": 1,
+            "seconds": 0.008459875999989208
+          },
+          {
+            "rank": 1,
+            "seconds": 0.008577485999978762
+          }
+        ],
+        "top1": 2,
+        "recall_at_3": 6,
+        "mrr_at_3": 0.611111111111111,
+        "median_seconds": 0.008479959499993583
+      },
+      "dense": {
+        "cases": [
+          {
+            "rank": 3,
+            "seconds": 0.027673798999984456
+          },
+          {
+            "rank": 1,
+            "seconds": 0.04847886199999607
+          },
+          {
+            "rank": 1,
+            "seconds": 0.04622344800000633
+          },
+          {
+            "rank": 2,
+            "seconds": 0.04424646200001803
+          },
+          {
+            "rank": 1,
+            "seconds": 0.04079381700000795
+          },
+          {
+            "rank": 1,
+            "seconds": 0.04061649799999145
+          }
+        ],
+        "top1": 4,
+        "recall_at_3": 6,
+        "mrr_at_3": 0.8055555555555555,
+        "median_seconds": 0.04252013950001299
+      },
+      "hybrid": {
+        "cases": [
+          {
+            "rank": 3,
+            "seconds": 0.04074749200000838
+          },
+          {
+            "rank": 1,
+            "seconds": 0.0404043510000065
+          },
+          {
+            "rank": 2,
+            "seconds": 0.046095291000000316
+          },
+          {
+            "rank": 2,
+            "seconds": 0.04464317800000117
+          },
+          {
+            "rank": 1,
+            "seconds": 0.040888923000011346
+          },
+          {
+            "rank": 1,
+            "seconds": 0.0411523410000143
+          }
+        ],
+        "top1": 3,
+        "recall_at_3": 6,
+        "mrr_at_3": 0.7222222222222222,
+        "median_seconds": 0.041020632000012824
+      }
+    },
+    "real_query_overflow_rejected": true,
+    "context_probe": {
+      "tokenizer": "E5 diagnostic, not generator",
+      "prompt_tokens": 74,
+      "reserved": 8,
+      "dropped": 0
+    },
+    "rerank": "fixture adapter only; real cross-encoder prior 025, not rerun",
+    "stage_seconds": 6.111614340000017,
+    "elapsed_seconds": 7.798761627999994,
+    "peak_rss_kib_linux": 1061288
+  }
+}

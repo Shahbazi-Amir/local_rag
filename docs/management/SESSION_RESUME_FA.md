@@ -138,3 +138,5 @@ SHA `f274262e826d56f170dfb6bcadcaee0418a4c6e0`: [Run 49505066245](https://github
 
 ## Q03 — شاهد ردیف و سرستون
 [گزارش](../reports/execution/2026-12-15_Q03_TABLE_CONTEXT_FA.md): ردیف/سرستون مستقل با offset، header از snapshot فعال، Context اتمیک و دو citation محلی، مهاجرت با replace صریح همان عضویت قدیمی. آزمون E5 و GGUF پین واقعی برای gold retention و budget؛ NOT_RUN. ابتدا CI همان SHA، سپس اصلاح و بررسی reranker و Q04. بدون تغییر سیاست API، بدون پذیرش.
+
+Q03 شاهد جدول روی `f62538312154fb4fae75ed16a56e4cbb6ce76385`: Run 49510947776 (84 تست)، 49510947876 (دو Chromium)، 49510947856 (E5 واقعی) SUCCESS. 109 قطعه، 6/6 Recall@3 هر بازو، افت Top1 Sparse 4→2، Dense 5→4، Hybrid 5→3 از 6، E5 context probe صفر حذف. [گزارش](../reports/execution/2026-12-15_Q03_TABLE_CONTEXT_FA.md) و [رسید](../reports/execution/2026-12-15_Q03_TABLE_CONTEXT_E5_RECEIPT.json). Qwen Run 49510947814 در حال اجرا؛ نتیجه واقعی بررسی و ثبت شود. ادامه: مقایسه gold/header retention، آزمون مهاجرت/چت محلی، rerank پین‌شده اختیاری و Q04. 2 DOCUMENTED/39 PARTIAL/2 TODO، 0/8 گیت، هزینه API تازه صفر. هیچ اقدام مالک اکنون لازم نیست.

@@ -164,3 +164,5 @@ Q03: [بازیابی صریح و ظرفیت پرسش](../reports/execution/2026-
 Q03: روی `38f1e139fb085ebb4d68218cf75ba878aa3e16a9`، 49508934523 (81 تست)، 49508934552 (دو Chromium)، 49508934724 (E5 واقعی) PASS؛ mode صریح UI/API، no fallback و query-token guard. 6/6 row-level Recall@3، top1 4/6 Sparse و 5/6 Dense/Hybrid روی fixture؛ Context probe دو حذف، gold retention NOT_MEASURED؛ reranker تازه fixture فقط. [شواهد](../reports/execution/2026-12-15_Q03_RETRIEVAL_MODES_FA.md). R1-04..06/R2-01..03 PARTIAL، G1/G2 باز؛ corpus نماینده/Context واقعی جدول/rerank جدید و داوری مستقل باز. بدون پذیرش.
 
 Q03: [شاهد ردیف/سرستون](../reports/execution/2026-12-15_Q03_TABLE_CONTEXT_FA.md)، Context اتمیک و آزمون واقعی tokenizer اضافه شد؛ CI هنوز NOT_RUN. R1-04/05/R2-01..03 PARTIAL؛ G1/G2 باز.
+
+Q03: روی `f62538312154fb4fae75ed16a56e4cbb6ce76385`، 49510947776 (84 تست)، 49510947876 (دو Chromium)، 49510947856 (E5 واقعی) PASS؛ 109 قطعه، 6/6 Recall@3 هر بازو و افت Top1/MRR، E5 probe صفر حذف. [شواهد](../reports/execution/2026-12-15_Q03_TABLE_CONTEXT_FA.md). Qwen Run 49510947814 pending. R1-04/05/R2-01..03 PARTIAL؛ G1/G2 باز، بدون پذیرش.
