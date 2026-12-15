@@ -286,3 +286,5 @@ Q02/Q04 ممیزی 26 صفحه و چکیده ناشر 49549642302 SUCCESS، عل
 Q04/Q03: [تشخیص Context و مرز قطعه](../reports/execution/2026-12-15_Q04_PUBLISHER_CONTEXT_DIAGNOSIS_FA.md)؛ CI NOT_RUN؛ R1-04/R2-01..07 PARTIAL، معیار علمی ثابت.
 
 Q02/Q01: [نمایش اختلاف رقم و آزمون مرورگر بازخوانی](../reports/execution/2026-12-15_Q02_DIGIT_RISK_BROWSER_FA.md)؛ CI NOT_RUN، R1/R4 PARTIAL.
+
+Q04/Q03: 49564761422 SUCCESS اجرایی؛ rank/context تشخیص داده شد، Cross-Encoder 8/11 علمی نامقبول. [نمایه محلی Context گسترده](../reports/execution/2026-12-15_Q04_EXPANDED_CHAT_CONTEXT_FA.md) CI NOT_RUN، R2 PARTIAL، G2 باز.

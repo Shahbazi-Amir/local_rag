@@ -51,6 +51,12 @@ class FactoryPackageTests(unittest.TestCase):
                                       env=env, capture_output=True, timeout=15)
             self.assertNotEqual(rejected.returncode, 0)
             self.assertEqual([p.name for p in existing.iterdir()], ["unrelated.txt"])
+            forbidden = root / "no-gguf-expanded"
+            invalid = subprocess.run(command + [str(forbidden), "--local-context-candidates", "9", "--port", "0"],
+                                     cwd=extracted, env=env, capture_output=True, timeout=15)
+            self.assertNotEqual(invalid.returncode, 0)
+            self.assertIn(b"requires --gguf", invalid.stderr)
+            self.assertFalse(forbidden.exists())
             work = root / "factory"
             proc = subprocess.Popen(command + [str(work), "--port", "0"], cwd=extracted, env=env,
                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE)

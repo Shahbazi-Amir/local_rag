@@ -239,6 +239,7 @@ def main():
     factory.add_argument("--e5", type=Path)
     factory.add_argument("--reranker", type=Path)
     factory.add_argument("--gguf", type=Path)
+    factory.add_argument("--local-context-candidates", type=int, choices=(5, 9), default=5)
     factory.add_argument("--port", type=int, default=8765)
     retention = actions.add_parser("audit-orphans", help="offline audit of unreferenced Factory artifacts")
     retention.add_argument("--workspace", type=Path, required=True)
@@ -273,6 +274,8 @@ def main():
                                                 preview_sha=args.apply_preview)
             print(json.dumps({**result, "applied": args.apply_preview is not None}, ensure_ascii=False))
     elif args.action == "factory":
+        if args.local_context_candidates != 5 and not args.gguf:
+            parser.error("--local-context-candidates 9 requires --gguf")
         if args.workspace.is_symlink():
             raise ValueError("factory workspace must not be a symlink")
         args.workspace.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -297,7 +300,7 @@ def main():
             if args.e5:
                 command += ["--e5", str(args.e5)]
             if args.gguf:
-                command += ["--gguf", str(args.gguf)]
+                command += ["--gguf", str(args.gguf), "--local-context-candidates", str(args.local_context_candidates)]
             if args.reranker:
                 command += ["--reranker", str(args.reranker)]
             registry_main(command, owner_pilot=True, factory=True, allow_env_policy=False)

@@ -10,8 +10,20 @@ from generation_context import select_local_context
 from knowledge_versions import active_epoch, search_active
 
 
-def local_backend(llm, model, *, multi=False, focused=False):
+def local_candidate_limit(generate):
+    """Only explicit local research profiles may widen the candidate pool."""
+    limit = getattr(generate, "local_candidate_limit", 5)
+    if type(limit) is not int or limit not in (5, 9):
+        raise ValueError("invalid_local_candidate_limit")
+    if limit != 5 and getattr(generate, "local_table_context", False) is not True:
+        raise ValueError("expanded_candidates_require_local_backend")
+    return limit
+
+
+def local_backend(llm, model, *, multi=False, focused=False, candidate_limit=5):
     # Research options are explicit; CLI still uses the original single selector.
+    if type(candidate_limit) is not int or candidate_limit not in (5, 9):
+        raise ValueError("invalid_local_candidate_limit")
     if focused and not multi:
         raise ValueError("focused selector requires multi mode")
     generator = adapt_multi_pilot(llm, model, focused=focused) if multi else adapt_pilot(llm, model)
@@ -24,15 +36,19 @@ def local_backend(llm, model, *, multi=False, focused=False):
         return generator.generate(context.request)
 
     generate.local_table_context = True
+    generate.local_candidate_limit = candidate_limit
     return generate
 
 
 def chat_turn(db_path, corpus, question, generate):
-    version, hits, epoch = search_active(db_path, corpus, question, with_epoch=True,
+    limit = local_candidate_limit(generate)
+    version, hits, epoch = search_active(db_path, corpus, question, top_k=limit, with_epoch=True,
                                          include_table_headers=getattr(generate, "local_table_context", False) is True)
     result = validate_result_evidence(generate(question, hits, version),
                                       (chunk for chunk, _ in hits))
     receipt = {"version_id": version, "question": question, "result": asdict(result)}
+    if limit == 9:
+        receipt["retrieval_profile"] = {"policy": "expanded-context.dev1", "mode": "sparse", "candidate_limit": limit}
     with closing(sqlite3.connect(db_path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
         if active_epoch(db, corpus) != epoch:

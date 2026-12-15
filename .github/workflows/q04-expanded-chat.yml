@@ -1,0 +1,79 @@
+name: Q04 expanded local chat candidate recovery
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/q04_expanded_chat_cloud.py'
+      - '.github/workflows/q04-expanded-chat.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+      ARVAN_GATEWAY_API_KEY: ''
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_ETAG_TIMEOUT: '20'
+      HF_HUB_DOWNLOAD_TIMEOUT: '90'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Acquire fixed CPU binary wheels from separate indexes
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/expanded-chat"
+          mkdir -p "$work/wheels"
+          grep '^torch==' packaging/full-linux-py311.sha256.txt > "$work/torch-lock.txt"
+          grep '^llama-cpp-python==' packaging/full-linux-py311.sha256.txt > "$work/llama-lock.txt"
+          grep -Ev '^(torch|llama-cpp-python)==' packaging/full-linux-py311.sha256.txt > "$work/pypi-lock.txt"
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" --index-url https://download.pytorch.org/whl/cpu -r "$work/torch-lock.txt"
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" --index-url https://abetlen.github.io/llama-cpp-python/whl/cpu -r "$work/llama-lock.txt"
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" -r "$work/pypi-lock.txt"
+          python -B tests/check_q06_full_offline.py prepare --work "$work"
+          cat "$work/full-wheel-lock.txt"
+          python -m venv "$work/acquire"
+          "$work/acquire/bin/python" -m pip install --no-index --no-deps --require-hashes --find-links "$work/wheels" -r "$work/full-wheel-lock.txt"
+          "$work/acquire/bin/python" -m pip check
+      - name: Acquire only prior approved pinned public E5 and GGUF
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/expanded-chat"
+          PYTHONPATH=. "$work/acquire/bin/python" -B tests/factory_e5_cloud.py download --target "$work/model"
+          PYTHONPATH=. "$work/acquire/bin/python" -B tests/factory_q04_generation_cloud.py download --target "$work/model" --qwen "$work/qwen"
+      - name: Acquire exact prior abstract bytes
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/expanded-chat"
+          "$work/acquire/bin/python" -m pip install beautifulsoup4==4.13.4 soupsieve==2.7
+          PYTHONPATH=. "$work/acquire/bin/python" -B tests/q04_expanded_chat_cloud.py prepare --work "$work"
+      - name: Compare actual contexts and run only a2_sample on expanded path
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/expanded-chat"
+          host_ns="$(readlink /proc/self/ns/net)"
+          sudo unshare --net -- bash -c '
+            set -euo pipefail
+            ip link set lo up
+            cd "$1"
+            exec runuser -u "$2" -- env PYTHONPATH=. HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ARVAN_GATEWAY_API_KEY= "$3/acquire/bin/python" -B tests/q04_expanded_chat_cloud.py run --work "$3" --host-namespace "$4" --receipt "$3/expanded-chat.json"
+          ' _ "$GITHUB_WORKSPACE" "$(id -un)" "$work" "$host_ns"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expanded-chat-metrics-only
+          path: ${{ runner.temp }}/expanded-chat/expanded-chat.json
+          retention-days: 7
+          if-no-files-found: warn

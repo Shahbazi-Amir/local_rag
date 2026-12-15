@@ -156,3 +156,5 @@
 - [Q04 — تشخیص Context و مقایسه شاهد چکیده ناشر](execution/2026-12-15_Q04_PUBLISHER_CONTEXT_DIAGNOSIS_FA.md)
 
 - [Q02 — نمایش اختلاف رقم و مسیر مرورگر بازخوانی](execution/2026-12-15_Q02_DIGIT_RISK_BROWSER_FA.md)
+
+- [Q04 — نمایه آزمایشی Context گسترده](execution/2026-12-15_Q04_EXPANDED_CHAT_CONTEXT_FA.md)

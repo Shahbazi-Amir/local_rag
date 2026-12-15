@@ -7,11 +7,11 @@ import sqlite3
 from urllib.parse import parse_qs
 
 from generation import GenerationError
-from knowledge_chat import chat_history, chat_turn
+from knowledge_chat import chat_history, chat_turn, local_candidate_limit
 from light_runtime import ResourceStop
 
 
-def _render(corpus, turns, token, message, external):
+def _render(corpus, turns, token, message, external, candidate_limit=5):
     sections = []
     for turn in turns:
         blocks = []
@@ -25,6 +25,7 @@ def _render(corpus, turns, token, message, external):
             )
             blocks.append(f'<p dir="auto">{escape(claim["text"])}</p><ul>{references}</ul>')
         sections.append(f'<article><h2 dir="auto">{escape(turn["question"])}</h2>'
+                        + ('<p>نمایه آزمایشی بازیابی: ۹ نامزد واژگانی</p>' if turn.get("retrieval_profile", {}).get("policy") == "expanded-context.dev1" else "")
                         + ("".join(blocks) or "<p>شاهد کافی پیدا نشد.</p>") + "</article>")
     return ('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -34,6 +35,7 @@ def _render(corpus, turns, token, message, external):
             'label{display:block;margin:.5rem 0}textarea{width:95%;min-height:4rem}'
             'button{padding:.5rem 1rem}</style><main><h1>چت دانش محلی</h1><p><a href="/">رجیستر دانش</a></p>'
             + (f'<p role="status">{escape(message)}</p>' if message else "") + "".join(sections)
+            + ('<p>حالت آزمایشی محلی: ۹ نامزد واژگانی؛ کیفیت پاسخ تأیید نشده است. ظرفیت Context و قواعد منشأ همچنان اعمال می‌شوند.</p>' if candidate_limit == 9 else "")
             + ('<p>پرسش و شواهد مجاز برای پاسخ به درگاه آروان ارسال می‌شوند. فقط پرسش عمومی وارد کنید.</p>'
                if external else "") + '<form action="/chat" method="post">'
             f'<input type="hidden" name="token" value="{token}">'
@@ -55,7 +57,7 @@ def chat_handler(db_path, generate):
 
         def reply(status, corpus="", turns=(), error=None):
             body = json.dumps({"turns": turns, "error": error}, ensure_ascii=False) if is_api else (
-                _render(corpus, turns, token, error, external)
+                _render(corpus, turns, token, error, external, local_candidate_limit(generate))
             )
             return status, content_type, body
 

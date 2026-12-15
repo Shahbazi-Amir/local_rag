@@ -182,6 +182,8 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
     serve.add_argument("--arvan-policy-sha")
     serve.add_argument("--e5", type=Path)
     serve.add_argument("--reranker", type=Path)
+    serve.add_argument("--local-context-candidates", type=int, choices=(5, 9), default=5,
+                       help="explicit local DEV candidate pool; not a quality guarantee")
     args = parser.parse_args(argv)
     if args.command == "stage":
         row = stage_version(args.db, args.store or args.db.parent / "artifacts",
@@ -198,6 +200,8 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
             if policy := os.environ.get("LOCAL_RAG_ARVAN_POLICY"):
                 args.arvan_policy = Path(policy)
             args.arvan_policy_sha = os.environ.get("LOCAL_RAG_ARVAN_POLICY_SHA")
+        if args.local_context_candidates != 5 and not args.gguf:
+            parser.error("--local-context-candidates 9 requires --gguf")
         if bool(args.arvan_policy) != bool(args.arvan_policy_sha):
             parser.error("--arvan-policy and --arvan-policy-sha are required together")
         configure_threads()
@@ -233,7 +237,8 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
                         args.gguf, check=checkpoint, n_ctx=2048, n_threads=THREADS,
                         n_threads_batch=THREADS, n_batch=BATCH_SIZE, n_gpu_layers=0, verbose=False,
                     )))
-                    return local_backend(llm, "Qwen2-1.5B-Instruct-Q4_K_M")
+                    return local_backend(llm, "Qwen2-1.5B-Instruct-Q4_K_M",
+                                         candidate_limit=args.local_context_candidates)
 
                 local_generate = None
                 if not factory:
@@ -248,6 +253,7 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
                         return local_generate(question, hits, version)
 
                 generate.local_table_context = True
+                generate.local_candidate_limit = args.local_context_candidates
 
             params = {"handler_class": LocalRequestHandler}
             factory_jobs = None

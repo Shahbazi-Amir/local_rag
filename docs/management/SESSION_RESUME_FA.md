@@ -316,3 +316,6 @@ HEAD اجرایی 0e9a3aa764714745d00f7ba8b04db0209dafb6a5. تغییر مدیر�
 
 ## Q02 بازخوانی رقم در مرورگر
 [گزارش](../reports/execution/2026-12-15_Q02_DIGIT_RISK_BROWSER_FA.md)؛ نمایش مستقیم صفحه و اختلاف‌ها؛ CI NOT_RUN. Q04 تشخیص context و rerank 49564761422 در حال اجرا؛ PDF ناشر هنوز از محیط چت بصری قابل دریافت نیست. هیچ مدل یا گیت جدید، API صفر.
+
+## Q04 Context گسترده
+تشخیص 49564761422 SUCCESS: a2_sample رتبه sparse9 و hybrid8، بقیه مثبت‌ها در Context؛ Cross-Encoder 8/11، هنوز خطا. [نمایه اختیاری](../reports/execution/2026-12-15_Q04_EXPANDED_CHAT_CONTEXT_FA.md) فقط GGUF و سقف 9؛ CI NOT_RUN؛ بعد از نتیجه، انتخاب شاهد و امتناع متفاوت با DEV/Test مستقل. UI رقم 49565297789 SUCCESS. API صفر.
