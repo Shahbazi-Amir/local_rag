@@ -50,6 +50,7 @@ def prepare(work):
     (work / "full-wheel-lock.txt").write_text("".join(
         f"{name}=={row['version']} --hash=sha256:{row['sha256']}\n"
         for name, row in sorted(wheels.items())))
+    assert (work / "full-wheel-lock.txt").read_bytes() == (ROOT / "packaging/full-linux-py311.sha256.txt").read_bytes(), "full_lock_drift"
     (work / "full-wheels.json").write_text(json.dumps(wheels, indent=2))
     print("Fixed Linux CPU wheel set:", len(wheels), "bytes:", sum(x["bytes"] for x in wheels.values()), flush=True)
 
@@ -90,7 +91,7 @@ def run(work, host_namespace):
               "exit": result.returncode, "isolation": isolation, "platform": platform.platform(),
               "python": subprocess.check_output([py, "-VV"], env=env, text=True).strip(),
               "pip_check": True, "frozen": freeze.splitlines(),
-              "wheel_pin_provenance": "five prior receipt hashes; remaining acquisition receipt",
+              "wheel_pin_provenance": "all 35 hashes pinned from successful run 49530895195",
               "bundle_sha256": digest(bundle), "bundle_bytes": bundle.stat().st_size,
               "real_model_smoke": json.loads((work/"real-model-smoke.json").read_text()),
               "elapsed_seconds": perf_counter()-started,

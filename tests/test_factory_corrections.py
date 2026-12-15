@@ -63,9 +63,9 @@ class LocatedCorrectionTests(TestCase):
             formula, = [b for b in side["blocks"] if b["type"] == "formula"]
             # Use two reviewed revisions; same digit, different mathematical role.
             blocks, _, _ = correct_located_pdf(side, {"block_id":formula["id"],
-                         "text":"$x^{2}$"}, True)
+                         "text":"$$x^{2}$$"}, True)
             reviewed = dict(side, blocks=blocks)
-            patch = {"block_id":formula["id"], "text":"$x_{2}$"}
+            patch = {"block_id":formula["id"], "text":"$$x_{2}$$"}
             with self.assertRaisesRegex(ValueError,"numeric_change_confirmation_required"):
                 correct_located_pdf(reviewed,patch,False)
             revised, _, audit = correct_located_pdf(reviewed,patch,True)

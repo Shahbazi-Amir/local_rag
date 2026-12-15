@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'packaging/full-linux-py311.txt'
+      - 'packaging/full-linux-py311.sha256.txt'
       - 'tests/check_q06_full_offline.py'
       - 'packaging/smoke_factory_local.py'
       - '.github/workflows/q06-full-offline.yml'
@@ -37,9 +38,12 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/q06-full"
           mkdir -p "$work/wheels"
-          python -m pip download --timeout 60 --only-binary=:all: --no-deps --dest "$work/wheels" --index-url https://download.pytorch.org/whl/cpu 'torch==2.5.1+cpu'
-          python -m pip download --timeout 60 --only-binary=:all: --no-deps --dest "$work/wheels" --index-url https://abetlen.github.io/llama-cpp-python/whl/cpu 'llama-cpp-python==0.3.29'
-          python -m pip download --timeout 60 --only-binary=:all: --no-deps --dest "$work/wheels" -r packaging/full-linux-py311.txt
+          grep '^torch==' packaging/full-linux-py311.sha256.txt > "$work/torch-lock.txt"
+          grep '^llama-cpp-python==' packaging/full-linux-py311.sha256.txt > "$work/llama-lock.txt"
+          grep -Ev '^(torch|llama-cpp-python)==' packaging/full-linux-py311.sha256.txt > "$work/pypi-lock.txt"
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" --index-url https://download.pytorch.org/whl/cpu -r "$work/torch-lock.txt"
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" --index-url https://abetlen.github.io/llama-cpp-python/whl/cpu -r "$work/llama-lock.txt"
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" -r "$work/pypi-lock.txt"
           python -B tests/check_q06_full_offline.py prepare --work "$work"
           cat "$work/full-wheel-lock.txt"
           python -m venv "$work/acquire"

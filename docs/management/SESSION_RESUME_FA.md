@@ -225,3 +225,6 @@ Q06 پنج wheel replay PASS؛ کامل 49530093040 نصب و وزن PASS اما
 
 ## Q06 — پیش‌بررسی Mac هدف
 [گزارش](../reports/execution/2026-12-15_Q06_MAC_INPUT_PREFLIGHT_FA.md)؛ preflight ورودی مستقل، بسته source-only و راهنما، CI NOT_RUN؛ Mac واقعی/ABI/حرارت/air-gap/داوری باز. بعد از نتیجه CI Q04/Q06/Q02، Q07 اجرای مستقل مجاز؛ Q08 100+100 مقاله کامل مجاز؛ Q09 ماتریس نهایی. 0/8 گیت، هزینه جدید API صفر.
+
+## Q06 موفقیت کامل نصب Linux CPU و تثبیت قفل
+716fb51142d47e5275939c1d919719639606a745، 49530895195 SUCCESS، [رسید](../reports/execution/2026-12-15_Q06_FULL_OFFLINE_REAL_RECEIPT.json). 35 wheel قفل مستقل replay جدید؛ Q02 49531037815 یک ERROR delimiter fixture، اصلاح شد. Q04 49530895069 هنوز در اجرا در آخرین بررسی. ادامه: خواندن CI همه، Q07 ظرفیت/مقصد مستقل، Q08 A/B کامل، Q09. G1/G2/G5/G6/G7 باز، 0/8 گیت؛ هزینه جدید API صفر.

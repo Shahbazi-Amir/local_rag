@@ -229,3 +229,6 @@ Replay پنج wheel PASS؛ نصب ۳۵ wheel و acquisition مدل PASS، مسی
 
 ### Q06 پیش‌بررسی Mac
 [گزارش](../reports/execution/2026-12-15_Q06_MAC_INPUT_PREFLIGHT_FA.md)؛ preflight hash/host/read-only و قرارداد، CI NOT_RUN. R5/R6 PARTIAL، G5 باز.
+
+### Q06 شاهد واقعی
+49530895195 SUCCESS؛ نصب ۳۵ wheel و E5/GGUF، دو سند، HTTP local history، ENETUNREACH. قفل کامل ثبت شد؛ replay جدید باز. Q02 fixture delimiter اصلاح شد، CI جدید باز. G1/G5/G6 باز.

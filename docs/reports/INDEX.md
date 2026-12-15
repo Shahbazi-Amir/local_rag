@@ -109,3 +109,5 @@
 - [Q02 — ممیزی تغییر عدد و نقش نماد](execution/2026-12-15_Q02_NUMERIC_NOTATION_FA.md)
 
 - [Q06 — پیش‌بررسی ورودی‌های Mac هدف](execution/2026-12-15_Q06_MAC_INPUT_PREFLIGHT_FA.md)
+
+- [Q06 — قفل کامل ۳۵ wheel از اجرای واقعی](execution/2026-12-15_Q06_FULL_LOCK_REPLAY_FA.md)
