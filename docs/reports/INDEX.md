@@ -101,3 +101,5 @@
 - [Q06 — نصب تازه بسته بدون egress](execution/2026-12-15_Q06_OFFLINE_INSTALL_FA.md)
 
 - [Q06 — قفل مستقل از دریافت مجدد wheelهای Linux](execution/2026-12-15_Q06_LINUX_WHEEL_REPLAY_FA.md)
+
+- [Q06 — نصب کامل آزمایشی Linux با مدل واقعی](execution/2026-12-15_Q06_FULL_OFFLINE_REAL_FA.md)

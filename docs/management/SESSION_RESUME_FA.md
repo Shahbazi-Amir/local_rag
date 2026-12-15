@@ -210,3 +210,6 @@ Q04 49521448925 SUCCESS ولی focused 1/16 vs multi 8/16، رد و عدم تغ�
 
 ## Q06 — قفل مستقل از دریافت مجدد wheelهای Linux
 [گزارش](../reports/execution/2026-12-15_Q06_LINUX_WHEEL_REPLAY_FA.md)؛ پنج hash از رسید قبلی، دریافت مجدد با require-hashes؛ CI جدید NOT_RUN. ادامه: نتیجه CI و پروفایل کامل مدل واقعی. 0/8 گیت؛ هزینه جدید API صفر.
+
+## Q06 — نصب کامل آزمایشی Linux با مدل واقعی
+[گزارش](../reports/execution/2026-12-15_Q06_FULL_OFFLINE_REAL_FA.md)؛ مسیر CI کامل E5/GGUF در نصب تازه و HTTP واقعی، CI NOT_RUN؛ ابتدا نتیجه و اصلاح اولین خطا، سپس قفل نهایی wheelها، Q04 و Q02 و آماده‌سازی Mac. OCR/reranker هنوز در مسیر جدید نیستند. 0/8 گیت؛ هزینه جدید API صفر.

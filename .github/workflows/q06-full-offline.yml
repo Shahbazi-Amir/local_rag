@@ -1,0 +1,75 @@
+name: Q06 full real-model offline Factory
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packaging/full-linux-py311.txt'
+      - 'tests/check_q06_full_offline.py'
+      - 'packaging/smoke_factory_local.py'
+      - '.github/workflows/q06-full-offline.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+      ARVAN_GATEWAY_API_KEY: ''
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_ETAG_TIMEOUT: '20'
+      HF_HUB_DOWNLOAD_TIMEOUT: '90'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Acquire fixed CPU binary wheels from separate indexes
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/q06-full"
+          mkdir -p "$work/wheels"
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --dest "$work/wheels" --index-url https://download.pytorch.org/whl/cpu 'torch==2.5.1+cpu'
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --dest "$work/wheels" --index-url https://abetlen.github.io/llama-cpp-python/whl/cpu 'llama-cpp-python==0.3.29'
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --dest "$work/wheels" -r packaging/full-linux-py311.txt
+          python -B tests/check_q06_full_offline.py prepare --work "$work"
+          python -m venv "$work/acquire"
+          "$work/acquire/bin/python" -m pip install --no-index --no-deps --require-hashes --find-links "$work/wheels" -r "$work/full-wheel-lock.txt"
+          "$work/acquire/bin/python" -m pip check
+      - name: Acquire only prior approved pinned public E5 and GGUF
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/q06-full"
+          PYTHONPATH=. "$work/acquire/bin/python" -B tests/factory_e5_cloud.py download --target "$work/model"
+          PYTHONPATH=. "$work/acquire/bin/python" -B tests/factory_q04_generation_cloud.py download --target "$work/model" --qwen "$work/qwen"
+      - name: Fresh install and packaged real models with kernel egress denied
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/q06-full"
+          host_ns="$(readlink /proc/self/ns/net)"
+          sudo unshare --net -- bash -c '
+            set -euo pipefail
+            ip link set lo up
+            exec runuser -u "$1" -- "$2" -B "$3" run --work "$4" --host-namespace "$5"
+          ' _ "$(id -un)" "$(command -v python)" "$GITHUB_WORKSPACE/tests/check_q06_full_offline.py" "$work" "$host_ns"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q06-full-offline-receipt
+          path: |
+            ${{ runner.temp }}/q06-full/full-wheel-lock.txt
+            ${{ runner.temp }}/q06-full/full-wheels.json
+            ${{ runner.temp }}/q06-full/full-offline.json
+            ${{ runner.temp }}/q06-full/real-model-smoke.json
+            ${{ runner.temp }}/q06-full/full-source.zip
+          retention-days: 7
+          if-no-files-found: warn

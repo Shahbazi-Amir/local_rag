@@ -216,3 +216,5 @@ Q06: [نصب Linux تازه مدل‌-آزاد](../reports/execution/2026-12-15_
 پنج گام Q05/Q06 ثبت و آزموده: [گام 1](../reports/execution/2026-12-15_Q05_LOCAL_HTTP_FA.md)، [گام 2](../reports/execution/2026-12-15_Q05_EXTERNAL_GUARD_FA.md)، [گام 3](../reports/execution/2026-12-15_Q05_RESTORE_AUTHORITY_FA.md)، [گام 4](../reports/execution/2026-12-15_Q06_GGUF_PINS_FA.md)، [گام 5](../reports/execution/2026-12-15_Q06_OFFLINE_INSTALL_FA.md)؛ 100→102→102→104→104 تست موفق، lifecycle امضاشده 49527485177 SUCCESS، نصب تازه model-free 49528015135 SUCCESS با namespace فقط lo. مرورگر نهایی completed/success. R3/R4/R5/R6 PARTIAL، G3/G4/G5 باز، Q04 علمی باز؛ 0/8 پذیرش.
 
 Q06: [Q06 — قفل مستقل از دریافت مجدد wheelهای Linux](../reports/execution/2026-12-15_Q06_LINUX_WHEEL_REPLAY_FA.md)؛ قفل از رسید قبلی، آزمون replay جدید NOT_RUN، R6-02 PARTIAL و G5 باز.
+
+Q06: [Q06 — نصب کامل آزمایشی Linux با مدل واقعی](../reports/execution/2026-12-15_Q06_FULL_OFFLINE_REAL_FA.md)؛ CI NOT_RUN، R5/R6 PARTIAL و G5 باز.
