@@ -192,3 +192,5 @@ Q05: [alias closure و رقابت انتشار](../reports/execution/2026-12-15_
 Q05: 32f89e5df8af6846e6cfe09732c89a441eee2a9b، 49524615952 97/97 PASS؛ closure و رقابت/restore/ABA fixture. مرورگر completed/failure؛ CI lifecycle امضاشده جدید NOT_RUN. [گزارش](../reports/execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md). R3-01..05/R4-04..05 PARTIAL، G3/G4 باز.
 
 Q05: 49524899206 روی e78d6fc SUCCESS چهار قرارداد restart/race/lineage/restore امضاشده دو پیکره، [رسید](../reports/execution/2026-12-15_Q05_LIFECYCLE_RECEIPT.json). مرورگر اولیه locator تکراری FAIL؛ تست اصلاح‌شده e53e2f21d3e2ab0ef2126b67a6f86e035a174841، رگرسیون completed/success و مرورگر in_progress/pending. R3-01..05/R4-04..05 PARTIAL، G3/G4 باز.
+
+Q05: 49524954486 روی e53e2f21 SUCCESS، دو Chromium و بازنشستگی کامل journey؛ 49524954478 97/97 و 49524899206 چهار قرارداد fixture SUCCESS. [شواهد](../reports/execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md). R3-01..05/R4-04..05 PARTIAL، G3/G4 باز.

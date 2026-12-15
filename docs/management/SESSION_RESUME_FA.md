@@ -179,3 +179,6 @@ Q04 49521448925 SUCCESS ولی focused 1/16 vs multi 8/16، رد و عدم تغ�
 
 ## Q05 — checkpoint lifecycle امضاشده
 49524899206 روی e78d6fc SUCCESS، 4/4 فرمان مستقل، [رسید](../reports/execution/2026-12-15_Q05_LIFECYCLE_RECEIPT.json). 49524615993 شکست locator تکرار نام منبع؛ فقط تست در e53e2f21d3e2ab0ef2126b67a6f86e035a174841 اصلاح شد. رگرسیون مجدد 49524954478 completed/success؛ مرورگر 49524954486 in_progress/pending. [گزارش](../reports/execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md). ادامه: بررسی نهایی CI سپس Q05 حفظ تاریخچه هویت در restore و retention و local security. Q04 علمی باز، 0/8 گیت، هزینه جدید صفر.
+
+## Q05 — نتیجه نهایی alias closure
+49524954486 روی e53e2f21 SUCCESS، دو Chromium و بازنشستگی کامل journey؛ artifact 16870209318. 49524954478 97/97 PASS، بسته بایت‌برابر؛ 49524899206 چهار قرارداد مستقل fixture SUCCESS. [گزارش](../reports/execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md). مرحله بعد Q05 حفظ تاریخچه identity در restore و کنترل اعتماد/retention و امنیت local-only؛ Q04 علمی و G3/G4 باز، 0/8 گیت، هزینه جدید API صفر.
