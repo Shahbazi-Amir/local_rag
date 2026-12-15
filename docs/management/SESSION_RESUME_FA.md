@@ -176,3 +176,6 @@ Q04 49521448925 SUCCESS ولی focused 1/16 vs multi 8/16، رد و عدم تغ�
 
 ## Q05 — checkpoint alias closure
 کد 32f89e5df8af6846e6cfe09732c89a441eee2a9b، 49524615952 97/97 PASS، زنجیره/تعارض preview/Stage bridge/restore/رقابت و ABA chat PASS؛ مرورگر 49524615993 completed/failure. workflow مستقل q05-lifecycle برای ۴ آزمون قدیمی واقعی fixture (از جمله restore امضاشده دو پیکره) افزوده شد؛ نتیجه هنوز NOT_RUN. [گزارش](../reports/execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md). ادامه: بررسی CI جدید و مرورگر، اصلاح، سپس restore identity history/retention محصول و مرز local-only. محدودیت نام+بایت تازه بدون رابطه و حذف فیزیکی پابرجا. Q04 علمی باز، 0/8 گیت، هزینه جدید صفر.
+
+## Q05 — checkpoint lifecycle امضاشده
+49524899206 روی e78d6fc SUCCESS، 4/4 فرمان مستقل، [رسید](../reports/execution/2026-12-15_Q05_LIFECYCLE_RECEIPT.json). 49524615993 شکست locator تکرار نام منبع؛ فقط تست در e53e2f21d3e2ab0ef2126b67a6f86e035a174841 اصلاح شد. رگرسیون مجدد 49524954478 completed/success؛ مرورگر 49524954486 in_progress/pending. [گزارش](../reports/execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md). ادامه: بررسی نهایی CI سپس Q05 حفظ تاریخچه هویت در restore و retention و local security. Q04 علمی باز، 0/8 گیت، هزینه جدید صفر.

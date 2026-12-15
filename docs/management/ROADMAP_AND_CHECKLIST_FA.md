@@ -190,3 +190,5 @@ Q05: b3a34324f4e272ca8a23cecf50ae5bd1b909032f، 49522835711 95/95 PASS؛ preview
 Q05: [alias closure و رقابت انتشار](../reports/execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md)، کنترل lineage/hash زنجیره‌ای، Stage، preview و ledger موثر و تست‌های رقابت/restore؛ CI NOT_RUN. R3-01..05/R4-04..05 PARTIAL، G3/G4 باز.
 
 Q05: 32f89e5df8af6846e6cfe09732c89a441eee2a9b، 49524615952 97/97 PASS؛ closure و رقابت/restore/ABA fixture. مرورگر completed/failure؛ CI lifecycle امضاشده جدید NOT_RUN. [گزارش](../reports/execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md). R3-01..05/R4-04..05 PARTIAL، G3/G4 باز.
+
+Q05: 49524899206 روی e78d6fc SUCCESS چهار قرارداد restart/race/lineage/restore امضاشده دو پیکره، [رسید](../reports/execution/2026-12-15_Q05_LIFECYCLE_RECEIPT.json). مرورگر اولیه locator تکراری FAIL؛ تست اصلاح‌شده e53e2f21d3e2ab0ef2126b67a6f86e035a174841، رگرسیون completed/success و مرورگر in_progress/pending. R3-01..05/R4-04..05 PARTIAL، G3/G4 باز.
