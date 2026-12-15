@@ -1,0 +1,91 @@
+{
+  "tested_sha": "340616b004cdda8a02a8a926ac8f1e8b8042a882",
+  "run_id": 49511860391,
+  "job_id": 152428412571,
+  "artifact_id": 16865250625,
+  "download": {
+    "reranker_revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "bytes": 492745974,
+    "pins": [
+      "cc2cfe51aa3fd759d21d21acf5dfd6994aa67a3c9210636d22e143699d336c77  config.json",
+      "5daeca2481a76b5976a2bdc32f0a78532b6716da4f8cd3ff59460ef8d2f359b4  model.safetensors",
+      "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865  sentencepiece.bpe.model",
+      "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d  special_tokens_map.json",
+      "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626  tokenizer.json",
+      "e7fbfbfa6347b4e414c1cee50d142e2c2f9a895dad68b068ae83a8b564c3837e  tokenizer_config.json"
+    ]
+  },
+  "measurement": {
+    "scope": "authored DEV only, fixed pool 20; raw versus linked header scorer",
+    "members": 109,
+    "cases": [
+      {
+        "pool_rank": 3,
+        "hybrid_rank": 3,
+        "raw_rank": 1,
+        "header_rank": 1,
+        "hybrid_seconds": 0.02424809000000039,
+        "raw_rerank_seconds": 0.20729116300000783,
+        "header_path_seconds": 0.36367519299999174
+      },
+      {
+        "pool_rank": 1,
+        "hybrid_rank": 1,
+        "raw_rank": 1,
+        "header_rank": 1,
+        "hybrid_seconds": 0.023604296000002023,
+        "raw_rerank_seconds": 0.21291623999999842,
+        "header_path_seconds": 0.3591246080000019
+      },
+      {
+        "pool_rank": 1,
+        "hybrid_rank": 1,
+        "raw_rank": 1,
+        "header_rank": 1,
+        "hybrid_seconds": 0.025215965000001006,
+        "raw_rerank_seconds": 0.25479013499999326,
+        "header_path_seconds": 0.3988430280000017
+      },
+      {
+        "pool_rank": 2,
+        "hybrid_rank": 2,
+        "raw_rank": 1,
+        "header_rank": 1,
+        "hybrid_seconds": 0.02401170899999272,
+        "raw_rerank_seconds": 0.22856470399999296,
+        "header_path_seconds": 0.37327904700001113
+      },
+      {
+        "pool_rank": 1,
+        "hybrid_rank": 1,
+        "raw_rank": 1,
+        "header_rank": 1,
+        "hybrid_seconds": 0.023600349999995274,
+        "raw_rerank_seconds": 0.2211829830000056,
+        "header_path_seconds": 0.3655957189999981
+      },
+      {
+        "pool_rank": 1,
+        "hybrid_rank": 1,
+        "raw_rank": 1,
+        "header_rank": 1,
+        "hybrid_seconds": 0.024810033000008502,
+        "raw_rerank_seconds": 0.21080465100000367,
+        "header_path_seconds": 0.37154136099999846
+      }
+    ],
+    "pins": [
+      "cc2cfe51aa3fd759d21d21acf5dfd6994aa67a3c9210636d22e143699d336c77  config.json",
+      "5daeca2481a76b5976a2bdc32f0a78532b6716da4f8cd3ff59460ef8d2f359b4  model.safetensors",
+      "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865  sentencepiece.bpe.model",
+      "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d  special_tokens_map.json",
+      "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626  tokenizer.json",
+      "e7fbfbfa6347b4e414c1cee50d142e2c2f9a895dad68b068ae83a8b564c3837e  tokenizer_config.json"
+    ],
+    "reranker_revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "load_seconds": 1.3464489409999914,
+    "stage_seconds": 8.610183174,
+    "elapsed_seconds": 16.983534879000004,
+    "peak_rss_kib_linux": 1594988
+  }
+}

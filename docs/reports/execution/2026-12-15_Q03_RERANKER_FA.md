@@ -6,3 +6,15 @@
 
 ## آزمون
 [رگرسیون 49511860357](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49511860357)، [مرورگر 49511860388](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49511860388)، [Cross-Encoder واقعی 49511860391](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49511860391) آغاز شده‌اند؛ نتیجه بررسی نشده. آزمون واقعی E5 و 6 سؤال همان DEV، gold row، raw و header-aware و pool ثابت، latency و RSS. نه Test یا داوری مستقل. واحد رد overflow پیش از inference و نبود pin و حفظ quote؛ UI مرورگری مسیر جدید هنوز مستقل آزموده نشده. Q03 PARTIAL، R2-01..03 باز، G1/G2 باز، هزینه تازه API صفر؛ مانع فعلی تکمیل CI و تثبیت پین‌ها. مک و مراجع دست‌نخورده.
+
+## نتایج واقعی
+کد آزموده 340616b004cdda8a02a8a926ac8f1e8b8042a882. Run 49511860357 job 152428412431، 87/87 OK در 2.827s؛ بسته source-only 144306 bytes، SHA256 6a815299356eedcb1da6b5f58392007fbf756a2e57641e968dc9f6ed086ac4f0، artifact 16865026084 (این بسته پیش از تثبیت pin است). Run 49511860388 job 152428412546، SUCCESS، دو Chromium قبلی با encoder/generator fixture؛ artifact 16865770044. Run 49511860391 job 152428412571 SUCCESS؛ CPU Ubuntu 24.04/Python3.11، torch2.5.1 CPU، transformers4.53.2، E5 پین 9 فایل و 492795290 bytes، mMARCO revision 1427fd652930e4ba29e8149678df786c240d8825 Apache-2.0، 6 فایل بررسی‌شده با Git blob یا LFS SHA، 492745974 bytes. HF offline flags در inference، نه قطع شبکه سیستم. [رسید JSON](2026-12-15_Q03_RERANKER_RECEIPT.json)، [artifact 16865250625](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49511860391/artifacts/16865250625).
+
+| بازو | Top1 | Recall@3 | MRR@3 | p50 ms |
+|---|---:|---:|---:|---:|
+| Hybrid | 4/6 | 6/6 | 0.8056 | 24.13 |
+| Cross-Encoder raw | 6/6 | 6/6 | 1.0 | 217.05 |
+| Cross-Encoder + header | 6/6 | 6/6 | 1.0 | 368.57 |
+
+زمان raw فقط rerank است، header شامل retrieval و rerank؛ مقایسه latency مستقیم با raw بدون افزودن زمان retrieval درست نیست. هر شش gold در pool=20 بودند؛ raw و header هر دو رتبه 1، پس مزیت header نسبت به raw اثبات نشد. در همین run رتبه Hybrid 3,1,1,2,1,1 است؛ تفاوت tie با run پیشین به ID تصادفی وابسته است. خروجی مسیر واقعی service.search_evidence با بازرتبه‌بندی مستقل همان pool برابر و همه quote/locatorها عین اعضای pool. stage 8.610s، load cross 1.346s، کل 16.984s، peak RSS 1594988 KiB (~1.52 GiB) شامل دو مدل. بدون generation. هیچ معیار holdout یا داوری مستقل ادعا نمی‌شود.
+شش SHA در docs/m00/reranker-snapshot.sha256 اکنون از دو لاگ منطبق و متادیتای upstream تثبیت شدند؛ CI آزموده loader با همان pins تزریق‌شده در حافظه بود، بسته نهایی و UI صریح reranked هنوز نیازمند regression روی SHA جدید هستند. پیش‌فرض تغییر نکرد. هزینه جدید API صفر، debit احتیاطی تاریخی 10420.80 IRR، قبض واقعی نامعلوم. Q03 PARTIAL، Q04 مستقل قابل شروع؛ مهاجرت/چت جدول و corpus نماینده و ارزیابی مستقل بازند. G1/G2 و ۸ گیت باز. هیچ اقدام مالک اکنون لازم نیست.

@@ -168,3 +168,5 @@ Q03: [شاهد ردیف/سرستون](../reports/execution/2026-12-15_Q03_TABLE_
 Q03: روی `f62538312154fb4fae75ed16a56e4cbb6ce76385`، 49510947776 (84 تست)، 49510947876 (دو Chromium)، 49510947856 (E5 واقعی) PASS؛ 109 قطعه، 6/6 Recall@3 هر بازو و افت Top1/MRR، E5 probe صفر حذف. [شواهد](../reports/execution/2026-12-15_Q03_TABLE_CONTEXT_FA.md). Qwen Run 49510947814 pending. R1-04/05/R2-01..03 PARTIAL؛ G1/G2 باز، بدون پذیرش.
 
 Q03: 49510947814 روی f625383 SUCCESS؛ Context واقعی Qwen 256، gold/header 0/6→6/6، 11→0 حذف، نه generation. [رسید](../reports/execution/2026-12-15_Q03_TABLE_CONTEXT_QWEN_RECEIPT.json). [reranker اختیاری](../reports/execution/2026-12-15_Q03_RERANKER_FA.md) روی 340616b004cdda8a02a8a926ac8f1e8b8042a882، CI جدید و پین نهایی pending؛ R2-01..03 PARTIAL، G1/G2 باز.
+
+Q03: 340616b، 49511860357 (87 تست)، 49511860388 (دو Chromium)، 49511860391 (E5+mMARCO واقعی) PASS؛ Top1 Hybrid 4/6→6/6 raw/header، Recall@3 هر سه 6/6 در DEV تألیفی ثابت؛ شش SHA مدل تثبیت شد. [گزارش](../reports/execution/2026-12-15_Q03_RERANKER_FA.md). R2-01..03 PARTIAL، corpus نماینده و داوری مستقل و آزمون بسته نهایی باز؛ G1/G2 باز، بدون پذیرش.
