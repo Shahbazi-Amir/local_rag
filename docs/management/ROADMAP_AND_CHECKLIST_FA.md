@@ -166,3 +166,5 @@ Q03: روی `38f1e139fb085ebb4d68218cf75ba878aa3e16a9`، 49508934523 (81 تست)
 Q03: [شاهد ردیف/سرستون](../reports/execution/2026-12-15_Q03_TABLE_CONTEXT_FA.md)، Context اتمیک و آزمون واقعی tokenizer اضافه شد؛ CI هنوز NOT_RUN. R1-04/05/R2-01..03 PARTIAL؛ G1/G2 باز.
 
 Q03: روی `f62538312154fb4fae75ed16a56e4cbb6ce76385`، 49510947776 (84 تست)، 49510947876 (دو Chromium)، 49510947856 (E5 واقعی) PASS؛ 109 قطعه، 6/6 Recall@3 هر بازو و افت Top1/MRR، E5 probe صفر حذف. [شواهد](../reports/execution/2026-12-15_Q03_TABLE_CONTEXT_FA.md). Qwen Run 49510947814 pending. R1-04/05/R2-01..03 PARTIAL؛ G1/G2 باز، بدون پذیرش.
+
+Q03: 49510947814 روی f625383 SUCCESS؛ Context واقعی Qwen 256، gold/header 0/6→6/6، 11→0 حذف، نه generation. [رسید](../reports/execution/2026-12-15_Q03_TABLE_CONTEXT_QWEN_RECEIPT.json). [reranker اختیاری](../reports/execution/2026-12-15_Q03_RERANKER_FA.md) روی 340616b004cdda8a02a8a926ac8f1e8b8042a882، CI جدید و پین نهایی pending؛ R2-01..03 PARTIAL، G1/G2 باز.

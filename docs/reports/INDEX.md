@@ -73,3 +73,5 @@
 - [Q03 — بازیابی صریح و ارزیابی سطح ردیف](execution/2026-12-15_Q03_RETRIEVAL_MODES_FA.md)
 
 - [Q03 — شاهد ردیف و سرستون در Context محلی](execution/2026-12-15_Q03_TABLE_CONTEXT_FA.md)
+
+- [Q03 — Cross-Encoder اختیاری و ablation سرستون](execution/2026-12-15_Q03_RERANKER_FA.md)
