@@ -1,0 +1,64 @@
+name: Q08 100 plus 100 licensed full PDF intake
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/q08_publisher_scale.py'
+      - '.github/workflows/q08-publisher-scale.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+      ARVAN_GATEWAY_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Acquire and install locked Factory dependencies
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/q08-scale"
+          mkdir -p "$work/wheels"
+          python -m pip download --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" -r packaging/factory-linux-py311.sha256.txt
+          python -m venv "$work/venv"
+          "$work/venv/bin/python" -m pip install --no-index --no-deps --require-hashes --find-links "$work/wheels" -r packaging/factory-linux-py311.sha256.txt
+          "$work/venv/bin/python" -m pip install beautifulsoup4==4.13.4 soupsieve==2.7
+          "$work/venv/bin/python" -m pip check
+      - name: Acquire two bounded disjoint groups up to 100 each
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/q08-scale"
+          PYTHONPATH=. "$work/venv/bin/python" -B tests/q08_publisher_scale.py acquire --work "$work"
+      - name: Offline 100 plus 100 Factory intake and review guard
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/q08-scale"
+          host_ns="$(readlink /proc/self/ns/net)"
+          sudo unshare --net -- bash -c '
+            set -euo pipefail
+            ip link set lo up
+            cd "$1"
+            exec runuser -u "$2" -- env PYTHONPATH=. ARVAN_GATEWAY_API_KEY= "$3/venv/bin/python" -B tests/q08_publisher_scale.py run --work "$3" --host-namespace "$4"
+          ' _ "$GITHUB_WORKSPACE" "$(id -un)" "$work" "$host_ns"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q08-scale-public-metadata-and-metrics-only
+          path: |
+            ${{ runner.temp }}/q08-scale/inventory.json
+            ${{ runner.temp }}/q08-scale/acquisition.json
+            ${{ runner.temp }}/q08-scale/review-manifest-unattested.json
+            ${{ runner.temp }}/q08-scale/scale-intake-receipt.json
+          retention-days: 7
+          if-no-files-found: warn

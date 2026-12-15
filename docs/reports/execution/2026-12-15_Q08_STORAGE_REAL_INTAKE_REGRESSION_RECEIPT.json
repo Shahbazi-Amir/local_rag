@@ -1,0 +1,2201 @@
+{
+  "run_id": 49586107762,
+  "job_id": 152690391356,
+  "commit": "edeeef546f0827dd9a9a402150f526c16f18bbd2",
+  "receipt": {
+    "scope": "full publisher PDF intake only; no human review, index, retrieval or scientific acceptance",
+    "isolation": {
+      "namespace": "net:[4026532313]",
+      "acquisition_namespace": "net:[4026531833]",
+      "network_devices": [
+        "lo"
+      ],
+      "nonloopback_probe": "ENETUNREACH",
+      "loopback_bind": true
+    },
+    "candidate_counts": {
+      "A": 70,
+      "B": 108
+    },
+    "acquired": {
+      "A": 10,
+      "B": 10
+    },
+    "converted_documents": 20,
+    "pages_converted": 203,
+    "unreviewed_pages": 203,
+    "gate_denials": 20,
+    "actual_private_bytes": 36588764,
+    "raw_pdf_bytes": 29191180,
+    "derivative_bytes": 7378178,
+    "private_quota_bytes": 268435456,
+    "sample_linear_200_bytes": 365887640,
+    "sample_linear_200_exceeds_quota": true,
+    "reopened": true,
+    "index_created": false,
+    "model_loaded": false,
+    "results": [
+      {
+        "group": "A",
+        "doi": "10.34172/mj.2022.015",
+        "filename": "mj-27583.pdf",
+        "sha256": "648ee76aa192ff8fec6202cb6675a317263763695e53228da0fb81d355a14ce5",
+        "original_bytes": 1278453,
+        "pages": 5,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_digit_mapping_review_required",
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review"
+        ],
+        "blocks": 146,
+        "excluded_parts": 0,
+        "markdown_bytes": 24231,
+        "sidecar_bytes": 101220,
+        "build_denied": "pdf_page_repair_required",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 9,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 2,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 61,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 62,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 12,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 5,
+        "preview_sha256": "986e080304000e2fd12f38eabdb4c30863b14522b7d9ee1fd33bda7611b1ed72",
+        "preview_bytes": 360466
+      },
+      {
+        "group": "A",
+        "doi": "10.34172/mj.2022.010",
+        "filename": "mj-27618.pdf",
+        "sha256": "29d5cd140c429243b6a9963c3228e8a6e6a0d4dece89bf58621815a8708c1610",
+        "original_bytes": 2468920,
+        "pages": 11,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_digit_mapping_review_required",
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review"
+        ],
+        "blocks": 934,
+        "excluded_parts": 0,
+        "markdown_bytes": 64889,
+        "sidecar_bytes": 622696,
+        "build_denied": "pdf_page_repair_required",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 13,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 1,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 52,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 71,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 57,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 88,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 523,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 73,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 51,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 10,
+            "blocks": 3,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 11,
+            "blocks": 2,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 5,
+        "preview_sha256": "771783f8ff288c2b1e7736c7e74ef3e27ed547d69c0b9f1fc4d2017958192e0e",
+        "preview_bytes": 481104
+      },
+      {
+        "group": "A",
+        "doi": "10.34172/mj.2022.009",
+        "filename": "mj-27624.pdf",
+        "sha256": "c66b241926512b9009553d5051ff72b892bec509beb8a9f0886727f931c3ef65",
+        "original_bytes": 2020838,
+        "pages": 8,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_digit_mapping_review_required",
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review",
+          "pdf_unmapped_glyphs_require_review"
+        ],
+        "blocks": 313,
+        "excluded_parts": 0,
+        "markdown_bytes": 55751,
+        "sidecar_bytes": 292495,
+        "build_denied": "pdf_page_repair_required",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 8,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 1,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 58,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 70,
+            "unmapped_blocks": 3,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 75,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 71,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 27,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 3,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 4,
+        "preview_sha256": "322a4767c2de95ed04a2ebaaef01659e2804de16b093c0bc371b9f9641d46544",
+        "preview_bytes": 475293
+      },
+      {
+        "group": "A",
+        "doi": "10.34172/mj.2022.014",
+        "filename": "mj-27634.pdf",
+        "sha256": "1f1545515defe34baed91a1b6359b385d8716b97e4f4e6328f1e81731faebb45",
+        "original_bytes": 2556324,
+        "pages": 12,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_digit_mapping_review_required",
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review"
+        ],
+        "blocks": 1267,
+        "excluded_parts": 0,
+        "markdown_bytes": 71193,
+        "sidecar_bytes": 649420,
+        "build_denied": "pdf_page_repair_required",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 12,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 6,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 10,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 51,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 78,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 44,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 220,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 695,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 78,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 10,
+            "blocks": 48,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 11,
+            "blocks": 20,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 12,
+            "blocks": 5,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 5,
+        "preview_sha256": "a3b92801ac90de99a36aeb411edd8f002eaf39110ce296b7218fb5f07dc1c1a0",
+        "preview_bytes": 451978
+      },
+      {
+        "group": "A",
+        "doi": "10.34172/mj.2022.016",
+        "filename": "mj-27653.pdf",
+        "sha256": "a38ffc973479dd019037dbd19420a5ccc112ef10796ba1278972ff7b3aaa6ef7",
+        "original_bytes": 983417,
+        "pages": 8,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_layout_and_formula_require_review",
+          "pdf_table_overlap_requires_review"
+        ],
+        "blocks": 331,
+        "excluded_parts": 0,
+        "markdown_bytes": 38362,
+        "sidecar_bytes": 181721,
+        "build_denied": "document_not_approved",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 2,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 2,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 60,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 141,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 14,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 51,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 57,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 4,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 4,
+        "preview_sha256": "2e62ea8402997a8d34bf9acd74980810098549b4660782f83065cac8f499bd18",
+        "preview_bytes": 479517
+      },
+      {
+        "group": "A",
+        "doi": "10.34172/mj.2022.013",
+        "filename": "mj-27656.pdf",
+        "sha256": "b42748c33c4af1bbae1dee8e4946954d68bd1ddb0bd604406196c2724c76b480",
+        "original_bytes": 2019326,
+        "pages": 8,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_digit_mapping_review_required",
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review"
+        ],
+        "blocks": 352,
+        "excluded_parts": 0,
+        "markdown_bytes": 55745,
+        "sidecar_bytes": 244057,
+        "build_denied": "pdf_page_repair_required",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 15,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 8,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 1,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 52,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 72,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 117,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 61,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 26,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 4,
+        "preview_sha256": "69925fb6d8f1dba9ee428673f97fe791bf7338cb262c530a266ba5b9b61d06b6",
+        "preview_bytes": 483853
+      },
+      {
+        "group": "A",
+        "doi": "10.34172/mj.2022.012",
+        "filename": "mj-27676.pdf",
+        "sha256": "f85668bc157ed4d46700278a464c4438ff1599ab64db8ba95c9d87991dad661f",
+        "original_bytes": 2303280,
+        "pages": 11,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_digit_mapping_review_required",
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review"
+        ],
+        "blocks": 378,
+        "excluded_parts": 0,
+        "markdown_bytes": 69153,
+        "sidecar_bytes": 292124,
+        "build_denied": "pdf_page_repair_required",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 11,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 4,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 1,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 52,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 59,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 47,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 58,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 71,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 53,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 10,
+            "blocks": 20,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 11,
+            "blocks": 2,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 5,
+        "preview_sha256": "8d0e3460bb98e5c9500d3adc5f715e27649c02a10b1f06ad764233071fe8dbb0",
+        "preview_bytes": 450883
+      },
+      {
+        "group": "A",
+        "doi": "10.34172/mj.2022.011",
+        "filename": "mj-27703.pdf",
+        "sha256": "51a86c25eaf5dc6005dbefd38b0bd4d9b0b1cee3315c8f1a052a921ecedf5d70",
+        "original_bytes": 2616001,
+        "pages": 10,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_digit_mapping_review_required",
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review"
+        ],
+        "blocks": 441,
+        "excluded_parts": 0,
+        "markdown_bytes": 64442,
+        "sidecar_bytes": 303850,
+        "build_denied": "pdf_page_repair_required",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 7,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 1,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 59,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 78,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 86,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 31,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 78,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 76,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 23,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 10,
+            "blocks": 2,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 4,
+        "preview_sha256": "2637b090caa68147da2ae326b8316f463a526c6b0b239d89a8a3efa3df7bd62d",
+        "preview_bytes": 473383
+      },
+      {
+        "group": "A",
+        "doi": "10.34172/mj.2022.017",
+        "filename": "mj-27657.pdf",
+        "sha256": "ddd3169bdd6b30ea5511ceeaff00a19574cc38a3151f4ff06de59cff4cfbc8ac",
+        "original_bytes": 2181967,
+        "pages": 10,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_digit_mapping_review_required",
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review"
+        ],
+        "blocks": 370,
+        "excluded_parts": 0,
+        "markdown_bytes": 60266,
+        "sidecar_bytes": 295479,
+        "build_denied": "pdf_page_repair_required",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 14,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 3,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 1,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 55,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 74,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 56,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 75,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 69,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 21,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 10,
+            "blocks": 2,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 5,
+        "preview_sha256": "8a2c0a80416317aa73b8a1526f5aa8baf7f4768d882f091140c14fccd35e4ff6",
+        "preview_bytes": 469435
+      },
+      {
+        "group": "A",
+        "doi": "10.34172/mj.2022.021",
+        "filename": "mj-27686.pdf",
+        "sha256": "6fee9525c6d31d7e80179f3b327b236340bdb3a5281245c14329bd2203d934cb",
+        "original_bytes": 2533532,
+        "pages": 11,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review"
+        ],
+        "blocks": 414,
+        "excluded_parts": 0,
+        "markdown_bytes": 70713,
+        "sidecar_bytes": 271601,
+        "build_denied": "document_not_approved",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 13,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 6,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 2,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 50,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 75,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 64,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 53,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 94,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 50,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 10,
+            "blocks": 5,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 11,
+            "blocks": 2,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 6,
+        "preview_sha256": "50680409b7d169b7b32c3e5153c424107a687c5836dd492cc640c283fb5e6b7b",
+        "preview_bytes": 443097
+      },
+      {
+        "group": "B",
+        "doi": "10.34172/mj.2024.017",
+        "filename": "mj-31031.pdf",
+        "sha256": "51092f7ecc6c84d5cd7594e1ce2af45c2f0983f54353e1721bfeef3e4edcc049",
+        "original_bytes": 714570,
+        "pages": 10,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review",
+          "pdf_unmapped_glyphs_require_review"
+        ],
+        "blocks": 367,
+        "excluded_parts": 0,
+        "markdown_bytes": 60324,
+        "sidecar_bytes": 201101,
+        "build_denied": "document_not_approved",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 15,
+            "unmapped_blocks": 1,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 7,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 5,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 52,
+            "unmapped_blocks": 3,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 64,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 67,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 38,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 72,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 39,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 10,
+            "blocks": 8,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 5,
+        "preview_sha256": "85309bf1829bf860fe15d2e73cac957f0be8384be50301e56656d287b1f015ce",
+        "preview_bytes": 485435
+      },
+      {
+        "group": "B",
+        "doi": "10.34172/mj.2024.016",
+        "filename": "mj-31087.pdf",
+        "sha256": "6fa5e5f1cddb2711eace6eb852d220456a76ffc7ccc87a6f1dcb7d6f773e41c5",
+        "original_bytes": 792316,
+        "pages": 10,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_layout_and_formula_require_review",
+          "pdf_table_overlap_requires_review",
+          "pdf_unmapped_glyphs_require_review"
+        ],
+        "blocks": 435,
+        "excluded_parts": 0,
+        "markdown_bytes": 59106,
+        "sidecar_bytes": 212960,
+        "build_denied": "document_not_approved",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 12,
+            "unmapped_blocks": 1,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 7,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 4,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 57,
+            "unmapped_blocks": 3,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 68,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 89,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 96,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 64,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 25,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 10,
+            "blocks": 13,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 5,
+        "preview_sha256": "24f55bd32c67925ef0f3b4803c2973276cab313d12d5ee14423a18d701fe64a3",
+        "preview_bytes": 447143
+      },
+      {
+        "group": "B",
+        "doi": "10.34172/mj.2024.011",
+        "filename": "mj-31093.pdf",
+        "sha256": "e05d4807f5139aa1943a5121bc0091106567088747dc3d26aa64ef93425f643d",
+        "original_bytes": 742906,
+        "pages": 9,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review"
+        ],
+        "blocks": 506,
+        "excluded_parts": 0,
+        "markdown_bytes": 66560,
+        "sidecar_bytes": 297994,
+        "build_denied": "document_not_approved",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 10,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 12,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 54,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 42,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 48,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 222,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 54,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 44,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 20,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 5,
+        "preview_sha256": "a47c5daeb4348b8bfac54048fd6df9f47c88e8eda3bf80da02cb3944c5c3d098",
+        "preview_bytes": 441153
+      },
+      {
+        "group": "B",
+        "doi": "10.34172/mj.2024.018",
+        "filename": "mj-31108.pdf",
+        "sha256": "681056fd38fc28742c939d4952f8054dda425cd014bead177854759acfe43fa8",
+        "original_bytes": 868784,
+        "pages": 9,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review"
+        ],
+        "blocks": 584,
+        "excluded_parts": 0,
+        "markdown_bytes": 59110,
+        "sidecar_bytes": 323219,
+        "build_denied": "document_not_approved",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 12,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 7,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 54,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 61,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 239,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 85,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 52,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 44,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 30,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 5,
+        "preview_sha256": "2cf6a3d0cf427e4f3408dea9ad30ca85d4f7feb3187fa1279fe4fcfde98c512a",
+        "preview_bytes": 251725
+      },
+      {
+        "group": "B",
+        "doi": "10.34172/mj.2024.014",
+        "filename": "mj-31171.pdf",
+        "sha256": "32eaf5ce02b8de485a2aef6208f54229c4191188f938a6a08dbf3649125fa994",
+        "original_bytes": 757536,
+        "pages": 13,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_digit_mapping_review_required",
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review",
+          "pdf_unmapped_glyphs_require_review"
+        ],
+        "blocks": 604,
+        "excluded_parts": 0,
+        "markdown_bytes": 78791,
+        "sidecar_bytes": 446112,
+        "build_denied": "pdf_page_repair_required",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 11,
+            "unmapped_blocks": 2,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 8,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 4,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 63,
+            "unmapped_blocks": 7,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 74,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 70,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 52,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 28,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 152,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 10,
+            "blocks": 62,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 11,
+            "blocks": 46,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 12,
+            "blocks": 26,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 13,
+            "blocks": 8,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 1,
+        "preview_sha256": "04c42f4e9cac777c7fc5af0c5dbded6021c6502c6593e83e8abce43ed8145d2d",
+        "preview_bytes": 438571
+      },
+      {
+        "group": "B",
+        "doi": "10.34172/mj.2024.013",
+        "filename": "mj-31208.pdf",
+        "sha256": "9acbbbb2e4bee1b68b15fd97f87d06c64216e3920c2d7839c5d8ae87b900a448",
+        "original_bytes": 711581,
+        "pages": 13,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_digit_mapping_review_required",
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review",
+          "pdf_unmapped_glyphs_require_review",
+          "unreadable_parts_require_review"
+        ],
+        "blocks": 551,
+        "excluded_parts": 11,
+        "markdown_bytes": 72642,
+        "sidecar_bytes": 346962,
+        "build_denied": "pdf_page_repair_required",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 10,
+            "unmapped_blocks": 2,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 9,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 16,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 48,
+            "unmapped_blocks": 5,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 67,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 56,
+            "unmapped_blocks": 2,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 82,
+            "unmapped_blocks": 13,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 83,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 43,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 10,
+            "blocks": 54,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 11,
+            "blocks": 51,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 12,
+            "blocks": 24,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 13,
+            "blocks": 8,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 1,
+        "preview_sha256": "e2f711308b0ede232199e245784268c48e50c241ea8f1b6316d7ad6c4142627e",
+        "preview_bytes": 469182
+      },
+      {
+        "group": "B",
+        "doi": "10.34172/mj.2024.009",
+        "filename": "mj-32220.pdf",
+        "sha256": "fddeb52b570f13a2e4d5a7067ab9b16da9e2779246f591383e81baa8b7439577",
+        "original_bytes": 1000007,
+        "pages": 12,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review"
+        ],
+        "blocks": 575,
+        "excluded_parts": 0,
+        "markdown_bytes": 75341,
+        "sidecar_bytes": 333999,
+        "build_denied": "document_not_approved",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 12,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 9,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 62,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 60,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 50,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 33,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 203,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 5,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 55,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 10,
+            "blocks": 44,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 11,
+            "blocks": 25,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 12,
+            "blocks": 17,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 6,
+        "preview_sha256": "48dae8e0c4dd1bdc92feb870081976d2ed5d0b38e11c3d724a816612aec5c9d5",
+        "preview_bytes": 329104
+      },
+      {
+        "group": "B",
+        "doi": "10.34172/mj.2024.015",
+        "filename": "mj-32276.pdf",
+        "sha256": "7358ed97235ab66fd04db6601bf022cccfbf28a0c3f022efdce55d470be64fa5",
+        "original_bytes": 870704,
+        "pages": 13,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_digit_mapping_review_required",
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review",
+          "pdf_unmapped_glyphs_require_review"
+        ],
+        "blocks": 544,
+        "excluded_parts": 0,
+        "markdown_bytes": 68601,
+        "sidecar_bytes": 318923,
+        "build_denied": "pdf_page_repair_required",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 13,
+            "unmapped_blocks": 2,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 7,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 4,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 57,
+            "unmapped_blocks": 5,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 59,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 67,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 126,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 3,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 37,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 10,
+            "blocks": 71,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 11,
+            "blocks": 56,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 12,
+            "blocks": 24,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 13,
+            "blocks": 20,
+            "unmapped_blocks": 0,
+            "repair_required": true,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 1,
+        "preview_sha256": "04bd0c17635cdf9f97b145ba19e54eb0ef6cdf0765a0be2ce3b06cde20668b9c",
+        "preview_bytes": 467802
+      },
+      {
+        "group": "B",
+        "doi": "10.34172/mj.2024.010",
+        "filename": "mj-33360.pdf",
+        "sha256": "f70e992a6bbf9bac676334a7382e7949fae2ce863d33b072c93cc0d28ac4dad3",
+        "original_bytes": 884531,
+        "pages": 10,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_layout_and_formula_require_review",
+          "pdf_table_overlap_requires_review",
+          "pdf_unmapped_glyphs_require_review"
+        ],
+        "blocks": 400,
+        "excluded_parts": 0,
+        "markdown_bytes": 56848,
+        "sidecar_bytes": 204338,
+        "build_denied": "document_not_approved",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 13,
+            "unmapped_blocks": 1,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 8,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 4,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 58,
+            "unmapped_blocks": 4,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 71,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 66,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 58,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 70,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 27,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 10,
+            "blocks": 25,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 5,
+        "preview_sha256": "a7e7ba93f1541b149d42bd2da6ce80d86cf2d3bcd032a564cb7736b8e68f4208",
+        "preview_bytes": 451341
+      },
+      {
+        "group": "B",
+        "doi": "10.34172/mj.2024.012",
+        "filename": "mj-33451.pdf",
+        "sha256": "b57e860d83bdcef31c0dd24d3260165ea7152a23d6ea22c5c0eeae17fdf6cc62",
+        "original_bytes": 886187,
+        "pages": 10,
+        "scientific_review": "NOT_REVIEWED",
+        "status": "review_required",
+        "warnings": [
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review",
+          "pdf_unmapped_glyphs_require_review"
+        ],
+        "blocks": 378,
+        "excluded_parts": 0,
+        "markdown_bytes": 58436,
+        "sidecar_bytes": 207403,
+        "build_denied": "document_not_approved",
+        "review_queue": [
+          {
+            "page": 1,
+            "blocks": 12,
+            "unmapped_blocks": 1,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 2,
+            "blocks": 8,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 3,
+            "blocks": 4,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 4,
+            "blocks": 58,
+            "unmapped_blocks": 5,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 5,
+            "blocks": 61,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 6,
+            "blocks": 56,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 7,
+            "blocks": 66,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 8,
+            "blocks": 65,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 9,
+            "blocks": 22,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "page": 10,
+            "blocks": 26,
+            "unmapped_blocks": 0,
+            "repair_required": false,
+            "no_native_text": false,
+            "review": "NOT_REVIEWED"
+          }
+        ],
+        "preview_page": 5,
+        "preview_sha256": "a233fa449267430f431d83683d459c7f17cc7859e35d130da687533b187e4cb5",
+        "preview_bytes": 461301
+      }
+    ],
+    "batches": [
+      {
+        "group": "A",
+        "input_documents": 10,
+        "phase": "converted",
+        "seconds": 52.644555068,
+        "private_bytes_after": 24801155
+      },
+      {
+        "group": "B",
+        "input_documents": 10,
+        "phase": "converted",
+        "seconds": 51.642193467,
+        "private_bytes_after": 36588764
+      }
+    ],
+    "elapsed_seconds": 104.369628903,
+    "peak_parent_rss_kib": 80596,
+    "peak_child_rss_kib": 84228,
+    "new_api_dispatches": 0
+  }
+}

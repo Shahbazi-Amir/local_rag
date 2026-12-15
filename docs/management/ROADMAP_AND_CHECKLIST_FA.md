@@ -310,3 +310,5 @@ Q02: [بازخوانی افزایشی صفحات PDF دارای هشدار](../r
 Q08: [سهمیه فضای کاری](../reports/execution/2026-12-15_Q08_WORKSPACE_STORAGE_FA.md) CI NOT_RUN؛ سقف پیش‌فرض محفوظ، ظرفیت 200 هنوز اندازه‌گیری نشده؛ R1/R3/R5/R7 PARTIAL. Chromium 49583786220 SUCCESS.
 
 Q08: رگرسیون 49586365191 SUCCESS 140/140؛ artifact source-only 16903070046. مرورگر اجرای اول 49586107766 cancelled به علت concurrency پس از ثبت همه PASSهای journey؛ اجرای نهایی 49586365223 completed/success. اجرای تکراری 20 مقاله 49586107762 in_progress/pending؛ نه نمونه جدید و نه پذیرش علمی. سقف 256MiB پیش‌فرض، انتخاب 256..4096MiB و حاشیه 128MiB سیاست مهندسی فعلی است نه اندازه تأییدشدهٔ میزبان؛ نوشتن همزمان Factory عمداً رد می‌شود، عملیات خواندنی پیشین برقرار. محدودیت‌های 16MiB فایل/32MiB دسته/2MiB متن و عدم حذف داده حفظ شدند. آزمون sparse fixture و disk mock برای quota، نه آزمون واقعی 200 مقاله/مک. R1/R3/R5/R7 PARTIAL؛ بدون ارتقای گیت، API صفر.
+
+Q08: رگرسیون ورود 20 مقاله 49586107762 SUCCESS. [ورود دو گروه 100+100](../reports/execution/2026-12-15_Q08_FULL_CORPUS_INTAKE_FA.md) CI NOT_RUN؛ حقوق/صفحات ناشر و بازبینی مستقل تفکیک، quota صریح 1024 فقط CI؛ R1/R7 PARTIAL، G7 باز.

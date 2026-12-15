@@ -175,3 +175,6 @@
 - [رسید واقعی Q08 ورود 20 PDF کامل ناشر](execution/2026-12-15_Q08_PUBLISHER_FULL_PDF_INTAKE_RECEIPT.json)
 
 - [Q08 — ظرفیت صریح فضای کاری و ذخیره امن](execution/2026-12-15_Q08_WORKSPACE_STORAGE_FA.md)
+
+- [رسید رگرسیون 20 مقاله پس از سهمیه](execution/2026-12-15_Q08_STORAGE_REAL_INTAKE_REGRESSION_RECEIPT.json)
+- [Q08 — پیکرهٔ 100+100 PDF کامل](execution/2026-12-15_Q08_FULL_CORPUS_INTAKE_FA.md)
