@@ -240,6 +240,10 @@ def main():
     factory.add_argument("--reranker", type=Path)
     factory.add_argument("--gguf", type=Path)
     factory.add_argument("--port", type=int, default=8765)
+    retention = actions.add_parser("audit-orphans", help="offline audit of unreferenced Factory artifacts")
+    retention.add_argument("--workspace", type=Path, required=True)
+    retention.add_argument("--older-than-ns", type=int, required=True)
+    retention.add_argument("--apply-preview", help="explicit SHA256 of an unchanged audit; default is read-only")
     copy = actions.add_parser("restore-copy")
     copy.add_argument("--workspace", type=Path, required=True)
     copy.add_argument("--destination", type=Path, required=True)
@@ -248,6 +252,26 @@ def main():
         print(json.dumps(prepare(args.workspace, args.artifacts, args.policy, args.policy_sha, args.revision)))
     elif args.action == "restore-copy":
         restore_copy(args.workspace, args.destination)
+    elif args.action == "audit-orphans":
+        from knowledge_versions import orphan_retention_preview, apply_orphan_retention
+        workspace = args.workspace
+        marker = workspace / "factory-pilot.json"
+        if (workspace.is_symlink() or marker.is_symlink()
+                or not marker.is_file()
+                or json.loads(marker.read_text()) != {"schema": "local-rag-factory-pilot.v1"}):
+            raise ValueError("a dedicated factory workspace is required")
+        db, store = workspace / DB, workspace / "factory" / "artifacts"
+        if not db.is_file() or db.is_symlink() or store.is_symlink() or not store.is_dir():
+            raise ValueError("a staged factory registry and artifact store are required")
+        if (workspace / "factory").is_symlink():
+            raise ValueError("factory directory must not be a symlink")
+        with own_workspace(workspace):
+            if args.apply_preview is None:
+                result = orphan_retention_preview(db, store, older_than_ns=args.older_than_ns)
+            else:
+                result = apply_orphan_retention(db, store, older_than_ns=args.older_than_ns,
+                                                preview_sha=args.apply_preview)
+            print(json.dumps({**result, "applied": args.apply_preview is not None}, ensure_ascii=False))
     elif args.action == "factory":
         if args.workspace.is_symlink():
             raise ValueError("factory workspace must not be a symlink")

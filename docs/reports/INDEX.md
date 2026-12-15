@@ -87,3 +87,5 @@
 - [Q05 — بستن زنجیره alias و رقابت انتشار](execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md)
 
 - [Q05 — بازیابی تاریخچه هویت منابع](execution/2026-12-15_Q05_IDENTITY_RESTORE_FA.md)
+
+- [Q05 — ممیزی و نگهداشت فایل‌های بدون مرجع](execution/2026-12-15_Q05_ORPHAN_RETENTION_FA.md)

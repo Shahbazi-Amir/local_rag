@@ -402,27 +402,81 @@ def unreferenced_artifacts(db_path, store):
 
 
 
-def purge_unreferenced_artifacts(db_path, store, candidates, *, older_than_ns, dry_run=True):
-    """Check selected immutable pins under the stage lock. Default: audit only."""
+def _orphan_plan(db_path, store, candidates, older_than_ns):
     from time import time_ns
+    import stat
 
     if type(older_than_ns) is not int or not 0 < older_than_ns <= time_ns():
         raise ValueError("retention cutoff must be in the past")
+    unused = set(unreferenced_artifacts(db_path, store))
+    chosen = unused if candidates is None else unused & set(candidates)
+    entries = []
+    for name in sorted(chosen):
+        path = store / name
+        before = path.lstat()
+        if not stat.S_ISREG(before.st_mode) or before.st_mtime_ns >= older_than_ns:
+            continue
+        # Reject hard links: an orphan name is not proof of a separate copy.
+        if before.st_nlink != 1:
+            continue
+        import os
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        with os.fdopen(fd, "rb") as stream:
+            actual = os.fstat(stream.fileno())
+            if (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (
+                    actual.st_dev, actual.st_ino, actual.st_size, actual.st_mtime_ns, actual.st_ctime_ns):
+                raise ValueError("orphan changed during audit")
+            if file_digest(stream, "sha256").hexdigest() != path.stem:
+                raise ValueError("orphan content does not match its pin")
+            after = os.fstat(stream.fileno())
+            if (actual.st_size, actual.st_mtime_ns, actual.st_ctime_ns) != (
+                    after.st_size, after.st_mtime_ns, after.st_ctime_ns):
+                raise ValueError("orphan changed during audit")
+        entries.append({"name": name, "bytes": before.st_size, "mtime_ns": before.st_mtime_ns,
+                        "ctime_ns": before.st_ctime_ns, "device": before.st_dev, "inode": before.st_ino})
+    plan = {"schema": "orphan-retention.v1", "registry": str(db_path.resolve()),
+            "store": str(store), "older_than_ns": older_than_ns, "entries": entries,
+            "total_bytes": sum(item["bytes"] for item in entries)}
+    pin = sha256(json.dumps(plan, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    return {**plan, "sha256": pin}
+
+
+def orphan_retention_preview(db_path, store, *, older_than_ns):
+    """Audit the whole dedicated store; no deletion."""
     store = store.resolve()
     with _store_guard(store, db_path):
-        unused = set(unreferenced_artifacts(db_path, store))
-        result = []
-        for name in sorted(set(candidates)):
-            if name not in unused:
-                continue
-            path = store / name
-            if path.stat().st_mtime_ns >= older_than_ns:
-                continue
-            with path.open("rb") as stream:
-                if file_digest(stream, "sha256").hexdigest() != path.stem:
-                    raise ValueError("orphan content does not match its pin")
-            result.append(path)
+        return _orphan_plan(db_path, store, None, older_than_ns)
+
+
+def _unlink_plan(store, plan):
+    # Preflight the full set before any unlink. The store guard prevents
+    # supported staging and other retention commands from racing this check.
+    for item in plan["entries"]:
+        path = store / item["name"]
+        now = path.lstat()
+        if (now.st_dev, now.st_ino, now.st_size, now.st_mtime_ns, now.st_ctime_ns, now.st_nlink) != (
+                item["device"], item["inode"], item["bytes"], item["mtime_ns"], item["ctime_ns"], 1):
+            raise ValueError("orphan changed since audit")
+    for item in plan["entries"]:
+        (store / item["name"]).unlink()
+
+
+def apply_orphan_retention(db_path, store, *, older_than_ns, preview_sha):
+    """Explicitly apply exactly the current audited set, never new orphans."""
+    store = store.resolve()
+    with _store_guard(store, db_path):
+        plan = _orphan_plan(db_path, store, None, older_than_ns)
+        if plan["sha256"] != preview_sha:
+            raise ValueError("stale orphan retention preview")
+        _unlink_plan(store, plan)
+        return plan
+
+
+def purge_unreferenced_artifacts(db_path, store, candidates, *, older_than_ns, dry_run=True):
+    """Legacy explicit-candidate API; default is audit only."""
+    store = store.resolve()
+    with _store_guard(store, db_path):
+        plan = _orphan_plan(db_path, store, candidates, older_than_ns)
         if not dry_run:
-            for path in result:
-                path.unlink()
-        return [path.name for path in result]
+            _unlink_plan(store, plan)
+        return [item["name"] for item in plan["entries"]]

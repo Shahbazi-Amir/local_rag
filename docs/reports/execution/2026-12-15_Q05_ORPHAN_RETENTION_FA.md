@@ -1,0 +1,8 @@
+# Q05 — ممیزی و نگهداشت فایل‌های بدون مرجع
+مبنا e03b44db36ccc3f4077fda5b5689c6089b9ec79f؛ 49525769276 98/98، 49525769449 چهار قرارداد، 49525769321 مرورگر SUCCESS. F16/A30/A32 و knowledge_versions و آزمون تاریخی check_lr01_retention بازاستفاده شده‌اند؛ هیچ کد تازه از مرجع کپی نشد. fixture قدیمی به runtime مک وابسته است؛ تست جدید خودبسنده cloud-first.
+
+## تغییر
+CLI آفلاین audit-orphans صرفاً در workspace اختصاصی Factory با marker و registry/store موجود؛ بدون بازکردن سرور/مدل/API. پیش‌فرض ممیزی؛ cutoff صریح و SHA برنامه شامل مسیر registry/store، فهرست دقیق فایل، اندازه، inode/device/mtime/ctime. برای apply پیش‌نمایش همان مجموعه باید زیر قفل workspace و store از نو محاسبه و منطبق شود. همه نسخه‌های ثبت‌شده، حتی draft و inactive، مرجع محسوب می‌شوند؛ فایل جدیدتر از cutoff، نام غیرمجاز، symlink و hardlink حذف نمی‌شوند. هش دقیق فایل و عدم تغییر stat هنگام audit، preflight همه فایل‌ها قبل unlink. API قدیمی انتخاب صریح candidate با dry-run حفظ شد. خطا یا تغییر برنامه رد؛ حذف چند فایل اتمیک نیست و خطای I/O نیاز به audit تازه دارد. قفل‌ها فقط فرایندهای سازگار را پوشش می‌دهند، نه مهاجم دارای دسترسی نوشتن OS. هیچ فایل واقعی مالک حذف نشد. بدون مجوز، حذف اصل/backup/نسخه ثبت‌شده/DB یا secure erase ممنوع؛ هویت و ledger بدون تغییر.
+
+## آزمون
+Factory واقعی fixture/SQLite با نسخه فعال، قبلی و draft؛ orphan واقعی، hardlink/symlink، فایل تازه، نام غیرمجاز، هش خراب، تغییر inode با همان بایت، pin جعلی، workspace مشغول، audit و apply از CLI واقعی، حفظ همه ارجاعات و ledger و identity، rollback و فعال‌سازی draft بعد purge، رد store رجیستر دیگر. CI NOT_RUN. R3-01..05/R4-04..05 PARTIAL، G3/G4 باز؛ هزینه جدید API صفر. ادامه بررسی CI، سپس مرز دسترسی محلی و مسیر عملیاتی.
