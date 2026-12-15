@@ -261,7 +261,9 @@ def main():
                     target_row = page.locator("tr").filter(has=page.locator(f'code[title="{target}"]'))
                     target_row.get_by_role("link", name="بررسی بازنشستگی منابع حذف‌شده").click()
                     expect(page.get_by_role("heading", name="بازنشستگی منابع حذف‌شده")).to_be_visible()
-                    expect(page.get_by_text("paper.zip/paper.md", exact=False)).to_be_visible()
+                    # The removed-source list and the closure list both name this source.
+                    expect(page.get_by_role("listitem").filter(has_text="paper.zip/paper.md")).to_have_count(2)
+                    expect(page.get_by_text("paper.zip/paper.md", exact=True)).to_be_visible()
                     expect(page.get_by_text("فیزیکی پاک نمی‌شوند", exact=False)).to_be_visible()
                     page.screenshot(path=out / "retirement-preview.png", full_page=True)
                     # The action is unavailable without an explicit checkbox.
