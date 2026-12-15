@@ -26,6 +26,8 @@
     pdf_glyph_correction_required:'پیش از تأیید، نویسه‌های نامعتبر را با اصل سند مقابله و تصحیح کنید.',
     office_math_transcribed_review_required:'فرمول ساختاری Office Math به LaTeX تبدیل شده؛ مقابله با اصل لازم است.',
     pdf_reading_order_candidate:'ترتیب جایگزین راست‌به‌چپ پیشنهاد شده؛ با صفحه اصلی مقایسه کنید.',
+    scan_page_coverage_required:'برای هر صفحهٔ بی‌متن، متن همان صفحه و تأیید مقابله با اصل را ثبت کنید.',
+    scan_retranscription_required:'برای تغییر متن عمومی، بازبینی جدید Markdown را ثبت و همه صفحات اسکن را دوباره جداگانه مقابله و ثبت کنید.',
     ocr_page_transcription_required:'صفحهٔ بدون متن از دانش کنار گذاشته شده است. ابتدا متن کامل صفحه را با اصل سند مقابله و در Markdown ثبت کنید؛ سپس دوباره تأیید کنید.',
     unreadable_parts_correction_required:'بخش ناخوانا حذف شده است؛ ابتدا Markdown را با اصل سند مقابله و اصلاح کنید.',
     numeric_change_confirmation_required:'توالی عددها تغییر کرده است. اعداد را با اصل سند مقابله و تأیید جداگانه کنید.',
@@ -174,6 +176,7 @@
     const provenance=el('details',{},el('summary',{},'مختصات شاهد'),el('bdi',{},where));
     if(block.math_method) provenance.append(p(block.math_method,'muted'));
     if(block.native_text) provenance.append(el('pre',{},block.native_text));
+    if(block.manual_scan_transcription) provenance.append(p('بازخوانی دستی از همین صفحه؛ بدون مختصات native.','notice'));
     if(block.located_correction) provenance.append(p('متن بازبینی‌شده؛ مختصات متعلق به اصل سند و بازه متعلق به Markdown اصلاحی است.','notice'),el('pre',{},block.source_text));
     if(block.suppressed_text_blocks?.length) provenance.append(p(`${n(block.suppressed_text_blocks.length)} بلوک تکراری متن در پروندهٔ منشأ حفظ شده است.`,'muted'));
     if(block.cells?.length){
@@ -199,7 +202,16 @@
     const err=p('','error');err.setAttribute('role','status');
     const reviewer=el('input',{id:'reviewer',maxlength:120,placeholder:'نام بازبین'}), note=el('textarea',{id:'review-note',maxlength:2000,placeholder:'صفحه، محدوده، دلیل یا اصلاح انجام‌شده'});
     const numberCheck=el('input',{id:'confirm-numbers',type:'checkbox'});
-    async function change(edited,approve,layout=false,blockPatch=undefined){try{await api(`docs/${id}/review`,{revision:doc.revision,reviewer:reviewer.value,note:note.value,layout,confirm_numbers:numberCheck.checked,block_patch:blockPatch,...(edited===undefined?{approve}:{edited})});location.reload();}catch(e){showError(err,e);}}
+    async function change(edited,approve,layout=false,blockPatch=undefined,scanPages=undefined){try{await api(`docs/${id}/review`,{revision:doc.revision,reviewer:reviewer.value,note:note.value,layout,confirm_numbers:numberCheck.checked,block_patch:blockPatch,scan_pages:scanPages,...(edited===undefined?{approve}:{edited})});location.reload();}catch(e){showError(err,e);}}
+    if(side.pages_without_text?.length){
+      const rows=side.pages_without_text.map(page=>{
+        const area=el('textarea',{id:'scan-page-'+page,dir:'auto',maxlength:262144});
+        area.value=side.blocks.find(b=>b.page===page&&b.manual_scan_transcription)?.text||'';
+        const check=el('input',{type:'checkbox',id:'scan-attest-'+page});
+        return {page,area,check,view:el('section',{},el('h3',{},'صفحه '+n(page)),field('متن بازخوانی‌شده همان صفحه',area),field('تمام متن این صفحه را با اصل مقابله کرده‌ام.',check))};
+      });
+      preview.prepend(panel(el('h2',{},'بازخوانی جداگانه صفحات اسکن'),p('از اصل فایل، شماره صفحه را بررسی کنید. تغییر متن صفحه دیگر پوشش محسوب نمی‌شود. متن دستی فقط منشأ در سطح صفحه دارد، نه مختصات OCR. همه صفحه‌ها را ثبت کنید.','notice'),...rows.map(r=>r.view),button('ثبت بازخوانی صفحات اسکن',()=>change(undefined,false,false,undefined,rows.map(r=>({page:r.page,text:r.area.value,attested:r.check.checked}))))));
+    }
     const eligible=side.blocks.filter(b=>b.page&&b.bbox&&(['paragraph','formula'].includes(b.type)||(b.type==='table'&&b.cells?.some(c=>c.bbox))));
     if(eligible.length&&side.parser.includes(':pdf.')){
       const target=el('select',{id:'located-target'},el('option',{value:''},'انتخاب محدودهٔ موجود'),eligible.map(b=>el('option',{value:b.id},`صفحه ${n(b.page)} · ${b.part} · ${b.text.slice(0,55)}`)));
@@ -264,7 +276,7 @@
           const c=hit.evidence;
           result.append(el('article',{class:'evidence-hit'},el('h3',{dir:'auto'},c.source),
             el('blockquote',{dir:'auto'},c.quote),
-            el('details',{},el('summary',{},'منشأ و محدودهٔ شاهد'),p(c.part||String(c.line)),p(`بازه: ${c.start}–${c.end}`),c.part_bbox&&p('مختصات اصل PDF: '+c.part_bbox.map(x=>Math.round(x)).join(', ')),c.part?.includes(':located-correction')&&p('بازه مربوط به Markdown بازبینی‌شده است؛ مختصات اصل سند حفظ شده‌اند.','notice'),hash(c.sha256))));
+            el('details',{},el('summary',{},'منشأ و محدودهٔ شاهد'),p(c.part||String(c.line)),p(`بازه: ${c.start}–${c.end}`),c.part_bbox&&p('مختصات اصل PDF: '+c.part_bbox.map(x=>Math.round(x)).join(', ')),c.part?.includes(':manual-transcription:')&&p('بازخوانی دستی صفحه؛ بازه Markdown است، بدون مختصات native.','notice'),c.part?.includes(':located-correction')&&p('بازه مربوط به Markdown بازبینی‌شده است؛ مختصات اصل سند حفظ شده‌اند.','notice'),hash(c.sha256))));
         }
       }catch(e){result.replaceChildren(p(e.message,'error'));}
       finally{submit.disabled=false;}

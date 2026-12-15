@@ -151,43 +151,89 @@ class LocatedCorrectionTests(TestCase):
             self.assertFalse(service.db.exists())
             service.close()
 
-    def test_partial_scan_cannot_be_approved_without_manual_transcription(self):
+    def test_partial_scan_rejects_unrelated_edit_and_accepts_explicit_page(self):
+        from io import BytesIO
+        from test_factory_retrieval_modes import Encoder
+        from knowledge_versions import move_active, search_active
+        from factory_jobs import require_scan_transcription
+        import numpy as np
+        class WideEncoder(Encoder):
+            max_seq_length=512
         with TemporaryDirectory() as temp:
-            root = Path(temp)/"factory"
-            service = FactoryJobs(root,Path(temp)/"registry.sqlite3")
-            path = root/"mixed.pdf"
-            with pymupdf.open() as pdf:
-                p=pdf.new_page()
-                p.insert_text((40,60),"Native text")
-                p=pdf.new_page()
-                p.draw_rect(pymupdf.Rect(30,40,120,70),fill=(0,0,0))
+            root=Path(temp)
+            service=FactoryJobs(root/"factory",root/"registry.sqlite3",e5=root/"fixture",loader=WideEncoder)
+            path=root/"mixed.pdf"
+            with pymupdf.open() as pdf,pymupdf.open() as image:
+                pdf.new_page().insert_text((40,60),"Native measurement: 42 kg")
+                p=image.new_page()
+                p.insert_text((40,60),"Missing scanned measurement: 999 kg")
+                q=pdf.new_page()
+                q.insert_image(q.rect,pixmap=p.get_pixmap())
+                assert not q.get_text().strip()
                 pdf.save(path)
-            source={"name":path.name,"sha256":digest(path)}
-            md,side=convert_document(path,source)
-            self.assertIn("ocr_review_required",side["warnings"])
+            service.create_corpus("fixture","Fixture")
+            job=service.new_upload("fixture")
+            raw=path.read_bytes()
+            service.upload(job["id"],path.name,len(raw),BytesIO(raw))
+            service.start_conversion(job["id"])
+            service.worker.join(timeout=60)
+            converted=service.get(job["id"])
+            self.assertEqual(converted["phase"],"converted",converted)
+            ident,=converted["documents"]
+            doc,side,md=service.get_document(ident)
             self.assertEqual(side["pages_without_text"],[2])
-            ident="b"*64
-            folder=root/"docs"/ident
-            folder.mkdir()
-            (folder/"0.md").write_text(md,encoding="utf-8")
-            side["markdown_sha256"]=digest(folder/"0.md")
-            write_json(folder/"0.json",side)
-            write_json(folder/"doc.json",{"source":source,"stored":path.name,"revision":0,
-                "sidecar_sha256":digest(folder/"0.json"),"status":"review_required","approved":None})
             with self.assertRaisesRegex(ValueError,"ocr_page_transcription_required"):
                 service.review(ident,0,approve=True,reviewer="fixture",note="not enough")
-            service.review(ident,0,edited=md+"\n\nManual transcription fixture for page two.",reviewer="fixture",note="fixture only")
-            approved=service.review(ident,1,approve=True,reviewer="fixture",note="fixture manually reviewed")
-            self.assertTrue(approved["approved"])
+            service.review(ident,0,edited=md.read_text().replace("Native measurement","Native measured value"),
+                reviewer="fixture",note="page 1 only")
+            with self.assertRaisesRegex(ValueError,"ocr_page_transcription_required"):
+                service.review(ident,1,approve=True,reviewer="fixture",note="still incomplete")
+            with self.assertRaisesRegex(ValueError,"ocr_page_transcription_required"):
+                service.build("fixture","replace",[ident],None)
             self.assertFalse(service.db.exists())
+            pages=[{"page":2,"text":"Missing scanned measurement: 999 kg","attested":True}]
+            for bad in ([],[dict(pages[0],page=1)],[dict(pages[0],attested=False)]):
+                with self.assertRaisesRegex(ValueError,"scan_page_coverage_required"):
+                    service.review(ident,1,scan_pages=bad,reviewer="fixture",note="fixture",confirm_numbers=True)
+            with self.assertRaisesRegex(ValueError,"numeric_change_confirmation_required"):
+                service.review(ident,1,scan_pages=pages,reviewer="fixture",note="fixture")
+            service.review(ident,1,scan_pages=pages,reviewer="fixture",note="page 2 compared",confirm_numbers=True)
+            doc,side,md=service.get_document(ident)
+            require_scan_transcription(side,2,md.read_text())
+            self.assertEqual(side["scan_coverage"]["pages"][0]["page"],2)
+            approved=service.review(ident,2,approve=True,reviewer="fixture",note="both pages checked")
+            self.assertTrue(approved["approved"])
+            index=service.build("fixture","replace",[ident],None)
+            service.worker.join(timeout=60)
+            staged=service.get(index["id"])
+            self.assertEqual(staged["phase"],"staged",staged)
+            target=staged["draft"]["id"]
+            service.activation_guard(target,None,False)
+            move_active(service.db,target,None,lambda *_:"fixture only")
+            version,hits=search_active(service.db,"fixture","999")
+            self.assertEqual(version,target)
+            witness=next(c for c,_ in hits if "999 kg" in c.quote)
+            self.assertEqual(witness.part,"page:2:manual-transcription:review:2")
+            self.assertIsNone(witness.part_bbox)
+            self.assertEqual(md.read_text()[witness.start:witness.end],witness.quote)
+            self.assertEqual(witness.sha256,digest(path))
+            # Generic correction creates a new revision without coverage.
+            service.review(ident,2,edited=md.read_text()+"\nExtra note.",reviewer="fixture",note="new text")
+            with self.assertRaisesRegex(ValueError,"ocr_page_transcription_required"):
+                service.review(ident,3,approve=True,reviewer="fixture",note="old coverage invalid")
             service.close()
+            reopened=FactoryJobs(root/"factory",root/"registry.sqlite3")
+            try:
+                self.assertEqual(search_active(reopened.db,"fixture","999")[0],target)
+                reopened.activation_guard(target,None,False)
+            finally:
+                reopened.close()
 
-    def test_partial_scan_guard_applies_to_pinned_old_revision(self):
+    def test_partial_scan_old_generic_revision_fails_closed(self):
         from factory_jobs import require_scan_transcription
-        base={"warnings":["ocr_review_required"],"pages_without_text":[2]}
-        for revision,method in ((0,None),(1,None),(1,"located_correction"),(2,"layout_permutation")):
+        base={"warnings":["ocr_review_required"],"pages_without_text":[2],"blocks":[]}
+        for revision,method in ((0,None),(1,None),(1,"located_correction"),(2,"layout_permutation"),(1,"markdown_correction")):
             with self.subTest(revision=revision,method=method):
                 with self.assertRaisesRegex(ValueError,"ocr_page_transcription_required"):
                     require_scan_transcription(dict(base,correction={"method":method}),revision)
-        require_scan_transcription(dict(base,correction={"method":"markdown_correction"}),1)
         require_scan_transcription({"warnings":[]},0)

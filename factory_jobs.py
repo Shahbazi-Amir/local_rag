@@ -18,7 +18,7 @@ from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
 
 from conversion_archive import ArchiveLimits, BLOCK, SUPPORTED, stage_zip
 from document_conversion import SCHEMA, markdown_blocks, render_blocks
-from factory_corrections import correct_located_pdf, numeric_audit
+from factory_corrections import correct_located_pdf, numeric_audit, require_scan_transcription, scan_transcription
 from factory_validation import (check_embedding_limits, has_unconverted_office_math,
                                 source_name, verify_private_file, verify_encoder_pins, table_passage_spans,
                                 check_query_limits)
@@ -60,13 +60,6 @@ def corpus_id(value):
     if not isinstance(value, str) or not re.fullmatch(r"[a-z][a-z0-9_-]{0,62}", value):
         raise ValueError("invalid_corpus")
     return value
-
-
-def require_scan_transcription(sidecar, revision):
-    """Apply the same conservative guard to approval and each pinned membership."""
-    if ("ocr_review_required" in sidecar["warnings"] and
-            not (revision > 0 and sidecar.get("correction", {}).get("method") == "markdown_correction")):
-        raise ValueError("ocr_page_transcription_required")
 
 
 class FactoryJobs:
@@ -398,7 +391,7 @@ class FactoryJobs:
         return doc, sidecar, md
 
     def review(self, ident, expected, *, edited=None, reviewer="", note="", approve=False, layout=False,
-               block_patch=None, confirm_numbers=False):
+               block_patch=None, confirm_numbers=False, scan_pages=None):
         with self.lock:
             doc, sidecar, md = self.get_document(ident)
             if type(expected) is not int or expected != doc["revision"]:
@@ -408,19 +401,28 @@ class FactoryJobs:
                 raise ValueError("reviewer_required")
             folder = md.parent
             if (type(layout) is not bool or type(confirm_numbers) is not bool
-                    or sum((edited is not None, approve, layout, block_patch is not None)) != 1):
+                    or sum((edited is not None, approve, layout, block_patch is not None, scan_pages is not None)) != 1):
                 raise ValueError("review_action_required")
-            if edited is not None or layout or block_patch is not None:
+            if edited is not None or layout or block_patch is not None or scan_pages is not None:
                 if not note.strip():
                     raise ValueError("invalid_revision")
                 if self.usage() + 8 * 1024**2 > PRIVATE_LIMIT:
                     raise ValueError("private_quota")
                 revision = expected + 1
                 details = {}
-                if block_patch is not None:
+                coverage = None
+                if scan_pages is not None:
+                    blocks, edited, coverage, details = scan_transcription(sidecar, md.read_bytes().decode(),
+                        scan_pages, revision, confirm_numbers)
+                    method = "scan_transcription"
+                elif block_patch is not None:
+                    if sidecar.get("scan_coverage"):
+                        raise ValueError("scan_retranscription_required")
                     blocks, edited, details = correct_located_pdf(sidecar, block_patch, confirm_numbers)
                     method = "located_correction"
                 elif layout:
+                    if sidecar.get("scan_coverage"):
+                        raise ValueError("scan_retranscription_required")
                     blocks = apply_layout_candidates(sidecar["blocks"], sidecar.get("layout_candidates", []))
                     edited = render_blocks(blocks)
                     method = "layout_permutation"
@@ -447,7 +449,7 @@ class FactoryJobs:
                 sidecar = {**sidecar, "blocks": blocks, "status": "review_required",
                            "markdown_sha256": sha256(raw).hexdigest(), "parent_markdown_sha256": sidecar["markdown_sha256"],
                            "parent_sidecar_sha256": doc["sidecar_sha256"], "revision": revision,
-                           "layout_candidates": [],
+                           "layout_candidates": [], "scan_coverage": coverage,
                            "correction": {"reviewer": reviewer, "note": note, "timestamp": time(),
                                           "method": method, **details}}
                 new_sidecar = folder / f"{revision}.json"
@@ -458,7 +460,7 @@ class FactoryJobs:
                 method = sidecar.get("correction", {}).get("method")
                 full_manual = expected > 0 and method in (None, "markdown_correction")
                 located = expected > 0 and method == "located_correction"
-                require_scan_transcription(sidecar, expected)
+                require_scan_transcription(sidecar, expected, md.read_bytes().decode())
                 if "unreadable_parts_require_review" in sidecar["warnings"] and not full_manual:
                     raise ValueError("unreadable_parts_correction_required")
                 if "office_math_requires_review" in sidecar["warnings"] and (
@@ -500,8 +502,8 @@ class FactoryJobs:
                 items = {key: value for key, value in items.items() if key not in selected}
             else:
                 for value in selected:
-                    doc, sidecar, _ = self.get_document(value)
-                    require_scan_transcription(sidecar, doc["revision"])
+                    doc, sidecar, md = self.get_document(value)
+                    require_scan_transcription(sidecar, doc["revision"], md.read_bytes().decode())
                     if doc["corpus"] != corpus or not doc["approved"] or not sidecar["blocks"]:
                         raise ValueError("document_not_approved")
                     items[value] = {"revision": doc["revision"], "sha256": doc["approved"]["sha256"]}
@@ -535,14 +537,15 @@ class FactoryJobs:
             if digest(data) != ref["sha256"]:
                 raise ValueError("sidecar_sha_mismatch")
             sidecar = read_json(data)
-            require_scan_transcription(sidecar, ref["revision"])
             doc = read_json(path)
             source = sidecar["source"]
             if doc["corpus"] != job["corpus"] or source != doc["source"]:
                 raise ValueError("source_metadata_mismatch")
             verify_private_file(self.root, doc["stored"], source["sha256"])
-            if digest(path.parent / f'{ref["revision"]}.md') != sidecar["markdown_sha256"]:
+            pinned_md = path.parent / f'{ref["revision"]}.md'
+            if digest(pinned_md) != sidecar["markdown_sha256"]:
                 raise ValueError("markdown_sha_mismatch")
+            require_scan_transcription(sidecar, ref["revision"], pinned_md.read_bytes().decode())
             name = source_name(source, seen_sources)
             lineage[name] = name
             before = len(prepared)
@@ -557,7 +560,9 @@ class FactoryJobs:
                     if not text_for_search:
                         continue
                     part = block["part"] + (f':review:{ref["revision"]}' if ref["revision"] else "")
-                    if block.get("located_correction"):
+                    if block.get("manual_scan_transcription"):
+                        pass  # explicit page-only locator, no native box
+                    elif block.get("located_correction"):
                         part += ":located-correction"
                     elif block.get("original_range") is None and block.get("revision_range") is None:
                         part += ":derived-markdown"
@@ -692,6 +697,17 @@ class FactoryJobs:
         if not any(job["membership"] == saved and (rollback or job["expected"] == expected)
                    for job in candidates):
             raise ValueError("stale_active_version")
+        # A draft staged before the stricter page guard cannot bypass it.
+        for doc_id, ref in saved.items():
+            folder=self._doc_path(doc_id).parent
+            side_path=folder/f'{ref["revision"]}.json'
+            md_path=folder/f'{ref["revision"]}.md'
+            if digest(side_path)!=ref["sha256"]:
+                raise ValueError("sidecar_sha_mismatch")
+            sidecar=read_json(side_path)
+            if digest(md_path)!=sidecar["markdown_sha256"]:
+                raise ValueError("markdown_sha_mismatch")
+            require_scan_transcription(sidecar,ref["revision"],md_path.read_bytes().decode())
 
     def bundle(self, ident, file):
         job = self.get(ident)

@@ -133,3 +133,5 @@
 - [جمع‌بندی ۹ گام اجرایی](execution/2026-12-15_SESSION_NEXT_NINE_STEPS_FA.md)
 
 - [رفع race پایان کار Factory](execution/2026-12-15_FACTORY_TERMINAL_HANDOFF_FA.md)
+
+- [پوشش صریح صفحه اسکن](execution/2026-12-15_FACTORY_EXPLICIT_SCAN_COVERAGE_FA.md)

@@ -2,7 +2,6 @@
 from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -74,7 +73,7 @@ class RetrievalModeTests(TestCase):
                 with self.assertRaisesRegex(ValueError, "invalid_question"):
                     service.search_evidence("physics", "\u200f", "dense")
                 self.assertEqual(len(model.calls), 2)
-                with patch.object(service, "worker", SimpleNamespace(is_alive=lambda: True)):
+                with patch.object(service, "current", "fixture-running-job"):
                     with self.assertRaisesRegex(ValueError, "factory_busy"):
                         service.search_evidence("physics", "جرم", "hybrid")
                     self.assertEqual(service.search_evidence("physics", "جرم")[0], ident)

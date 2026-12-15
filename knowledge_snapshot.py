@@ -4,6 +4,7 @@ from dataclasses import asdict, replace
 from hashlib import file_digest, sha256
 from io import BytesIO
 import json
+import re
 from math import isfinite
 from pathlib import Path
 from zipfile import ZIP_STORED, BadZipFile, ZipFile
@@ -35,7 +36,11 @@ def _validate(index):
         factory_pdf = extractor.startswith(("df-native.v1:pdf.", "df-native.v2:pdf.", "df-native.v3:pdf.", "df-native.v4:pdf."))
         # Reviewed Markdown has line-relative offsets, not PDF boxes.
         page_locator = (chunk.part or "").startswith("page:")
-        if (extractor == "pdf.v2" or extractor.startswith(("pdf.v3:", "pdf.v4:"))
+        manual_page = factory_pdf and re.fullmatch(r"page:[1-9]\d*:manual-transcription:review:[1-9]\d*",chunk.part or "")
+        if manual_page:
+            if chunk.part_bbox is not None:
+                raise ValueError("manual transcription must not claim native bounds")
+        elif (extractor == "pdf.v2" or extractor.startswith(("pdf.v3:", "pdf.v4:"))
                 or (factory_pdf and page_locator)):
             bbox = chunk.part_bbox
             if (bbox is None or len(bbox) != 4 or not all(isfinite(n) for n in bbox)
