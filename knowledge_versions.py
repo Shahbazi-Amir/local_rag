@@ -210,3 +210,18 @@ def search_active(db_path, corpus, question, top_k=5, *, embedder=None, revision
             hits = HybridIndex(dense, sparse).search(embedder, revision, question, top_k,
                                                     candidate_k=max(top_k, 20))
         return (identifier, hits, active_epoch(db, corpus)) if with_epoch else (identifier, hits)
+
+
+def unreferenced_artifacts(db_path, store):
+    """Report unreferenced content-addressed files without deleting or changing them."""
+    import re
+
+    with closing(sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        db.execute("BEGIN")
+        refs = {Path(path).resolve() for row in db.execute(
+            "SELECT dense,sparse FROM knowledge_versions_v1"
+        ) for path in row}
+        return sorted(path.name for path in store.iterdir()
+                      if not path.is_symlink() and path.is_file()
+                      and re.fullmatch(r"[a-f0-9]{64}\.(zip|json)", path.name)
+                      and path.resolve() not in refs)
