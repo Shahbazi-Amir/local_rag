@@ -110,13 +110,13 @@ def serve_foreground(server, entry="/versions"):
             signal.signal(sig, handler)
 
 
-def version_handler(db, approved_versions):
+def version_handler(db, approved_versions, *, before_move=None):
     token = token_urlsafe(24)
 
     def render(message=""):
-        active = {row["corpus_id"]: row["active_id"] for row in active_versions(db)}
+        active = {row["corpus_id"]: row["active_id"] for row in active_versions(db)} if db.exists() else {}
         rows = []
-        for item in list_drafts(db):
+        for item in list_drafts(db) if db.exists() else []:
             identifier, corpus = item["id"], item["corpus_id"]
             current = active.get(corpus, "")
             chat = "/chat?" + urlencode({"corpus": corpus})
@@ -158,6 +158,8 @@ def version_handler(db, approved_versions):
             operation = data["operation"][0]
             if operation not in ("confirm", "rollback"):
                 raise ValueError("operation")
+            if before_move is not None:
+                before_move(data["id"][0], data["expected"][0] or None, operation == "rollback")
             move_active(db, data["id"][0], data["expected"][0] or None, experimental_review,
                         rollback=operation == "rollback")
             return "200 OK", "text/html", render("نسخهٔ فعال پایلوت تغییر کرد.")
@@ -186,6 +188,11 @@ def main():
     start.add_argument("--e5", type=Path, required=True)
     start.add_argument("--port", type=int, default=8765)
     start.add_argument("--factory", action="store_true", help="use Document Factory with lazy knowledge indexing")
+    factory = actions.add_parser("factory", help="isolated local document factory; no external API")
+    factory.add_argument("--workspace", type=Path, required=True)
+    factory.add_argument("--e5", type=Path)
+    factory.add_argument("--gguf", type=Path)
+    factory.add_argument("--port", type=int, default=8765)
     copy = actions.add_parser("restore-copy")
     copy.add_argument("--workspace", type=Path, required=True)
     copy.add_argument("--destination", type=Path, required=True)
@@ -194,6 +201,28 @@ def main():
         print(json.dumps(prepare(args.workspace, args.artifacts, args.policy, args.policy_sha, args.revision)))
     elif args.action == "restore-copy":
         restore_copy(args.workspace, args.destination)
+    elif args.action == "factory":
+        if args.workspace.is_symlink():
+            raise ValueError("factory workspace must not be a symlink")
+        args.workspace.mkdir(mode=0o700, parents=True, exist_ok=True)
+        os.environ["LOCAL_RAG_PILOT_PRESSURE"] = "1"
+        with own_workspace(args.workspace):
+            marker = args.workspace / "factory-pilot.json"
+            if marker.is_symlink():
+                raise ValueError("invalid factory workspace marker")
+            if not marker.exists():
+                if any(p.name != ".pilot.lock" for p in args.workspace.iterdir()):
+                    raise ValueError("use a new dedicated factory workspace")
+                with marker.open("x", encoding="utf-8") as stream:
+                    json.dump({"schema": "local-rag-factory-pilot.v1"}, stream)
+            elif json.loads(marker.read_text()) != {"schema": "local-rag-factory-pilot.v1"}:
+                raise ValueError("invalid factory workspace marker")
+            command = ["--db", str(args.workspace / DB), "serve", "--port", str(args.port)]
+            if args.e5:
+                command += ["--e5", str(args.e5)]
+            if args.gguf:
+                command += ["--gguf", str(args.gguf)]
+            registry_main(command, owner_pilot=True, factory=True, allow_env_policy=False)
     else:
         config = read_manifest(args.workspace)
         os.environ["LOCAL_RAG_PILOT_PRESSURE"] = "1"

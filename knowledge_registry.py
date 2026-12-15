@@ -37,5 +37,7 @@ def register_draft(db, dense, dense_sha, sparse_sha):
 
 def list_drafts(db_path):
     with closing(sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='knowledge_drafts_v1'").fetchone():
+            return []
         return [{"id": identifier, **json.loads(receipt)} for identifier, receipt in
                 db.execute("SELECT id, receipt FROM knowledge_drafts_v1 ORDER BY id")]

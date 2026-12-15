@@ -18,6 +18,11 @@
     index_tokenizer_unavailable:'توکن‌ساز مدل برای کنترل طول بلوک در دسترس نیست.',
     office_math_correction_required:'فرمول Office Math هنوز به LaTeX تبدیل نشده است. ابتدا متن اصلاحی و یادداشت بازبینی ثبت کنید.',
     empty_document:'یکی از سندها قطعهٔ قابل ایندکس ندارد.',
+    active_corpus_unavailable:'ابتدا یک نسخهٔ آزمایشی برای این پیکره فعال کنید.',
+    incomplete_factory_publication:'ثبت پیش‌نویس کامل نشده است. وضعیت ساخت دانش را بررسی کنید.',
+    invalid_question:'پرسش کوتاه و غیرخالی وارد کنید.',
+    restart:'پردازش با توقف برنامه قطع شد. از دادهٔ موجود ادامه دهید.',
+    not_cancellable:'پردازش به مرز غیرقابل لغو رسیده یا پایان یافته است.',
     markdown_sha_mismatch:'Markdown ذخیره‌شده با هش ثبت‌شده مطابقت ندارد.'
   });
   const msg = code => errors[code] || `عملیات کامل نشد (${code}).`;
@@ -60,13 +65,13 @@
   function destination(job) { return (job.kind==='index'?'/factory/build?':'/factory/upload?')+new URLSearchParams({job:job.id,corpus:job.corpus}); }
   function dashboard(state) {
     banner('پیشخوان کارخانهٔ اسناد','از فایل منبع تا Markdown بازبینی‌شده و دانش نسخه‌دار.',link('ورود منابع','/factory/upload','button'));
-    const tiles = [[n(state.corpora.length),'پیکره'],[n(state.documents.length),'سند تبدیل‌شده'],[state.gemini?'پیکربندی‌شده':'در دسترس نیست','Gemini']];
+    const tiles = [[n(state.corpora.length),'پیکره'],[n(state.documents.length),'سند تبدیل‌شده'],[state.gemini?'Gemini':state.generation_configured?'محلی':'فقط شواهد','حالت پاسخ']];
     root.append(el('div',{class:'metrics'},tiles.map(([value,text])=>el('section',{class:'metric'},el('strong',{},value),el('small',{},text)))));
     root.append(panel(el('h2',{},'کارهای اخیر'),state.jobs.length?table(['پیکره','عملیات','وضعیت','زمان','جزئیات'],state.jobs.slice(0,10).map(j=>[label(state,j.corpus),j.kind==='index'?'ساخت دانش':'تبدیل',statusTag(j),date(j.updated),link('مشاهده',destination(j))])):p('هنوز کاری ثبت نشده است.','empty')));
   }
   function corpusPage(state) {
     banner('پیکره‌ها','پیکره را انتخاب کنید. افزودن، جایگزینی و حذف عضویت در صفحهٔ ساخت دانش انجام می‌شوند.');
-    const rows = state.corpora.map(c=>[c.label,el('bdi',{},c.id),c.active?badge('نسخهٔ فعال'):badge('بدون نسخه'),el('div',{class:'bar'},link('ورود و تبدیل',`/factory/upload?corpus=${encodeURIComponent(c.id)}`),link('ساخت دانش',`/factory/build?corpus=${encodeURIComponent(c.id)}`),c.active&&link('چت',`/chat?corpus=${encodeURIComponent(c.id)}`))]);
+    const rows = state.corpora.map(c=>[c.label,el('bdi',{},c.id),c.active?badge('نسخهٔ فعال'):badge('بدون نسخه'),el('div',{class:'bar'},link('ورود و تبدیل',`/factory/upload?corpus=${encodeURIComponent(c.id)}`),link('ساخت دانش',`/factory/build?corpus=${encodeURIComponent(c.id)}`),c.active&&link('شواهد',`/factory/evidence?corpus=${encodeURIComponent(c.id)}`),c.active&&state.generation_configured&&link('چت',`/chat?corpus=${encodeURIComponent(c.id)}`))]);
     const slug=el('input',{id:'corpus-id',dir:'ltr',required:true,pattern:'[a-z][a-z0-9_-]{0,62}',placeholder:'research-notes'});
     const name=el('input',{id:'corpus-label',required:true,maxlength:120,placeholder:'یادداشت‌های پژوهش'});
     const err=p('','error'); err.setAttribute('role','status');
@@ -76,6 +81,8 @@
   function jobView(target, job, state) {
     target.replaceChildren(el('div',{class:'bar'},el('h2',{},job.kind==='index'?'وضعیت ساخت دانش':'وضعیت تبدیل'),statusTag(job)));
     const facts = [[job.id,'شناسه کار'],[`${n(Math.round(Math.max(0,job.updated-job.created)))} ثانیه`,'زمان سپری‌شده'],[job.current_file||label(state,job.corpus),'فایل جاری / پیکره']];
+    const steps={loading_model:'بارگذاری مدل محلی',validating_token_lengths:'کنترل طول توکن',embedding:'ساخت بردارها',publishing_draft:'ثبت پیش‌نویس'};
+    if(job.step) facts.push([steps[job.step]||job.step,'مرحلهٔ ساخت']);
     if (job.files_total!=null) facts.push([`${n(job.files_done)} / ${n(job.files_total)}`,'فایل'],[n(job.blocks_done),'بلوک']);
     if (job.pages_total!=null) facts.push([`${n(job.pages_done)} / ${n(job.pages_total)}`,'صفحهٔ فایل جاری']);
     if (job.chunks!=null) facts.push([n(job.chunks),'قطعه'],[n(job.reused_chunks||0),'بردار بازاستفاده'],[n(job.batches_done||0),'batch'],[n(job.cache_hits||0),'ورودی از کش'],[`${n(job.inputs_done||0)} / ${n(job.inputs_total||0)}`,'ورودی مدل']);
@@ -150,6 +157,7 @@
     const path=`/factory/api/docs/${id}`;
     const downloads=el('div',{class:'bar toolbar'},link('دانلود Markdown',path+'/markdown','button'),link('پروندهٔ منشأ',path+'/sidecar','button quiet'),link('اصل فایل',path+'/original','button quiet'));
     const preview=panel(el('h2',{},'پیش‌نمایش Markdown'),...side.blocks.map(previewBlock)); preview.classList.add('preview');
+    if(side.blocks.some(b=>b.type==='formula')) preview.prepend(p('فرمول‌ها به صورت کد LaTeX نمایش داده می‌شوند؛ با اصل سند مقابله کنید.','muted'));
     if(!side.blocks.length) preview.append(p('بلوک قابل استفاده در این سند پیدا نشد.','notice'));
     const err=p('','error');err.setAttribute('role','status');
     const reviewer=el('input',{id:'reviewer',maxlength:120,placeholder:'نام بازبین'}), note=el('textarea',{id:'review-note',maxlength:2000,placeholder:'صفحه، محدوده، دلیل یا اصلاح انجام‌شده'});
@@ -171,8 +179,33 @@
     const form=el('form',{on:{submit:async e=>{e.preventDefault();try{const selection=Array.from(options.querySelectorAll('input:checked'),x=>x.value);const corpus=state.corpora.find(c=>c.id===select.value);const job=await api('build',{corpus:select.value,mode:mode.value,expected:corpus?.active||null,selection});history.replaceState(null,'',destination(job));watch(work,job.id,state);}catch(errValue){showError(err,errValue);}}}},field('پیکره',select),field('تغییر عضویت',mode),options,p('نسخهٔ تازه برای ارسال به Gemini به سیاست پین‌شدهٔ جداگانه نیاز دارد.','notice'),el('button',{id:'build-submit'},'ساخت دانش و ثبت پیش‌نویس'),err);
     root.append(el('div',{class:'grid'},panel(form),work));if(qs.has('job')) watch(work,qs.get('job'),state);
   }
+  function evidencePage(state) {
+    banner('جست‌وجوی شواهد محلی','بازیابی واژگانی BM25 از نسخهٔ فعال؛ هیچ پرسش یا متن سندی به API خارجی ارسال نمی‌شود.');
+    const select=corpusSelect({...state,corpora:state.corpora.filter(c=>c.active)},qs.get('corpus'));
+    const question=el('textarea',{id:'evidence-question',maxlength:1024,required:true,dir:'auto',placeholder:'عبارت مورد جست‌وجو'});
+    const result=panel(p('نتیجهٔ جست‌وجو در اینجا دیده می‌شود.','empty'));
+    result.setAttribute('aria-live','polite');
+    const submit=el('button',{type:'submit'},'جست‌وجوی شواهد');
+    const form=el('form',{on:{submit:async ev=>{
+      ev.preventDefault();submit.disabled=true;
+      result.replaceChildren(p('در حال جست‌وجوی نسخهٔ فعال…','muted'));
+      try{
+        const data=await api('evidence',{corpus:select.value,question:question.value});
+        result.replaceChildren(el('h2',{},'شواهد بازیابی‌شده'),p('این موارد پاسخ تولیدشده یا تضمین پاسخ‌پذیری نیستند.','notice'),p('نسخهٔ فعال'),hash(data.version_id));
+        if(!data.hits.length) result.append(p('شاهدی با تطابق واژگانی پیدا نشد.','empty'));
+        for(const hit of data.hits){
+          const c=hit.evidence;
+          result.append(el('article',{class:'evidence-hit'},el('h3',{dir:'auto'},c.source),
+            el('blockquote',{dir:'auto'},c.quote),
+            el('details',{},el('summary',{},'منشأ و محدودهٔ شاهد'),p(c.part||String(c.line)),p(`بازه: ${c.start}–${c.end}`),hash(c.sha256))));
+        }
+      }catch(e){result.replaceChildren(p(e.message,'error'));}
+      finally{submit.disabled=false;}
+    }}},field('پیکرهٔ فعال',select),field('پرسش یا عبارت',question),submit);
+    root.append(el('div',{class:'grid'},panel(form,p('فقط نسخهٔ فعال خوانده می‌شود. برای پاسخ مدل از صفحهٔ چت استفاده کنید.','muted')),result));
+  }
   api('state').then(state=>{
-    const pages={'/':dashboard,'/factory/corpora':corpusPage,'/factory/upload':uploadPage,'/factory/review':reviewPage,'/factory/build':buildPage};
+    const pages={'/':dashboard,'/factory/corpora':corpusPage,'/factory/upload':uploadPage,'/factory/review':reviewPage,'/factory/build':buildPage,'/factory/evidence':evidencePage};
     return pages[route](state);
   }).catch(e=>{root.replaceChildren(p(e.message,'error'));});
 })();

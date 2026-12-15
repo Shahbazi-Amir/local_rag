@@ -1,0 +1,183 @@
+"""Real browser + real conversion/registry/index persistence; fake encoder/generator only."""
+from contextlib import contextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Event, Thread
+from wsgiref.simple_server import make_server
+from zipfile import ZipFile
+import os
+
+import numpy as np
+import pymupdf
+from playwright.sync_api import sync_playwright, expect
+
+from factory_http import FactoryServer, factory_application
+from factory_jobs import FactoryJobs
+from generation import Claim, GenerationResult
+from knowledge_chat import chat_history
+from knowledge_versions import active_versions
+from owner_pilot import version_handler
+from registry_api import LocalRequestHandler, application
+
+TEXT = "جرم آزمایش ۱۲ کیلوگرم است."
+
+
+class FixtureEncoder:
+    """Synthetic vectors test storage and dispatch, never retrieval/model quality."""
+    max_seq_length = 512
+
+    def tokenizer(self, text, **_):
+        return {"input_ids": list(range(len(text.split()) + 2))}
+
+    def encode(self, inputs, **_):
+        values = np.zeros((len(inputs), 384), dtype=np.float32)
+        values[:, 0] = 1
+        return values
+
+
+def main():
+    out = Path(os.environ.get("FACTORY_BROWSER_RECEIPTS", "factory-browser-receipts"))
+    out.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory() as temp:
+        base = Path(temp)
+        db = base / "registry.sqlite3"
+        archive = base / "paper.zip"
+        with ZipFile(archive, "w") as z:
+            z.writestr("paper.md", TEXT + "\n")
+        pdf = base / "table.pdf"
+        with pymupdf.open() as doc:
+            doc.new_page().insert_text((72, 72), "Fixture measurement: 42 kg")
+            doc.save(pdf)
+        release = Event()
+        entered = Event()
+        loads, calls = [], []
+
+        @contextmanager
+        def work():
+            # A bounded barrier makes cancellation deterministic without replacing
+            # the HTTP path, worker, parser, database, or retry implementation.
+            if not entered.is_set():
+                entered.set()
+                if not release.wait(25):
+                    raise RuntimeError("fixture_barrier_timeout")
+            yield
+
+        def load():
+            loads.append(1)
+            return FixtureEncoder()
+
+        def generate(question, hits, version):
+            calls.append((question, version))
+            match = next((c for c, _ in hits if TEXT in c.quote), None)
+            return GenerationResult("fixture", "fixture-only", "answered" if match else "no_evidence",
+                                    (Claim(TEXT, (match,)),) if match else (), "extractive")
+
+        service = FactoryJobs(base / "factory", db, e5=base / "fixture-encoder", work=work, loader=load)
+        versions = version_handler(db, {}, before_move=service.activation_guard)
+        app = factory_application(service, application(db, generate, versions=versions), generate)
+        with make_server("127.0.0.1", 0, app, server_class=FactoryServer,
+                         handler_class=LocalRequestHandler) as server:
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            url = f"http://127.0.0.1:{server.server_port}"
+            try:
+                with sync_playwright() as pw:
+                    browser = pw.chromium.launch()
+                    page = browser.new_page(viewport={"width": 1280, "height": 900})
+                    page.set_default_timeout(20000)
+                    errors = []
+                    page.on("pageerror", lambda exc: errors.append(str(exc)))
+                    page.goto(url + "/versions")
+                    expect(page.get_by_role("heading", name="نسخه‌های پایلوت")).to_be_visible()
+                    assert not db.exists()
+                    page.goto(url + "/factory/corpora")
+                    page.locator("#corpus-id").fill("fixture")
+                    page.locator("#corpus-label").fill("آزمایش چرخه")
+                    page.get_by_role("button", name="ایجاد پیکره").click()
+                    page.wait_for_url("**/factory/upload?corpus=fixture")
+                    page.locator("#sources").set_input_files([archive, pdf])
+                    page.get_by_role("button", name="شروع تبدیل", exact=True).click()
+                    cancel = page.get_by_role("button", name="لغو پردازش")
+                    expect(cancel).to_be_visible()
+                    assert entered.is_set()
+                    with page.expect_response(lambda response: response.url.endswith("/cancel")) as cancelled:
+                        cancel.click()
+                    assert cancelled.value.status == 202
+                    release.set()
+                    expect(page.get_by_text("لغوشده", exact=True)).to_be_visible()
+                    assert not service.documents() and not db.exists() and not loads
+                    page.reload()
+                    page.get_by_role("button", name="ادامه با دادهٔ موجود").click()
+                    expect(page.get_by_text("آمادهٔ بازبینی", exact=True)).to_be_visible(timeout=60000)
+                    state = page.request.get(url + "/factory/api/state").json()
+                    assert len(state["documents"]) == 2 and len(state["jobs"]) == 1
+                    assert not db.exists() and not loads and not calls and not state["gemini"]
+                    token = page.locator('meta[name="factory-token"]').get_attribute("content")
+                    invalid = page.request.post(url + "/factory/api/build",
+                        headers={"X-Factory": token}, data={"corpus": "fixture", "mode": "replace",
+                        "expected": None, "selection": [state["documents"][0]["id"]]})
+                    assert invalid.status == 400 and invalid.json()["error"] == "document_not_approved"
+                    for doc in state["documents"]:
+                        page.goto(url + "/factory/review?doc=" + doc["id"])
+                        page.locator("#reviewer").fill("Fixture review")
+                        page.locator("#review-note").fill("Synthetic original compared; not human/product acceptance.")
+                        page.get_by_role("button", name="تأیید تبدیل").click()
+                        expect(page.get_by_text("تأییدشده", exact=True)).to_be_visible()
+                    page.get_by_role("link", name="ساخت دانش پیکره").click()
+                    page.locator("#membership-mode").select_option("replace")
+                    boxes = page.locator("#available-docs input[type=checkbox]")
+                    expect(boxes).to_have_count(2)
+                    for box in boxes.all():
+                        box.check()
+                    page.locator("#build-submit").click()
+                    expect(page.get_by_text("پیش‌نویس ثبت شد", exact=True)).to_be_visible(timeout=60000)
+                    assert loads == [1] and not calls and active_versions(db) == []
+                    state = page.request.get(url + "/factory/api/state").json()
+                    draft = next(j["draft"] for j in state["jobs"] if j["kind"] == "index")
+                    try:
+                        service.activation_guard(draft["id"], "wrong-base", False)
+                    except ValueError as exc:
+                        assert str(exc) == "stale_active_version"
+                    else:
+                        raise AssertionError("stale factory draft was accepted")
+                    page.screenshot(path=out / "knowledge-build.png", full_page=True)
+                    page.get_by_role("link", name="رفتن به نسخه‌ها").click()
+                    page.get_by_role("button", name="فعال‌سازی آزمایشی").click()
+                    expect(page.get_by_role("status")).to_contain_text("نسخهٔ فعال پایلوت تغییر کرد")
+                    assert active_versions(db) == [{"corpus_id":"fixture", "active_id":draft["id"]}]
+                    page.screenshot(path=out / "versions.png", full_page=True)
+                    page.goto(url + "/factory/evidence?corpus=fixture")
+                    page.locator("#evidence-question").fill("جرم آزمایش")
+                    page.get_by_role("button", name="جست‌وجوی شواهد").click()
+                    expect(page.get_by_text("شواهد بازیابی‌شده", exact=True)).to_be_visible()
+                    expect(page.locator(".evidence-hit blockquote").first).to_contain_text(TEXT)
+                    assert not calls
+                    page.screenshot(path=out / "local-evidence.png", full_page=True)
+                    page.locator("#evidence-question").fill("zzzznomatch")
+                    page.get_by_role("button", name="جست‌وجوی شواهد").click()
+                    expect(page.get_by_text("شاهدی با تطابق واژگانی پیدا نشد.", exact=True)).to_be_visible()
+                    page.goto(url + "/chat?corpus=fixture")
+                    page.locator('textarea[name="q"]').fill("جرم آزمایش")
+                    page.get_by_role("button", name="ارسال", exact=True).click()
+                    expect(page.locator("article p").first).to_contain_text(TEXT)
+                    expect(page.get_by_text("paper.zip/paper.md", exact=True)).to_be_visible()
+                    page.goto(url + "/chat?corpus=fixture")
+                    expect(page.locator("article p").first).to_contain_text(TEXT)
+                    history = chat_history(db, "fixture")
+                    assert len(history) == 1 and history[0]["version_id"] == draft["id"]
+                    assert calls == [("جرم آزمایش", draft["id"])]
+                    assert history[0]["result"]["backend"] == "fixture"
+                    page.screenshot(path=out / "fixture-chat.png", full_page=True)
+                    assert not errors, errors
+                    browser.close()
+                    print("PASS: real browser cancel/retry -> review -> explicit fixture index -> CAS confirm -> local evidence -> fixture chat and SQL history")
+            finally:
+                release.set()
+                service.close()
+                server.shutdown()
+                thread.join(timeout=10)
+                assert not thread.is_alive()
+
+
+if __name__ == "__main__":
+    main()

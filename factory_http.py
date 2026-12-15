@@ -1,5 +1,6 @@
 """Loopback Document Factory pages and bounded HTTP routes."""
 
+from dataclasses import asdict
 from html import escape
 import json
 from secrets import compare_digest, token_urlsafe
@@ -8,10 +9,11 @@ from tempfile import TemporaryFile
 from urllib.parse import parse_qs, quote
 from wsgiref.simple_server import WSGIServer
 
-from factory_jobs import LIMITS, PRIVATE_LIMIT, ROOT
+from factory_jobs import LIMITS, PRIVATE_LIMIT, ROOT, corpus_id
 
 MENU = (("/", "پیشخوان"), ("/factory/corpora", "پیکره‌ها"), ("/factory/upload", "ورود و تبدیل"),
-        ("/factory/review", "بازبینی"), ("/versions", "نسخه‌ها"), ("/chat", "چت"))
+        ("/factory/review", "بازبینی"), ("/versions", "نسخه‌ها"),
+        ("/factory/evidence", "جست‌وجوی شواهد"), ("/chat", "چت"))
 
 
 class FactoryServer(WSGIServer):
@@ -63,6 +65,11 @@ def factory_application(service, older, generator):
         status, headers = status_headers
         if b"<main>" in raw and any("text/html" in value for name, value in headers if name == "Content-Type"):
             body = raw.decode().split("<main>", 1)[1].split("</main>", 1)[0]
+            if path == "/chat":
+                body = ('<section class="panel"><a class="button quiet" href="/factory/evidence">جست‌وجوی شواهد بدون ارسال خارجی</a>'
+                        '<p class="muted">جست‌وجوی محلی فقط متن شاهد را نشان می‌دهد و جایگزین پاسخ مولد نیست.</p></section>' + body)
+            elif path == "/versions":
+                body = body.replace("<table>", '<div class="scroll"><table>', 1).replace("</table>", "</table></div>", 1)
             return reply(start, shell(path, token, body), status, "text/html")
         start(status, headers)
         return [raw]
@@ -107,6 +114,20 @@ def factory_application(service, older, generator):
                     return reply(start, {}, "201 Created")
                 if parts == ["jobs"]:
                     return reply(start, service.new_upload(data["corpus"]), "201 Created")
+                if parts == ["evidence"]:
+                    from knowledge_versions import search_active
+                    corpus = corpus_id(data["corpus"])
+                    question = data["question"]
+                    if not isinstance(question, str) or not question.strip() or len(question) > 1024:
+                        raise ValueError("invalid_question")
+                    if not service.db.exists():
+                        return reply(start, {"error": "active_corpus_unavailable"}, "404 Not Found")
+                    try:
+                        version, hits = search_active(service.db, corpus, question)
+                    except LookupError:
+                        return reply(start, {"error": "active_corpus_unavailable"}, "404 Not Found")
+                    return reply(start, {"version_id": version, "mode": "local_sparse_retrieval",
+                                         "hits": [{"evidence": asdict(chunk), "score": score} for chunk, score in hits]})
                 if parts == ["build"]:
                     return reply(start, service.build(data["corpus"], data["mode"], data["selection"], data["expected"]),
                                  "202 Accepted")
@@ -126,8 +147,10 @@ def factory_application(service, older, generator):
                                                        approve=data.get("approve") is True))
             elif method == "GET":
                 if parts == ["state"]:
+                    from arvan_chat import ArvanChat
                     return reply(start, {"corpora": service.corpora(), "jobs": service.recent(),
-                                         "documents": service.documents(), "gemini": bool(generator),
+                                         "documents": service.documents(), "gemini": isinstance(generator, ArvanChat),
+                                         "generation_configured": generator is not None,
                                          "index_configured": bool(service.e5), "model_loaded": service.embedder is not None,
                                          "limits": {"file": LIMITS.archive_bytes, "batch": LIMITS.total_bytes,
                                                     "count": LIMITS.entries, "private": PRIVATE_LIMIT,

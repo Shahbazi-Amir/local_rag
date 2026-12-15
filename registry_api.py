@@ -121,7 +121,7 @@ def application(db_path, generate=None, jobs=None, *, versions=None):
     return app
 
 
-def main(argv=None, *, owner_pilot=False, factory=False):
+def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, required=True)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -151,7 +151,7 @@ def main(argv=None, *, owner_pilot=False, factory=False):
 
         from light_runtime import BATCH_SIZE, SESSION, THREADS, configure_threads, configure_torch
 
-        if not (args.gguf or args.arvan_policy or args.arvan_policy_sha):
+        if allow_env_policy and not (args.gguf or args.arvan_policy or args.arvan_policy_sha):
             if policy := os.environ.get("LOCAL_RAG_ARVAN_POLICY"):
                 args.arvan_policy = Path(policy)
             args.arvan_policy_sha = os.environ.get("LOCAL_RAG_ARVAN_POLICY_SHA")
@@ -183,34 +183,44 @@ def main(argv=None, *, owner_pilot=False, factory=False):
             if args.gguf:
                 from knowledge_chat import local_backend
 
-                with local_work():
+                def load_local():
                     from llama_cpp import Llama
-
                     llm = stack.enter_context(closing(Llama(
                         model_path=str(args.gguf.resolve()), n_ctx=2048, n_threads=THREADS,
                         n_threads_batch=THREADS, n_batch=BATCH_SIZE, n_gpu_layers=0, verbose=False,
                     )))
-                local_generate = local_backend(llm, args.gguf.name)
+                    return local_backend(llm, args.gguf.name)
+
+                local_generate = None
+                if not factory:
+                    with local_work():
+                        local_generate = load_local()
 
                 def generate(question, hits, version):
+                    nonlocal local_generate
                     with local_work():
+                        if local_generate is None:
+                            local_generate = load_local()
                         return local_generate(question, hits, version)
 
-            versions = None
-            if owner_pilot:
-                from owner_pilot import serve_foreground, version_handler
-
-                versions = version_handler(args.db, generate.versions)
-            app = application(args.db, generate, jobs, versions=versions)
             params = {"handler_class": LocalRequestHandler}
+            factory_jobs = None
             if factory:
                 from factory_http import FactoryServer, factory_application
                 from factory_jobs import FactoryJobs
 
                 factory_jobs = FactoryJobs(args.db.parent / "factory", args.db, args.e5, work=local_work)
                 stack.callback(factory_jobs.close)
-                app = factory_application(factory_jobs, app, generate)
                 params["server_class"] = FactoryServer
+            versions = None
+            if owner_pilot:
+                from owner_pilot import serve_foreground, version_handler
+
+                versions = version_handler(args.db, getattr(generate, "versions", {}),
+                                           before_move=factory_jobs.activation_guard if factory_jobs else None)
+            app = application(args.db, generate, jobs, versions=versions)
+            if factory_jobs:
+                app = factory_application(factory_jobs, app, generate)
             with make_server("127.0.0.1", args.port, app, **params) as server:
                 if owner_pilot:
                     serve_foreground(server, "/" if factory else "/versions")

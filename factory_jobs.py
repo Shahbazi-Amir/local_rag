@@ -1,11 +1,12 @@
 """Private, resumable Document Factory and explicitly requested knowledge builds."""
 
-from contextlib import nullcontext
+from contextlib import closing, nullcontext
 from dataclasses import replace
 from hashlib import file_digest, sha256
 import json
 from pathlib import Path
 import re
+import sqlite3
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -506,7 +507,7 @@ class FactoryJobs:
         self._mark(job, step="validating_token_lengths", chunks=len(prepared))
         check_embedding_limits(self.embedder, ("passage: " + normalize(copy.quote) for _, copy in prepared),
                                check=self._check)
-        previous = active_dense_index(self.db, job["corpus"])
+        previous = active_dense_index(self.db, job["corpus"]) if self.db.exists() else None
         if previous is not None and (previous.manifest["schema_version"] != "part-membership.v1"
                                      or previous.manifest["normalization"] != "persian.v2"):
             previous = None
@@ -520,6 +521,9 @@ class FactoryJobs:
                                      schema="part-membership.v1", normalization="persian.v2", progress=progress,
                                      checkpoint=self.root / "embedding.sqlite3")
         self._check()
+        active = next((row.get("active") for row in self.corpora() if row["id"] == job["corpus"]), None)
+        if active != job["expected"]:
+            raise ValueError("stale_active_version")
         self._mark(job, phase="staging", step="publishing_draft")
         with TemporaryDirectory(prefix=".work-", dir=directory) as temp:
             d, s = Path(temp) / "dense.zip", Path(temp) / "sparse.json"
@@ -531,6 +535,25 @@ class FactoryJobs:
                                   dense_sha=a, sparse_sha=b, source_lineage=lineage)
         write_json(self.root / "memberships" / f'{draft["id"]}.json', job["membership"])
         self._mark(job, phase="staged", draft=draft)
+
+    def activation_guard(self, ident, expected, rollback):
+        """Factory drafts may only be confirmed against their recorded build base."""
+        with closing(sqlite3.connect(self.db.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+            row = db.execute("SELECT dense FROM knowledge_versions_v1 WHERE id=?", (ident,)).fetchone()
+        if row is None:
+            raise ValueError("unknown_staged_version")
+        # Preserve the pre-existing public pilot's independent artifact store.
+        if Path(row[0]).resolve().parent != (self.root / "artifacts").resolve():
+            return
+        membership = self.root / "memberships" / f"{identifier(ident)}.json"
+        candidates = [job for job in self.recent() if job["kind"] == "index"
+                      and job["phase"] == "staged" and job.get("draft", {}).get("id") == ident]
+        if not membership.is_file() or not candidates:
+            raise ValueError("incomplete_factory_publication")
+        saved = read_json(membership)
+        if not any(job["membership"] == saved and (rollback or job["expected"] == expected)
+                   for job in candidates):
+            raise ValueError("stale_active_version")
 
     def bundle(self, ident, file):
         job = self.get(ident)
