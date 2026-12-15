@@ -1,0 +1,11 @@
+{
+  "base": "e88cab0",
+  "checkpoint": 61,
+  "exit": 0,
+  "test_accessed": false,
+  "sha256": {
+    "docs/reports/execution/2026-12-15_061_OCR.json": "3a48106f3fb5b3903e4bd56b0f6118e8b0a9914b9abf23383b27576014592a6d",
+    "tests/check_lr01_wikisource_scan.py": "42ca0a03657bce238e8e00f09505150fe5ef4f3c8145566a2d62133f0b196f86",
+    "docs/reports/execution/2026-12-15_061_FA.md": "f1a632efd5135cfeacfca6356479c83fa529f1154c5cae7eeda5c82b7f22a928"
+  }
+}

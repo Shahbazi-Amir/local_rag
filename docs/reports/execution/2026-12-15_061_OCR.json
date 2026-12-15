@@ -1,0 +1,60 @@
+{
+  "exit": 0,
+  "source_sha256": "88e07c4a8cbfb37789b1b7e8ed36c5637bb82499e478cb8d960f488e866fb058",
+  "subset_sha256": "9bee0e4dadfd345dcc720d9565714840c41acb7def58d0af1411ea4ab8a38e73",
+  "backend": "tessjs6.0.1-fas-best-b5847360e25f646c55449f1fe93eee57d53e406a265ead2374e7320bf0b82025-200dpi",
+  "elapsed_seconds": 9.814468541997485,
+  "independent_reference": "public Wikisource proofread; not validated",
+  "pages": [
+    {
+      "original_page": 4,
+      "subset_page": 1,
+      "locators": 11,
+      "reference_html_sha256": "0cac9a1b1303f3bbf2657cfd4ab60ee5b612d721918ac335a01d400d1e3a5a85",
+      "reference_text_sha256": "e1f493ec172e3dbf5272f9820dd6cf292f38da8f7b0ef336a20a369caf592dd0",
+      "reference_revision_candidates": [
+        "282847"
+      ],
+      "reference_characters": 791,
+      "reference_words": 169,
+      "cer": 0.5031605562579013,
+      "wer": 0.8579881656804734,
+      "numbers_reference": [
+        3
+      ],
+      "numbers_ocr": [
+        3,
+        9,
+        5,
+        9,
+        4,
+        5
+      ]
+    },
+    {
+      "original_page": 11,
+      "subset_page": 2,
+      "locators": 18,
+      "reference_html_sha256": "157525f2eeda6f7d2cfdaa2410c95dfa981832efbfaf517c19fbd30f18a2135f",
+      "reference_text_sha256": "47dc7408bd37b48e5e8343f68f4a164cc90090a3b9ef03a1df2cc10a03d8d9cd",
+      "reference_revision_candidates": [
+        "282856"
+      ],
+      "reference_characters": 866,
+      "reference_words": 183,
+      "cer": 0.2909930715935335,
+      "wer": 0.7650273224043715,
+      "numbers_reference": [
+        10
+      ],
+      "numbers_ocr": [
+        910,
+        1,
+        0,
+        5,
+        3,
+        6
+      ]
+    }
+  ]
+}
