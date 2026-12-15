@@ -133,9 +133,21 @@ def run_once(path: Path, key: str, budget: Budget, dispatch, prerequisite: str |
                       (counts.get("reasoning_tokens"), budget.reasoning_limit),
                       (counts.get("nested_reasoning_tokens"), budget.reasoning_limit))
             state = "overrun" if any(type(n) is int and n > cap for n, cap in values) else "unknown"
+            debit = None
+            validated_usage = getattr(exc, "arvan_billable_usage", None)
+            if state == "unknown" and validated_usage is not None:
+                observed["validated_usage"] = asdict(validated_usage)
+                try:
+                    rated = budget.rated_usage(validated_usage)
+                except GenerationError:
+                    pass
+                else:
+                    debit = budget.with_contingency(rated)
+                    observed["rated_cost_rial"] = str(Decimal(rated) / 1_000_000)
+                    state = "rejected_rated"
             with db:
-                db.execute("UPDATE attempts SET state = ?, receipt = ? WHERE key = ?",
-                           (state, json.dumps(observed), key))
+                db.execute("UPDATE attempts SET state = ?, rated = ?, receipt = ? WHERE key = ?",
+                           (state, debit, json.dumps(observed), key))
             raise
         with db:
             db.execute("UPDATE attempts SET state = 'complete', rated = ?, receipt = ? WHERE key = ?",

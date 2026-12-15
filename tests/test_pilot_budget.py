@@ -120,6 +120,22 @@ class BudgetTest(unittest.TestCase):
         self.assertNotIn("unstructured private data", stored)
         self.assertEqual(json.loads(stored)["envelope"]["usage_counts"]["prompt_tokens"], 72)
 
+    def test_rejected_answer_keeps_rated_usage_without_unlocking_batch(self):
+        response = reply("not JSON")
+        response["usage"]["completion_tokens_details"] = {"reasoning_tokens": 0}
+        adapter = ArvanGemini(ArvanSettings(MODEL, "fixture-only"), Mock(return_value=response))
+        with self.assertRaises(GenerationError):
+            run_once(self.ledger, "rejected", POLICY, lambda: adapter.generate(REQUEST))
+        with sqlite3.connect(self.ledger) as db:
+            state, debit, data = db.execute("SELECT state,rated,receipt FROM attempts").fetchone()
+        self.assertEqual(state, "rejected_rated")
+        self.assertGreater(debit, 0)
+        self.assertEqual(json.loads(data)["validated_usage"]["reasoning_tokens"], 0)
+        blocked = Mock()
+        with self.assertRaisesRegex(GenerationError, "canary checkpoint"):
+            run_once(self.ledger, "batch", POLICY, blocked, "rejected")
+        blocked.assert_not_called()
+
     def test_reconciled_actual_charge_retained_and_same_key_never_replayed(self):
         send = Mock(side_effect=TimeoutError)
         with self.assertRaises(TimeoutError):

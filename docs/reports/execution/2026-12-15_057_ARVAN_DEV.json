@@ -1,0 +1,191 @@
+{
+  "exit": 0,
+  "attempt": "recovery-01",
+  "case_count": 12,
+  "review": "manual diagnostic case-by-case; no independent adjudication",
+  "current_rated_cost_irr": "3600.00",
+  "ledger": {
+    "attempts": {
+      "complete": 12,
+      "reconciled": 1
+    },
+    "unresolved_reserve_rial": "0",
+    "accounted_budget_debit_rial": "4886",
+    "verified_panel_rial": "386"
+  },
+  "cases": [
+    {
+      "case": "DEV-01",
+      "status": "answered",
+      "locators": [
+        "library.txt:1"
+      ],
+      "usage": {
+        "input_tokens": 505,
+        "output_tokens": 128,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 2.4651042580080684,
+      "rated_cost_rial": "325.44"
+    },
+    {
+      "case": "DEV-02",
+      "status": "answered",
+      "locators": [
+        "garden.txt:2"
+      ],
+      "usage": {
+        "input_tokens": 500,
+        "output_tokens": 123,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 3.0125657570024487,
+      "rated_cost_rial": "317.44"
+    },
+    {
+      "case": "DEV-03",
+      "status": "no_evidence",
+      "locators": [],
+      "usage": {
+        "input_tokens": 501,
+        "output_tokens": 24,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 2.9610823530092603,
+      "rated_cost_rial": "191.04"
+    },
+    {
+      "case": "DEV-04",
+      "status": "no_evidence",
+      "locators": [],
+      "usage": {
+        "input_tokens": 499,
+        "output_tokens": 24,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 2.966868693998549,
+      "rated_cost_rial": "190.4"
+    },
+    {
+      "case": "DEV-05",
+      "status": "answered",
+      "locators": [
+        "library.txt:2"
+      ],
+      "usage": {
+        "input_tokens": 499,
+        "output_tokens": 125,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 3.1350668410013895,
+      "rated_cost_rial": "319.68"
+    },
+    {
+      "case": "DEV-06",
+      "status": "answered",
+      "locators": [
+        "garden.txt:1"
+      ],
+      "usage": {
+        "input_tokens": 500,
+        "output_tokens": 126,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 2.250476407993119,
+      "rated_cost_rial": "321.28"
+    },
+    {
+      "case": "DEV-07",
+      "status": "answered",
+      "locators": [
+        "garden.txt:1",
+        "library.txt:1"
+      ],
+      "usage": {
+        "input_tokens": 506,
+        "output_tokens": 229,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 3.4341522399918176,
+      "rated_cost_rial": "455.04"
+    },
+    {
+      "case": "DEV-08",
+      "status": "answered",
+      "locators": [
+        "library.txt:1",
+        "library.txt:2"
+      ],
+      "usage": {
+        "input_tokens": 516,
+        "output_tokens": 228,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 3.483222909999313,
+      "rated_cost_rial": "456.96"
+    },
+    {
+      "case": "DEV-09",
+      "status": "answered",
+      "locators": [
+        "garden.txt:1",
+        "garden.txt:2"
+      ],
+      "usage": {
+        "input_tokens": 506,
+        "output_tokens": 221,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 2.7492297729913844,
+      "rated_cost_rial": "444.8"
+    },
+    {
+      "case": "DEV-10",
+      "status": "no_evidence",
+      "locators": [],
+      "usage": {
+        "input_tokens": 501,
+        "output_tokens": 24,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 2.7985100529913325,
+      "rated_cost_rial": "191.04"
+    },
+    {
+      "case": "DEV-11",
+      "status": "no_evidence",
+      "locators": [],
+      "usage": {
+        "input_tokens": 520,
+        "output_tokens": 24,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 2.8697532980004326,
+      "rated_cost_rial": "197.12"
+    },
+    {
+      "case": "DEV-12",
+      "status": "no_evidence",
+      "locators": [],
+      "usage": {
+        "input_tokens": 497,
+        "output_tokens": 24,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 2.5944413030083524,
+      "rated_cost_rial": "189.76"
+    }
+  ]
+}

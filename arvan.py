@@ -231,5 +231,12 @@ class ArvanGemini:
                 raise GenerationError("unexpected credential in Arvan response")
         except GenerationError as exc:
             exc.arvan_diagnostics = _envelope_diagnostics(response)
+            if isinstance(response, dict) and isinstance(response.get("model"), str) and (
+                response["model"].casefold() == self.settings.model.casefold()
+            ):
+                try:
+                    exc.arvan_billable_usage = _decode_usage(response, req.max_output_tokens)
+                except GenerationError:
+                    pass
             raise
         return GenerationResult("arvan", model, status, claims, "generative", usage, response_id)
