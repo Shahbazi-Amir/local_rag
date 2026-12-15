@@ -7,6 +7,7 @@ on:
       - 'packaging/full-linux-py311.sha256.txt'
       - 'tests/check_q06_full_offline.py'
       - 'packaging/smoke_factory_local.py'
+      - 'tests/acquire_q08_diagnostic_articles.py'
       - '.github/workflows/q06-full-offline.yml'
   workflow_dispatch:
 permissions:
@@ -55,6 +56,9 @@ jobs:
           work="$RUNNER_TEMP/q06-full"
           PYTHONPATH=. "$work/acquire/bin/python" -B tests/factory_e5_cloud.py download --target "$work/model"
           PYTHONPATH=. "$work/acquire/bin/python" -B tests/factory_q04_generation_cloud.py download --target "$work/model" --qwen "$work/qwen"
+      - name: Acquire two previously licensed full PDFs by exact SHA
+        run: |
+          python -B tests/acquire_q08_diagnostic_articles.py --folder "$RUNNER_TEMP/q06-full/articles"
       - name: Fresh install and packaged real models with kernel egress denied
         shell: bash
         run: |

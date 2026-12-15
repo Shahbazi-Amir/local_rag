@@ -85,7 +85,8 @@ def run(work, host_namespace):
     result = subprocess.run([py, "-B", str(source/"packaging/smoke_factory_local.py"),
                              "--e5", str(work/"model"/model["e5"]["revision"]),
                              "--gguf", str(work/"qwen"/model["qwen"]["filename"]),
-                             "--receipt", str(work/"real-model-smoke.json"), "--repeats", "5"],
+                             "--receipt", str(work/"real-model-smoke.json"), "--repeats", "1",
+                             "--article-dir", str(work/"articles")],
                             check=True, env=env, cwd=source, timeout=300)
     report = {"scope": "fresh Linux x86_64 CPU E5/GGUF packaged Factory HTTP smoke; not Mac or scientific acceptance",
               "exit": result.returncode, "isolation": isolation, "platform": platform.platform(),

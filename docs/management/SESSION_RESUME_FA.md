@@ -275,3 +275,6 @@ main کد 2005e6b31b26c3ead0caa14c19732c8f572420e9؛ [جمع‌بندی](../repo
 
 ## Q02 تکمیل مسیر رابط
 49546407611 126/126 SUCCESS؛ [رابط و منع میراثی](../reports/execution/2026-12-15_FACTORY_SCAN_UI_LEGACY_FA.md)؛ CI NOT_RUN. ادامه: نتیجه مرورگر و مسیر مقاله کامل/بازگشایی واقعی. API صفر.
+
+## بازگشایی و مقاله کامل
+[گزارش](../reports/execution/2026-12-15_FACTORY_REOPEN_FULL_ARTICLE_FA.md)؛ CI NOT_RUN؛ دو PDF کامل پین‌شده تا مرز review واقعی، کنترل تألیفی با E5/GGUF و بازگشایی. نتیجه CI و اصلاح نخستین مانع؛ هیچ ارتقای گیت، API صفر.

@@ -137,3 +137,5 @@
 - [پوشش صریح صفحه اسکن](execution/2026-12-15_FACTORY_EXPLICIT_SCAN_COVERAGE_FA.md)
 
 - [رابط بازخوانی و منع نسخه میراثی](execution/2026-12-15_FACTORY_SCAN_UI_LEGACY_FA.md)
+
+- [بازگشایی واقعی و مقاله کامل](execution/2026-12-15_FACTORY_REOPEN_FULL_ARTICLE_FA.md)

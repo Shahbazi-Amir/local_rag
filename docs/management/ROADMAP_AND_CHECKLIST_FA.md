@@ -263,3 +263,5 @@ Q01/Q05: [رفع race پایان کار](../reports/execution/2026-12-15_FACTORY
 Q02: [پوشش صریح صفحه اسکن](../reports/execution/2026-12-15_FACTORY_EXPLICIT_SCAN_COVERAGE_FA.md)؛ CI NOT_RUN، G1/G3/G4 باز.
 
 Q02: 49546407611 126/126 PASS؛ [رابط و منع میراثی](../reports/execution/2026-12-15_FACTORY_SCAN_UI_LEGACY_FA.md)، CI NOT_RUN، G1 باز.
+
+Q01/Q06/Q08: [بازگشایی واقعی و مقاله کامل](../reports/execution/2026-12-15_FACTORY_REOPEN_FULL_ARTICLE_FA.md)؛ CI NOT_RUN؛ R1/R3/R4/R5/R7 PARTIAL؛ گیت‌ها باز.
