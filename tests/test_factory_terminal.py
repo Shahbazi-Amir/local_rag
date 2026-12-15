@@ -26,13 +26,17 @@ class FactoryTerminalTests(TestCase):
                 first=service.new_upload("fixture")
                 raw="جرم نمونه خیالی ۱۲ گرم است.".encode()
                 service.upload(first["id"],"first.txt",len(raw),BytesIO(raw))
+                second=service.new_upload("fixture")
+                service.upload(second["id"],"second.txt",len(raw),BytesIO(raw))
                 service.start_conversion(first["id"])
                 self.assertTrue(exiting.wait(10),"conversion did not reach resource exit")
                 # Before the fix this is already converted while the worker is
                 # busy, leading to a reproducible false-ready UI state.
                 self.assertEqual(service.get(first["id"])["phase"],"converting")
-                second=service.new_upload("fixture")
-                service.upload(second["id"],"second.txt",len(raw),BytesIO(raw))
+                with self.assertRaisesRegex(ValueError,"factory_busy"):
+                    service.new_upload("fixture")
+                with self.assertRaisesRegex(ValueError,"factory_busy"):
+                    service.upload(second["id"],"another.txt",len(raw),BytesIO(raw))
                 with self.assertRaisesRegex(ValueError,"factory_busy"):
                     service.start_conversion(second["id"])
                 release.set()
