@@ -1,0 +1,49 @@
+name: Factory browser regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.py'
+      - 'factory_assets/**'
+      - '.github/workflows/factory-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: factory-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      ARVAN_GATEWAY_API_KEY: ''
+      PYTHONPATH: '.'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install model-free browser dependencies
+        run: |
+          python -m pip install numpy==1.24.3 pymupdf==1.26.4 python-docx==1.1.2 lxml==5.2.2 playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Run real browser journey
+        run: |
+          git rev-parse HEAD
+          python -B tests/factory_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factory-browser-fixture-receipts
+          path: factory-browser-receipts/
+          if-no-files-found: ignore
+          retention-days: 7
