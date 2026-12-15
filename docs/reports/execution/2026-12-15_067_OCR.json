@@ -1,0 +1,138 @@
+{
+  "baseline": "2026-12-15_061_OCR.json",
+  "arms": {
+    "segmentation": {
+      "exit": 0,
+      "source_sha256": "88e07c4a8cbfb37789b1b7e8ed36c5637bb82499e478cb8d960f488e866fb058",
+      "subset_sha256": "0862f76911d6d8501b3c31f4f58edcd0d5a2f5035d7f90ac7033569033ce356a",
+      "backend": "tessjs6.0.1-fas-best-b5847360e25f646c55449f1fe93eee57d53e406a265ead2374e7320bf0b82025-200dpi:psm=single-block:prep=none",
+      "elapsed_seconds": 9.811775368999974,
+      "independent_reference": "public Wikisource proofread; not validated",
+      "pages": [
+        {
+          "original_page": 4,
+          "subset_page": 1,
+          "locators": 18,
+          "reference_html_sha256": "0cac9a1b1303f3bbf2657cfd4ab60ee5b612d721918ac335a01d400d1e3a5a85",
+          "reference_text_sha256": "e1f493ec172e3dbf5272f9820dd6cf292f38da8f7b0ef336a20a369caf592dd0",
+          "reference_revision_candidates": [
+            "282847"
+          ],
+          "reference_characters": 791,
+          "reference_words": 169,
+          "cer": 0.37673830594184576,
+          "wer": 0.8224852071005917,
+          "numbers_reference": [
+            3
+          ],
+          "numbers_ocr": [
+            497,
+            6,
+            4,
+            0,
+            3,
+            3,
+            0,
+            0,
+            6,
+            0
+          ]
+        },
+        {
+          "original_page": 11,
+          "subset_page": 2,
+          "locators": 20,
+          "reference_html_sha256": "157525f2eeda6f7d2cfdaa2410c95dfa981832efbfaf517c19fbd30f18a2135f",
+          "reference_text_sha256": "47dc7408bd37b48e5e8343f68f4a164cc90090a3b9ef03a1df2cc10a03d8d9cd",
+          "reference_revision_candidates": [
+            "282856"
+          ],
+          "reference_characters": 866,
+          "reference_words": 183,
+          "cer": 0.3441108545034642,
+          "wer": 0.8524590163934426,
+          "numbers_reference": [
+            10
+          ],
+          "numbers_ocr": [
+            910,
+            4,
+            999,
+            6,
+            0,
+            8,
+            1,
+            1,
+            9,
+            8,
+            9,
+            1,
+            2,
+            3,
+            94,
+            35,
+            1
+          ]
+        }
+      ]
+    },
+    "preprocess": {
+      "exit": 0,
+      "source_sha256": "88e07c4a8cbfb37789b1b7e8ed36c5637bb82499e478cb8d960f488e866fb058",
+      "subset_sha256": "609bedec5c2b9223b8406d6b630daf1f5737af9d705787c6865f131831c26f53",
+      "backend": "tessjs6.0.1-fas-best-b5847360e25f646c55449f1fe93eee57d53e406a265ead2374e7320bf0b82025-200dpi:psm=auto:prep=autocontrast",
+      "elapsed_seconds": 11.794158338999978,
+      "independent_reference": "public Wikisource proofread; not validated",
+      "pages": [
+        {
+          "original_page": 4,
+          "subset_page": 1,
+          "locators": 21,
+          "reference_html_sha256": "0cac9a1b1303f3bbf2657cfd4ab60ee5b612d721918ac335a01d400d1e3a5a85",
+          "reference_text_sha256": "e1f493ec172e3dbf5272f9820dd6cf292f38da8f7b0ef336a20a369caf592dd0",
+          "reference_revision_candidates": [
+            "282847"
+          ],
+          "reference_characters": 791,
+          "reference_words": 169,
+          "cer": 0.4197218710493047,
+          "wer": 0.893491124260355,
+          "numbers_reference": [
+            3
+          ],
+          "numbers_ocr": [
+            3,
+            33,
+            3,
+            1,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "original_page": 11,
+          "subset_page": 2,
+          "locators": 17,
+          "reference_html_sha256": "157525f2eeda6f7d2cfdaa2410c95dfa981832efbfaf517c19fbd30f18a2135f",
+          "reference_text_sha256": "47dc7408bd37b48e5e8343f68f4a164cc90090a3b9ef03a1df2cc10a03d8d9cd",
+          "reference_revision_candidates": [
+            "282856"
+          ],
+          "reference_characters": 866,
+          "reference_words": 183,
+          "cer": 0.3302540415704388,
+          "wer": 0.726775956284153,
+          "numbers_reference": [
+            10
+          ],
+          "numbers_ocr": [
+            910,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  }
+}

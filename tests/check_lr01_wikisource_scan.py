@@ -25,12 +25,15 @@ def main():
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--data-sha", required=True)
     parser.add_argument("--dpi", type=int, default=200)
+    parser.add_argument("--segmentation", choices=("auto", "single-block"), default="auto")
+    parser.add_argument("--preprocess", choices=("none", "autocontrast"), default="none")
     args = parser.parse_args()
     from bs4 import BeautifulSoup
     import fitz
 
     originals = [4, 11]
-    engine = TesseractPersian(args.runtime, args.data_sha, dpi=args.dpi)
+    engine = TesseractPersian(args.runtime, args.data_sha, args.dpi,
+                              segmentation=args.segmentation, preprocess=args.preprocess)
     with TemporaryDirectory() as work:
         subset = Path(work) / "selected.pdf"
         page_rects = []

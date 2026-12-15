@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from hashlib import file_digest
+from io import BytesIO
 import json
 from pathlib import Path
 
@@ -13,10 +14,21 @@ class TesseractPersian:
     runtime: Path
     traineddata_sha256: str
     dpi: int = 300
+    segmentation: str = "auto"
+    preprocess: str = "none"
+
+    def __post_init__(self):
+        if self.segmentation not in ("auto", "single-block"):
+            raise ValueError("unsupported OCR segmentation")
+        if self.preprocess not in ("none", "autocontrast"):
+            raise ValueError("unsupported OCR preprocessing")
 
     @property
     def revision(self):
-        return f"tessjs6.0.1-fas-best-{self.traineddata_sha256}-{self.dpi}dpi"
+        base = f"tessjs6.0.1-fas-best-{self.traineddata_sha256}-{self.dpi}dpi"
+        if self.segmentation == "auto" and self.preprocess == "none":
+            return base
+        return f"{base}:psm={self.segmentation}:prep={self.preprocess}"
 
     def __call__(self, page, language, order):
         with SESSION.work():
@@ -42,8 +54,15 @@ class TesseractPersian:
         blocks = []
         for clip in clips:
             rendered = page.get_pixmap(dpi=self.dpi, alpha=False, clip=clip)
-            output = run_ocr(["node", str(engine), str(self.runtime.resolve()), language],
-                             rendered.tobytes("png"), timeout=45)
+            image = rendered.tobytes("png")
+            if self.preprocess == "autocontrast":
+                from PIL import Image, ImageOps
+
+                with Image.open(BytesIO(image)) as original, BytesIO() as output:
+                    ImageOps.autocontrast(original.convert("L"), cutoff=1).save(output, format="PNG")
+                    image = output.getvalue()
+            output = run_ocr(["node", str(engine), str(self.runtime.resolve()), language,
+                              self.segmentation], image, timeout=45)
             scale = 72 / self.dpi
             for row in json.loads(output):
                 bounds = row["bounds"]
