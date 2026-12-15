@@ -33,11 +33,20 @@ def main():
     backend.add_argument("--gguf", type=Path)
     backend.add_argument("--arvan-policy", type=Path)
     parser.add_argument("--arvan-policy-sha")
+    parser.add_argument("--arvan-project-dev", choices=("instruction", "remaining", "all-cached"),
+                        help="fixed public project cases, dispatched as separate phases")
+    parser.add_argument("--arvan-cache-only", action="store_true", help="block dispatch; read exact completed rows")
     parser.add_argument("--e5-upload", type=Path)
     parser.add_argument("--scale-pquad", type=Path, help="pinned public validation sample for a fixture lifecycle")
     args = parser.parse_args()
     if args.scale_pquad and (not args.e5_upload or args.gguf or args.arvan_policy):
         parser.error("browser scale requires E5 and uses fixture generation")
+    if args.arvan_project_dev and not args.arvan_policy:
+        parser.error("the public cases require their pinned policy")
+    if args.arvan_project_dev == "all-cached" and not args.arvan_cache_only:
+        parser.error("the all-cached phase requires --arvan-cache-only")
+    if args.arvan_cache_only and not args.arvan_policy:
+        parser.error("cached replay requires a pinned policy")
     version = subprocess.check_output([str(args.browser), "--version"], text=True).strip()
     with ExitStack() as stack:
         generate = None
@@ -65,6 +74,12 @@ def main():
                 with closing(sqlite3.connect(db)) as dst:
                     src.backup(dst)
             generate = load_arvan_chat(args.arvan_policy, args.arvan_policy_sha)
+            if args.arvan_cache_only:
+                from unittest.mock import patch
+
+                from check_lr01_arvan_public_dev import read_only_receipt
+
+                stack.enter_context(patch("arvan_chat.run_once", read_only_receipt))
         if args.e5_upload:
             configure_torch()
             from sentence_transformers import SentenceTransformer
@@ -138,6 +153,12 @@ def main():
 
                             corpus = "synthetic-dev"
                             prompts = ARVAN_BROWSER_CASES
+                            if args.arvan_project_dev:
+                                from check_lr01_arvan_public_dev import PUBLIC_CASES, PUBLIC_CORPUS
+
+                                corpus = PUBLIC_CORPUS
+                                prompts = {"instruction": PUBLIC_CASES[:1], "remaining": PUBLIC_CASES[1:],
+                                           "all-cached": PUBLIC_CASES}[args.arvan_project_dev]
                             for i, (_, question) in enumerate(prompts, 1):
                                 wait_for("!!document.querySelector('[name=q]')")
                                 assert "درگاه آروان" in evaluate("document.body.innerText")
@@ -145,8 +166,11 @@ def main():
                                          + ";document.querySelector('[name=q]').value=" + json.dumps(question)
                                          + ";document.forms[0].requestSubmit(); true")
                                 wait_for(f"document.querySelectorAll('article').length === {i}")
+                                if args.arvan_project_dev == "remaining" and i == 1:
+                                    [canary] = chat_history(db, corpus)
+                                    assert canary["result"]["status"] == "answered" and canary["result"]["claims"]
                             saved = chat_history(db, corpus)
-                            assert len(saved) == 3 and len({row["version_id"] for row in saved}) == 1
+                            assert len(saved) == len(prompts) and len({row["version_id"] for row in saved}) == 1
                             arvan_result = []
                             for (name, _), row in zip(prompts, saved, strict=True):
                                 gen = row["result"]
@@ -156,8 +180,11 @@ def main():
                                                          f"{cite['source']}:{cite['line']}"
                                                          for cite in claim["citations"]]}
                                                          for claim in gen["claims"]]})
-                            evaluate("location.href='/chat?corpus=synthetic-dev'; true")
-                            wait_for("document.querySelectorAll('article').length === 3")
+                            evaluate(f"location.href='/chat?corpus={corpus}'; true")
+                            wait_for(f"document.querySelectorAll('article').length === {len(prompts)}")
+                            if args.arvan_project_dev in ("remaining", "all-cached"):
+                                evaluate("document.querySelector('article details summary').click(); true")
+                                assert evaluate("document.querySelector('article details[open] blockquote').textContent.length > 0")
                         elif jobs:
                             wait_for("!!document.querySelector('input[type=file]')")
                             evaluate("""(() => {
@@ -250,7 +277,8 @@ def main():
             thread.join()
     if args.arvan_policy:
         print(json.dumps({"exit": 0, "browser": version, "version_id": saved[0]["version_id"],
-                          "history_rows": len(saved), "cases": arvan_result},
+                          "history_rows": len(saved), "cases": arvan_result,
+                          "cache_only": args.arvan_cache_only},
                          ensure_ascii=False, indent=2))
         return
     if args.e5_upload:

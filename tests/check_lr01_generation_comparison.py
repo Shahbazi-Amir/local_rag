@@ -5,7 +5,6 @@ from contextlib import closing
 from hashlib import file_digest, sha256
 import json
 from pathlib import Path
-import sqlite3
 import sys
 from time import perf_counter
 from unittest.mock import patch
@@ -16,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 from arvan import ArvanGemini, ArvanSettings, MODEL
 from arvan_chat import ArvanChat
 from arvan_pilot import canonical
+from check_lr01_arvan_public_dev import read_only_receipt
 from check_r4_registry_browser import ARVAN_BROWSER_CASES
 from knowledge_versions import search_active
 from light_runtime import BATCH_SIZE, THREADS, run_experiment
@@ -72,14 +72,6 @@ def main():
     adapter = CapturePayload(ArvanSettings(MODEL, "offline-diagnostic"), None)
     arvan = ArvanChat(adapter, args.ledger, None, "no-dispatch", policy["approved_versions"],
                       policy["wire_limit"])
-
-    def read_only_receipt(path, key, _budget, _dispatch, _prerequisite):
-        with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
-            row = db.execute("SELECT receipt FROM attempts WHERE key=? AND state='complete'",
-                             (key,)).fetchone()
-        if row is None:
-            raise ValueError("a completed receipt for the exact payload is required")
-        return json.loads(row[0])
 
     cases = []
     with patch("arvan_chat.run_once", read_only_receipt):
