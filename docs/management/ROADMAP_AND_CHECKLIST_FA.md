@@ -16,14 +16,14 @@ DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد 
 | R0-07 | PARTIAL | preflight API و pilot مجاز؛ پاسخ فارسی مولد و citation واقعی، no-answer؛ usage/cost | R0-05/06 |
 | R0-08 | PARTIAL | آزمون mismatch، نبود وزن، context، خطا و عدم تکرار درخواست؛ رسید و گیت | R0-03..07 |
 | R1-01 | PARTIAL | Schema نسخه‌دار Document/Chunk/Locator؛ ID پایدار منبع و نسخه محتوا جدا | F01/K44/A36 |
-| R1-02 | TODO | TXT/HTML/PDF/DOCX/CSV مصوب؛ locator، خطا/قرنطینه؛ OCR مستقل | K42/K43/A31 |
+| R1-02 | PARTIAL | TXT/HTML/PDF/DOCX/CSV مصوب؛ locator، خطا/قرنطینه؛ OCR مستقل | K42/K43/A31 |
 | R1-03 | PARTIAL | نرمال‌سازی فارسی با map اصل متن، QC و dedup | F02/F03 |
-| R1-04 | TODO | chunking ساختاری در برابر کاراکتری؛ coverage و offset | F05/K45/K46 |
+| R1-04 | PARTIAL | chunking ساختاری در برابر کاراکتری؛ coverage و offset | F05/K45/K46 |
 | R1-05 | PARTIAL | embedding batch/checkpoint، dense/sparse index و manifest، membership | F07/F08/F09/K47/K48 |
-| R1-06 | TODO | build افزایشی در برابر rebuild کامل؛ دو corpus مستقل | R1-01..05 |
-| R2-01 | TODO | Dense/Sparse/Hybrid با candidate pool ثابت، سنجش پوشش و rank | F09/F10/F18/F19 |
-| R2-02 | TODO | reranking/ablation، تنظیم فقط Dev، latency/RSS | F11/M03 |
-| R2-03 | TODO | Context builder، tokenizer واقعی، حفظ source/locator | F12/F19 |
+| R1-06 | PARTIAL | build افزایشی در برابر rebuild کامل؛ دو corpus مستقل | R1-01..05 |
+| R2-01 | PARTIAL | Dense/Sparse/Hybrid با candidate pool ثابت، سنجش پوشش و rank | F09/F10/F18/F19 |
+| R2-02 | PARTIAL | reranking/ablation، تنظیم فقط Dev، latency/RSS | F11/M03 |
+| R2-03 | PARTIAL | Context builder، tokenizer واقعی، حفظ source/locator | F12/F19 |
 | R2-04 | TODO | generation API، Claim/Citation ساختاری و معنایی، no-answer/clarify/safety | F13/F14/A28/A29 |
 | R2-05 | PARTIAL | Golden/qrel جدید، شاهد و داوری مستقل؛ split Dev/Test گروه‌بندی‌شده | F06/F21 |
 | R2-06 | PARTIAL | Recall/MRR/nDCG، پوشش Hybrid، کیفیت citation/claim، فارسی و no-answer | F15/F16 |
@@ -87,4 +87,8 @@ R0 سپس R1/R2 با DTO مشترک، سپس R3/R4؛ UI/DB مستقل می‌ت�
 
 ## به‌روزرسانی ناظر پس از چرخه 011
 مبنای قابل بررسی GitHub: ce4c5a812e30c4f91f51f9bc5ee09be6bc561bd6. R1-05/R2-05/R2-06 به PARTIAL: رسید E5، qrels کوچک DEV و Recall/MRR موجود است؛ ایندکس پایدار، corpus بزرگ، Test مستقل و معیارهای G2 بازند. G0A باز: canary HTTP 200 با شکست envelope، هزینه UNKNOWN و رزرو داخلی 629145.60 IRR. تغییرات محلی گزارش‌شده در تصویر جدید هنوز در GitHub مشاهده نشده‌اند. [گزارش مستقل](../reports/supervision/2026-12-14_012_FA.md).
+
+
+## به‌روزرسانی ناظر پس از checkpoint 027 — ۱۵ دسامبر ۲۰۲۶
+مبنا 5e9c2d8a9026cb744f7bd5465aed6ec5ae32026e. R1-02/04/06 و R2-01/02/03 از TODO به PARTIAL: استخراج چندفرمتی، مقایسه پوشش chunking، rebuild دو پیکره داخلی، سه بازوی retrieval، rerank و Context محلی شواهد اجرایی محدود دارند. سایر موارد بدون تغییر. G0A/G1/G2 باز: رسید صورتحساب آروان، داوری PDF چندستونی/اسکن و جدول، qrels مستقل و کیفیت تولید مولد بازند. [گزارش مستقل تجمیعی چرخه‌های 012 تا 027](../reports/supervision/2026-12-15_028_FA.md).
 
