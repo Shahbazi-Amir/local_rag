@@ -209,22 +209,55 @@
     async function change(edited,approve,layout=false,blockPatch=undefined,scanPages=undefined,repairPages=undefined){try{await api(`docs/${id}/review`,{revision:doc.revision,reviewer:reviewer.value,note:note.value,layout,confirm_numbers:numberCheck.checked,block_patch:blockPatch,scan_pages:scanPages,repair_pages:repairPages,...(edited===undefined?{approve}:{edited})});location.reload();}catch(e){showError(err,e);}}
     const repair=side.repair_required_pages||[];
     if(repair.length){
-      const rows=repair.map(page=>{
+      const carried=Boolean(side.page_repair_coverage);
+      const rows=[];
+      const rowBox=el('div',{});
+      const extra=el('input',{id:'repair-extra-page',type:'number',min:1,max:side.pdf_page_count,step:1,value:1});
+      const repairMessage=p('','error');
+      repairMessage.setAttribute('role','status');
+      function addRepairRow(page,isNew=false){
         const area=el('textarea',{id:'repair-page-'+page,dir:'auto',maxlength:262144});
         area.value=side.blocks.filter(b=>b.page===page&&b.manual_page_repair).map(b=>b.text).join('\n\n');
+        const prior=area.value;
         const check=el('input',{type:'checkbox',id:'repair-attest-'+page});
         const hits=side.digit_audit?.pages?.find(p=>p.page===page)?.disagreements||[];
-        return {page,area,check,view:el('section',{},el('h3',{},'صفحه '+n(page)),
+        const mustSubmit=!carried||isNew;
+        const view=el('section',{},el('h3',{},'صفحه '+n(page)),
           p('اختلاف نگاشت رقم: '+n(hits.length)+' · از تصویر اصل استفاده کنید؛ رقم پیشنهادی خودکار نیست.','notice'),
+          carried&&!isNew?p('بازخوانی قبلی معتبر است. فقط اگر می‌خواهید این صفحه را دوباره ثبت کنید، متن و تأیید آن را تغییر دهید.','muted'):null,
           button('نمایش اصل همین صفحه',()=>{
             const pageNumber=document.querySelector('#pdf-page-number');
             const display=document.querySelector('#show-pdf-page');
             if(pageNumber&&display){pageNumber.value=page;display.click();display.scrollIntoView({block:'center'});}
           },'quiet'),
-          field('متن کامل صفحه، با جدول و فرمول Markdown',area),field('تمام صفحه را با اصل مقابله کرده‌ام.',check))};
-      });
-      preview.prepend(panel(el('h2',{},'جایگزینی کامل صفحات مشکوک'),p('متن قدیمی این صفحات در بازبینی جدید جایگزین می‌شود. برای حفظ منشأ، بازخوانی همه صفحات مشخص‌شده لازم است؛ مختصات متن جدید فقط در سطح صفحه است.','notice'),
-        ...rows.map(r=>r.view),button('ثبت بازخوانی صفحات مشکوک',()=>change(undefined,false,false,undefined,undefined,rows.map(r=>({page:r.page,text:r.area.value,attested:r.check.checked}))))));
+          field('متن کامل صفحه، با جدول و فرمول Markdown',area),field('تمام صفحه را با اصل مقابله کرده‌ام.',check));
+        rows.push({page,area,check,view,mustSubmit,prior});
+        rowBox.append(view);
+      }
+      repair.forEach(page=>addRepairRow(page));
+      function submitRepair(){
+        if(rows.some(r=>r.area.value!==r.prior&&!r.check.checked)){
+          repairMessage.textContent='صفحه‌ای که متن آن تغییر کرده باید جداگانه تأیید شود.';return;
+        }
+        const selected=rows.filter(r=>r.mustSubmit||r.check.checked);
+        if(!selected.length||selected.some(r=>!r.check.checked||!r.area.value.trim())){
+          repairMessage.textContent='متن کامل و تأیید همه صفحات جدید یا انتخاب‌شده لازم است.';return;
+        }
+        repairMessage.textContent='';
+        change(undefined,false,false,undefined,undefined,selected.map(r=>({page:r.page,text:r.area.value,attested:r.check.checked})));
+      }
+      preview.prepend(panel(el('h2',{},'جایگزینی کامل صفحات مشکوک'),p(carried?
+        'بازخوانی ثبت‌شده صفحات قبلی حفظ و در بازبینی تازه دوباره با هش بررسی می‌شود؛ می‌توانید صفحه‌ای دیگر را اضافه کنید.':
+        'برای نخستین ثبت، همه صفحات مشکوک تعیین‌شده لازم‌اند؛ می‌توانید صفحه دیگری نیز اضافه کنید. مختصات متن جدید فقط در سطح صفحه است.','notice'),
+        rowBox,field('شماره صفحه دیگر برای بازخوانی',extra),
+        el('button',{id:'repair-add-page',type:'button',class:'quiet',on:{click:()=>{
+          const page=Number(extra.value);
+          if(!Number.isInteger(page)||page<1||page>side.pdf_page_count||rows.some(r=>r.page===page)){
+            repairMessage.textContent='شماره صفحه معتبر و جدید وارد کنید.';return;
+          }
+          repairMessage.textContent='';addRepairRow(page,true);
+        }}},'افزودن صفحه برای بازخوانی'),repairMessage,
+        button('ثبت بازخوانی صفحات مشکوک',submitRepair)));
     }
     if(!repair.length&&side.pages_without_text?.length){
       const rows=side.pages_without_text.map(page=>{

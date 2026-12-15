@@ -301,3 +301,5 @@ Q04 49578383478 SUCCESS اجرایی، علمی FAIL: holdout تألیفی 13/22
 Q04/Q02 مشاهده شاهد پین‌شده: رگرسیون نهایی 49580610964 SUCCESS (136/136)، artifact 16898729910؛ Chromium 49580169294 SUCCESS روی همان کد محصول، اجرای مجدد 49580610777 in_progress؛ lifecycle/restore 49579764120 SUCCESS. کنترل CSP، retirement و شناسه/بازه/سرستون حفظ شد. R2/R4 PARTIAL؛ علمی FAIL، 0/8 گیت، API صفر.
 
 Q08/Q02: [ورود PDF کامل و صف بازبینی](../reports/execution/2026-12-15_Q08_PUBLISHER_FULL_PDF_INTAKE_FA.md)؛ inventory نامزدهای دو گروه و نمونه واقعی محدود، CI NOT_RUN؛ R1/R7 PARTIAL، G1/G7 باز. Chromium 49580610777 SUCCESS.
+
+Q02: [بازخوانی افزایشی صفحات PDF دارای هشدار](../reports/execution/2026-12-15_Q02_INCREMENTAL_PAGE_REVIEW_FA.md)؛ CI NOT_RUN؛ R1/R4 PARTIAL، G1/G4 باز. Q08 49582854465 در حال اجرای تبدیل واقعی؛ 138/138 49583087427 و Chromium 49582854307 SUCCESS پیش از این تغییر.

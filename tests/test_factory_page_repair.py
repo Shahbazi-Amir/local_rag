@@ -69,7 +69,29 @@ class PageRepairTests(TestCase):
                 tampered["page_repair_coverage"]["pages"]=[]
                 with self.assertRaisesRegex(ValueError,"pdf_page_repair_required"):
                     require_scan_transcription(tampered,1,md.read_text())
-                service.review(ident,1,reviewer="fixture",note="fixture only",approve=True)
+                page_two=deepcopy(next(b for b in side["blocks"] if b["page"]==2))
+                prior_md=md
+                prior_sha=digest(md)
+                for pages in ([{"page":3,"text":"not a real page","attested":True}],
+                              [{"page":1,"text":"untouched measurement","attested":False}],
+                              [{"page":1,"text":"untouched measurement","attested":True}]*2):
+                    with self.assertRaisesRegex(ValueError,"pdf_page_repair_required"):
+                        service.review(ident,1,reviewer="fixture",note="invalid",repair_pages=pages)
+                service.review(ident,1,reviewer="fixture",note="compared additional actual page",
+                               repair_pages=[{"page":1,"text":"untouched measurement","attested":True}])
+                doc,side,md=service.get_document(ident)
+                self.assertEqual(side["repair_required_pages"],[1,2])
+                self.assertEqual(side["correction"]["submitted_pages"],[1])
+                self.assertEqual(side["correction"]["carried_pages"],[2])
+                self.assertEqual(next(b for b in side["blocks"] if b["page"]==2)["id"],page_two["id"])
+                self.assertEqual(next(b for b in side["blocks"] if b["page"]==2)["text"],page_two["text"])
+                self.assertEqual(digest(prior_md),prior_sha)
+                require_scan_transcription(side,2,md.read_text())
+                tampered=deepcopy(side)
+                tampered["repair_required_pages"]=[1]
+                with self.assertRaisesRegex(ValueError,"pdf_page_repair_required"):
+                    require_scan_transcription(tampered,2,md.read_text())
+                service.review(ident,2,reviewer="fixture",note="fixture only",approve=True)
                 build=service.build("fixture","replace",[ident],None)
                 service.worker.join(timeout=60)
                 state=service.get(build["id"])
@@ -79,7 +101,7 @@ class PageRepairTests(TestCase):
                 move_active(service.db,target,None,lambda *_:"fixture only")
                 _,hits=search_active(service.db,"fixture","1234567890")
                 witness=next(c for c,_ in hits if "1234567890" in c.quote)
-                self.assertEqual(witness.part,"page:2:manual-transcription:block:1:review:1")
+                self.assertEqual(witness.part,"page:2:manual-transcription:block:1:review:2")
                 self.assertIsNone(witness.part_bbox)
                 self.assertEqual(md.read_text()[witness.start:witness.end],witness.quote)
                 self.assertEqual(witness.sha256,digest(path))

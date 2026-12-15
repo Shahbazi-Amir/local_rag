@@ -464,6 +464,7 @@ class FactoryJobs:
                            "markdown_sha256": sha256(raw).hexdigest(), "parent_markdown_sha256": sidecar["markdown_sha256"],
                            "parent_sidecar_sha256": doc["sidecar_sha256"], "revision": revision,
                            "layout_candidates": [], "scan_coverage": coverage, "page_repair_coverage": repair_coverage,
+                           **({"repair_required_pages":[r["page"] for r in repair_coverage["pages"]]} if repair_coverage else {}),
                            "correction": {"reviewer": reviewer, "note": note, "timestamp": time(),
                                           "method": method, **details}}
                 new_sidecar = folder / f"{revision}.json"

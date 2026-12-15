@@ -213,7 +213,9 @@ def scan_transcription(sidecar, markdown, pages, revision, confirmed):
 
 def _repair_pages(sidecar):
     pages=sidecar.get("repair_required_pages", [])
-    if (not isinstance(pages,list) or not pages or any(type(p) is not int or p<1 for p in pages)
+    total=sidecar.get("pdf_page_count")
+    if (type(total) is not int or total<1 or not isinstance(pages,list) or not pages
+            or any(type(p) is not int or not 1<=p<=total for p in pages)
             or sorted(set(pages))!=pages):
         raise ValueError("pdf_page_repair_required")
     audit=sidecar.get("digit_audit") or {}
@@ -262,44 +264,59 @@ def require_page_repair(sidecar, revision, markdown):
 
 
 def repair_pdf_pages(sidecar, markdown, pages, revision, confirmed):
-    """Replace every affected page; retain untouched native blocks and prior revisions."""
-    required=_repair_pages(sidecar)
-    if sidecar.get("page_repair_coverage"):
+    """Initial repair covers all flagged pages; later revisions may add or redo pages.
+
+    Prior complete page coverage must validate before carrying any page forward.
+    New coverage always pins the full union of required and reviewed pages.
+    """
+    required=set(_repair_pages(sidecar))
+    carried=bool(sidecar.get("page_repair_coverage"))
+    if carried:
         require_page_repair(sidecar, revision-1, markdown)
-    if not isinstance(pages,list) or len(pages)!=len(required):
+    total=sidecar["pdf_page_count"]
+    if not isinstance(pages,list) or not 1<=len(pages)<=total:
         raise ValueError("pdf_page_repair_required")
     by_page={}
     for row in pages:
         if (not isinstance(row,dict) or set(row)!={"page","text","attested"}
-                or type(row["page"]) is not int or row["page"] not in required or row["page"] in by_page
+                or type(row["page"]) is not int or not 1<=row["page"]<=total or row["page"] in by_page
                 or row["attested"] is not True or not isinstance(row["text"],str)
                 or not row["text"].strip() or len(row["text"].encode())>256*1024
                 or "\0" in row["text"] or has_unmapped_glyphs(row["text"])):
             raise ValueError("pdf_page_repair_required")
         by_page[row["page"]]=row["text"]
-    old=deepcopy(sidecar["blocks"])
-    if any(type(b.get("page")) is not int or b["page"]<1 for b in old):
+    if not carried and not required.issubset(by_page):
         raise ValueError("pdf_page_repair_required")
-    blocks=[b for b in old if b["page"] not in required]
-    rows=[]
-    for page in required:
-        pins=[]
-        for i,block in enumerate(markdown_blocks(by_page[page]),1):
+    all_pages=sorted(required | set(by_page))
+    old=deepcopy(sidecar["blocks"])
+    if any(type(b.get("page")) is not int or not 1<=b["page"]<=total for b in old):
+        raise ValueError("pdf_page_repair_required")
+    blocks=[b for b in old if b["page"] not in by_page]
+    for page,text_value in sorted(by_page.items()):
+        group=[]
+        for i,block in enumerate(markdown_blocks(text_value),1):
             text=block["text"].rstrip("\r\n")
             ident=sha256(f"{sidecar['source']['sha256']}:{revision}:{page}:{i}:page-repair".encode()).hexdigest()
             block.update(id=ident,text=text,page=page,part=f"page:{page}:manual-transcription:block:{i}",
                          bbox=None,original_range=None,manual_page_repair=True)
-            pins.append({"block_id":ident,"text_sha256":sha256(text.encode()).hexdigest()})
-            blocks.append(block)
-        if not pins:
+            group.append(block)
+        if not group:
             raise ValueError("pdf_page_repair_required")
-        rows.append({"page":page,"blocks":pins})
+        blocks.extend(group)
     blocks.sort(key=lambda b:b["page"])
     edited=render_blocks(blocks)
     for block in blocks:
         if block.get("manual_page_repair") or block.get("located_correction"):
             block["revision_range"]=block["markdown_range"]
-    details={"numbers":numeric_audit(markdown,edited,confirmed)}
+    rows=[]
+    for page in all_pages:
+        group=[b for b in blocks if b["page"]==page]
+        if not group or any(b.get("manual_page_repair") is not True for b in group):
+            raise ValueError("pdf_page_repair_required")
+        rows.append({"page":page,"blocks":[{"block_id":b["id"],
+                   "text_sha256":sha256(b["text"].encode()).hexdigest()} for b in group]})
+    details={"numbers":numeric_audit(markdown,edited,confirmed),
+             "submitted_pages":sorted(by_page),"carried_pages":sorted(required-set(by_page))}
     coverage={"schema":"page-repair.v1","source_sha256":sidecar["source"]["sha256"],"revision":revision,
               "markdown_sha256":sha256(edited.encode()).hexdigest(),"pages":rows}
     return blocks,edited,coverage,details

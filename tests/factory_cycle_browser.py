@@ -418,6 +418,25 @@ def main():
                     expect(page.get_by_text("بازبینی ۱",exact=False)).to_be_visible()
                     detail=page.request.get(url+"/factory/api/docs/"+re.search(r"doc=([a-f0-9]+)",page.url)[1]).json()
                     assert "1234517890" not in detail["markdown"] and "1234567890" in detail["markdown"]
+                    prior=detail
+                    page.locator("#repair-extra-page").fill("1")
+                    page.locator("#repair-add-page").click()
+                    expect(page.locator("#repair-page-1")).to_be_visible()
+                    page.locator("#repair-page-1").fill("untouched measurement")
+                    page.locator("#repair-attest-1").check()
+                    expect(page.locator("#repair-attest-2")).not_to_be_checked()
+                    page.locator("#reviewer").fill("Fixture review")
+                    page.locator("#review-note").fill("Additional original page compared")
+                    with page.expect_response(lambda r:r.url.endswith("/review") and r.request.method=="POST") as expanded:
+                        page.get_by_role("button",name="ثبت بازخوانی صفحات مشکوک").click()
+                    assert expanded.value.status==200,expanded.value.text()
+                    expect(page.get_by_text("بازبینی ۲",exact=False)).to_be_visible()
+                    detail=page.request.get(url+"/factory/api/docs/"+re.search(r"doc=([a-f0-9]+)",page.url)[1]).json()
+                    assert detail["sidecar"]["repair_required_pages"]==[1,2]
+                    assert detail["sidecar"]["correction"]["submitted_pages"]==[1]
+                    assert detail["sidecar"]["correction"]["carried_pages"]==[2]
+                    assert next(b for b in detail["sidecar"]["blocks"] if b["page"]==2)["id"]==next(b for b in prior["sidecar"]["blocks"] if b["page"]==2)["id"]
+                    print("PASS: additional original page review preserves already pinned page and coverage",flush=True)
                     page.locator("#reviewer").fill("Fixture review")
                     page.locator("#review-note").fill("Known source only, not product acceptance")
                     page.get_by_role("button",name="تأیید تبدیل").click()
@@ -438,7 +457,7 @@ def main():
                     with page.expect_response(lambda r:r.url.endswith("/api/evidence")) as found:
                         page.get_by_role("button",name="جست‌وجوی شواهد").click()
                     witness,=[h["evidence"] for h in found.value.json()["hits"] if "1234567890" in h["evidence"]["quote"]]
-                    assert witness["part"]=="page:2:manual-transcription:block:1:review:1" and witness["part_bbox"] is None
+                    assert witness["part"]=="page:2:manual-transcription:block:1:review:2" and witness["part_bbox"] is None
                     assert detail["markdown"][witness["start"]:witness["end"]]==witness["quote"]
                     expect(page.locator(".evidence-hit blockquote").first).to_contain_text("1234567890")
                     with page.expect_response(lambda r:"/factory/api/witness-page?" in r.url) as original:

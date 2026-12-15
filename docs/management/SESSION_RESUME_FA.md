@@ -339,3 +339,6 @@ HEAD اجرایی c35d94a9349496b445dc18fa3384e2f970efd2ee؛ رگرسیون نه
 
 ## Q08 ورود مقالات کامل
 49580610777 Chromium نهایی SUCCESS. [گزارش](../reports/execution/2026-12-15_Q08_PUBLISHER_FULL_PDF_INTAKE_FA.md)؛ CI NOT_RUN، گروه دوره‌های مستقل، 10+10 هدف نمونه، inventory 24 شماره، license/DOI/range/SHA، Factory offline و review queue بدون تصویب/ایندکس، اندازه واقعی quota. بعد از دریافت نتیجه، مانع ظرفیت و review را طبق اندازه واقعی حل کن؛ 100+100 و داوری علمی باز. API صفر.
+
+## Q02 بازخوانی افزایشی صفحات
+[گزارش](../reports/execution/2026-12-15_Q02_INCREMENTAL_PAGE_REVIEW_FA.md)؛ CI NOT_RUN. رفع محدودیت صفحه خارج از repair list؛ اعتبارسنجی coverage پیشین و افزودن صفحات جدید، no automatic approval. Q08 49582854465 در حال تبدیل، 138/138 و Chromium قبلی PASS. نتیجه هر دو را بررسی کن؛ مقاله کامل بدون تأیید علمی، API صفر.
