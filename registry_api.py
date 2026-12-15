@@ -13,15 +13,19 @@ from knowledge_registry import list_drafts
 from knowledge_versions import active_versions, search_active, stage_version
 
 
-def application(db_path, generate=None):
+def application(db_path, generate=None, jobs=None):
     from chat_http import chat_handler
+    from ingest_http import ingest_handler
 
     handle_chat = chat_handler(db_path, generate)
+    handle_ingest = ingest_handler(jobs)
     def app(environ, start_response):
         method, path = environ["REQUEST_METHOD"], environ["PATH_INFO"]
         media = "application/json"
         headers = [("Cache-Control", "no-store")]
-        if path in ("/chat", "/api/v1/chat"):
+        if path in ("/import", "/api/v1/ingest"):
+            status, media, body = handle_ingest(environ)
+        elif path in ("/chat", "/api/v1/chat"):
             status, media, body = handle_chat(environ)
         elif method != "GET":
             status, body = "405 Method Not Allowed", '{"error":"method_not_allowed"}'
@@ -81,7 +85,7 @@ def application(db_path, generate=None):
                             'padding:0 1rem;color:#17233a;background:#f7f9fd}table{width:100%;'
                             'border-collapse:collapse;background:white}td,th{padding:.75rem;'
                             'text-align:start;border-bottom:1px solid #dfe5ef}</style>'
-                            '<main><h1>پیش‌نویس‌های دانش</h1><a href="/chat">چت دانش محلی</a><form action="/">'
+                            '<main><h1>پیش‌نویس‌های دانش</h1><a href="/chat">چت دانش محلی</a> <a href="/import">ورود اسناد</a><form action="/">'
                             '<label>پیکره <input name="corpus" required></label> '
                             '<label>پرسش <input name="q" required maxlength="1024"></label> '
                             '<button>جست‌وجو در نسخهٔ فعال</button></form><table><thead><tr>'
@@ -108,24 +112,34 @@ def main():
     serve = sub.add_parser("serve")
     serve.add_argument("--port", type=int, default=8765)
     serve.add_argument("--gguf", type=Path)
+    serve.add_argument("--e5", type=Path)
     args = parser.parse_args()
     if args.command == "stage":
         row = stage_version(args.db, args.store or args.db.parent / "artifacts",
                             args.dense, args.sparse, revision=args.revision,
                           dense_sha=args.dense_sha, sparse_sha=args.sparse_sha)
         print(json.dumps(row, ensure_ascii=False))
-    elif args.gguf is None:
-        with make_server("127.0.0.1", args.port, application(args.db)) as server:
-            server.serve_forever()
     else:
-        from contextlib import closing
-        from llama_cpp import Llama
-        from knowledge_chat import local_backend
+        from contextlib import ExitStack, closing
 
-        with closing(Llama(model_path=str(args.gguf), n_ctx=2048, n_threads=4,
-                           n_gpu_layers=0, verbose=False)) as llm:
-            app = application(args.db, local_backend(llm, args.gguf.name))
-            with make_server("127.0.0.1", args.port, app) as server:
+        with ExitStack() as stack:
+            generate = None
+            jobs = None
+            if args.e5:
+                from sentence_transformers import SentenceTransformer
+                from ingest_jobs import IngestJobs
+
+                embedder = SentenceTransformer(str(args.e5.resolve()), device="cpu",
+                                                local_files_only=True, trust_remote_code=False)
+                jobs = IngestJobs(args.db, args.db.parent / "ingest", embedder, args.e5.name)
+            if args.gguf:
+                from llama_cpp import Llama
+                from knowledge_chat import local_backend
+
+                llm = stack.enter_context(closing(Llama(model_path=str(args.gguf), n_ctx=2048,
+                                                        n_threads=4, n_gpu_layers=0, verbose=False)))
+                generate = local_backend(llm, args.gguf.name)
+            with make_server("127.0.0.1", args.port, application(args.db, generate, jobs)) as server:
                 server.serve_forever()
 
 

@@ -22,10 +22,12 @@ def main():
     parser.add_argument("--browser", type=Path, required=True)
     parser.add_argument("--db", type=Path, required=True)
     parser.add_argument("--gguf", type=Path)
+    parser.add_argument("--e5-upload", type=Path)
     args = parser.parse_args()
     version = subprocess.check_output([str(args.browser), "--version"], text=True).strip()
     with ExitStack() as stack:
         generate = None
+        jobs = None
         db = args.db
         if args.gguf:
             from llama_cpp import Llama
@@ -38,7 +40,18 @@ def main():
             llm = stack.enter_context(closing(Llama(model_path=str(args.gguf), n_ctx=512,
                                                     n_threads=4, n_gpu_layers=0, verbose=False)))
             generate = local_backend(llm, args.gguf.name)
-        server = stack.enter_context(make_server("127.0.0.1", 0, application(db, generate)))
+        if args.e5_upload:
+            from sentence_transformers import SentenceTransformer
+            from ingest_jobs import IngestJobs
+            import torch
+
+            torch.set_num_threads(4)
+            work_root = Path(stack.enter_context(TemporaryDirectory()))
+            db = work_root / "upload.sqlite3"
+            model = SentenceTransformer(str(args.e5_upload.resolve()), device="cpu",
+                                        local_files_only=True, trust_remote_code=False)
+            jobs = IngestJobs(db, work_root / "runtime", model, args.e5_upload.name)
+        server = stack.enter_context(make_server("127.0.0.1", 0, application(db, generate, jobs)))
         thread = Thread(target=server.serve_forever)
         thread.start()
         try:
@@ -51,7 +64,7 @@ def main():
                     [str(args.browser), "--headless", "--disable-gpu",
                      "--disable-background-networking", "--no-first-run",
                      f"--user-data-dir={work}", "--remote-debugging-port=0",
-                     base + ("/chat" if args.gguf else "")],
+                     base + ("/import" if jobs else "/chat" if args.gguf else "")],
                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 )
                 try:
@@ -86,31 +99,53 @@ def main():
                                 sleep(0.1)
                             raise AssertionError("browser condition did not become true")
 
-                        wait_for("!!document.querySelector('[name=q]')")
-                        home = evaluate("document.documentElement.outerHTML")
-                        assert 'dir="rtl"' in home
-                        if not args.gguf:
-                            assert "فعال" in home
-                        question = "ساعت کتابخانه چند است؟" if args.gguf else "کتابخانه"
-                        evaluate("document.querySelector('[name=corpus]').value='lifecycle-dev';"
-                                 "document.querySelector('[name=q]').value=" + json.dumps(question)
-                                 + ";document.forms[0].requestSubmit(); true")
-                        if args.gguf:
-                            wait_for("!!document.querySelector('article')")
-                            rendered = evaluate("document.querySelector('article').innerText")
-                            assert "ساعت کتابخانه هشت است." not in rendered
-                            if "شاهد کافی پیدا نشد." in rendered:
-                                response_status = "no_evidence"
-                            else:
-                                assert " revised.txt" in rendered or "revised.txt" in rendered
-                                assert "ساعت کتابخانه نه است." in rendered
-                                response_status = "answered"
-                            evaluate("location.href='/chat?corpus=lifecycle-dev'; true")
-                            wait_for("!!document.querySelector('article')")
-                            assert evaluate("document.querySelector('article').innerText") == rendered
+                        if jobs:
+                            wait_for("!!document.querySelector('input[type=file]')")
+                            evaluate("""(() => {
+                                const files = new DataTransfer();
+                                files.items.add(new File(['کتابخانه امروز باز است.'], 'library.txt'));
+                                files.items.add(new File(['سند,شرح\\nاول,مرکز مرمت باز است'], 'catalog.csv'));
+                                files.items.add(new File(['bad pdf'], 'broken.pdf'));
+                                document.querySelector('[name=files]').files = files.files;
+                                document.querySelector('[name=corpus]').value = 'upload-dev';
+                                document.forms[0].requestSubmit();
+                                return true;
+                            })()""")
+                            wait_for("document.querySelector('#result').textContent.includes('پیش‌نویس ثبت شد')")
+                            assert "broken.pdf" in evaluate("document.querySelector('#result').textContent")
+                            from knowledge_registry import list_drafts
+                            from knowledge_versions import active_versions
+
+                            [draft] = list_drafts(db)
+                            assert draft["members"] >= 2 and not active_versions(db)
+                            upload_result = {"draft_id": draft["id"], "members": draft["members"],
+                                             "quarantine_rendered": True, "active_versions": 0}
                         else:
-                            wait_for("document.body.innerText.includes('ساعت کتابخانه نه است.')")
-                            assert "ساعت کتابخانه هشت است." not in evaluate("document.body.innerText")
+                            wait_for("!!document.querySelector('[name=q]')")
+                            home = evaluate("document.documentElement.outerHTML")
+                            assert 'dir="rtl"' in home
+                            if not args.gguf:
+                                assert "فعال" in home
+                            question = "ساعت کتابخانه چند است؟" if args.gguf else "کتابخانه"
+                            evaluate("document.querySelector('[name=corpus]').value='lifecycle-dev';"
+                                     "document.querySelector('[name=q]').value=" + json.dumps(question)
+                                     + ";document.forms[0].requestSubmit(); true")
+                            if args.gguf:
+                                wait_for("!!document.querySelector('article')")
+                                rendered = evaluate("document.querySelector('article').innerText")
+                                assert "ساعت کتابخانه هشت است." not in rendered
+                                if "شاهد کافی پیدا نشد." in rendered:
+                                    response_status = "no_evidence"
+                                else:
+                                    assert " revised.txt" in rendered or "revised.txt" in rendered
+                                    assert "ساعت کتابخانه نه است." in rendered
+                                    response_status = "answered"
+                                evaluate("location.href='/chat?corpus=lifecycle-dev'; true")
+                                wait_for("!!document.querySelector('article')")
+                                assert evaluate("document.querySelector('article').innerText") == rendered
+                            else:
+                                wait_for("document.body.innerText.includes('ساعت کتابخانه نه است.')")
+                                assert "ساعت کتابخانه هشت است." not in evaluate("document.body.innerText")
                     finally:
                         ws.close()
                 finally:
@@ -119,6 +154,9 @@ def main():
         finally:
             server.shutdown()
             thread.join()
+    if args.e5_upload:
+        print(json.dumps({"exit": 0, "browser": version, "upload": upload_result}, indent=2))
+        return
     print(json.dumps({"exit": 0, "browser": version, "rtl_form": True,
                       "active_content_rendered": True, "old_content_absent": True,
                       "local_chat_and_history": bool(args.gguf),

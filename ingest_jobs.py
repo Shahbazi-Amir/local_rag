@@ -1,0 +1,103 @@
+"""Bounded local upload jobs that publish only validated drafts."""
+
+from base64 import b64decode
+from contextlib import closing
+from hashlib import sha256
+import json
+from pathlib import Path
+import sqlite3
+from threading import Thread
+
+from knowledge_ingest import EXTRACTORS
+from knowledge_part_index import build_part_index
+from knowledge_snapshot import save_dense_snapshot
+from knowledge_sparse import build_sparse_index, save_sparse_index
+from knowledge_versions import stage_version
+
+
+class IngestJobs:
+    def __init__(self, db, runtime, embedder, revision):
+        self.db = db
+        self.runtime = runtime
+        self.embedder = embedder
+        self.revision = revision
+        runtime.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with closing(sqlite3.connect(db)) as conn, conn:
+            conn.execute("""CREATE TABLE IF NOT EXISTS ingest_jobs_v1 (
+                         id TEXT PRIMARY KEY, phase TEXT NOT NULL, result TEXT)""")
+            conn.execute("UPDATE ingest_jobs_v1 SET phase='interrupted' "
+                         "WHERE phase IN ('queued','indexing','staging')")
+
+    def get(self, identifier):
+        with closing(sqlite3.connect(self.db)) as conn:
+            row = conn.execute("SELECT phase,result FROM ingest_jobs_v1 WHERE id=?",
+                               (identifier,)).fetchone()
+        if row is None:
+            raise LookupError("unknown job")
+        return {"id": identifier, "phase": row[0], "result": json.loads(row[1]) if row[1] else None}
+
+    def start(self, corpus, entries):
+        if not isinstance(corpus, str) or not corpus.strip() or len(corpus) > 160 or (
+            not isinstance(entries, list) or not 1 <= len(entries) <= 8
+        ):
+            raise ValueError("invalid batch")
+        files = {}
+        for entry in entries:
+            name, encoded = entry["name"], entry["base64"]
+            if (not isinstance(name, str) or Path(name).name != name or name in files
+                    or Path(name).suffix.lower() not in EXTRACTORS or len(name.encode()) > 200
+                    or any(char in name for char in "\\/:\x00") or not isinstance(encoded, str)):
+                raise ValueError("invalid filename")
+            files[name] = b64decode(encoded, validate=True)
+        if sum(map(len, files.values())) > 2_000_000:
+            raise ValueError("batch too large")
+        identity = [corpus, self.revision, [(name, sha256(raw).hexdigest())
+                                             for name, raw in sorted(files.items())]]
+        identifier = sha256(json.dumps(identity, ensure_ascii=False).encode()).hexdigest()
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            conn.execute("BEGIN IMMEDIATE")
+            existing = conn.execute("SELECT phase FROM ingest_jobs_v1 WHERE id=?",
+                                    (identifier,)).fetchone()
+            if existing and existing[0] in ("queued", "indexing", "staging", "staged"):
+                return identifier
+            if conn.execute("SELECT 1 FROM ingest_jobs_v1 WHERE phase IN ('queued','indexing','staging')").fetchone():
+                raise RuntimeError("another import is running")
+            conn.execute("INSERT OR REPLACE INTO ingest_jobs_v1 VALUES (?, 'queued', NULL)",
+                         (identifier,))
+        Thread(target=self._run, args=(identifier, corpus, files), daemon=True).start()
+        return identifier
+
+    def _update(self, identifier, phase, result=None):
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            conn.execute("UPDATE ingest_jobs_v1 SET phase=?,result=? WHERE id=?",
+                         (phase, json.dumps(result, ensure_ascii=False) if result else None, identifier))
+
+    def _run(self, identifier, corpus, files):
+        from tempfile import TemporaryDirectory
+        from dataclasses import asdict
+
+        try:
+            self._update(identifier, "indexing")
+            with TemporaryDirectory(dir=self.runtime) as work:
+                source = Path(work)
+                paths = []
+                for name, raw in files.items():
+                    path = source / name
+                    path.write_bytes(raw)
+                    paths.append(path)
+                dense, rejects = build_part_index(self.embedder, self.revision, corpus, paths,
+                                                  checkpoint=self.runtime / "embedding.sqlite3",
+                                                  normalization="persian.v2")
+                quarantine = [asdict(item) for item in rejects]
+                if not dense.chunks:
+                    self._update(identifier, "failed", {"quarantine": quarantine})
+                    return
+                self._update(identifier, "staging")
+                dense_path, sparse_path = source / "dense.zip", source / "sparse.json"
+                draft = stage_version(self.db, self.runtime / "artifacts", dense_path, sparse_path,
+                                      revision=self.revision,
+                                      dense_sha=save_dense_snapshot(dense, dense_path),
+                                      sparse_sha=save_sparse_index(build_sparse_index(dense), sparse_path))
+                self._update(identifier, "staged", {"draft": draft, "quarantine": quarantine})
+        except Exception:
+            self._update(identifier, "failed", {"error": "ingest_failed"})
