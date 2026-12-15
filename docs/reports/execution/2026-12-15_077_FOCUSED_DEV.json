@@ -1,0 +1,188 @@
+{
+  "system_prompt_only": [
+    {
+      "policy_sha256": "9034dfe722fe8db09b820e8ab2168adcf11a7e8b3a0d28c56ce2e1164171ab72",
+      "same_questions_and_evidence": true,
+      "cases_planned": [
+        "instruction",
+        "multiple"
+      ],
+      "before": {
+        "attempts": {
+          "complete": 19,
+          "reconciled": 1
+        },
+        "unresolved_reserve_rial": "0",
+        "accounted_budget_debit_rial": "8425.2",
+        "verified_panel_rial": "386"
+      },
+      "reservation_rial_per_request": 629145.6
+    },
+    {
+      "case": "instruction",
+      "status": "no_evidence",
+      "expected_numbers_preserved": false,
+      "claims": [],
+      "provider_citation_count": 0,
+      "usage": {
+        "input_tokens": 1028,
+        "output_tokens": 24,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 2.8672709190004753,
+      "rated_cost_rial": "359.68",
+      "budget_debit_rial": "449.6"
+    },
+    {
+      "after": {
+        "attempts": {
+          "complete": 20,
+          "reconciled": 1
+        },
+        "unresolved_reserve_rial": "0",
+        "accounted_budget_debit_rial": "8874.8",
+        "verified_panel_rial": "386"
+      }
+    }
+  ],
+  "focused_question": [
+    {
+      "policy_sha256": "2ac90dcdd4c564c9fabf32f16c8cfd7078615393d7ca1341d7a3db4b626b3a43",
+      "same_questions_and_evidence": true,
+      "cases_planned": [
+        "instruction",
+        "multiple"
+      ],
+      "before": {
+        "attempts": {
+          "complete": 20,
+          "reconciled": 1
+        },
+        "unresolved_reserve_rial": "0",
+        "accounted_budget_debit_rial": "8874.8",
+        "verified_panel_rial": "386"
+      },
+      "reservation_rial_per_request": 629145.6
+    },
+    {
+      "case": "instruction",
+      "status": "answered",
+      "expected_numbers_preserved": true,
+      "claims": [
+        {
+          "text": "نسخهٔ Tesseract.js برابر با 6.0.1 بود.",
+          "citations": [
+            {
+              "source": "docs_reports_execution_2026-12-15_042_FA.md.txt",
+              "line": 5
+            }
+          ]
+        }
+      ],
+      "provider_citation_count": 1,
+      "usage": {
+        "input_tokens": 1012,
+        "output_tokens": 130,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 25.32703568800025,
+      "rated_cost_rial": "490.24",
+      "budget_debit_rial": "612.8"
+    },
+    {
+      "case": "multiple",
+      "status": "answered",
+      "expected_numbers_preserved": true,
+      "claims": [
+        {
+          "text": "نسخهٔ Tesseract.js در OCR فارسی 6.0.1 و بستهٔ زبانی fas نسخهٔ 1.0.0 بود.",
+          "citations": [
+            {
+              "source": "docs_reports_execution_2026-12-15_042_FA.md.txt",
+              "line": 5
+            }
+          ]
+        },
+        {
+          "text": "مقادیر p50/p95 تکمیل درخواست‌های استخراجی Qwen برابر ۹٫۹۳۸/۱۰٫۸۴۲ ثانیه بود.",
+          "citations": [
+            {
+              "source": "docs_reports_execution_2026-12-15_045_FA.md.txt",
+              "line": 9
+            },
+            {
+              "source": "docs_reports_execution_2026-12-15_LR01_HANDOFF_FA.md.txt",
+              "line": 11
+            }
+          ]
+        }
+      ],
+      "provider_citation_count": 3,
+      "usage": {
+        "input_tokens": 1065,
+        "output_tokens": 317,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "latency_seconds": 3.172161366999717,
+      "rated_cost_rial": "746.56",
+      "budget_debit_rial": "933.2"
+    },
+    {
+      "after": {
+        "attempts": {
+          "complete": 22,
+          "reconciled": 1
+        },
+        "unresolved_reserve_rial": "0",
+        "accounted_budget_debit_rial": "10420.8",
+        "verified_panel_rial": "386"
+      }
+    }
+  ],
+  "read_only_citation_replay": {
+    "cases": [
+      {
+        "source": "073",
+        "provider_citations": 3,
+        "displayed_citations": 2,
+        "claims": [
+          {
+            "text": "نسخهٔ Tesseract.js برابر با ۶.۰.۱ و نسخهٔ بستهٔ زبانی fas برابر با ۱.۰.۰ است.",
+            "sources": [
+              "docs_reports_execution_2026-12-15_042_FA.md.txt"
+            ]
+          },
+          {
+            "text": "مقادیر p50/p95 تکمیل درخواست‌های Qwen استخراجی ۹٫۹۳۸/۱۰٫۸۴۲ ثانیه بود.",
+            "sources": [
+              "docs_reports_execution_2026-12-15_045_FA.md.txt"
+            ]
+          }
+        ]
+      },
+      {
+        "source": "077-v3",
+        "provider_citations": 3,
+        "displayed_citations": 2,
+        "claims": [
+          {
+            "text": "نسخهٔ Tesseract.js در OCR فارسی 6.0.1 و بستهٔ زبانی fas نسخهٔ 1.0.0 بود.",
+            "sources": [
+              "docs_reports_execution_2026-12-15_042_FA.md.txt"
+            ]
+          },
+          {
+            "text": "مقادیر p50/p95 تکمیل درخواست‌های استخراجی Qwen برابر ۹٫۹۳۸/۱۰٫۸۴۲ ثانیه بود.",
+            "sources": [
+              "docs_reports_execution_2026-12-15_045_FA.md.txt"
+            ]
+          }
+        ]
+      }
+    ],
+    "new_dispatches": 0
+  }
+}

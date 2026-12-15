@@ -1,8 +1,9 @@
 """Approved, budgeted Arvan generation from version-bound chat evidence."""
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from hashlib import sha256
 import json
+import re
 from types import SimpleNamespace
 
 from arvan import ArvanGemini, ArvanSettings, MODEL, post_arvan
@@ -18,6 +19,37 @@ def chunk_pin(chunk):
     return sha256(canonical(asdict(chunk))).hexdigest()
 
 
+FOCUSED_POLICY = "focused-evidence-v3"
+_NUMBER_CHARS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩٫٬", "01234567890123456789.,")
+
+
+def number_tokens(text):
+    normalized = text.translate(_NUMBER_CHARS)
+    normalized = re.sub(r"(?<=\d)[,،](?=\d{3}(?:\D|$))", "", normalized)
+    return set(re.findall(r"(?<![\w.])\d+(?:\.\d+)*(?!\w)", normalized))
+
+
+def retain_numeric_support(claims):
+    """Keep cited number-bearing passages as a limited check, not entailment."""
+    retained = []
+    for claim in claims:
+        needed = number_tokens(claim.text)
+        if not needed:
+            retained.append(claim)
+            continue
+        matches = [(chunk, needed & number_tokens(chunk.quote)) for chunk in claim.citations]
+        if needed != set().union(*(tokens for _, tokens in matches)):
+            continue
+        uncovered = needed.copy()
+        selected = set()
+        for chunk, tokens in sorted(matches, key=lambda match: -len(match[1])):
+            if uncovered & tokens:
+                selected.add(chunk.id)
+                uncovered.difference_update(tokens)
+        retained.append(Claim(claim.text, tuple(chunk for chunk, _ in matches if chunk.id in selected)))
+    return tuple(retained)
+
+
 @dataclass(frozen=True)
 class ArvanChat:
     adapter: ArvanGemini
@@ -27,7 +59,7 @@ class ArvanChat:
     versions: dict
     wire_limit: int
 
-    def __call__(self, question, hits, version):
+    def prepare(self, question, hits, version):
         approved = self.versions.get(version)
         if approved is None:
             raise GenerationError("active version not approved for external generation")
@@ -47,12 +79,17 @@ class ArvanChat:
             question, evidence, 30, 512, self.wire_limit + 512,
             render=render, count_tokens=lambda payload: len(payload.encode()),
         )
-        request = context.request
+        return context.request
+
+    def request_key(self, request, version):
+        return sha256(canonical({"purpose": "active-chat-v1", "version": version,
+                                 "payload": self.adapter.payload(request)})).hexdigest()
+
+    def __call__(self, question, hits, version):
+        request = self.prepare(question, hits, version)
         if request is None:
             return GenerationResult("arvan", MODEL, "no_evidence", (), "generative")
-        payload = self.adapter.payload(request)
-        key = sha256(canonical({"purpose": "active-chat-v1", "version": version,
-                               "payload": payload})).hexdigest()
+        key = self.request_key(request, version)
         data = run_once(self.ledger, key, self.budget,
                         lambda: self.adapter.generate(request), self.canary_key)
         originals = {chunk.id: chunk for chunk in request.evidence}
@@ -63,7 +100,10 @@ class ArvanChat:
                            for row in data["claims"])
         except (KeyError, TypeError) as exc:
             raise GenerationError("cached citation not in approved evidence") from exc
-        return GenerationResult(data["backend"], data["model"], data["status"], claims, "generative",
+        if self.adapter.focused:
+            claims = retain_numeric_support(claims)
+        status = "answered" if claims else "no_evidence"
+        return GenerationResult(data["backend"], data["model"], status, claims, "generative",
                                 Usage(**data["usage"]), data["provider_response_id"])
 
 
@@ -89,5 +129,9 @@ def load_arvan_chat(path, expected_sha, *, ledger=None):
         ledger = ledger.resolve(strict=True)
         if not ledger.is_file():
             raise ValueError("the dedicated Arvan ledger must be an existing file")
-    return ArvanChat(adapter, ledger or LEDGER, budget, canary_checkpoint_key(payload_sha, label),
+    response_policy = doc.get("response_policy")
+    if response_policy not in (None, FOCUSED_POLICY):
+        raise ValueError("unsupported Arvan response policy")
+    return ArvanChat(replace(adapter, focused=response_policy == FOCUSED_POLICY),
+                     ledger or LEDGER, budget, canary_checkpoint_key(payload_sha, label),
                      doc["approved_versions"], doc["wire_limit"])
