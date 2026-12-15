@@ -303,3 +303,6 @@ Q04/Q02 مشاهده شاهد پین‌شده: رگرسیون نهایی 4958061
 Q08/Q02: [ورود PDF کامل و صف بازبینی](../reports/execution/2026-12-15_Q08_PUBLISHER_FULL_PDF_INTAKE_FA.md)؛ inventory نامزدهای دو گروه و نمونه واقعی محدود، CI NOT_RUN؛ R1/R7 PARTIAL، G1/G7 باز. Chromium 49580610777 SUCCESS.
 
 Q02: [بازخوانی افزایشی صفحات PDF دارای هشدار](../reports/execution/2026-12-15_Q02_INCREMENTAL_PAGE_REVIEW_FA.md)؛ CI NOT_RUN؛ R1/R4 PARTIAL، G1/G4 باز. Q08 49582854465 در حال اجرای تبدیل واقعی؛ 138/138 49583087427 و Chromium 49582854307 SUCCESS پیش از این تغییر.
+
+### نتیجه واقعی Q08 و Q02
+49582854465 SUCCESS اجرایی: A/B هرکدام 10 PDF مجاز کامل مطابق range، 203 صفحه، 20/20 تبدیل و preview، 20/20 منع ساخت دانش، همه نیازمند داوری، 11 سند/51 صفحه repair؛ 70/108 لینک نامزد. 36,588,764 bytes فضای خصوصی واقعی، سناریوی 200≈349MiB بیش از quota 256MiB بدون ایندکس و backup. R1/R7 PARTIAL؛ G1/G7 باز. Q02 incremental repair 49583786183 138/138 SUCCESS، Chromium 49583786220 in_progress/pending؛ هیچ ارتقای گیت، API صفر.

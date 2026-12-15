@@ -171,3 +171,5 @@
 - [Q08 — ورود PDF کامل ناشر و صف بازبینی](execution/2026-12-15_Q08_PUBLISHER_FULL_PDF_INTAKE_FA.md)
 
 - [Q02 — بازخوانی افزایشی صفحه‌های دیگر PDF](execution/2026-12-15_Q02_INCREMENTAL_PAGE_REVIEW_FA.md)
+
+- [رسید واقعی Q08 ورود 20 PDF کامل ناشر](execution/2026-12-15_Q08_PUBLISHER_FULL_PDF_INTAKE_RECEIPT.json)
