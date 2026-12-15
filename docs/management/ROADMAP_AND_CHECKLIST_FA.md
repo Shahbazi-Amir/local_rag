@@ -243,3 +243,5 @@ Q02: [کنترل PDF ترکیبی](../reports/execution/2026-12-15_Q02_PARTIAL_S
 Q04: [تولید محدود آزمایشی](../reports/execution/2026-12-15_Q04_BOUNDED_GENERATION_FA.md)؛ CI NOT_RUN، G2 باز.
 
 Q07: [ظرفیت سریالی](../reports/execution/2026-12-15_Q07_SERIAL_LATENCY_FA.md)؛ CI NOT_RUN، G6 باز.
+
+Q08: [پیش‌بررسی دو پیکره](../reports/execution/2026-12-15_Q08_CORPUS_PREFLIGHT_FA.md)؛ CI NOT_RUN؛ R7 PARTIAL، G7 باز.

@@ -119,3 +119,5 @@
 - [Q04 — تولید محدود آزمایشی](execution/2026-12-15_Q04_BOUNDED_GENERATION_FA.md)
 
 - [Q07 — ظرفیت سریالی آفلاین](execution/2026-12-15_Q07_SERIAL_LATENCY_FA.md)
+
+- [Q08 — پیش‌بررسی دو پیکره](execution/2026-12-15_Q08_CORPUS_PREFLIGHT_FA.md)
