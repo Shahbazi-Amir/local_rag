@@ -1,0 +1,29 @@
+{
+  "cancel": {
+    "exit": 0,
+    "cancelled_while_indexing": true,
+    "no_draft_after_cancel": true,
+    "retry_same_id": true,
+    "encoder_calls_total": 1,
+    "fixture_encoder": true
+  },
+  "browser": {
+    "exit": 0,
+    "browser": "Google Chrome 150.0.7871.125",
+    "upload": {
+      "draft_id": "5c8844fd96773d9367964d61fd08d0df9df74c1abd0583d90736d9a90d8cfc68",
+      "members": 5,
+      "quarantine_rendered": true,
+      "active_versions": 0,
+      "chat": {
+        "version_id": "5c8844fd96773d9367964d61fd08d0df9df74c1abd0583d90736d9a90d8cfc68",
+        "status": "answered",
+        "mode": "extractive",
+        "sources": [
+          "library.txt"
+        ],
+        "expected_source_selected": true
+      }
+    }
+  }
+}

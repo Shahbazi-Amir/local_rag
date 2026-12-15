@@ -23,7 +23,7 @@ def application(db_path, generate=None, jobs=None):
         method, path = environ["REQUEST_METHOD"], environ["PATH_INFO"]
         media = "application/json"
         headers = [("Cache-Control", "no-store")]
-        if path in ("/import", "/api/v1/ingest"):
+        if path in ("/import", "/api/v1/ingest", "/api/v1/ingest/cancel"):
             status, media, body = handle_ingest(environ)
         elif path in ("/chat", "/api/v1/chat"):
             status, media, body = handle_chat(environ)

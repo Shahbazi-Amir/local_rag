@@ -21,12 +21,19 @@ label{display:block;margin:1rem}pre{white-space:pre-wrap}</style>
 <h1>ورود اسناد</h1><form id="upload">
 <label>پیکره <input name="corpus" required maxlength="160"></label>
 <label>فایل‌ها <input name="files" type="file" multiple required></label>
-<button>ایجاد پیش‌نویس</button></form><pre id="result" role="status"></pre>
+<button>ایجاد پیش‌نویس</button> <button type="button" id="cancel" disabled>توقف</button></form><pre id="result" role="status"></pre>
 <a href="/">رجیستر دانش</a><script>
 const form = document.querySelector('#upload');
 const result = document.querySelector('#result');
+const stop = document.querySelector('#cancel');
+let jobId;
+stop.onclick = async () => {
+  const response = await fetch('/api/v1/ingest/cancel', {method:'POST',
+    body:JSON.stringify({id:jobId, token:TOKEN})});
+  if (!response.ok) result.textContent = 'توقف در این مرحله ممکن نیست.';
+};
 const labels = {queued:'در صف', indexing:'در حال ایندکس', staging:'در حال ثبت',
-                staged:'پیش‌نویس ثبت شد', failed:'ناموفق', interrupted:'متوقف‌شده'};
+                cancelling:'در انتظار توقف', cancelled:'لغو شد', staged:'پیش‌نویس ثبت شد', failed:'ناموفق', interrupted:'متوقف‌شده'};
 function read(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -48,9 +55,11 @@ form.onsubmit = async ev => {
                           token:TOKEN})});
     if (!response.ok) throw new Error('ثبت دسته ممکن نشد.');
     let job = await response.json();
+    jobId = job.id;
+    stop.disabled = false;
     do {
       result.textContent = labels[job.phase];
-      if (['staged', 'failed', 'interrupted'].includes(job.phase)) break;
+      if (['staged', 'failed', 'interrupted', 'cancelled'].includes(job.phase)) break;
       await new Promise(resolve => setTimeout(resolve, 300));
       const poll = await fetch('/api/v1/ingest?id=' + encodeURIComponent(job.id));
       if (!poll.ok) throw new Error('وضعیت دسته قابل خواندن نیست.');
@@ -60,11 +69,12 @@ form.onsubmit = async ev => {
       result.textContent += '\\nقرنطینه: ' + job.result.quarantine.map(row => row.source).join('، ');
   } catch (error) {
     result.textContent = error.message;
-  } finally { form.querySelector('button').disabled = false; }
+  } finally { form.querySelector('button').disabled = false; stop.disabled = true; }
 };
 </script>'''.replace("TOKEN", json.dumps(token))
             return "200 OK", "text/html", page
-        if path != "/api/v1/ingest" or method not in ("GET", "POST"):
+        if not ((path == "/api/v1/ingest" and method in ("GET", "POST")) or
+                (path == "/api/v1/ingest/cancel" and method == "POST")):
             return "405 Method Not Allowed", "application/json", '{"error":"method_not_allowed"}'
         try:
             if method == "GET":
@@ -78,7 +88,11 @@ form.onsubmit = async ev => {
                 key = payload.get("token", "") if isinstance(payload, dict) else ""
                 if not isinstance(key, str) or not compare_digest(key.encode(), token.encode()):
                     return "403 Forbidden", "application/json", '{"error":"invalid_token"}'
-                identifier = jobs.start(payload["corpus"], payload["files"])
+                if path.endswith("/cancel"):
+                    identifier = payload["id"]
+                    jobs.cancel(identifier)
+                else:
+                    identifier = jobs.start(payload["corpus"], payload["files"])
                 status = "202 Accepted"
             return status, "application/json", json.dumps(jobs.get(identifier), ensure_ascii=False)
         except LookupError:

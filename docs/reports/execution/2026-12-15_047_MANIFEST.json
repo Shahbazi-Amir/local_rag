@@ -1,0 +1,7 @@
+{
+  "base": "b91e7b8",
+  "exit": 0,
+  "receipt_sha256": "f28eaf919eaad12f5a5128b7991964378a8e4445907e8f84cdec9fcaddb695e9",
+  "test_accessed": false,
+  "fixture_release_only": true
+}

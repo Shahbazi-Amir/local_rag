@@ -120,6 +120,41 @@ def main():
                             assert draft["members"] >= 2 and not active_versions(db)
                             upload_result = {"draft_id": draft["id"], "members": draft["members"],
                                              "quarantine_rendered": True, "active_versions": 0}
+                            if args.gguf:
+                                from hashlib import sha256
+                                from knowledge_versions import move_active
+                                from release_review import pinned_release_review
+
+                                policy = sha256(b"isolated browser journey only").hexdigest()
+                                fields = ("id", "corpus_id", "membership_sha256", "model_revision",
+                                          "dense_sha256", "sparse_sha256")
+                                attestation = {"schema": "release-review.v1", "operation": "confirm",
+                                               "policy_sha256": policy, "gates": {"G1": "PASS", "G2": "PASS"},
+                                               "review_reference": "isolated browser fixture",
+                                               "target": {field: draft[field] for field in fields}}
+                                signed = work_root / "fixture-review.json"
+                                signed.write_text(json.dumps(attestation), encoding="utf-8")
+                                move_active(db, draft["id"], None, pinned_release_review(
+                                    signed, sha256(signed.read_bytes()).hexdigest(), policy, "confirm"))
+                                evaluate("location.href='/chat'; true")
+                                wait_for("!!document.querySelector('textarea[name=q]')")
+                                evaluate("document.querySelector('[name=corpus]').value='upload-dev';"
+                                         "document.querySelector('[name=q]').value='آیا کتابخانه امروز باز است؟';"
+                                         "document.forms[0].requestSubmit(); true")
+                                wait_for("!!document.querySelector('article')")
+                                from knowledge_chat import chat_history
+
+                                [turn] = chat_history(db, "upload-dev")
+                                assert turn["version_id"] == draft["id"]
+                                citations = [citation for claim in turn["result"]["claims"]
+                                             for citation in claim["citations"]]
+                                upload_result["chat"] = {
+                                    "version_id": turn["version_id"], "status": turn["result"]["status"],
+                                    "mode": turn["result"]["mode"],
+                                    "sources": [citation["source"] for citation in citations],
+                                    "expected_source_selected": any(citation["source"] == "library.txt"
+                                                                    for citation in citations),
+                                }
                         else:
                             wait_for("!!document.querySelector('[name=q]')")
                             home = evaluate("document.documentElement.outerHTML")

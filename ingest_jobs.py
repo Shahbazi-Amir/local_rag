@@ -26,7 +26,7 @@ class IngestJobs:
             conn.execute("""CREATE TABLE IF NOT EXISTS ingest_jobs_v1 (
                          id TEXT PRIMARY KEY, phase TEXT NOT NULL, result TEXT)""")
             conn.execute("UPDATE ingest_jobs_v1 SET phase='interrupted' "
-                         "WHERE phase IN ('queued','indexing','staging')")
+                         "WHERE phase IN ('queued','indexing','staging','cancelling')")
 
     def get(self, identifier):
         with closing(sqlite3.connect(self.db)) as conn:
@@ -58,18 +58,38 @@ class IngestJobs:
             conn.execute("BEGIN IMMEDIATE")
             existing = conn.execute("SELECT phase FROM ingest_jobs_v1 WHERE id=?",
                                     (identifier,)).fetchone()
-            if existing and existing[0] in ("queued", "indexing", "staging", "staged"):
+            if existing and existing[0] in ("queued", "indexing", "staging", "cancelling", "staged"):
                 return identifier
-            if conn.execute("SELECT 1 FROM ingest_jobs_v1 WHERE phase IN ('queued','indexing','staging')").fetchone():
+            if conn.execute("SELECT 1 FROM ingest_jobs_v1 WHERE phase IN ('queued','indexing','staging','cancelling')").fetchone():
                 raise RuntimeError("another import is running")
             conn.execute("INSERT OR REPLACE INTO ingest_jobs_v1 VALUES (?, 'queued', NULL)",
                          (identifier,))
         Thread(target=self._run, args=(identifier, corpus, files), daemon=True).start()
         return identifier
 
+    def cancel(self, identifier):
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute("SELECT phase FROM ingest_jobs_v1 WHERE id=?", (identifier,)).fetchone()
+            if row is None:
+                raise LookupError("unknown job")
+            if row[0] not in ("queued", "indexing", "cancelling"):
+                raise RuntimeError("job no longer cancellable")
+            conn.execute("UPDATE ingest_jobs_v1 SET phase='cancelling' WHERE id=?", (identifier,))
+
+    def _advance(self, identifier, expected, target):
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            cursor = conn.execute("UPDATE ingest_jobs_v1 SET phase=? WHERE id=? AND phase=?",
+                                  (target, identifier, expected))
+            if cursor.rowcount:
+                return True
+            conn.execute("UPDATE ingest_jobs_v1 SET phase='cancelled' WHERE id=? AND phase='cancelling'",
+                         (identifier,))
+            return False
+
     def _update(self, identifier, phase, result=None):
         with closing(sqlite3.connect(self.db)) as conn, conn:
-            conn.execute("UPDATE ingest_jobs_v1 SET phase=?,result=? WHERE id=?",
+            conn.execute("UPDATE ingest_jobs_v1 SET phase=CASE WHEN phase='cancelling' THEN 'cancelled' ELSE ? END,result=? WHERE id=?",
                          (phase, json.dumps(result, ensure_ascii=False) if result else None, identifier))
 
     def _run(self, identifier, corpus, files):
@@ -77,7 +97,8 @@ class IngestJobs:
         from dataclasses import asdict
 
         try:
-            self._update(identifier, "indexing")
+            if not self._advance(identifier, "queued", "indexing"):
+                return
             with TemporaryDirectory(dir=self.runtime) as work:
                 source = Path(work)
                 paths = []
@@ -92,7 +113,8 @@ class IngestJobs:
                 if not dense.chunks:
                     self._update(identifier, "failed", {"quarantine": quarantine})
                     return
-                self._update(identifier, "staging")
+                if not self._advance(identifier, "indexing", "staging"):
+                    return
                 dense_path, sparse_path = source / "dense.zip", source / "sparse.json"
                 draft = stage_version(self.db, self.runtime / "artifacts", dense_path, sparse_path,
                                       revision=self.revision,
