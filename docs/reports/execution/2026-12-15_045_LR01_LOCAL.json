@@ -1,0 +1,71 @@
+{
+  "exit": 0,
+  "offline_profile_verified": true,
+  "candidate_receipt_sha256": "f2490a2f052a7068e18cfea4f1bed5d7cc014ed39cb889dd881362a064d0a593",
+  "mode": "extractive-single-citation",
+  "cases": [
+    {
+      "case": "A01",
+      "elapsed_seconds": 11.040007792,
+      "ttft_seconds": 10.925789801,
+      "prompt_tokens": 503,
+      "output_tokens_retokenized": 1,
+      "output_tokens_per_second_including_prefill": 0.09057964621407578,
+      "expected_evidence": true,
+      "gold_in_context": 1,
+      "selected": "ddbec3af707f81cf8e5d23de3c0a4152609998181db12638b16a4ea451038a0e",
+      "selection_matches_qrels": false
+    },
+    {
+      "case": "A03",
+      "elapsed_seconds": 9.521707654,
+      "ttft_seconds": 9.413433652,
+      "prompt_tokens": 479,
+      "output_tokens_retokenized": 1,
+      "output_tokens_per_second_including_prefill": 0.10502317823000029,
+      "expected_evidence": true,
+      "gold_in_context": 2,
+      "selected": "6d0ab0111d3cccef40f934797076c37a6c21c73f50c13b9ab3cad27a070c3648",
+      "selection_matches_qrels": true
+    },
+    {
+      "case": "A07",
+      "elapsed_seconds": 10.050643647,
+      "ttft_seconds": 9.92630865,
+      "prompt_tokens": 485,
+      "output_tokens_retokenized": 1,
+      "output_tokens_per_second_including_prefill": 0.09949611538545479,
+      "expected_evidence": false,
+      "gold_in_context": 0,
+      "selected": null,
+      "selection_matches_qrels": true
+    },
+    {
+      "case": "B04",
+      "elapsed_seconds": 9.9378362,
+      "ttft_seconds": 9.828883201,
+      "prompt_tokens": 500,
+      "output_tokens_retokenized": 1,
+      "output_tokens_per_second_including_prefill": 0.10062552651048928,
+      "expected_evidence": true,
+      "gold_in_context": 1,
+      "selected": null,
+      "selection_matches_qrels": false
+    },
+    {
+      "case": "B07",
+      "elapsed_seconds": 7.276191305,
+      "ttft_seconds": 7.155844926,
+      "prompt_tokens": 347,
+      "output_tokens_retokenized": 1,
+      "output_tokens_per_second_including_prefill": 0.13743453931905655,
+      "expected_evidence": false,
+      "gold_in_context": 0,
+      "selected": null,
+      "selection_matches_qrels": true
+    }
+  ],
+  "p50_seconds": 9.9378362,
+  "p95_seconds": 10.842134963,
+  "peak_rss_bytes_macos": 1229541376
+}

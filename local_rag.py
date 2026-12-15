@@ -117,16 +117,21 @@ def render_evidence_prompt(question, candidates):
     )
 
 
-def select_evidence(llm, question, candidates):
+def evidence_grammar(count):
     from llama_cpp import LlamaGrammar
 
-    prompt = render_evidence_prompt(question, candidates)
-    if len(llm.tokenize(prompt.encode(), special=True)) + 8 > llm.n_ctx():
-        raise ValueError("retrieved evidence and question exceed the local model context")
-    labels = ["NONE", *(str(i) for i in range(1, len(candidates) + 1))]
+    labels = ["NONE", *(str(i) for i in range(1, count + 1))]
     grammar = LlamaGrammar.from_string(
         "root ::= " + " | ".join(json.dumps(label) for label in labels), verbose=False,
     )
+    return labels, grammar
+
+
+def select_evidence(llm, question, candidates):
+    prompt = render_evidence_prompt(question, candidates)
+    if len(llm.tokenize(prompt.encode(), special=True)) + 8 > llm.n_ctx():
+        raise ValueError("retrieved evidence and question exceed the local model context")
+    labels, grammar = evidence_grammar(len(candidates))
     result = llm(prompt, max_tokens=8, temperature=0, grammar=grammar)
     choice = result["choices"][0]["text"].strip()
     if choice not in labels:
