@@ -126,3 +126,6 @@ SHA `f274262e826d56f170dfb6bcadcaee0418a4c6e0`: [Run 49505066245](https://github
 
 ## Q03 — جدول بلند و delta/rebuild کارخانه
 [گزارش](../reports/execution/2026-12-15_Q03_FACTORY_DELTA_FA.md): تقسیم سطری فقط جدول overlength با offset و bbox کل جدول، بدون truncation، ردیف بیش‌ازحد رد. آزمون تازه E5 واقعی دو پیکره تألیفی چندفرمتی و delta/full/reload، مقایسه Dense/Sparse/Hybrid با DEV ثابت؛ هنوز NOT_RUN. ادامه: CI همین SHA و اصلاح نقص، سپس Context/rerank و منابع مستقل. ۰/۸ گیت پذیرفته، هزینه تازه صفر.
+
+## Q03 — checkpoint سبز جدول و دلتا
+کد آزموده `96214d5306963d607561156b44c2f7e942fd863d`، Run 49507317110 (79 تست)، 49507317086 (دو Chromium)، 49507317105 (E5 واقعی دو پیکره تألیفی مختلط) هر سه SUCCESS. 15 قطعه، 11 reuse و 4 ورودی تازه، دو جدول 99 ردیفی split بدون حذف متن، برابری manifest/postings/رتبه، max vector error 1.006e-7، reload Factory/DB/model در process، 6 پرسش تألیفی source-level 6/6 در سه بازو. [گزارش](../reports/execution/2026-12-15_Q03_FACTORY_DELTA_FA.md) و [رسید](../reports/execution/2026-12-15_Q03_FACTORY_DELTA_RECEIPT.json). Q03 ادامه: ارزیابی retrieval در سطح قطعه/ردیف و قید توکن پرسش، فعال‌سازی مسیرهای بازیابی صریح بدون تغییر خاموش سیاست چت، Context/rerank با شواهد قبلی و داده مجاز مستقل؛ Q02 علمی همچنان باز. 2 DOCUMENTED/39 PARTIAL/2 TODO، 0/8 گیت پذیرفته. هزینه تازه صفر؛ هیچ اقدام مالک اکنون لازم نیست.

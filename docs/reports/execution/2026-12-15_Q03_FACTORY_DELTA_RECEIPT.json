@@ -1,0 +1,68 @@
+{
+  "tested_sha": "96214d5306963d607561156b44c2f7e942fd863d",
+  "run_id": 49507317105,
+  "job_id": 152412715239,
+  "artifact_id": 16863540703,
+  "download_bytes": 492795290,
+  "verified_model_files": 9,
+  "measurement": {
+    "scope": "two authored mixed-format DEV fixtures, no human relevance judgement",
+    "revision": "c007d7ef6fd86656326059b28395a7a03a7c5846",
+    "corpora": {
+      "physics": {
+        "members": 8,
+        "reused_chunks": 6,
+        "fresh_inputs": 2,
+        "split_tables": 1,
+        "max_abs_vector_error": 1.0058283805847168e-7,
+        "full_reencode_seconds": 0.593422524999994,
+        "fixed_dev_questions": 3,
+        "metrics_source_level_counts": {
+          "dense": {
+            "top1": 3,
+            "recall_at_3": 3
+          },
+          "sparse": {
+            "top1": 3,
+            "recall_at_3": 3
+          },
+          "hybrid": {
+            "top1": 3,
+            "recall_at_3": 3
+          }
+        },
+        "initial_stage_seconds": 6.265485211999994,
+        "delta_stage_seconds": 0.14257031199998949,
+        "restart_rankings_equal": true
+      },
+      "biology": {
+        "members": 7,
+        "reused_chunks": 5,
+        "fresh_inputs": 2,
+        "split_tables": 1,
+        "max_abs_vector_error": 6.332993507385254e-8,
+        "full_reencode_seconds": 0.5615066179999957,
+        "fixed_dev_questions": 3,
+        "metrics_source_level_counts": {
+          "dense": {
+            "top1": 3,
+            "recall_at_3": 3
+          },
+          "sparse": {
+            "top1": 3,
+            "recall_at_3": 3
+          },
+          "hybrid": {
+            "top1": 3,
+            "recall_at_3": 3
+          }
+        },
+        "initial_stage_seconds": 2.6094212349999992,
+        "delta_stage_seconds": 0.4021197649999948,
+        "restart_rankings_equal": true
+      }
+    },
+    "elapsed_seconds": 16.970628321999996,
+    "peak_rss_kib_linux": 1368256
+  }
+}
