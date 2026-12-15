@@ -144,6 +144,8 @@ def version_handler(db, approved_versions, *, before_move=None, allow_retirement
     def render_retirement(plan):
         rows = "".join(f'<li>{escape(name)} — <code dir="ltr">{escape(digest)}</code></li>'
                        for name, _, digest in plan["removed"])
+        aliases = "".join(f'<li>{escape(key)}</li>' for key in plan["retired_lineages"])
+        hashes = "".join(f'<li><code dir="ltr">{escape(digest)}</code></li>' for digest in plan["retired_hashes"])
         fields = {"token": token, "id": plan["target_id"], "expected": plan["previous_id"],
                   "operation": "retire-removed", "preview": plan["sha256"]}
         inputs = "".join(f'<input type="hidden" name="{key}" value="{escape(value, quote=True)}">'
@@ -152,7 +154,8 @@ def version_handler(db, approved_versions, *, before_move=None, allow_retirement
                 '<title>بازنشستگی منابع</title><main><h1>بازنشستگی منابع حذف‌شده</h1>'
                 f'<p>پیکره: {escape(plan["corpus_id"])}</p>'
                 f'<p>منابع فعلی که از نسخه مقصد حذف شده‌اند:</p><ul>{rows}</ul>'
-                f'<p>تعداد هش‌های شناخته‌شده در lineageهای حذف‌شده: {len(plan["retired_hashes"])}</p>'
+                f'<p>هویت‌های مرتبط ثبت‌شده ({len(plan["retired_lineages"])}):</p><ul>{aliases}</ul>'
+                f'<p>تمام هش‌های مرتبط ({len(plan["retired_hashes"])}):</p><ul>{hashes}</ul>'
                 '<p>این عملیات در همان پیکره مانع فعال‌سازی یا بازگشت نسخه‌های حاوی '
                 'این هش‌ها و lineageهای ثبت‌شده می‌شود. فایل اصلی، نسخه‌های قدیمی، '
                 'نسخه پشتیبان و رکوردهای غیرفعال فیزیکی پاک نمی‌شوند. '

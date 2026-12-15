@@ -11,18 +11,12 @@ from tempfile import TemporaryDirectory
 from typing import Callable
 
 from knowledge_versions import (_lineage, _load_active, _pin, _retirement_tables,
-                                move_active, stage_version)
+                                _retirement_state, move_active, stage_version)
 
 
 def _retirement_ledger(db, corpus):
-    ledger = {}
-    for table, field in (("knowledge_retired_sources_v1", "sha"),
-                         ("knowledge_retired_lineage_v1", "lineage")):
-        exists = db.execute("SELECT 1 FROM sqlite_master WHERE name=?", (table,)).fetchone()
-        ledger[field] = sorted(value for value, in db.execute(
-            f"SELECT {field} FROM {table} WHERE corpus=?", (corpus,)
-        )) if exists else []
-    return ledger
+    keys, hashes = _retirement_state(db, corpus)
+    return {"lineage": sorted(keys), "sha": sorted(hashes)}
 
 
 def _retirement_digest(corpus, ledger):

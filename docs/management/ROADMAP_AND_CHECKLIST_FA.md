@@ -186,3 +186,5 @@ Q04: d6dd702d9e8b559a19091710af7c105baf7c533b، 49521448874 94/94 PASS، مرو�
 Q04: 49521448925 روی d6dd702d SUCCESS ولی کیفیت focused 1/16، multi 8/16، focused رد؛ 49521448764 مرورگر SUCCESS. [رسید](../reports/execution/2026-12-15_Q04_FOCUSED_RECEIPT.json). Q05: [بازنشستگی صریح](../reports/execution/2026-12-15_Q05_RETIREMENT_PREVIEW_FA.md) افزوده شد؛ CI هنوز NOT_RUN. R3-01..05/R4-04..05 PARTIAL؛ G2/G3/G4 باز.
 
 Q05: b3a34324f4e272ca8a23cecf50ae5bd1b909032f، 49522835711 95/95 PASS؛ preview پین‌شده، ABA و rollback ممنوع، اتمیک و restore fixture؛ مرورگر completed/success. [گزارش](../reports/execution/2026-12-15_Q05_RETIREMENT_PREVIEW_FA.md). R3-01..05/R4-04..05 PARTIAL، G3/G4 باز؛ lineage/alias و پاکسازی فیزیکی ادعا نشده‌اند.
+
+Q05: [alias closure و رقابت انتشار](../reports/execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md)، کنترل lineage/hash زنجیره‌ای، Stage، preview و ledger موثر و تست‌های رقابت/restore؛ CI NOT_RUN. R3-01..05/R4-04..05 PARTIAL، G3/G4 باز.

@@ -83,3 +83,5 @@
 - [Q04 — اصلاح آزمایشی انتخاب شاهد focused](execution/2026-12-15_Q04_FOCUSED_SELECTOR_FA.md)
 
 - [Q05 — بازنشستگی صریح منابع در محصول](execution/2026-12-15_Q05_RETIREMENT_PREVIEW_FA.md)
+
+- [Q05 — بستن زنجیره alias و رقابت انتشار](execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md)

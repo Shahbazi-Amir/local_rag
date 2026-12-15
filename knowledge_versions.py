@@ -62,10 +62,16 @@ def stage_version(db_path, store, dense_path, sparse_path, *, revision, dense_sh
     store.mkdir(mode=0o700, parents=True, exist_ok=True)
     with _store_guard(store, db_path, initialize=True):
         artifact_names = (store / f"{dense_sha}.zip", store / f"{sparse_sha}.json")
-        _pin(dense_path, artifact_names[0], dense_sha)
-        _pin(sparse_path, artifact_names[1], sparse_sha)
         with closing(sqlite3.connect(db_path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
+            # An inert restage of already retired identities is permitted, but
+            # never create a new alias bridge from retired to live identities.
+            blocked_keys, blocked_hashes = _retirement_state(db, dense.manifest["corpus_id"])
+            if any((key in blocked_keys) != (digest in blocked_hashes)
+                   for _, key, digest in lineage):
+                raise ValueError("retired source alias cannot acquire a new identity")
+            _pin(dense_path, artifact_names[0], dense_sha)
+            _pin(sparse_path, artifact_names[1], sparse_sha)
             draft = register_draft(db, dense, dense_sha, sparse_sha)
             db.execute("""CREATE TABLE IF NOT EXISTS knowledge_versions_v1 (
                        id TEXT PRIMARY KEY, corpus TEXT NOT NULL, dense TEXT NOT NULL,
@@ -109,6 +115,57 @@ def _retirement_tables(db):
                corpus TEXT NOT NULL, lineage TEXT NOT NULL, PRIMARY KEY (corpus, lineage))""")
 
 
+def _lineage_closure(db, corpus, keys=(), hashes=(), *, extra=()):
+    """Connected component(s) of declared lineage keys and exact source hashes.
+
+    Scope is one corpus and recorded edges, including drafts, not semantic
+    similarity. Distinct namespaces avoid a lineage string colliding with a hash.
+    """
+    from collections import defaultdict
+    edges = defaultdict(set)
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name='knowledge_source_lineage_v1'").fetchone():
+        for key, digest in db.execute(
+            "SELECT DISTINCT l.lineage,l.sha FROM knowledge_source_lineage_v1 l "
+            "JOIN knowledge_versions_v1 v ON v.id=l.version WHERE v.corpus=?", (corpus,)
+        ):
+            a, b = ("lineage", key), ("sha", digest)
+            edges[a].add(b)
+            edges[b].add(a)
+    for _, key, digest in extra:
+        a, b = ("lineage", key), ("sha", digest)
+        edges[a].add(b)
+        edges[b].add(a)
+    seen = {("lineage", key) for key in keys} | {("sha", digest) for digest in hashes}
+    pending = list(seen)
+    while pending:
+        for node in edges[pending.pop()] - seen:
+            seen.add(node)
+            pending.append(node)
+    return ({value for kind, value in seen if kind == "lineage"},
+            {value for kind, value in seen if kind == "sha"})
+
+
+def _retirement_state(db, corpus):
+    """Effective ledger, including aliases recorded by older registry versions."""
+    seeds = []
+    for table, field in (("knowledge_retired_lineage_v1", "lineage"),
+                         ("knowledge_retired_sources_v1", "sha")):
+        exists = db.execute("SELECT 1 FROM sqlite_master WHERE name=?", (table,)).fetchone()
+        seeds.append({value for value, in db.execute(
+            f"SELECT {field} FROM {table} WHERE corpus=?", (corpus,)
+        )} if exists else set())
+    if not any(seeds):
+        return set(), set()
+    return _lineage_closure(db, corpus, *seeds)
+
+
+def _reject_retired(members, keys, hashes):
+    if keys & {key for _, key, _ in members}:
+        raise ValueError("target version contains a retired source lineage")
+    if hashes & {digest for _, _, digest in members}:
+        raise ValueError("target version contains a retired source")
+
+
 def _checked_target(db, identifier):
     row = db.execute("""SELECT corpus,dense,sparse,confirmed,receipt
                         FROM knowledge_versions_v1 JOIN knowledge_drafts_v1 USING(id)
@@ -136,22 +193,22 @@ def _retirement_plan(db, corpus, identifier, expected, dense):
     _, old, _ = _load_active(db, corpus)
     target = _lineage(db, identifier, dense)
     retained_keys = {key for _, key, _ in target}
-    removed = sorted(row for row in _lineage(db, expected, old) if row[1] not in retained_keys)
+    old_members = _lineage(db, expected, old)
+    removed = sorted(row for row in old_members if row[1] not in retained_keys)
     if not removed:
         raise ValueError("no removed source lineage")
-    keys = {key for _, key, _ in removed}
-    hashes = {digest for _, _, digest in removed}
-    # Refuse plans that would also retire an alias in the target.
-    if db.execute("SELECT 1 FROM sqlite_master WHERE name='knowledge_source_lineage_v1'").fetchone():
-        hashes.update(digest for key, digest in db.execute(
-            "SELECT l.lineage,l.sha FROM knowledge_source_lineage_v1 l "
-            "JOIN knowledge_versions_v1 v ON v.id=l.version WHERE v.corpus=?", (corpus,)
-        ) if key in keys)
-    if hashes & {digest for _, _, digest in target}:
+    keys, hashes = _lineage_closure(db, corpus, {key for _, key, _ in removed},
+                                   {digest for _, _, digest in removed},
+                                   extra=old_members | target)
+    # Include historical aliases and their other revisions, not just immediate
+    # hashes. Reject any plan that would invalidate a retained target member.
+    if keys & retained_keys or hashes & {digest for _, _, digest in target}:
         raise ValueError("retirement conflicts with retained source")
+    blocked_keys, blocked_hashes = _retirement_state(db, corpus)
+    _reject_retired(target, blocked_keys, blocked_hashes)
     plan = {"corpus_id": corpus, "target_id": identifier, "previous_id": expected,
             "epoch": epoch[1], "removed": [list(row) for row in removed],
-            "retired_hashes": sorted(hashes)}
+            "retired_lineages": sorted(keys), "retired_hashes": sorted(hashes)}
     pin = sha256(json.dumps(plan, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     return {**plan, "sha256": pin}
 
@@ -185,12 +242,8 @@ def move_active(db_path, identifier, expected_current, review, *, rollback=False
                 raise ValueError("stale retirement preview")
             retire_source_hashes = [digest for _, _, digest in plan["removed"]]
         _retirement_tables(db)
-        retired = {sha for sha, in db.execute(
-            "SELECT sha FROM knowledge_retired_sources_v1 WHERE corpus=?", (corpus,)
-        )}
-        retired_lineage = {key for key, in db.execute(
-            "SELECT lineage FROM knowledge_retired_lineage_v1 WHERE corpus=?", (corpus,)
-        )}
+        retired_lineage, retired = _retirement_state(db, corpus)
+        target_members = _lineage(db, identifier, dense)
         additions = set(retire_source_hashes)
         lineage_additions = set()
         if additions and (rollback or previous is None):
@@ -199,28 +252,18 @@ def move_active(db_path, identifier, expected_current, review, *, rollback=False
             _, old_dense, _ = _load_active(db, corpus)
             if not additions <= {chunk.sha256 for chunk in old_dense.chunks}:
                 raise ValueError("retirement must reference active source hashes")
-            lineage_additions = {key for _, key, digest in _lineage(db, previous, old_dense)
-                                 if digest in additions}
-            if lineage_additions and db.execute(
-                "SELECT 1 FROM sqlite_master WHERE name='knowledge_source_lineage_v1'"
-            ).fetchone():
-                additions.update(digest for key, digest in db.execute(
-                    "SELECT l.lineage,l.sha FROM knowledge_source_lineage_v1 l "
-                    "JOIN knowledge_versions_v1 v ON v.id=l.version WHERE v.corpus=?", (corpus,)
-                ) if key in lineage_additions)
-        if (retired_lineage | lineage_additions) & {
-            key for _, key, _ in _lineage(db, identifier, dense)
-        }:
-            raise ValueError("target version contains a retired source lineage")
-        if (retired | additions) & {chunk.sha256 for chunk in dense.chunks}:
-            raise ValueError("target version contains a retired source")
+            old_members = _lineage(db, previous, old_dense)
+            lineage_additions, additions = _lineage_closure(
+                db, corpus, {key for _, key, digest in old_members if digest in additions},
+                additions, extra=old_members | target_members)
+        _reject_retired(target_members, retired_lineage | lineage_additions, retired | additions)
         evidence = review({"id": identifier, **receipt}, rollback)
         if not isinstance(evidence, str) or not evidence.strip():
             raise ValueError("release review evidence required")
         db.executemany("INSERT OR IGNORE INTO knowledge_retired_sources_v1 VALUES (?, ?)",
-                       ((corpus, digest) for digest in additions))
+                       ((corpus, digest) for digest in retired | additions))
         db.executemany("INSERT OR IGNORE INTO knowledge_retired_lineage_v1 VALUES (?, ?)",
-                       ((corpus, key) for key in lineage_additions))
+                       ((corpus, key) for key in retired_lineage | lineage_additions))
         db.execute("UPDATE knowledge_versions_v1 SET confirmed=1 WHERE id=?", (identifier,))
         db.execute("INSERT OR REPLACE INTO knowledge_active_v1 VALUES (?, ?)", (corpus, identifier))
         db.execute("INSERT INTO knowledge_events_v1(corpus,previous,target,operation,evidence) VALUES (?,?,?,?,?)",
@@ -256,6 +299,8 @@ def _load_active(db, corpus):
     if (dense.manifest["corpus_id"] != corpus
             or dense.manifest["version_sha256"] != receipt["membership_sha256"]):
         raise ValueError("active membership mismatch")
+    keys, hashes = _retirement_state(db, corpus)
+    _reject_retired(_lineage(db, identifier, dense), keys, hashes)
     return identifier, dense, sparse
 
 
