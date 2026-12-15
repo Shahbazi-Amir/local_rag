@@ -1,0 +1,28 @@
+{
+  "exit": 0,
+  "fixture_pairs": [
+    [
+      "a",
+      "b",
+      0.6470588235294118
+    ],
+    [
+      "b",
+      "exact",
+      0.6470588235294118
+    ]
+  ],
+  "corpora": {
+    "project-architecture": {
+      "members": 108,
+      "near_pairs": [],
+      "audit_seconds": 0.018424
+    },
+    "project-execution": {
+      "members": 76,
+      "near_pairs": [],
+      "audit_seconds": 0.016546
+    }
+  },
+  "mutated_or_deleted_chunks": 0
+}
