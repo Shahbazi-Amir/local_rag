@@ -36,7 +36,7 @@ def _validate(index):
         factory_pdf = extractor.startswith(("df-native.v1:pdf.", "df-native.v2:pdf.", "df-native.v3:pdf.", "df-native.v4:pdf."))
         # Reviewed Markdown has line-relative offsets, not PDF boxes.
         page_locator = (chunk.part or "").startswith("page:")
-        manual_page = factory_pdf and re.fullmatch(r"page:[1-9]\d*:manual-transcription:review:[1-9]\d*",chunk.part or "")
+        manual_page = factory_pdf and re.fullmatch(r"page:[1-9]\d*:manual-transcription(?::block:[1-9]\d*)?:review:[1-9]\d*(?::table-(?:header|row)\.v1)?",chunk.part or "")
         if manual_page:
             if chunk.part_bbox is not None:
                 raise ValueError("manual transcription must not claim native bounds")

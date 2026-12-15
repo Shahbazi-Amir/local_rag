@@ -157,7 +157,7 @@ def factory_application(service, older, generator):
                                                        layout=data.get("layout", False),
                                                        block_patch=data.get("block_patch"),
                                                        confirm_numbers=data.get("confirm_numbers", False),
-                                                       scan_pages=data.get("scan_pages")))
+                                                       scan_pages=data.get("scan_pages"), repair_pages=data.get("repair_pages")))
             elif method == "GET":
                 if parts == ["state"]:
                     from arvan_chat import ArvanChat

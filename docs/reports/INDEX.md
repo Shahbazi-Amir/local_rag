@@ -147,3 +147,5 @@
 - [ممیزی نگاشت رقم فونت PDF](execution/2026-12-15_Q02_EMBEDDED_DIGIT_AUDIT_FA.md)
 
 - [اصلاح فرم بومی و Origin محلی](execution/2026-12-15_FACTORY_NATIVE_FORM_ORIGIN_FA.md)
+
+- [Q02 — کنترل بازخوانی صفحات مشکوک به نگاشت رقم](execution/2026-12-15_Q02_PAGE_REPAIR_GUARD_FA.md)

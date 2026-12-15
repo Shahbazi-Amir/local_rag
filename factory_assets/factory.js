@@ -23,6 +23,9 @@
     pdf_formula_candidate_requires_review:'توان از نشانهٔ صریح PDF بازسازی شده است؛ فرمول را با اصل مقابله کنید.',
     pdf_table_overlap_requires_review:'بخشی از متن و جدول همپوشانی نامطمئن دارند؛ هر دو حفظ شده‌اند.',
     pdf_unmapped_glyphs_require_review:'نویسه‌های نامعتبر یا نگاشت‌نشده در PDF؛ تصحیح Markdown الزامی است.',
+    pdf_digit_mapping_review_required:'اختلاف نگاشت رقم و glyph در PDF؛ بازخوانی کامل صفحات مشخص‌شده از روی تصویر اصل لازم است.',
+    pdf_digit_audit_incomplete:'ممیزی نگاشت رقم کامل نشد؛ نبود هشدار به معنی صحت اعداد نیست.',
+    pdf_page_repair_required:'همه صفحات مشخص‌شده را کامل با اصل مقابله و جداگانه ثبت کنید.',
     pdf_glyph_correction_required:'پیش از تأیید، نویسه‌های نامعتبر را با اصل سند مقابله و تصحیح کنید.',
     office_math_transcribed_review_required:'فرمول ساختاری Office Math به LaTeX تبدیل شده؛ مقابله با اصل لازم است.',
     pdf_reading_order_candidate:'ترتیب جایگزین راست‌به‌چپ پیشنهاد شده؛ با صفحه اصلی مقایسه کنید.',
@@ -203,8 +206,22 @@
     const err=p('','error');err.setAttribute('role','status');
     const reviewer=el('input',{id:'reviewer',maxlength:120,placeholder:'نام بازبین'}), note=el('textarea',{id:'review-note',maxlength:2000,placeholder:'صفحه، محدوده، دلیل یا اصلاح انجام‌شده'});
     const numberCheck=el('input',{id:'confirm-numbers',type:'checkbox'});
-    async function change(edited,approve,layout=false,blockPatch=undefined,scanPages=undefined){try{await api(`docs/${id}/review`,{revision:doc.revision,reviewer:reviewer.value,note:note.value,layout,confirm_numbers:numberCheck.checked,block_patch:blockPatch,scan_pages:scanPages,...(edited===undefined?{approve}:{edited})});location.reload();}catch(e){showError(err,e);}}
-    if(side.pages_without_text?.length){
+    async function change(edited,approve,layout=false,blockPatch=undefined,scanPages=undefined,repairPages=undefined){try{await api(`docs/${id}/review`,{revision:doc.revision,reviewer:reviewer.value,note:note.value,layout,confirm_numbers:numberCheck.checked,block_patch:blockPatch,scan_pages:scanPages,repair_pages:repairPages,...(edited===undefined?{approve}:{edited})});location.reload();}catch(e){showError(err,e);}}
+    const repair=side.repair_required_pages||[];
+    if(repair.length){
+      const rows=repair.map(page=>{
+        const area=el('textarea',{id:'repair-page-'+page,dir:'auto',maxlength:262144});
+        area.value=side.blocks.filter(b=>b.page===page&&b.manual_page_repair).map(b=>b.text).join('\n\n');
+        const check=el('input',{type:'checkbox',id:'repair-attest-'+page});
+        const hits=side.digit_audit?.pages?.find(p=>p.page===page)?.disagreements||[];
+        return {page,area,check,view:el('section',{},el('h3',{},'صفحه '+n(page)),
+          p('اختلاف نگاشت رقم: '+n(hits.length)+' · از تصویر اصل استفاده کنید؛ رقم پیشنهادی خودکار نیست.','notice'),
+          field('متن کامل صفحه، با جدول و فرمول Markdown',area),field('تمام صفحه را با اصل مقابله کرده‌ام.',check))};
+      });
+      preview.prepend(panel(el('h2',{},'جایگزینی کامل صفحات مشکوک'),p('متن قدیمی این صفحات در بازبینی جدید جایگزین می‌شود. برای حفظ منشأ، بازخوانی همه صفحات مشخص‌شده لازم است؛ مختصات متن جدید فقط در سطح صفحه است.','notice'),
+        ...rows.map(r=>r.view),button('ثبت بازخوانی صفحات مشکوک',()=>change(undefined,false,false,undefined,undefined,rows.map(r=>({page:r.page,text:r.area.value,attested:r.check.checked}))))));
+    }
+    if(!repair.length&&side.pages_without_text?.length){
       const rows=side.pages_without_text.map(page=>{
         const area=el('textarea',{id:'scan-page-'+page,dir:'auto',maxlength:262144});
         area.value=side.blocks.find(b=>b.page===page&&b.manual_scan_transcription)?.text||'';
@@ -214,7 +231,7 @@
       preview.prepend(panel(el('h2',{},'بازخوانی جداگانه صفحات اسکن'),p('از اصل فایل، شماره صفحه را بررسی کنید. تغییر متن صفحه دیگر پوشش محسوب نمی‌شود. متن دستی فقط منشأ در سطح صفحه دارد، نه مختصات OCR. همه صفحه‌ها را ثبت کنید.','notice'),...rows.map(r=>r.view),button('ثبت بازخوانی صفحات اسکن',()=>change(undefined,false,false,undefined,rows.map(r=>({page:r.page,text:r.area.value,attested:r.check.checked}))))));
     }
     if(doc.source.name.toLowerCase().endsWith('.pdf')){
-      const number=el('input',{id:'pdf-page-number',type:'number',min:1,max:side.pdf_page_count||10000,step:1,value:side.pages_without_text?.[0]||1});
+      const number=el('input',{id:'pdf-page-number',type:'number',min:1,max:side.pdf_page_count||10000,step:1,value:repair[0]||side.pages_without_text?.[0]||1});
       const imageBox=el('div',{class:'pdf-original'}), extracted=el('div',{class:'pdf-extracted'}), feedback=p('','error');
       feedback.setAttribute('role','status');
       let selected=0;
@@ -234,6 +251,7 @@
         const risks=blocks.filter(b=>/[\uFFFD\p{Co}]/u.test(b.text));
         extracted.replaceChildren(el('h3',{},'متن و ساختار ثبت‌شده صفحه '+n(page)),
           p('بلوک: '+n(blocks.length)+' · نویسه مشکوک: '+n(risks.length)+' · کنارگذاشته‌شده: '+n(excluded.length),'muted'),
+          repair.includes(page)&&p('صفحه نیازمند بازخوانی کامل است؛ اختلاف‌های ثبت‌شده نشانه بررسی‌اند، نه عدد صحیح قطعی.','notice'),
           side.pages_without_text?.includes(page)&&p('این صفحه لایه متن قابل استفاده نداشته است. بازخوانی دستی جداگانه لازم است.','notice'),
           !blocks.length&&p('بلوک دارای منشأ این صفحه موجود نیست؛ در اصلاح عمومی، نگاشت صفحه لزوماً حفظ نمی‌شود.','notice'),
           ...blocks.map(b=>el('section',{},/[\uFFFD\p{Co}]/u.test(b.text)&&badge('نویسه مشکوک','warn'),previewBlock(b))),
@@ -247,7 +265,7 @@
       preview.prepend(compare);
     }
     const eligible=side.blocks.filter(b=>b.page&&b.bbox&&(['paragraph','formula'].includes(b.type)||(b.type==='table'&&b.cells?.some(c=>c.bbox))));
-    if(eligible.length&&side.parser.includes(':pdf.')){
+    if(!repair.length&&eligible.length&&side.parser.includes(':pdf.')){
       const target=el('select',{id:'located-target'},el('option',{value:''},'انتخاب محدودهٔ موجود'),eligible.map(b=>el('option',{value:b.id},`صفحه ${n(b.page)} · ${b.part} · ${b.text.slice(0,55)}`)));
       const cell=el('select',{id:'located-cell'}), area=el('textarea',{id:'located-text',dir:'auto',maxlength:16384});
       const detail=el('div',{}), submit=button('ثبت اصلاح موضعی',()=>{const b=eligible.find(b=>b.id===target.value);if(!b)return;change(undefined,false,false,{block_id:b.id,text:area.value,...(b.type==='table'?{cell_part:cell.value}:{})});},'quiet');
@@ -258,7 +276,7 @@
     }
     const audit=side.correction?.numbers;
     if(audit?.changed) preview.prepend(panel(el('h3',{},'تغییر عدد ثبت‌شده'),p('بازبین تغییر عدد را تأیید کرده است؛ این ثبت جای داوری مستقل نیست.','notice'),p('قبل: '+audit.before.first_32.join(' · ')),p('بعد: '+audit.after.first_32.join(' · ')),p(`تعداد توکن‌ها: ${n(audit.before.count)} → ${n(audit.after.count)}`)));
-    if(side.layout_candidates?.length){
+    if(!repair.length&&side.layout_candidates?.length){
       const byId=new Map(side.blocks.map(b=>[b.id,b]));
       const alternatives=side.layout_candidates.map(candidate=>el('section',{},el('h3',{},`صفحه ${n(candidate.page)}`),...candidate.ordered_ids.map(id=>previewBlock(byId.get(id)))));
       preview.append(el('details',{},el('summary',{},'پیشنهاد ترتیب خواندن راست‌به‌چپ'),p('این پیشنهاد متن یا مختصات را تغییر نمی‌دهد. پس از مقابله با اصل، نام و یادداشت بازبین را وارد کنید.','notice'),alternatives,button('ثبت ترتیب پیشنهادی به‌عنوان بازبینی جدید',()=>change(undefined,false,true),'quiet')));
@@ -270,7 +288,7 @@
     }
     if(side.quality_audit?.duplicate_parts?.length) preview.append(p(`${n(side.quality_audit.duplicate_parts.length)} تکرار متنی شناسایی شد؛ برای حفظ منشأ حذف نشده است.`,'muted'));
     const edit=el('textarea',{id:'markdown-editor',class:'markdown-input',dir:'ltr'});edit.value=side.scan_coverage?data.markdown.slice(0,side.scan_coverage.base_end):data.markdown;
-    preview.append(el('details',{},el('summary',{},'متن Markdown و ثبت اصلاح'),side.scan_coverage&&p('ویرایش متن پایه، بازخوانی صفحات اسکن را در نسخه جدید حذف می‌کند. پس از ذخیره، متن هر صفحه را دوباره ثبت کنید.','notice'),field('Markdown',edit),button('ذخیرهٔ بازبینی جدید',()=>change(edit.value,false),'quiet')));
+    if(!repair.length) preview.append(el('details',{},el('summary',{},'متن Markdown و ثبت اصلاح'),side.scan_coverage&&p('ویرایش متن پایه، بازخوانی صفحات اسکن را در نسخه جدید حذف می‌کند. پس از ذخیره، متن هر صفحه را دوباره ثبت کنید.','notice'),field('Markdown',edit),button('ذخیرهٔ بازبینی جدید',()=>change(edit.value,false),'quiet')));
     const info=panel(el('h2',{},'منشأ و کیفیت'),badge(confidence[doc.status],doc.status==='approved'?'':'warn'),p(`مبدل ${side.parser}`),p('SHA-256 اصل'),hash(doc.source.sha256),p('SHA-256 Markdown'),hash(side.markdown_sha256),doc.source.archive_name&&p(`${doc.source.archive_name} / ${doc.source.original_member}`),doc.source.archive_sha256&&hash(doc.source.archive_sha256),side.pages_without_text?.length&&p(`صفحات فاقد متن: ${side.pages_without_text.map(n).join('، ')}`,'notice'),side.warnings?.map(w=>p(msg(w),'notice')),field('بازبین',reviewer),field('یادداشت بازبینی',note),field('در صورت تغییر اعداد، توالی و مقدار را با اصل سند مقابله کرده‌ام.',numberCheck),button('تأیید تبدیل',()=>change(undefined,true)),err,doc.approved&&p(`تأیید ثبت‌شده: ${doc.approved.reviewer}`),link('ساخت دانش پیکره',`/factory/build?corpus=${encodeURIComponent(doc.corpus)}`));
     root.append(downloads,el('div',{class:'grid review-grid'},preview,info));
   }

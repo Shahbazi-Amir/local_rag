@@ -18,7 +18,7 @@ from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
 
 from conversion_archive import ArchiveLimits, BLOCK, SUPPORTED, stage_zip
 from document_conversion import SCHEMA, markdown_blocks, render_blocks
-from factory_corrections import correct_located_pdf, numeric_audit, require_scan_transcription, scan_transcription
+from factory_corrections import correct_located_pdf, numeric_audit, require_scan_transcription, scan_transcription, repair_pdf_pages
 from factory_validation import (check_embedding_limits, has_unconverted_office_math,
                                 source_name, verify_private_file, verify_encoder_pins, table_passage_spans,
                                 check_query_limits)
@@ -391,7 +391,7 @@ class FactoryJobs:
         return doc, sidecar, md
 
     def review(self, ident, expected, *, edited=None, reviewer="", note="", approve=False, layout=False,
-               block_patch=None, confirm_numbers=False, scan_pages=None):
+               block_patch=None, confirm_numbers=False, scan_pages=None, repair_pages=None):
         with self.lock:
             doc, sidecar, md = self.get_document(ident)
             if type(expected) is not int or expected != doc["revision"]:
@@ -401,9 +401,11 @@ class FactoryJobs:
                 raise ValueError("reviewer_required")
             folder = md.parent
             if (type(layout) is not bool or type(confirm_numbers) is not bool
-                    or sum((edited is not None, approve, layout, block_patch is not None, scan_pages is not None)) != 1):
+                    or sum((edited is not None, approve, layout, block_patch is not None, scan_pages is not None, repair_pages is not None)) != 1):
                 raise ValueError("review_action_required")
-            if edited is not None or layout or block_patch is not None or scan_pages is not None:
+            if sidecar.get("repair_required_pages") and not approve and repair_pages is None:
+                raise ValueError("pdf_page_repair_required")
+            if edited is not None or layout or block_patch is not None or scan_pages is not None or repair_pages is not None:
                 if not note.strip():
                     raise ValueError("invalid_revision")
                 if self.usage() + 8 * 1024**2 > PRIVATE_LIMIT:
@@ -411,7 +413,12 @@ class FactoryJobs:
                 revision = expected + 1
                 details = {}
                 coverage = None
-                if scan_pages is not None:
+                repair_coverage = None
+                if repair_pages is not None:
+                    blocks, edited, repair_coverage, details = repair_pdf_pages(sidecar, md.read_bytes().decode(),
+                        repair_pages, revision, confirm_numbers)
+                    method = "page_repair"
+                elif scan_pages is not None:
                     blocks, edited, coverage, details = scan_transcription(sidecar, md.read_bytes().decode(),
                         scan_pages, revision, confirm_numbers)
                     method = "scan_transcription"
@@ -456,7 +463,7 @@ class FactoryJobs:
                 sidecar = {**sidecar, "blocks": blocks, "status": "review_required",
                            "markdown_sha256": sha256(raw).hexdigest(), "parent_markdown_sha256": sidecar["markdown_sha256"],
                            "parent_sidecar_sha256": doc["sidecar_sha256"], "revision": revision,
-                           "layout_candidates": [], "scan_coverage": coverage,
+                           "layout_candidates": [], "scan_coverage": coverage, "page_repair_coverage": repair_coverage,
                            "correction": {"reviewer": reviewer, "note": note, "timestamp": time(),
                                           "method": method, **details}}
                 new_sidecar = folder / f"{revision}.json"
@@ -465,7 +472,7 @@ class FactoryJobs:
                            status="review_required", blocks=len(blocks))
             elif approve:
                 method = sidecar.get("correction", {}).get("method")
-                full_manual = expected > 0 and method in (None, "markdown_correction")
+                full_manual = expected > 0 and method in (None, "markdown_correction", "page_repair")
                 located = expected > 0 and method == "located_correction"
                 require_scan_transcription(sidecar, expected, md.read_bytes().decode())
                 if "unreadable_parts_require_review" in sidecar["warnings"] and not full_manual:
@@ -567,7 +574,7 @@ class FactoryJobs:
                     if not text_for_search:
                         continue
                     part = block["part"] + (f':review:{ref["revision"]}' if ref["revision"] else "")
-                    if block.get("manual_scan_transcription"):
+                    if block.get("manual_scan_transcription") or block.get("manual_page_repair"):
                         pass  # explicit page-only locator, no native box
                     elif block.get("located_correction"):
                         part += ":located-correction"

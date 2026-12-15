@@ -277,3 +277,5 @@ Q02/Q01: [مقابله اصل صفحه در رابط](../reports/execution/2026-
 Q02: [ممیزی نگاشت رقم فونت](../reports/execution/2026-12-15_Q02_EMBEDDED_DIGIT_AUDIT_FA.md)؛ CI NOT_RUN، تشخیص آزمایشی، G1 باز.
 
 Q01/Q05: [رفع نقص فرم بومی با مرز واقعی](../reports/execution/2026-12-15_FACTORY_NATIVE_FORM_ORIGIN_FA.md)؛ CI NOT_RUN. کنترل امنیتی حفظ شده؛ هیچ ارتقای گیت.
+
+- 2026-12-15 Q02: کنترل جایگزینی کامل صفحات دارای اختلاف نگاشت رقم؛ [گزارش](../reports/execution/2026-12-15_Q02_PAGE_REPAIR_GUARD_FA.md). CI در انتظار؛ R1 PARTIAL، G1 باز.

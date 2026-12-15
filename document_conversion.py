@@ -184,7 +184,7 @@ def render_blocks(blocks):
     out, end = [], 0
     for block in blocks:
         text = block["text"]
-        rendered = "#" * block.get("level", 1) + " " + text if block["type"] == "heading" else text
+        rendered = "#" * block.get("level", 1) + " " + text if block["type"] == "heading" and not block.get("manual_page_repair") else text
         block["markdown_range"] = [end, end + len(rendered)]
         out.append(rendered + "\n\n")
         end += len(rendered) + 2
@@ -295,7 +295,25 @@ def convert_document(path, source, check=None, page_progress=None):
     layout_candidates = pdf_layout_candidates(path, blocks) if suffix == ".pdf" else []
     if layout_candidates:
         warnings.add("pdf_reading_order_candidate")
+    digit_audit = None
+    repair_required_pages = []
+    if suffix == ".pdf":
+        from pdf_digit_audit import audit_pdf
+        try:
+            digit_audit = audit_pdf(path, check=check)
+        except (ValueError, RuntimeError, TypeError, OSError):
+            digit_audit = {"status": "incomplete"}
+            warnings.add("pdf_digit_audit_incomplete")
+        else:
+            digit_audit["status"] = "completed"
+            flagged = {p["page"] for p in digit_audit["pages"] if p["disagreements"]}
+            if flagged:
+                warnings.add("pdf_digit_mapping_review_required")
+                repair_required_pages = sorted(flagged | set(pages_without_text)
+                    | {p["page"] for p in excluded_parts if p.get("page")}
+                    | {p["page"] for p in blocks if p.get("page") and has_unmapped_glyphs(p["text"])})
     return md, {"schema": SCHEMA, "parser": f"{PARSER}:{adapter}", "source": source,
+                "digit_audit": digit_audit, "repair_required_pages": repair_required_pages,
                 "blocks": blocks, "warnings": sorted(warnings), "pages_without_text": pages_without_text,
                 "excluded_parts": excluded_parts, "quality_audit": quality_audit,
                 "layout_candidates": layout_candidates, "pdf_page_count": pdf_page_count,

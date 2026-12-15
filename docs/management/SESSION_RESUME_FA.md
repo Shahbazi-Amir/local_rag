@@ -304,3 +304,6 @@ PDF preview: 129/129 PASS؛ browser fixture فاقد wrapper امنیتی produc
 
 ## Q01/Q05 فرم بومی
 [گزارش](../reports/execution/2026-12-15_FACTORY_NATIVE_FORM_ORIGIN_FA.md)؛ 49550409800 تصویر و cross-site PASS ولی فرم فعال‌سازی 403؛ اصلاح same-origin فقط HTML فرم. CI NOT_RUN. اجرای ناشر 49549642302 SUCCESS، علمی 3/11؛ رسید بعدی. API صفر.
+
+### Q02 — کنترل بازخوانی رقم
+مبنای fc2919baa222ff28dd8c20975c7032738177063c؛ اتصال ممیزی فونت به تبدیل و بازخوانی صفحه، پوشش پین‌شده در approval/build/activation. CI در انتظار. گزارش docs/reports/execution/2026-12-15_Q02_PAGE_REPAIR_GUARD_FA.md. کار بعد: دریافت CI، ثبت receipt واقعی ناشر و فونت، سپس اصلاح انتخاب شاهد Q04 بدون تغییر پیش‌فرض بر مبنای DEV و آزمون مستقل. API صفر؛ گیت‌ها باز.

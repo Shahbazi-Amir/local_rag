@@ -11,7 +11,7 @@ from math import isfinite
 import re
 from unicodedata import decimal
 
-from document_conversion import render_blocks, table_markdown
+from document_conversion import render_blocks, table_markdown, markdown_blocks
 from scientific_conversion import has_unmapped_glyphs
 
 # Preserve notation that changes a numeric assertion even when digits do not.
@@ -134,6 +134,9 @@ def require_scan_transcription(sidecar, revision, markdown=None):
     Attestation by a reviewer is not independent proof of transcription accuracy.
     Page-only locator is not a native bounding box.
     """
+    if "pdf_digit_mapping_review_required" in sidecar["warnings"] or sidecar.get("repair_required_pages"):
+        require_page_repair(sidecar, revision, markdown)
+        return
     pages=_missing_pages(sidecar)
     if not pages and "ocr_review_required" not in sidecar["warnings"]:
         return
@@ -206,3 +209,97 @@ def scan_transcription(sidecar, markdown, pages, revision, confirmed):
     coverage={"schema":"scan-coverage.v1","source_sha256":sidecar["source"]["sha256"],"revision":revision,
               "markdown_sha256":sha256(md.encode()).hexdigest(),"base_end":len(base),"pages":rows}
     return blocks,md,coverage,{"numbers":audit}
+
+
+def _repair_pages(sidecar):
+    pages=sidecar.get("repair_required_pages", [])
+    if (not isinstance(pages,list) or not pages or any(type(p) is not int or p<1 for p in pages)
+            or sorted(set(pages))!=pages):
+        raise ValueError("pdf_page_repair_required")
+    audit=sidecar.get("digit_audit") or {}
+    flagged={p["page"] for p in audit.get("pages",[]) if p.get("disagreements")}
+    required=flagged | set(_missing_pages(sidecar)) | {p["page"] for p in sidecar.get("excluded_parts",[]) if p.get("page")}
+    if not flagged or not required.issubset(pages):
+        raise ValueError("pdf_page_repair_required")
+    return pages
+
+
+def require_page_repair(sidecar, revision, markdown):
+    pages=_repair_pages(sidecar)
+    coverage=sidecar.get("page_repair_coverage")
+    if (type(revision) is not int or revision<1 or not isinstance(markdown,str)
+            or not isinstance(coverage,dict) or coverage.get("schema")!="page-repair.v1"
+            or coverage.get("revision")!=revision or sidecar.get("revision")!=revision
+            or coverage.get("source_sha256")!=sidecar["source"]["sha256"]
+            or coverage.get("markdown_sha256")!=sha256(markdown.encode()).hexdigest()
+            or coverage.get("markdown_sha256")!=sidecar.get("markdown_sha256")
+            or sidecar.get("correction",{}).get("method")!="page_repair"):
+        raise ValueError("pdf_page_repair_required")
+    blocks=sidecar["blocks"]
+    if (any(type(b.get("page")) is not int or b["page"]<1 for b in blocks)
+            or [b["page"] for b in blocks]!=sorted(b["page"] for b in blocks)
+            or render_blocks(deepcopy(blocks))!=markdown
+            or any(b.get("manual_page_repair") and b["page"] not in pages for b in blocks)):
+        raise ValueError("pdf_page_repair_required")
+    rows=[]
+    for page in pages:
+        group=[b for b in blocks if b["page"]==page]
+        if not group:
+            raise ValueError("pdf_page_repair_required")
+        pins=[]
+        for i,b in enumerate(group,1):
+            lo,hi=b.get("markdown_range",[-1,-1])
+            if (b.get("manual_page_repair") is not True or b.get("bbox") is not None
+                    or b.get("original_range") is not None or not b["text"].strip()
+                    or has_unmapped_glyphs(b["text"]) or b.get("revision_range")!=[lo,hi]
+                    or b["part"]!=f"page:{page}:manual-transcription:block:{i}"
+                    or not 0<=lo<hi<=len(markdown) or markdown[lo:hi]!=b["text"]):
+                raise ValueError("pdf_page_repair_required")
+            pins.append({"block_id":b["id"],"text_sha256":sha256(b["text"].encode()).hexdigest()})
+        rows.append({"page":page,"blocks":pins})
+    if coverage.get("pages")!=rows:
+        raise ValueError("pdf_page_repair_required")
+
+
+def repair_pdf_pages(sidecar, markdown, pages, revision, confirmed):
+    """Replace every affected page; retain untouched native blocks and prior revisions."""
+    required=_repair_pages(sidecar)
+    if sidecar.get("page_repair_coverage"):
+        require_page_repair(sidecar, revision-1, markdown)
+    if not isinstance(pages,list) or len(pages)!=len(required):
+        raise ValueError("pdf_page_repair_required")
+    by_page={}
+    for row in pages:
+        if (not isinstance(row,dict) or set(row)!={"page","text","attested"}
+                or type(row["page"]) is not int or row["page"] not in required or row["page"] in by_page
+                or row["attested"] is not True or not isinstance(row["text"],str)
+                or not row["text"].strip() or len(row["text"].encode())>256*1024
+                or "\0" in row["text"] or has_unmapped_glyphs(row["text"])):
+            raise ValueError("pdf_page_repair_required")
+        by_page[row["page"]]=row["text"]
+    old=deepcopy(sidecar["blocks"])
+    if any(type(b.get("page")) is not int or b["page"]<1 for b in old):
+        raise ValueError("pdf_page_repair_required")
+    blocks=[b for b in old if b["page"] not in required]
+    rows=[]
+    for page in required:
+        pins=[]
+        for i,block in enumerate(markdown_blocks(by_page[page]),1):
+            text=block["text"].rstrip("\r\n")
+            ident=sha256(f"{sidecar['source']['sha256']}:{revision}:{page}:{i}:page-repair".encode()).hexdigest()
+            block.update(id=ident,text=text,page=page,part=f"page:{page}:manual-transcription:block:{i}",
+                         bbox=None,original_range=None,manual_page_repair=True)
+            pins.append({"block_id":ident,"text_sha256":sha256(text.encode()).hexdigest()})
+            blocks.append(block)
+        if not pins:
+            raise ValueError("pdf_page_repair_required")
+        rows.append({"page":page,"blocks":pins})
+    blocks.sort(key=lambda b:b["page"])
+    edited=render_blocks(blocks)
+    for block in blocks:
+        if block.get("manual_page_repair") or block.get("located_correction"):
+            block["revision_range"]=block["markdown_range"]
+    details={"numbers":numeric_audit(markdown,edited,confirmed)}
+    coverage={"schema":"page-repair.v1","source_sha256":sidecar["source"]["sha256"],"revision":revision,
+              "markdown_sha256":sha256(edited.encode()).hexdigest(),"pages":rows}
+    return blocks,edited,coverage,details
