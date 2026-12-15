@@ -19,3 +19,5 @@ LR-01 continuation after checkpoint 048: read docs/management/LR01_CONTINUATION_
 
 Session continuity: start every new/resumed Codex session with docs/management/SESSION_RESUME_FA.md and the actual latest Git/local checkpoint. Preserve uncommitted work after interruptions, update the handoff section after each recoverable work package, and continue the comprehensive mission without waiting for individual prompts. A new chat does not reset account usage limits.
 
+
+Cloud-first owner decision (2026-12-15): follow docs/management/CLOUD_FIRST_WORKFLOW_FA.md. It supersedes Mac-first daily development and open-ended Codex sessions, not safety or source boundaries. Perform development, transferable tests, reports and Git commits in project chats/CI; request owner Mac only for actual target hardware, private data, offline or acceptance. Verify latest SHA, CI evidence and safe handoff at every work package. Do not equate unit/CI success with product acceptance.
