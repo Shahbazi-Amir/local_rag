@@ -5,16 +5,17 @@ from dataclasses import asdict
 import json
 import sqlite3
 
-from generation import GenerationResult, adapt_pilot, validate_result_evidence
+from generation import GenerationResult, adapt_pilot, adapt_multi_pilot, validate_result_evidence
 from generation_context import select_local_context
 from knowledge_versions import active_epoch, search_active
 
 
-def local_backend(llm, model):
-    generator = adapt_pilot(llm, model)
+def local_backend(llm, model, *, multi=False):
+    # Multi is an explicit research option; the CLI still uses the single selector.
+    generator = adapt_multi_pilot(llm, model) if multi else adapt_pilot(llm, model)
 
     def generate(question, hits, _version):
-        context = select_local_context(llm, question, (chunk for chunk, _ in hits))
+        context = select_local_context(llm, question, (chunk for chunk, _ in hits), multi=multi)
         if context.request is None:
             return GenerationResult("local", model, "no_evidence", (), "extractive")
         return generator.generate(context.request)

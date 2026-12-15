@@ -261,3 +261,57 @@ def validate_result_evidence(result, evidence):
         ):
             raise GenerationError("extractive answer is not an original quote")
     return result
+
+
+@dataclass(frozen=True)
+class LocalMultiExtractive:
+    """Experimental bounded multi-witness selector, not free-form synthesis."""
+    model: str
+    select: Callable[[GenerationRequest], tuple[str, ...]]
+
+    def generate(self, request):
+        from table_context import citation_pair
+        start = monotonic()
+        try:
+            selected = self.select(request)
+        except TimeoutError as exc:
+            raise GenerationTimeout("local selector timed out") from exc
+        if monotonic() - start >= request.timeout_seconds:
+            raise GenerationTimeout("local selector exceeded deadline")
+        if (not isinstance(selected, tuple) or len(selected) > 3
+                or any(not isinstance(ident, str) for ident in selected)
+                or len(set(selected)) != len(selected)):
+            raise GenerationError("invalid multi evidence selection")
+        by_id = {c.id: c for c in request.evidence}
+        if any(ident not in by_id for ident in selected):
+            raise GenerationError("local selector returned an unknown evidence ID")
+        claims = []
+        for ident in selected:
+            chunk = by_id[ident]
+            citations = citation_pair(chunk, request.evidence)
+            if not citations:
+                # A partially invalid selection is not a partial answer.
+                return GenerationResult("local", self.model, "no_evidence", (), "extractive")
+            claims.append(Claim(chunk.quote, citations))
+        return GenerationResult("local", self.model, "answered" if claims else "no_evidence",
+                                tuple(claims), "extractive")
+
+
+def adapt_multi_pilot(llm, model):
+    from local_rag import evidence_labels, select_evidence
+
+    def select(request):
+        if len(request.evidence) > 9 or request.max_output_tokens < 16:
+            raise GenerationError("multi selector requires at most nine chunks and sixteen tokens")
+        candidates = tuple((item, 0.0) for item in request.evidence)
+        try:
+            label = select_evidence(llm, request.question, candidates, multi=True)
+        except ValueError as exc:
+            raise GenerationError("multi selector rejected context or output") from exc
+        if label not in evidence_labels(len(candidates), multi=True):
+            raise GenerationError("invalid multi evidence selection")
+        if label == "NONE":
+            return ()
+        return tuple(request.evidence[int(n)-1].id for n in label.split(","))
+
+    return LocalMultiExtractive(model, select)

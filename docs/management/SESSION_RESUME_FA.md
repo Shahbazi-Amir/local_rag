@@ -152,3 +152,6 @@ Q03 شاهد جدول روی `f62538312154fb4fae75ed16a56e4cbb6ce76385`: Run 495
 
 ## Q04 — checkpoint مرز پاسخ
 کد 4b9ef72379da81d945bf8be06f77a1b2ca3f8bb7، Run 49515436845 90/90 PASS، migration و chat DB fixture و رد locator جعلی، بسته 145156 bytes با پین‌های نهایی. Run 49515321669 روی 056a2ef، واقعی E5+mMARCO با loader نهایی PASS، 6/6 Top1 پس از rerank. Run 49515321465 مسیر مرورگری جدید PASS در لاگ ولی CANCELLED بعد commit؛ آخرین مرورگر in_progress/pending (49515437629). [گزارش](../reports/execution/2026-12-15_Q04_CHAT_BOUNDARY_FA.md). خطای اولیه 49515321211 از mock selector بود و در تست اصلاح شد. ادامه: Q04 تولید واقعی محلی DEV تازه، عدد/عدم پاسخ/injection/multi-source، بررسی معیارهای 073/077 و qrels مستقل، بدون replay پولی. 2 DOCUMENTED/39 PARTIAL/2 TODO، 0/8 گیت، هزینه جدید API صفر.
+
+## Q04 — سنجش Qwen واقعی و چندشاهدی آزمایشی
+مرورگر قبلی 49515437629 SUCCESS. [گزارش](../reports/execution/2026-12-15_Q04_LOCAL_GENERATION_FA.md): multi=True آزمایشی با grammar حداکثر 3 شاهد عینی، بدون تغییر پیش‌فرض. 10 سؤال تألیفی DEV و Qwen/E5 واقعی، ثبت gold/context/claim/history، no-answer/عدد/دستور مخرب؛ CI NOT_RUN. ادامه: نتیجه و اصلاح و qrels مستقل؛ ۰/۸ گیت، هزینه جدید صفر.

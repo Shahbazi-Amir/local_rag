@@ -77,3 +77,5 @@
 - [Q03 — Cross-Encoder اختیاری و ablation سرستون](execution/2026-12-15_Q03_RERANKER_FA.md)
 
 - [Q04 — مرز پاسخ و تکمیل integration Q03](execution/2026-12-15_Q04_CHAT_BOUNDARY_FA.md)
+
+- [Q04 — سنجش مدل واقعی Qwen و انتخاب چندشاهدی](execution/2026-12-15_Q04_LOCAL_GENERATION_FA.md)

@@ -46,7 +46,7 @@ def select_context(question, ranked_chunks, timeout_seconds, output_tokens, cont
     return ContextSelection(request, prompt_tokens, tuple(dropped))
 
 
-def select_local_context(llm, question, ranked_chunks):
+def select_local_context(llm, question, ranked_chunks, *, multi=False):
     """Use the tokenizer and context limit of the actual local backend."""
     from local_rag import render_evidence_prompt
     from table_context import HEADER, ROW, LEGACY, role, header_map, linked_header
@@ -64,8 +64,8 @@ def select_local_context(llm, question, ranked_chunks):
         return (chunk,)
 
     return select_context(
-        question, (c for c in ranked if role(c) != HEADER), 30, 8, llm.n_ctx(),
-        render=lambda q, chunks: render_evidence_prompt(q, [(chunk, 0) for chunk in chunks]),
+        question, (c for c in ranked if role(c) != HEADER), 30, 16 if multi else 8, llm.n_ctx(),
+        render=lambda q, chunks: render_evidence_prompt(q, [(chunk, 0) for chunk in chunks], multi=multi),
         count_tokens=lambda prompt: len(llm.tokenize(prompt.encode(), special=True)),
         group_for=group_for, max_evidence=9,
     )

@@ -1,0 +1,58 @@
+name: Q04 real local generation DEV
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/factory_q04_generation_cloud.py'
+      - '.github/workflows/q04-local-generation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: q04-local-generation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  e5:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+      ARVAN_GATEWAY_API_KEY: ''
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_ETAG_TIMEOUT: '20'
+      HF_HUB_DOWNLOAD_TIMEOUT: '90'
+      PYTHONPATH: '.'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU test dependencies
+        run: |
+          python -m pip install --timeout 60 torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --timeout 60 numpy==1.24.3 pymupdf==1.26.4 python-docx==1.1.2 lxml==5.2.2 sentence-transformers==5.0.0 transformers==4.53.2 huggingface-hub==0.33.4 safetensors==0.5.3 scikit-learn==1.6.1 scipy==1.13.1
+          python -m pip install --timeout 60 --only-binary=:all: --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu llama-cpp-python==0.3.29
+          git rev-parse HEAD
+          python -VV
+          python -m pip freeze
+      - name: Fetch and verify only pinned public E5 files
+        run: python -B tests/factory_e5_cloud.py download --target "$RUNNER_TEMP/model"
+      - name: Fetch and hash exact audited public Qwen GGUF
+        run: python -B tests/factory_q04_generation_cloud.py download --target "$RUNNER_TEMP/model" --qwen "$RUNNER_TEMP/qwen"
+      - name: Real local Qwen single versus multi witness DEV
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python -B tests/factory_q04_generation_cloud.py run --target "$RUNNER_TEMP/model" --qwen "$RUNNER_TEMP/qwen" --receipt "$RUNNER_TEMP/e5-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q04-local-generation-receipt
+          path: ${{ runner.temp }}/e5-receipt.json
+          retention-days: 7
+          if-no-files-found: error
