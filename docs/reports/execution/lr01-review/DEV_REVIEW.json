@@ -1,0 +1,2097 @@
+{
+  "split": "diagnostic_dev",
+  "cases": [
+    {
+      "id": "A01",
+      "group": "project-architecture",
+      "question": "وقتی مدرک کافی برای سؤال پیدا نشود، خروجی مورد انتظار چیست؟",
+      "candidates": [
+        {
+          "handle": "06f10ff6c0159632",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 25,
+          "start": 2943,
+          "end": 3157,
+          "quote": "| [ ] | M07–M08 API، داده و UI؛ وابسته به DTO مشترک و چرخهٔ نسخه | ورود/تأیید سند، چت RTL، locator و خطاهای روشن. اگر چندکاربره در دامنه است، آزمون دو هویت برای دسترسی، History، revoke و جداسازی cache. | ۶–۱۰ روز |",
+          "grade": null
+        },
+        {
+          "handle": "073747d85828f1b6",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 17,
+          "start": 1315,
+          "end": 1381,
+          "quote": "| وضعیت | بسته و وابستگی | معیار پذیرش و شاهد مورد نیاز | برآورد |",
+          "grade": null
+        },
+        {
+          "handle": "11e50d9fea58369b",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 34,
+          "start": 4058,
+          "end": 4355,
+          "quote": "اگر مدل یا backend محلی حاضر و سازگار نبود، smoke تا آخرین مرحلهٔ قابل اجرا ثبت می‌شود و گیت تولید باز می‌ماند. اگر تطبیق manifest، عضویت یا locator شکست خورد، نسخه فعال نشود. مدل‌ها در pilot محلی اجرا شدند و شواهد M00.2 و M00.3 در رسید ثبت شدند. تأیید مالک برای پذیرش رسمی مستقل از این آزمون است.",
+          "grade": null
+        },
+        {
+          "handle": "152cf1ef25ab74a3",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 11,
+          "start": 640,
+          "end": 952,
+          "quote": "مرحلهٔ فعلی M00 است. ممیزی منشأ کاندیداها ثبت شده و smoke آفلاین روی دو fixture فارسی در دو اجرای مستقل عبور کرده است. [رسید pilot](docs/m00/PILOT_RUN.md) دامنهٔ همین آزمون را مشخص می‌کند. شواهد آرشیوی برای انتخاب دارایی و معیار به‌کار می‌روند. تکمیل مهندسی، آزمون روی محیط مقصد و پذیرش مالک جداگانه ثبت می‌شوند.",
+          "grade": null
+        },
+        {
+          "handle": "29bef0590b9e1add",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 32,
+          "start": 2980,
+          "end": 3075,
+          "quote": "- پاسخ قابل پیگیری با استناد به همان نسخهٔ سند و locator معتبر، و عدم پاسخ برای پرسش فاقد شاهد.",
+          "grade": null
+        },
+        {
+          "handle": "51eb1f99c7c7f3ff",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 13,
+          "start": 1157,
+          "end": 1295,
+          "quote": "| تعویق انتخاب | reranker نهایی، FAISS یا Qdrant، Docker، OCR و UI چندکاربره | پس از شواهد pilot، حقوق داده، سازگاری و دامنهٔ مورد تأیید |",
+          "grade": null
+        },
+        {
+          "handle": "52495cf8051d8aa8",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 16,
+          "start": 1104,
+          "end": 1213,
+          "quote": "| RAG_finance_app | چت فارسی، استناد و History، مالکیت و RLS، الگوی Stage/Confirm و بسته‌بندی Portable NB23 |",
+          "grade": null
+        },
+        {
+          "handle": "563157006c3eee9b",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 28,
+          "start": 3367,
+          "end": 3681,
+          "quote": "بازهٔ کار باقی‌مانده در اجرای ترتیبی حدود ۲۸–۴۷ روز کاری یک توسعه‌دهنده است. این برآورد شامل زمان انتظار برای حقوق داده، آماده‌سازی backend غایب، داوری انسانی و پذیرش مالک نیست. زمان ingest، embedding، retrieval و generation در pilot باید اندازه‌گیری شود تا برآورد دستهٔ ۱۰۰ مقاله جایگزین فرض اولیه شود. اعداد سرعت",
+          "grade": null
+        },
+        {
+          "handle": "6cd6632337aea160",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 9,
+          "start": 273,
+          "end": 477,
+          "quote": "| انتقال مستقیم | واحدهای مشخص در ماتریس، از جمله تابع TXT، نمایش bidi/locator و توابع عمومی هش/مسیر | ثبت منشأ و حقوق، نگهداری قرارداد و fixture مقصد؛ فایل کامل فقط وقتی تمام وابستگی‌های آن مناسب باشند |",
+          "grade": null
+        },
+        {
+          "handle": "6fcd069e33793063",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 35,
+          "start": 3334,
+          "end": 3509,
+          "quote": "- نتایج retrieval، کیفیت استناد، latency، حافظه و provenance با پیکره، SHA، نسخهٔ مدل، شرایط اجرا و خروجی خام ثبت شوند. آستانه‌های کیفیت و ظرفیت قبل از آزمون نهایی تصویب شوند.",
+          "grade": null
+        },
+        {
+          "handle": "8ef7eab4bcbf6c79",
+          "source": "README.txt",
+          "line": 36,
+          "start": 2437,
+          "end": 2683,
+          "quote": "`load_dense_snapshot(path, model_revision, expected_sha256)` فایل را با SHA ثبت‌شده و revision مورد انتظار باز می‌کند. خروجی برای جست‌وجو و به‌عنوان `previous` در `build_dense_index` قابل استفاده است. برای آزمون رفت‌وبرگشت، بدون اجرای تولید GGUF:",
+          "grade": null
+        },
+        {
+          "handle": "91510edd1cd07707",
+          "source": "README.txt",
+          "line": 51,
+          "start": 3601,
+          "end": 3741,
+          "quote": "برای بررسی قطع فرایند، ادامهٔ embedding و تطبیق Dense/Sparse روی fixtureهای DEV با checkpoint محلی ۰۱۴، مسیر تازه‌ای برای خروجی انتخاب کنید:",
+          "grade": null
+        },
+        {
+          "handle": "999581b06717782f",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 7,
+          "start": 337,
+          "end": 620,
+          "quote": "مسیر تحویل از یک سند متنی مجاز شروع می‌شود و با پیکرهٔ دوم مستقل و سپس دستهٔ نماینده ادامه پیدا می‌کند. چرخه شامل استخراج، نرمال‌سازی، chunk، embedding، بازیابی، تولید، استناد، ارزیابی، انتشار و بازگشت است. برای پرسشی که شاهد کافی ندارد، سیستم باید نتیجهٔ ساختاریافتهٔ عدم پاسخ بدهد.",
+          "grade": null
+        },
+        {
+          "handle": "a513bb39ba04b7d0",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 7,
+          "start": 229,
+          "end": 258,
+          "quote": "| تصمیم | محدوده | شرط خروج |",
+          "grade": null
+        },
+        {
+          "handle": "a5ca31b269a548ba",
+          "source": "README.txt",
+          "line": 21,
+          "start": 1315,
+          "end": 1559,
+          "quote": "برای اجرای فقط embedding و بازیابی، گزینهٔ `--gguf \"$QWEN_GGUF\"` را با `--retrieve-only` جایگزین کنید. خروجی این حالت وضعیت `retrieval_only` دارد. ورودی‌ها فایل TXT با UTF-8 و نام‌های یکتا هستند. offsetها کاراکتری، صفرمبنا و بازه‌ها نیمه‌بازند.",
+          "grade": null
+        },
+        {
+          "handle": "cf59de1d650f2d40",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 32,
+          "start": 3759,
+          "end": 4056,
+          "quote": "برای هر گیت، SHA مقصد، شناسهٔ ردیف ماتریس، مسیر و blob منبع، اعلام تغییرات، نسخه و هش مدل، hash fixture و خروجی، فرمان، exit status، زمان و peak RSS ثبت شود. برای پیکرهٔ محافظت‌شده فقط شناسه یا هش مجاز و نتیجهٔ پاک‌سازی‌شده ثبت شود. مرحلهٔ پژوهشی مالی با ثابت ماندن corpus و split خود ارزیابی شود.",
+          "grade": null
+        },
+        {
+          "handle": "eda7bce8ebb2fd70",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 10,
+          "start": 478,
+          "end": 674,
+          "quote": "| اقتباس | NB07، نرمال‌سازی، chunking، E5، NumPy، retrieval مالی، تولید کویر، استناد اپ، Stage/Confirm، Auth و RLS | adapter و قرارداد مشترک، حذف وابستگی به corpus/URL/schema ثابت، آزمون رگرسیون |",
+          "grade": null
+        }
+      ],
+      "question_status": null
+    },
+    {
+      "id": "A02",
+      "group": "project-architecture",
+      "question": "در پروژه Frozen V4 مرجع مقایسهٔ کدام حوزه است؟",
+      "candidates": [
+        {
+          "handle": "0ffae986861e7a00",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 25,
+          "start": 2016,
+          "end": 2283,
+          "quote": "- **تولید و استناد.** Qwen2-1.5B Q4_K_M کاندیدای اولیهٔ تولید آفلاین است. الگوی adapter و اعتبارسنجی استناد از کویر و اپ مالی می‌آید. سازگاری backend بومی llama-cpp-python با همین GGUF و مک در pilot احراز شد. حالت API خارجی، در صورت مجوز جداگانه، پروفایل مستقلی دارد.",
+          "grade": null
+        },
+        {
+          "handle": "1be32057c061e64f",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 19,
+          "start": 1296,
+          "end": 1601,
+          "quote": "Frozen V4 مرجع مقایسهٔ مالی است. نسخهٔ عملیاتی و هر سه checkout، دیتابیس‌ها، مدل‌ها، deploymentها و volumeهای مرجع خواندنی باقی می‌مانند. منشأ هر انتقال بعدی شامل مخزن، SHA، مسیر اصلی، blob یا هش محتوا و شرح تغییرات است. قبل از انتقال به مخزن عمومی، حقوق استفاده و انتشار هر دارایی و وابستگی بررسی می‌شود.",
+          "grade": null
+        },
+        {
+          "handle": "25ae4890bd91c2ae",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 22,
+          "start": 2174,
+          "end": 2436,
+          "quote": "| [ ] | M01–M03 قرارداد و ingestion/index برای دو پیکره؛ وابسته به M00.3 | JSON Schema و شناسهٔ پایدار، offset فارسی قابل بازخوانی، ورودی معیوب در قرنطینه، حذف تکرار قابل ردیابی، فایل کوچک و تک‌ردیفی، مقایسهٔ build افزایشی با rebuild روی همان ورودی. | ۷–۱۲ روز |",
+          "grade": null
+        },
+        {
+          "handle": "2ce0abe4666d68e1",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 28,
+          "start": 2789,
+          "end": 2961,
+          "quote": "- **اجرای محلی.** دستگاه موجود Intel x86_64 با ۱۶ GiB RAM است. مسیر CPU بومی اولویت pilot دارد. Docker و Portable NB23 مسیر مقایسهٔ جداگانه با پیش‌شرط سازگاری میزبان هستند.",
+          "grade": null
+        },
+        {
+          "handle": "2e5bdc4a636e5928",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 24,
+          "start": 1804,
+          "end": 2015,
+          "quote": "- **بازیابی.** pilot از snapshot محلی E5 و آرایهٔ NumPy روی CPU استفاده می‌کند. Dense/Sparse/Hybrid و rerank مالی بعد از احراز قرارداد و مقایسهٔ مستقل وارد می‌شوند. انتخاب نهایی مدل و ایندکس به آزمون وابسته است.",
+          "grade": null
+        },
+        {
+          "handle": "336cd4d1f71381c3",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 11,
+          "start": 640,
+          "end": 952,
+          "quote": "مرحلهٔ فعلی M00 است. ممیزی منشأ کاندیداها ثبت شده و smoke آفلاین روی دو fixture فارسی در دو اجرای مستقل عبور کرده است. [رسید pilot](docs/m00/PILOT_RUN.md) دامنهٔ همین آزمون را مشخص می‌کند. شواهد آرشیوی برای انتخاب دارایی و معیار به‌کار می‌روند. تکمیل مهندسی، آزمون روی محیط مقصد و پذیرش مالک جداگانه ثبت می‌شوند.",
+          "grade": null
+        },
+        {
+          "handle": "5104c10d89227d70",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 28,
+          "start": 3367,
+          "end": 3681,
+          "quote": "بازهٔ کار باقی‌مانده در اجرای ترتیبی حدود ۲۸–۴۷ روز کاری یک توسعه‌دهنده است. این برآورد شامل زمان انتظار برای حقوق داده، آماده‌سازی backend غایب، داوری انسانی و پذیرش مالک نیست. زمان ingest، embedding، retrieval و generation در pilot باید اندازه‌گیری شود تا برآورد دستهٔ ۱۰۰ مقاله جایگزین فرض اولیه شود. اعداد سرعت",
+          "grade": null
+        },
+        {
+          "handle": "52ca47eba5a31313",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 17,
+          "start": 1214,
+          "end": 1294,
+          "quote": "| Kavir_RAG | ورود چندفرمتی، baseline سبک E5 و NumPy، الگوی تولید بومی با GGUF |",
+          "grade": null
+        },
+        {
+          "handle": "6a14e94b811d5434",
+          "source": "README.txt",
+          "line": 70,
+          "start": 4508,
+          "end": 4626,
+          "quote": "[شرح پروژه](PROJECT_BRIEF.md) · [رسید اجرای M00](docs/m00/PILOT_RUN.md) · [ماتریس دارایی‌ها](docs/m00/ASSET_MATRIX.md)",
+          "grade": null
+        },
+        {
+          "handle": "7da693ce332b0260",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 13,
+          "start": 1157,
+          "end": 1295,
+          "quote": "| تعویق انتخاب | reranker نهایی، FAISS یا Qdrant، Docker، OCR و UI چندکاربره | پس از شواهد pilot، حقوق داده، سازگاری و دامنهٔ مورد تأیید |",
+          "grade": null
+        },
+        {
+          "handle": "8b3184bef2996e6d",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 41,
+          "start": 3709,
+          "end": 3766,
+          "quote": "- [تطبیق مدل، Artifact و محیط مک](docs/m00/MAC_ASSETS.md)",
+          "grade": null
+        },
+        {
+          "handle": "9a6b2e0f692f0360",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 3,
+          "start": 22,
+          "end": 202,
+          "quote": "کار در checkout مستقل local_rag و فضای runtime ایزوله انجام می‌شود. داده‌های مجاز و weights خارج از Git قرار می‌گیرند. هیچ سرویس، checkout یا volume مرجع برای آزمایش تغییر نمی‌کند.",
+          "grade": null
+        },
+        {
+          "handle": "9b2c7c2e5fc98618",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 11,
+          "start": 675,
+          "end": 951,
+          "quote": "| ساخت جدید محدود | composition و رجیستری نسخهٔ پیکرهٔ عمومی، job هماهنگ‌کننده و checkpoint سرتاسری، فعال‌سازی اتمیک و سیاست حذف در تمام storeها | این قابلیت‌ها در ترکیب سه منبع برای پیکرهٔ عمومی احراز نشدند. از manifest، قیود تراکنش، ledger و fail-closed موجود استفاده شود. |",
+          "grade": null
+        },
+        {
+          "handle": "b839fc983c3157c5",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 19,
+          "start": 1400,
+          "end": 1553,
+          "quote": "| [x] | M00.1 منشأ سه checkout، فایل‌ها و تطبیق مک | سه SHA، تفاوت محلی، مسیر و blob/hashes کاندیداها، تصمیم و محدودیت هر دسته ثبت شده است. | انجام‌شده |",
+          "grade": null
+        },
+        {
+          "handle": "d66de5a742e69b49",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 1,
+          "start": 0,
+          "end": 22,
+          "quote": "# طرح پروژهٔ Local RAG",
+          "grade": null
+        },
+        {
+          "handle": "ff8fe5d29a41411c",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 21,
+          "start": 2089,
+          "end": 2173,
+          "quote": "یی وزن گم‌شده و mismatch از معیارهای توسعهٔ بعدی است. | [رسید pilot](PILOT_RUN.md) |",
+          "grade": null
+        }
+      ],
+      "question_status": null
+    },
+    {
+      "id": "A03",
+      "group": "project-architecture",
+      "question": "انتشار نسخهٔ تازه چه زمانی اجازه دارد و نسخهٔ قبلی در صورت شکست چه می‌شود؟",
+      "candidates": [
+        {
+          "handle": "057d1aadd3fcff48",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 24,
+          "start": 2695,
+          "end": 2942,
+          "quote": "| [ ] | M06 چرخهٔ نسخه؛ وابسته به M03 و تعریف گیت کیفیت | Stage/Confirm، دو job رقیب روی یک نسخه، retry پس از شکست، publish اتمیک، حفظ نسخهٔ سالم در شکست، حذف از retrieval/citation/cache و جلوگیری از بازگشت به نسخهٔ حاوی دادهٔ حذف‌شده. | ۴–۷ روز |",
+          "grade": null
+        },
+        {
+          "handle": "214e8343d6f96cb4",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 34,
+          "start": 4058,
+          "end": 4355,
+          "quote": "اگر مدل یا backend محلی حاضر و سازگار نبود، smoke تا آخرین مرحلهٔ قابل اجرا ثبت می‌شود و گیت تولید باز می‌ماند. اگر تطبیق manifest، عضویت یا locator شکست خورد، نسخه فعال نشود. مدل‌ها در pilot محلی اجرا شدند و شواهد M00.2 و M00.3 در رسید ثبت شدند. تأیید مالک برای پذیرش رسمی مستقل از این آزمون است.",
+          "grade": null
+        },
+        {
+          "handle": "2eed044b61953d99",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 21,
+          "start": 2089,
+          "end": 2173,
+          "quote": "یی وزن گم‌شده و mismatch از معیارهای توسعهٔ بعدی است. | [رسید pilot](PILOT_RUN.md) |",
+          "grade": null
+        },
+        {
+          "handle": "3915d3d8130f5659",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 27,
+          "start": 2544,
+          "end": 2788,
+          "quote": "- **رابط و داده.** چت فارسی، نمایش locator، جریان تأیید سند و کنترل مالکیت از اپ مالی اقتباس می‌شوند. انتخاب نیاز به احراز هویت چندکاربره در نسخهٔ نخست با گیت دامنهٔ محصول انجام می‌شود. ماژول‌های تخصصی مالی، آموزش و HR بیرون از هستهٔ عمومی‌اند.",
+          "grade": null
+        },
+        {
+          "handle": "3aa6b74c851af983",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 25,
+          "start": 2943,
+          "end": 3157,
+          "quote": "| [ ] | M07–M08 API، داده و UI؛ وابسته به DTO مشترک و چرخهٔ نسخه | ورود/تأیید سند، چت RTL، locator و خطاهای روشن. اگر چندکاربره در دامنه است، آزمون دو هویت برای دسترسی، History، revoke و جداسازی cache. | ۶–۱۰ روز |",
+          "grade": null
+        },
+        {
+          "handle": "45c77639060708fa",
+          "source": "README.txt",
+          "line": 18,
+          "start": 1231,
+          "end": 1309,
+          "quote": "--question 'کتابخانهٔ خیالی سرو چه روز و ساعتی باز می‌شود؟' fixtures/m00/*.txt",
+          "grade": null
+        },
+        {
+          "handle": "465a5f1eb5e79481",
+          "source": "README.txt",
+          "line": 34,
+          "start": 2090,
+          "end": 2406,
+          "quote": "`save_dense_snapshot(index, path)` از ماژول `knowledge_snapshot` یک فایل ZIP نسخه‌دار منتشر می‌کند و SHA-256 کل فایل را برمی‌گرداند. پوشهٔ مقصد باید از قبل وجود داشته باشد. برای هر نسخه مسیر تازه‌ای در `.m00-runtime` انتخاب کنید و SHA بازگشتی را به‌عنوان checkpoint نگه دارید. snapshot متن قطعات و بردارها را هم دربر",
+          "grade": null
+        },
+        {
+          "handle": "57229980b93973a5",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 26,
+          "start": 2284,
+          "end": 2543,
+          "quote": "- **چرخهٔ نسخه.** orchestrator نسخهٔ staging، manifest و عضویت ایندکس را تولید می‌کند. پس از گیت کیفیت، نسخهٔ سالم فعال می‌شود. کلید cache نسخهٔ پیکره، مدل، سیاست و prompt را دربر می‌گیرد. حذف حقوقی باید روی storage، ایندکس، cache و صلاحیت rollback اعمال شود.",
+          "grade": null
+        },
+        {
+          "handle": "5b49ded6590960c7",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 25,
+          "start": 2016,
+          "end": 2283,
+          "quote": "- **تولید و استناد.** Qwen2-1.5B Q4_K_M کاندیدای اولیهٔ تولید آفلاین است. الگوی adapter و اعتبارسنجی استناد از کویر و اپ مالی می‌آید. سازگاری backend بومی llama-cpp-python با همین GGUF و مک در pilot احراز شد. حالت API خارجی، در صورت مجوز جداگانه، پروفایل مستقلی دارد.",
+          "grade": null
+        },
+        {
+          "handle": "7c669637305c10ba",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 19,
+          "start": 1296,
+          "end": 1601,
+          "quote": "Frozen V4 مرجع مقایسهٔ مالی است. نسخهٔ عملیاتی و هر سه checkout، دیتابیس‌ها، مدل‌ها، deploymentها و volumeهای مرجع خواندنی باقی می‌مانند. منشأ هر انتقال بعدی شامل مخزن، SHA، مسیر اصلی، blob یا هش محتوا و شرح تغییرات است. قبل از انتقال به مخزن عمومی، حقوق استفاده و انتشار هر دارایی و وابستگی بررسی می‌شود.",
+          "grade": null
+        },
+        {
+          "handle": "80c8943ce519d33a",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 34,
+          "start": 3190,
+          "end": 3333,
+          "quote": "- تغییر، حذف و جایگزینی قابل مشاهده در بازیابی و استناد. شکست staging نسخهٔ سالم قبلی را حفظ کند. rollback و بازیابی به‌صورت مستقل آزموده شوند.",
+          "grade": null
+        },
+        {
+          "handle": "d987f3d1d4979b5a",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 11,
+          "start": 675,
+          "end": 951,
+          "quote": "| ساخت جدید محدود | composition و رجیستری نسخهٔ پیکرهٔ عمومی، job هماهنگ‌کننده و checkpoint سرتاسری، فعال‌سازی اتمیک و سیاست حذف در تمام storeها | این قابلیت‌ها در ترکیب سه منبع برای پیکرهٔ عمومی احراز نشدند. از manifest، قیود تراکنش، ledger و fail-closed موجود استفاده شود. |",
+          "grade": null
+        },
+        {
+          "handle": "e479ea31899bba21",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 7,
+          "start": 337,
+          "end": 620,
+          "quote": "مسیر تحویل از یک سند متنی مجاز شروع می‌شود و با پیکرهٔ دوم مستقل و سپس دستهٔ نماینده ادامه پیدا می‌کند. چرخه شامل استخراج، نرمال‌سازی، chunk، embedding، بازیابی، تولید، استناد، ارزیابی، انتشار و بازگشت است. برای پرسشی که شاهد کافی ندارد، سیستم باید نتیجهٔ ساختاریافتهٔ عدم پاسخ بدهد.",
+          "grade": null
+        },
+        {
+          "handle": "e8eed7c63f06deac",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 22,
+          "start": 2174,
+          "end": 2436,
+          "quote": "| [ ] | M01–M03 قرارداد و ingestion/index برای دو پیکره؛ وابسته به M00.3 | JSON Schema و شناسهٔ پایدار، offset فارسی قابل بازخوانی، ورودی معیوب در قرنطینه، حذف تکرار قابل ردیابی، فایل کوچک و تک‌ردیفی، مقایسهٔ build افزایشی با rebuild روی همان ورودی. | ۷–۱۲ روز |",
+          "grade": null
+        },
+        {
+          "handle": "edc0f6220277f61d",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 26,
+          "start": 3158,
+          "end": 3365,
+          "quote": "| [ ] | M09 نصب و پذیرش؛ وابسته به مراحل قبل | نصب تکرارپذیر با manifest از محیط تمیز، اجرای آفلاین دو پیکره، دستهٔ نمایندهٔ حدود ۱۰۰ مقاله، restore/rollback مستقل، رسید SHA/runtime و تصمیم مالک. | ۴–۷ روز |",
+          "grade": null
+        },
+        {
+          "handle": "fd3f28676d59383a",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 20,
+          "start": 1554,
+          "end": 1821,
+          "quote": "| [x] | M00.2 تأیید صلاحیت دارایی pilot؛ وابسته به M00.1 | ثبت حقوق fixture، مجوز استفاده از کد و مدل منتخب، revision و hash E5/Qwen، hash وابستگی‌ها، backend بومی و مسیرهای مستقل؛ حد استفادهٔ محلی ثبت شد و فایل‌های ثالث وارد Git نشدند. | [رسید pilot](PILOT_RUN.md) |",
+          "grade": null
+        }
+      ],
+      "question_status": null
+    },
+    {
+      "id": "A04",
+      "group": "project-architecture",
+      "question": "آزمون pilot برای اندازه‌گیری زمان و بیشینه RSS از چه فرمانی استفاده می‌کند؟",
+      "candidates": [
+        {
+          "handle": "05a735f6110a987c",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 20,
+          "start": 1554,
+          "end": 1821,
+          "quote": "| [x] | M00.2 تأیید صلاحیت دارایی pilot؛ وابسته به M00.1 | ثبت حقوق fixture، مجوز استفاده از کد و مدل منتخب، revision و hash E5/Qwen، hash وابستگی‌ها، backend بومی و مسیرهای مستقل؛ حد استفادهٔ محلی ثبت شد و فایل‌های ثالث وارد Git نشدند. | [رسید pilot](PILOT_RUN.md) |",
+          "grade": null
+        },
+        {
+          "handle": "33c84b32fc46d05e",
+          "source": "README.txt",
+          "line": 3,
+          "start": 13,
+          "end": 314,
+          "quote": "پایلوت محلی M00 برای TXT فارسی. مسیر اجرا متن را برای embedding نرمال می‌کند، با E5 و NumPy شاهد بازیابی می‌کند و از Qwen2 محلی برای انتخاب شاهد یا اعلام نبود شاهد استفاده می‌کند. متن پاسخ عیناً از قطعهٔ منتخب می‌آید. استناد، نام و SHA-256 فایل، شمارهٔ خط و محدودهٔ کاراکتر در متن اصلی را برمی‌گرداند.",
+          "grade": null
+        },
+        {
+          "handle": "3fbf759bb5e15192",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 21,
+          "start": 1822,
+          "end": 2137,
+          "quote": "| [x] | M00.3 smoke مستقل TXT → chunk → E5 → NumPy → تولید محلی → استناد؛ وابسته به M00.2 | دو بار اجرا از ورودی یکسان، هویت یکسان chunk و عضویت یکسان ایندکس، استناد با locator قابل بازخوانی، سؤال بی‌شاهد بی‌پاسخ، آزمون با شبکه قطع، ثبت peak RSS و زمان کل. بررسی اجرایی وزن گم‌شده و mismatch از معیارهای توسعهٔ بعدی",
+          "grade": null
+        },
+        {
+          "handle": "43aaeae4fb67d883",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 32,
+          "start": 3759,
+          "end": 4056,
+          "quote": "برای هر گیت، SHA مقصد، شناسهٔ ردیف ماتریس، مسیر و blob منبع، اعلام تغییرات، نسخه و هش مدل، hash fixture و خروجی، فرمان، exit status، زمان و peak RSS ثبت شود. برای پیکرهٔ محافظت‌شده فقط شناسه یا هش مجاز و نتیجهٔ پاک‌سازی‌شده ثبت شود. مرحلهٔ پژوهشی مالی با ثابت ماندن corpus و split خود ارزیابی شود.",
+          "grade": null
+        },
+        {
+          "handle": "5535f6fbc3082b74",
+          "source": "README.txt",
+          "line": 36,
+          "start": 2437,
+          "end": 2683,
+          "quote": "`load_dense_snapshot(path, model_revision, expected_sha256)` فایل را با SHA ثبت‌شده و revision مورد انتظار باز می‌کند. خروجی برای جست‌وجو و به‌عنوان `previous` در `build_dense_index` قابل استفاده است. برای آزمون رفت‌وبرگشت، بدون اجرای تولید GGUF:",
+          "grade": null
+        },
+        {
+          "handle": "636c796fd838cac1",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 21,
+          "start": 2089,
+          "end": 2173,
+          "quote": "یی وزن گم‌شده و mismatch از معیارهای توسعهٔ بعدی است. | [رسید pilot](PILOT_RUN.md) |",
+          "grade": null
+        },
+        {
+          "handle": "73b01311c4eab63a",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 11,
+          "start": 640,
+          "end": 952,
+          "quote": "مرحلهٔ فعلی M00 است. ممیزی منشأ کاندیداها ثبت شده و smoke آفلاین روی دو fixture فارسی در دو اجرای مستقل عبور کرده است. [رسید pilot](docs/m00/PILOT_RUN.md) دامنهٔ همین آزمون را مشخص می‌کند. شواهد آرشیوی برای انتخاب دارایی و معیار به‌کار می‌روند. تکمیل مهندسی، آزمون روی محیط مقصد و پذیرش مالک جداگانه ثبت می‌شوند.",
+          "grade": null
+        },
+        {
+          "handle": "9d7302799296d4cd",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 13,
+          "start": 1157,
+          "end": 1295,
+          "quote": "| تعویق انتخاب | reranker نهایی، FAISS یا Qdrant، Docker، OCR و UI چندکاربره | پس از شواهد pilot، حقوق داده، سازگاری و دامنهٔ مورد تأیید |",
+          "grade": null
+        },
+        {
+          "handle": "9eec94fef3a8c616",
+          "source": "README.txt",
+          "line": 49,
+          "start": 3229,
+          "end": 3547,
+          "quote": "`build_sparse_index(dense, previous=previous_sparse)` از همان manifest و locatorهای Dense استفاده می‌کند. در به‌روزرسانی، شمارش واژهٔ قطعه‌های مشترک بازاستفاده می‌شود و posting و آمار BM25 برای عضویت جدید ساخته می‌شوند. `save_sparse_index` هش فایل را برمی‌گرداند و `load_sparse_index(dense, path, expected_sha256)` پیش",
+          "grade": null
+        },
+        {
+          "handle": "af76ccf6f35859ba",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 25,
+          "start": 2943,
+          "end": 3157,
+          "quote": "| [ ] | M07–M08 API، داده و UI؛ وابسته به DTO مشترک و چرخهٔ نسخه | ورود/تأیید سند، چت RTL، locator و خطاهای روشن. اگر چندکاربره در دامنه است، آزمون دو هویت برای دسترسی، History، revoke و جداسازی cache. | ۶–۱۰ روز |",
+          "grade": null
+        },
+        {
+          "handle": "b51c11e8e8d8fd57",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 5,
+          "start": 40,
+          "end": 335,
+          "quote": "یک سامانهٔ محلی و بازتولیدپذیر برای ورود دسته‌ای اسناد فارسی و تولید پاسخ مستند روی آن‌ها. سناریوی محصول ورود حدود ۱۰۰ مقاله و سپس افزودن، اصلاح، حذف یا جایگزینی پیکره با حفظ تاریخچهٔ نسخه، منشأ سند و امکان بازگشت مجاز است. ظرفیت و زمان این سناریو پس از اندازه‌گیری روی میزبان مقصد تعیین می‌شود.",
+          "grade": null
+        },
+        {
+          "handle": "c450b9876da8e128",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 24,
+          "start": 1804,
+          "end": 2015,
+          "quote": "- **بازیابی.** pilot از snapshot محلی E5 و آرایهٔ NumPy روی CPU استفاده می‌کند. Dense/Sparse/Hybrid و rerank مالی بعد از احراز قرارداد و مقایسهٔ مستقل وارد می‌شوند. انتخاب نهایی مدل و ایندکس به آزمون وابسته است.",
+          "grade": null
+        },
+        {
+          "handle": "cc59ea44fa612606",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 28,
+          "start": 3367,
+          "end": 3681,
+          "quote": "بازهٔ کار باقی‌مانده در اجرای ترتیبی حدود ۲۸–۴۷ روز کاری یک توسعه‌دهنده است. این برآورد شامل زمان انتظار برای حقوق داده، آماده‌سازی backend غایب، داوری انسانی و پذیرش مالک نیست. زمان ingest، embedding، retrieval و generation در pilot باید اندازه‌گیری شود تا برآورد دستهٔ ۱۰۰ مقاله جایگزین فرض اولیه شود. اعداد سرعت",
+          "grade": null
+        },
+        {
+          "handle": "e87aaebb0669d8ef",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 34,
+          "start": 4058,
+          "end": 4355,
+          "quote": "اگر مدل یا backend محلی حاضر و سازگار نبود، smoke تا آخرین مرحلهٔ قابل اجرا ثبت می‌شود و گیت تولید باز می‌ماند. اگر تطبیق manifest، عضویت یا locator شکست خورد، نسخه فعال نشود. مدل‌ها در pilot محلی اجرا شدند و شواهد M00.2 و M00.3 در رسید ثبت شدند. تأیید مالک برای پذیرش رسمی مستقل از این آزمون است.",
+          "grade": null
+        },
+        {
+          "handle": "f642fb42a02d061f",
+          "source": "README.txt",
+          "line": 30,
+          "start": 1729,
+          "end": 2046,
+          "quote": "آزمون ابتدا رد اتصال loopback را کنترل می‌کند. سپس در دو فرایند مستقل، صحت پاسخ و استناد، رفتار بی‌شاهد و برابری بایتی خروجی JSON را می‌سنجد. برای سنجش زمان و RSS از `/usr/bin/time -lp` استفاده می‌کند. تنظیمات offline کتابخانه‌ها هم داخل CLI اعمال می‌شوند. اجرای CLI بدون پروفایل سطح سیستم همان شاهد قطع شبکه را فراهم",
+          "grade": null
+        }
+      ],
+      "question_status": null
+    },
+    {
+      "id": "A05",
+      "group": "project-architecture",
+      "question": "برای اطمینان از اینکه پیکرهٔ دوم می‌تواند وارد سامانه شود، آیا باید کد حوزه عوض شود؟",
+      "candidates": [
+        {
+          "handle": "0272823e2b9da8a4",
+          "source": "README.txt",
+          "line": 34,
+          "start": 2090,
+          "end": 2406,
+          "quote": "`save_dense_snapshot(index, path)` از ماژول `knowledge_snapshot` یک فایل ZIP نسخه‌دار منتشر می‌کند و SHA-256 کل فایل را برمی‌گرداند. پوشهٔ مقصد باید از قبل وجود داشته باشد. برای هر نسخه مسیر تازه‌ای در `.m00-runtime` انتخاب کنید و SHA بازگشتی را به‌عنوان checkpoint نگه دارید. snapshot متن قطعات و بردارها را هم دربر",
+          "grade": null
+        },
+        {
+          "handle": "193f63cf4ec499ff",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 33,
+          "start": 3076,
+          "end": 3189,
+          "quote": "- همان pipeline با دو پیکرهٔ مستقل و بدون تغییر کد دامنه، با مسیر نصب و اجرای تکرارپذیر و قطع دسترسی شبکهٔ خارجی.",
+          "grade": null
+        },
+        {
+          "handle": "1b5779522d7e9ce6",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 25,
+          "start": 2943,
+          "end": 3157,
+          "quote": "| [ ] | M07–M08 API، داده و UI؛ وابسته به DTO مشترک و چرخهٔ نسخه | ورود/تأیید سند، چت RTL، locator و خطاهای روشن. اگر چندکاربره در دامنه است، آزمون دو هویت برای دسترسی، History، revoke و جداسازی cache. | ۶–۱۰ روز |",
+          "grade": null
+        },
+        {
+          "handle": "33e856331da3648e",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 11,
+          "start": 675,
+          "end": 951,
+          "quote": "| ساخت جدید محدود | composition و رجیستری نسخهٔ پیکرهٔ عمومی، job هماهنگ‌کننده و checkpoint سرتاسری، فعال‌سازی اتمیک و سیاست حذف در تمام storeها | این قابلیت‌ها در ترکیب سه منبع برای پیکرهٔ عمومی احراز نشدند. از manifest، قیود تراکنش، ledger و fail-closed موجود استفاده شود. |",
+          "grade": null
+        },
+        {
+          "handle": "35a8587e1435c7a7",
+          "source": "README.txt",
+          "line": 3,
+          "start": 13,
+          "end": 314,
+          "quote": "پایلوت محلی M00 برای TXT فارسی. مسیر اجرا متن را برای embedding نرمال می‌کند، با E5 و NumPy شاهد بازیابی می‌کند و از Qwen2 محلی برای انتخاب شاهد یا اعلام نبود شاهد استفاده می‌کند. متن پاسخ عیناً از قطعهٔ منتخب می‌آید. استناد، نام و SHA-256 فایل، شمارهٔ خط و محدودهٔ کاراکتر در متن اصلی را برمی‌گرداند.",
+          "grade": null
+        },
+        {
+          "handle": "4fc2cef38dbe5b73",
+          "source": "README.txt",
+          "line": 45,
+          "start": 2867,
+          "end": 2936,
+          "quote": "برای ساخت TXT با قابلیت ادامه پس از وقفه، مسیر پایگاه محلی را به صورت",
+          "grade": null
+        },
+        {
+          "handle": "619f2671b5694f62",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 7,
+          "start": 337,
+          "end": 620,
+          "quote": "مسیر تحویل از یک سند متنی مجاز شروع می‌شود و با پیکرهٔ دوم مستقل و سپس دستهٔ نماینده ادامه پیدا می‌کند. چرخه شامل استخراج، نرمال‌سازی، chunk، embedding، بازیابی، تولید، استناد، ارزیابی، انتشار و بازگشت است. برای پرسشی که شاهد کافی ندارد، سیستم باید نتیجهٔ ساختاریافتهٔ عدم پاسخ بدهد.",
+          "grade": null
+        },
+        {
+          "handle": "6ed17c3cf1c54a26",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 26,
+          "start": 2284,
+          "end": 2543,
+          "quote": "- **چرخهٔ نسخه.** orchestrator نسخهٔ staging، manifest و عضویت ایندکس را تولید می‌کند. پس از گیت کیفیت، نسخهٔ سالم فعال می‌شود. کلید cache نسخهٔ پیکره، مدل، سیاست و prompt را دربر می‌گیرد. حذف حقوقی باید روی storage، ایندکس، cache و صلاحیت rollback اعمال شود.",
+          "grade": null
+        },
+        {
+          "handle": "765a38ef71bf5a9a",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 20,
+          "start": 1554,
+          "end": 1821,
+          "quote": "| [x] | M00.2 تأیید صلاحیت دارایی pilot؛ وابسته به M00.1 | ثبت حقوق fixture، مجوز استفاده از کد و مدل منتخب، revision و hash E5/Qwen، hash وابستگی‌ها، backend بومی و مسیرهای مستقل؛ حد استفادهٔ محلی ثبت شد و فایل‌های ثالث وارد Git نشدند. | [رسید pilot](PILOT_RUN.md) |",
+          "grade": null
+        },
+        {
+          "handle": "8e8fc4bc1897afde",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 19,
+          "start": 1400,
+          "end": 1553,
+          "quote": "| [x] | M00.1 منشأ سه checkout، فایل‌ها و تطبیق مک | سه SHA، تفاوت محلی، مسیر و blob/hashes کاندیداها، تصمیم و محدودیت هر دسته ثبت شده است. | انجام‌شده |",
+          "grade": null
+        },
+        {
+          "handle": "b561f8fc125373b1",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 24,
+          "start": 1804,
+          "end": 2015,
+          "quote": "- **بازیابی.** pilot از snapshot محلی E5 و آرایهٔ NumPy روی CPU استفاده می‌کند. Dense/Sparse/Hybrid و rerank مالی بعد از احراز قرارداد و مقایسهٔ مستقل وارد می‌شوند. انتخاب نهایی مدل و ایندکس به آزمون وابسته است.",
+          "grade": null
+        },
+        {
+          "handle": "bcff171cf0bcc4d9",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 12,
+          "start": 952,
+          "end": 1156,
+          "quote": "| ساخت جدید دادهٔ ارزیابی | fixture آزاد و Golden کوچک برای دو پیکرهٔ نمونه و آزمون تغییر نسخه | qrels مستقل، حداقل یک شاهد معتبر و یک پرسش فاقد شاهد در هر پیکره، بدون استفاده از holdout مالی برای تنظیم |",
+          "grade": null
+        },
+        {
+          "handle": "c457be36216e5593",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 32,
+          "start": 2980,
+          "end": 3075,
+          "quote": "- پاسخ قابل پیگیری با استناد به همان نسخهٔ سند و locator معتبر، و عدم پاسخ برای پرسش فاقد شاهد.",
+          "grade": null
+        },
+        {
+          "handle": "c561fe2105f920b5",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 41,
+          "start": 3709,
+          "end": 3766,
+          "quote": "- [تطبیق مدل، Artifact و محیط مک](docs/m00/MAC_ASSETS.md)",
+          "grade": null
+        },
+        {
+          "handle": "c90545efd37855cf",
+          "source": "README.txt",
+          "line": 47,
+          "start": 3028,
+          "end": 3227,
+          "quote": "بدهید. batch کامل در تراکنش مستقل ذخیره می‌شود. برای ادامه، همان پیکره، revision، ترتیب ورودی رمزگذار و اندازهٔ batch را به کار ببرید. فایل checkpoint و snapshotها در مسیر محلی ignored قرار می‌گیرند.",
+          "grade": null
+        },
+        {
+          "handle": "ca138b02393fadd3",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 3,
+          "start": 22,
+          "end": 202,
+          "quote": "کار در checkout مستقل local_rag و فضای runtime ایزوله انجام می‌شود. داده‌های مجاز و weights خارج از Git قرار می‌گیرند. هیچ سرویس، checkout یا volume مرجع برای آزمایش تغییر نمی‌کند.",
+          "grade": null
+        },
+        {
+          "handle": "e3feefba0b95ac94",
+          "source": "README.txt",
+          "line": 34,
+          "start": 2358,
+          "end": 2435,
+          "quote": "ه دارید. snapshot متن قطعات و بردارها را هم دربر دارد و باید بیرون Git بماند.",
+          "grade": null
+        },
+        {
+          "handle": "ef16677e727238ec",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 5,
+          "start": 40,
+          "end": 335,
+          "quote": "یک سامانهٔ محلی و بازتولیدپذیر برای ورود دسته‌ای اسناد فارسی و تولید پاسخ مستند روی آن‌ها. سناریوی محصول ورود حدود ۱۰۰ مقاله و سپس افزودن، اصلاح، حذف یا جایگزینی پیکره با حفظ تاریخچهٔ نسخه، منشأ سند و امکان بازگشت مجاز است. ظرفیت و زمان این سناریو پس از اندازه‌گیری روی میزبان مقصد تعیین می‌شود.",
+          "grade": null
+        }
+      ],
+      "question_status": null
+    },
+    {
+      "id": "A06",
+      "group": "project-architecture",
+      "question": "چه چیزی مدل بازیابی نهایی را تعیین می‌کند؟",
+      "candidates": [
+        {
+          "handle": "0ddedbb240b00ec8",
+          "source": "README.txt",
+          "line": 49,
+          "start": 3499,
+          "end": 3599,
+          "quote": "_sparse_index(dense, path, expected_sha256)` پیش از بازیابی، فایل و SHA عضویت Dense را تطبیق می‌دهد.",
+          "grade": null
+        },
+        {
+          "handle": "208f2677188bba80",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 26,
+          "start": 2284,
+          "end": 2543,
+          "quote": "- **چرخهٔ نسخه.** orchestrator نسخهٔ staging، manifest و عضویت ایندکس را تولید می‌کند. پس از گیت کیفیت، نسخهٔ سالم فعال می‌شود. کلید cache نسخهٔ پیکره، مدل، سیاست و prompt را دربر می‌گیرد. حذف حقوقی باید روی storage، ایندکس، cache و صلاحیت rollback اعمال شود.",
+          "grade": null
+        },
+        {
+          "handle": "344bcac99bfbe60c",
+          "source": "README.txt",
+          "line": 30,
+          "start": 1729,
+          "end": 2046,
+          "quote": "آزمون ابتدا رد اتصال loopback را کنترل می‌کند. سپس در دو فرایند مستقل، صحت پاسخ و استناد، رفتار بی‌شاهد و برابری بایتی خروجی JSON را می‌سنجد. برای سنجش زمان و RSS از `/usr/bin/time -lp` استفاده می‌کند. تنظیمات offline کتابخانه‌ها هم داخل CLI اعمال می‌شوند. اجرای CLI بدون پروفایل سطح سیستم همان شاهد قطع شبکه را فراهم",
+          "grade": null
+        },
+        {
+          "handle": "3764cfca728bf133",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 34,
+          "start": 3190,
+          "end": 3333,
+          "quote": "- تغییر، حذف و جایگزینی قابل مشاهده در بازیابی و استناد. شکست staging نسخهٔ سالم قبلی را حفظ کند. rollback و بازیابی به‌صورت مستقل آزموده شوند.",
+          "grade": null
+        },
+        {
+          "handle": "4c6dff9d35669df8",
+          "source": "README.txt",
+          "line": 61,
+          "start": 3946,
+          "end": 4187,
+          "quote": "`HybridIndex(dense, sparse)` ایندکس‌های هم‌عضویت را با Reciprocal Rank Fusion ترکیب می‌کند. `candidate_k` سقف نامزد هر بازو و `top_k` سقف خروجی نهایی است. ادغام بر پایهٔ رتبه انجام می‌شود و در امتیاز برابر، شناسهٔ قطعه ترتیب را تعیین می‌کند.",
+          "grade": null
+        },
+        {
+          "handle": "69da311abd901398",
+          "source": "README.txt",
+          "line": 18,
+          "start": 1231,
+          "end": 1309,
+          "quote": "--question 'کتابخانهٔ خیالی سرو چه روز و ساعتی باز می‌شود؟' fixtures/m00/*.txt",
+          "grade": null
+        },
+        {
+          "handle": "6d382058ca692b21",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 32,
+          "start": 3759,
+          "end": 4056,
+          "quote": "برای هر گیت، SHA مقصد، شناسهٔ ردیف ماتریس، مسیر و blob منبع، اعلام تغییرات، نسخه و هش مدل، hash fixture و خروجی، فرمان، exit status، زمان و peak RSS ثبت شود. برای پیکرهٔ محافظت‌شده فقط شناسه یا هش مجاز و نتیجهٔ پاک‌سازی‌شده ثبت شود. مرحلهٔ پژوهشی مالی با ثابت ماندن corpus و split خود ارزیابی شود.",
+          "grade": null
+        },
+        {
+          "handle": "831daee7901d9b96",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 35,
+          "start": 3334,
+          "end": 3509,
+          "quote": "- نتایج retrieval، کیفیت استناد، latency، حافظه و provenance با پیکره، SHA، نسخهٔ مدل، شرایط اجرا و خروجی خام ثبت شوند. آستانه‌های کیفیت و ظرفیت قبل از آزمون نهایی تصویب شوند.",
+          "grade": null
+        },
+        {
+          "handle": "9b3ba3f786e992b2",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 34,
+          "start": 4058,
+          "end": 4355,
+          "quote": "اگر مدل یا backend محلی حاضر و سازگار نبود، smoke تا آخرین مرحلهٔ قابل اجرا ثبت می‌شود و گیت تولید باز می‌ماند. اگر تطبیق manifest، عضویت یا locator شکست خورد، نسخه فعال نشود. مدل‌ها در pilot محلی اجرا شدند و شواهد M00.2 و M00.3 در رسید ثبت شدند. تأیید مالک برای پذیرش رسمی مستقل از این آزمون است.",
+          "grade": null
+        },
+        {
+          "handle": "a29892576c0ebb5c",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 7,
+          "start": 337,
+          "end": 620,
+          "quote": "مسیر تحویل از یک سند متنی مجاز شروع می‌شود و با پیکرهٔ دوم مستقل و سپس دستهٔ نماینده ادامه پیدا می‌کند. چرخه شامل استخراج، نرمال‌سازی، chunk، embedding، بازیابی، تولید، استناد، ارزیابی، انتشار و بازگشت است. برای پرسشی که شاهد کافی ندارد، سیستم باید نتیجهٔ ساختاریافتهٔ عدم پاسخ بدهد.",
+          "grade": null
+        },
+        {
+          "handle": "ac2d97cbae7e1aab",
+          "source": "README.txt",
+          "line": 3,
+          "start": 13,
+          "end": 314,
+          "quote": "پایلوت محلی M00 برای TXT فارسی. مسیر اجرا متن را برای embedding نرمال می‌کند، با E5 و NumPy شاهد بازیابی می‌کند و از Qwen2 محلی برای انتخاب شاهد یا اعلام نبود شاهد استفاده می‌کند. متن پاسخ عیناً از قطعهٔ منتخب می‌آید. استناد، نام و SHA-256 فایل، شمارهٔ خط و محدودهٔ کاراکتر در متن اصلی را برمی‌گرداند.",
+          "grade": null
+        },
+        {
+          "handle": "af4fedbb040546bc",
+          "source": "README.txt",
+          "line": 49,
+          "start": 3229,
+          "end": 3547,
+          "quote": "`build_sparse_index(dense, previous=previous_sparse)` از همان manifest و locatorهای Dense استفاده می‌کند. در به‌روزرسانی، شمارش واژهٔ قطعه‌های مشترک بازاستفاده می‌شود و posting و آمار BM25 برای عضویت جدید ساخته می‌شوند. `save_sparse_index` هش فایل را برمی‌گرداند و `load_sparse_index(dense, path, expected_sha256)` پیش",
+          "grade": null
+        },
+        {
+          "handle": "b2307803d1de1a89",
+          "source": "README.txt",
+          "line": 36,
+          "start": 2437,
+          "end": 2683,
+          "quote": "`load_dense_snapshot(path, model_revision, expected_sha256)` فایل را با SHA ثبت‌شده و revision مورد انتظار باز می‌کند. خروجی برای جست‌وجو و به‌عنوان `previous` در `build_dense_index` قابل استفاده است. برای آزمون رفت‌وبرگشت، بدون اجرای تولید GGUF:",
+          "grade": null
+        },
+        {
+          "handle": "bc51df61b5e15220",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 24,
+          "start": 2695,
+          "end": 2942,
+          "quote": "| [ ] | M06 چرخهٔ نسخه؛ وابسته به M03 و تعریف گیت کیفیت | Stage/Confirm، دو job رقیب روی یک نسخه، retry پس از شکست، publish اتمیک، حفظ نسخهٔ سالم در شکست، حذف از retrieval/citation/cache و جلوگیری از بازگشت به نسخهٔ حاوی دادهٔ حذف‌شده. | ۴–۷ روز |",
+          "grade": null
+        },
+        {
+          "handle": "d0ab68c7e0834073",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 23,
+          "start": 2437,
+          "end": 2694,
+          "quote": "| [ ] | M04–M05 موتور و آزمایشگاه؛ وابسته به قرارداد M01–M03 | ارزیابی جداگانهٔ Dense، Sparse، Hybrid و rerank با qrels برابر، گزارش Recall@k و nDCG و latency، صحت استناد و no-answer. تعیین آستانه قبل از مشاهدهٔ holdout. پذیرش مدل فقط با شواهد. | ۷–۱۲ روز |",
+          "grade": null
+        },
+        {
+          "handle": "e46346e609b5874b",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 24,
+          "start": 1804,
+          "end": 2015,
+          "quote": "- **بازیابی.** pilot از snapshot محلی E5 و آرایهٔ NumPy روی CPU استفاده می‌کند. Dense/Sparse/Hybrid و rerank مالی بعد از احراز قرارداد و مقایسهٔ مستقل وارد می‌شوند. انتخاب نهایی مدل و ایندکس به آزمون وابسته است.",
+          "grade": null
+        }
+      ],
+      "question_status": null
+    },
+    {
+      "id": "A07",
+      "group": "project-architecture",
+      "question": "شمارهٔ سریال کارت گرافیک سرور مقصد چیست؟",
+      "candidates": [
+        {
+          "handle": "31940c1b4cf06cda",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 5,
+          "start": 40,
+          "end": 335,
+          "quote": "یک سامانهٔ محلی و بازتولیدپذیر برای ورود دسته‌ای اسناد فارسی و تولید پاسخ مستند روی آن‌ها. سناریوی محصول ورود حدود ۱۰۰ مقاله و سپس افزودن، اصلاح، حذف یا جایگزینی پیکره با حفظ تاریخچهٔ نسخه، منشأ سند و امکان بازگشت مجاز است. ظرفیت و زمان این سناریو پس از اندازه‌گیری روی میزبان مقصد تعیین می‌شود.",
+          "grade": null
+        },
+        {
+          "handle": "42dd1a079104eefd",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 7,
+          "start": 229,
+          "end": 258,
+          "quote": "| تصمیم | محدوده | شرط خروج |",
+          "grade": null
+        },
+        {
+          "handle": "4f4b8c0cc09a8c9a",
+          "source": "README.txt",
+          "line": 3,
+          "start": 13,
+          "end": 314,
+          "quote": "پایلوت محلی M00 برای TXT فارسی. مسیر اجرا متن را برای embedding نرمال می‌کند، با E5 و NumPy شاهد بازیابی می‌کند و از Qwen2 محلی برای انتخاب شاهد یا اعلام نبود شاهد استفاده می‌کند. متن پاسخ عیناً از قطعهٔ منتخب می‌آید. استناد، نام و SHA-256 فایل، شمارهٔ خط و محدودهٔ کاراکتر در متن اصلی را برمی‌گرداند.",
+          "grade": null
+        },
+        {
+          "handle": "5cbb88cc26f0cc92",
+          "source": "README.txt",
+          "line": 18,
+          "start": 1231,
+          "end": 1309,
+          "quote": "--question 'کتابخانهٔ خیالی سرو چه روز و ساعتی باز می‌شود؟' fixtures/m00/*.txt",
+          "grade": null
+        },
+        {
+          "handle": "6d31ac45c11cb7da",
+          "source": "README.txt",
+          "line": 7,
+          "start": 610,
+          "end": 685,
+          "quote": "ه مسیر ignored زیر باز شدند. مسیرهای دو wheel را به‌عنوان ورودی تعیین کنید.",
+          "grade": null
+        },
+        {
+          "handle": "6f936da3dd294370",
+          "source": "README.txt",
+          "line": 45,
+          "start": 2867,
+          "end": 2936,
+          "quote": "برای ساخت TXT با قابلیت ادامه پس از وقفه، مسیر پایگاه محلی را به صورت",
+          "grade": null
+        },
+        {
+          "handle": "7f600a748a4dc414",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 9,
+          "start": 273,
+          "end": 477,
+          "quote": "| انتقال مستقیم | واحدهای مشخص در ماتریس، از جمله تابع TXT، نمایش bidi/locator و توابع عمومی هش/مسیر | ثبت منشأ و حقوق، نگهداری قرارداد و fixture مقصد؛ فایل کامل فقط وقتی تمام وابستگی‌های آن مناسب باشند |",
+          "grade": null
+        },
+        {
+          "handle": "ac975473fa3d592c",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 28,
+          "start": 2789,
+          "end": 2961,
+          "quote": "- **اجرای محلی.** دستگاه موجود Intel x86_64 با ۱۶ GiB RAM است. مسیر CPU بومی اولویت pilot دارد. Docker و Portable NB23 مسیر مقایسهٔ جداگانه با پیش‌شرط سازگاری میزبان هستند.",
+          "grade": null
+        },
+        {
+          "handle": "b80eeccdf1eb179c",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 11,
+          "start": 640,
+          "end": 952,
+          "quote": "مرحلهٔ فعلی M00 است. ممیزی منشأ کاندیداها ثبت شده و smoke آفلاین روی دو fixture فارسی در دو اجرای مستقل عبور کرده است. [رسید pilot](docs/m00/PILOT_RUN.md) دامنهٔ همین آزمون را مشخص می‌کند. شواهد آرشیوی برای انتخاب دارایی و معیار به‌کار می‌روند. تکمیل مهندسی، آزمون روی محیط مقصد و پذیرش مالک جداگانه ثبت می‌شوند.",
+          "grade": null
+        },
+        {
+          "handle": "bd971d7e34225d53",
+          "source": "PROJECT_BRIEF.txt",
+          "line": 16,
+          "start": 1104,
+          "end": 1213,
+          "quote": "| RAG_finance_app | چت فارسی، استناد و History، مالکیت و RLS، الگوی Stage/Confirm و بسته‌بندی Portable NB23 |",
+          "grade": null
+        },
+        {
+          "handle": "c39def5448d866a3",
+          "source": "EXECUTION_PLAN.txt",
+          "line": 32,
+          "start": 3759,
+          "end": 4056,
+          "quote": "برای هر گیت، SHA مقصد، شناسهٔ ردیف ماتریس، مسیر و blob منبع، اعلام تغییرات، نسخه و هش مدل، hash fixture و خروجی، فرمان، exit status، زمان و peak RSS ثبت شود. برای پیکرهٔ محافظت‌شده فقط شناسه یا هش مجاز و نتیجهٔ پاک‌سازی‌شده ثبت شود. مرحلهٔ پژوهشی مالی با ثابت ماندن corpus و split خود ارزیابی شود.",
+          "grade": null
+        },
+        {
+          "handle": "ffe3e38be86bc5f1",
+          "source": "README.txt",
+          "line": 34,
+          "start": 2090,
+          "end": 2406,
+          "quote": "`save_dense_snapshot(index, path)` از ماژول `knowledge_snapshot` یک فایل ZIP نسخه‌دار منتشر می‌کند و SHA-256 کل فایل را برمی‌گرداند. پوشهٔ مقصد باید از قبل وجود داشته باشد. برای هر نسخه مسیر تازه‌ای در `.m00-runtime` انتخاب کنید و SHA بازگشتی را به‌عنوان checkpoint نگه دارید. snapshot متن قطعات و بردارها را هم دربر",
+          "grade": null
+        }
+      ],
+      "question_status": null
+    },
+    {
+      "id": "B01",
+      "group": "project-execution",
+      "question": "در چرخه ۰۱۵ چند بردار پیش از توقف ثبت شدند؟",
+      "candidates": [
+        {
+          "handle": "20ab910fb4ce137f",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 32,
+          "start": 3265,
+          "end": 3425,
+          "quote": "| R1-06 | شاهد دلتا در ۰۱۵ حفظ شد و این چرخه از artifactهای ذخیره‌شده استفاده کرد. | تطبیق کامل rebuild و دلتا برای هر دو بازیاب روی دو پیکرهٔ مستقل و نماینده |",
+          "grade": null
+        },
+        {
+          "handle": "3196c4010af045cf",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 15,
+          "start": 1486,
+          "end": 1798,
+          "quote": "qrels دودویی چرخهٔ ۰۰۳ برای ۱۲ پرسش مصنوعی DEV استفاده شد. معیارهای رتبه میانگین ۷ پرسش دارای شاهدند. ۵ پرسش بی‌شاهد جدا ثبت شدند. Recall نسبت شواهد طلایی بازیابی‌شده به کل شواهد طلایی است. MRR@K وارون رتبهٔ اولین شاهد در K و صفر در صورت فقدان آن است. nDCG@K از gain دودویی و تنزیل لگاریتمی با نرمال‌سازی نسبت به",
+          "grade": null
+        },
+        {
+          "handle": "43c976fbece76ec2",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 3,
+          "start": 54,
+          "end": 274,
+          "quote": "۱۴ دسامبر ۲۰۲۶. مبنا checkpoint ۰۱۵ در `6ca2137d84b5a45de8d2a409ea9a77bd87dbf7c2`. محیط Intel x86_64، macOS 12.7.6، Python 3.11.3، E5 محلی روی CPU با چهار thread. نقطهٔ جدید ادامه از commit حاوی همین گزارش به‌دست می‌آید.",
+          "grade": null
+        },
+        {
+          "handle": "4bf143f7282113ce",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 7,
+          "start": 297,
+          "end": 576,
+          "quote": "- `embedding_checkpoint.py` هر دستهٔ کامل را در یک تراکنش SQLite ثبت می‌کند. کلید دسته به revision، SHA عضویت و ورودی مرتب رمزگذار وابسته است. SHA داده، شکل و مقادیر متناهی بردار قبل از بازاستفاده کنترل می‌شوند. `knowledge_dense.py` گزینهٔ checkpoint را به ساخت موجود وصل می‌کند.",
+          "grade": null
+        },
+        {
+          "handle": "69446df919e10ff7",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 9,
+          "start": 888,
+          "end": 1117,
+          "quote": "evious` برای build افزایشی را دارد. README شیوهٔ استفاده و محل ذخیرهٔ بیرون Git را ثبت می‌کند. هیچ کد، داده یا وزنی از سه مخزن مرجع منتقل نشد. مبنای بازاستفاده K48 و F08 همان منشأ ثبت‌شده در [چرخهٔ ۰۱۳](2026-12-14_013_FA.md) است.",
+          "grade": null
+        },
+        {
+          "handle": "7c65ec887cd2941e",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 13,
+          "start": 1110,
+          "end": 1428,
+          "quote": "`HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 PYTHONPATH=.m00-runtime/deps python3 -B tests/evaluate_r1_hybrid.py --e5 <snapshot>` با خروج ۰ تمام شد. snapshotهای Dense و Sparse با SHA چرخهٔ ۰۱۵ بارگذاری شدند. مدل فقط پرسش‌ها را رمزگذاری کرد. آزمون‌های ساخت قبلی تکرار نشدند. هیچ دادهٔ Test خوانده یا تغییر",
+          "grade": null
+        },
+        {
+          "handle": "993e271fc8648fb2",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 24,
+          "start": 2766,
+          "end": 3085,
+          "quote": "[رسید JSON و SHA فایل‌ها](2026-12-14_015_R1_INDEX_RESUME.json) و [manifest چهار قطعهٔ DEV](2026-12-14_015_R1_MEMBERSHIP.json) ثبت شدند. checkpointهای `embedding.sqlite3`، `dense.zip` و `sparse.json` در `.m00-runtime/r1-015` باقی ماندند. زمان، RSS، nDCG و کیفیت معنایی در این چرخه اندازه‌گیری نشدند. بررسی قیمت آروان باز",
+          "grade": null
+        },
+        {
+          "handle": "bf3659dfec5f8712",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 18,
+          "start": 2013,
+          "end": 2176,
+          "quote": "| ادامه بعد از وقفه | ۲ بردار از ۴ پیش از توقف ثبت شدند. فرایند بعدی فقط ۲ بردار باقیمانده را رمزگذاری کرد. بار بعدی هر ۴ بردار را بدون فراخوانی رمزگذار بازیافت. |",
+          "grade": null
+        },
+        {
+          "handle": "cd3ed562ae1c7e20",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 17,
+          "start": 1844,
+          "end": 2024,
+          "quote": "- بازنویسی مسیر موجود، revision ناسازگار، فایل کوتاه‌شده، تغییر بایت بردار با SHA بیرونی تازه و وارونگی ترتیب قطعه‌ها رد شدند. نسخهٔ اولیه پس از انتشار نسخهٔ تازه همان SHA را داشت.",
+          "grade": null
+        },
+        {
+          "handle": "d2b3e1a69f17aa60",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 14,
+          "start": 1606,
+          "end": 1922,
+          "quote": "فرمان `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 PYTHONPATH=.m00-runtime/deps python3 -B tests/check_r1_index_resume.py --e5 <snapshot> --output .m00-runtime/r1-015` با خروج ۰ تمام شد. revision مدل `c007d7ef6fd86656326059b28395a7a03a7c5846` بود. فرایند عمداً متوقف‌شده خروج ۷۳ داشت. هشدارهای sysctl و",
+          "grade": null
+        },
+        {
+          "handle": "d2c77f9ddaabc045",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 19,
+          "start": 2177,
+          "end": 2352,
+          "quote": "| سازگاری Dense | manifest با نسخهٔ ۰۱۴ برابر بود. بیشینهٔ اختلاف مطلق بردار نسبت به snapshot ۰۱۴ **۵٫۵۸۸×۱۰⁻⁸** در برابر آستانهٔ آزمون **۱۰⁻⁶** بود. پایلوت ۰۱۴ بازاجرا نشد. |",
+          "grade": null
+        },
+        {
+          "handle": "d66a4ed171740c13",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 1,
+          "start": 0,
+          "end": 65,
+          "quote": "# چرخهٔ ۰۱۵ | ادامهٔ embedding پس از وقفه و اتصال Sparse به Dense",
+          "grade": null
+        },
+        {
+          "handle": "de9ca294aef69a1b",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 13,
+          "start": 1403,
+          "end": 1471,
+          "quote": " داشتند. pyarrow چند هشدار دسترسی sysctl ثبت کرد و آزمون ادامه یافت.",
+          "grade": null
+        },
+        {
+          "handle": "fdb62ad0943108fe",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 9,
+          "start": 999,
+          "end": 1097,
+          "quote": " بودند. پیاده‌سازی روی APIهای Dense/Sparse چرخهٔ ۰۱۵ انجام شد و فایل، پیکره یا وزن مرجع منتقل نشد.",
+          "grade": null
+        }
+      ],
+      "question_status": null
+    },
+    {
+      "id": "B02",
+      "group": "project-execution",
+      "question": "اگر فایل بردارها در snapshot خراب شود، چه آزمونی برای شناسایی آن وجود دارد؟",
+      "candidates": [
+        {
+          "handle": "14c361fec3467dbb",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 36,
+          "start": 3726,
+          "end": 4043,
+          "quote": "خروجی خام، زمان‌ها، امتیازها و locator هر پرسش در [رسید اجرا](2026-12-14_016_R1_HYBRID_DEV.json) آمده‌اند. [manifest اجرا](2026-12-14_016_R1_HYBRID_MANIFEST.json) SHA qrels، عضویت، نسخهٔ مدل، artifactها و خروجی را ثبت می‌کند. قدم بعد برای G1 آزمون rebuild کامل در برابر دلتا روی پیکرهٔ دوم مستقل و نماینده با حفظ Test",
+          "grade": null
+        },
+        {
+          "handle": "23f0e833ffea991c",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 8,
+          "start": 577,
+          "end": 893,
+          "quote": "- `knowledge_sparse.py` شمارش واژه و postingهای BM25 را از همان عضویت و locatorهای Dense می‌سازد. در دلتا شمارش قطعه‌های مشترک بازاستفاده و آمار پیکره دوباره محاسبه می‌شود. فایل Sparse به SHA عضویت Dense و نسخهٔ tokenizer مقید است. انتشار اتمیک فایل‌های Dense و Sparse از مسیر مشترک `local_artifact.py` انجام می‌شود.",
+          "grade": null
+        },
+        {
+          "handle": "48ed1c8bb261fe16",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 13,
+          "start": 1110,
+          "end": 1428,
+          "quote": "`HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 PYTHONPATH=.m00-runtime/deps python3 -B tests/evaluate_r1_hybrid.py --e5 <snapshot>` با خروج ۰ تمام شد. snapshotهای Dense و Sparse با SHA چرخهٔ ۰۱۵ بارگذاری شدند. مدل فقط پرسش‌ها را رمزگذاری کرد. آزمون‌های ساخت قبلی تکرار نشدند. هیچ دادهٔ Test خوانده یا تغییر",
+          "grade": null
+        },
+        {
+          "handle": "6abfbdfff7cf67fc",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 7,
+          "start": 243,
+          "end": 560,
+          "quote": "`knowledge_snapshot.py` از `DenseIndex` چرخهٔ ۰۱۳، manifest عضویت و قرارداد Chunk موجود استفاده می‌کند. بستهٔ `dense-snapshot.v1` شامل manifest، revision رمزگذار، شناسه و متن قطعه‌ها، نام و هش منبع، شمارهٔ خط، offset و بردارهای NumPy است. فایل موقت در همان پوشه نوشته و همگام می‌شود. انتشار اتمیک با hard link در همان",
+          "grade": null
+        },
+        {
+          "handle": "6e06d27159902b40",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 16,
+          "start": 1642,
+          "end": 1843,
+          "quote": "- پس از افزودن، جایگزینی و کنارگذاشتن اسناد در ورودی، build از snapshot بازخوانی‌شده با مسیر پیوسته در manifest و نتیجهٔ دو پرسش برابر بود. snapshot جدید دوباره باز شد و بردارهای آن عیناً بازیابی شدند.",
+          "grade": null
+        },
+        {
+          "handle": "83be8d2c48852e8e",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 18,
+          "start": 2025,
+          "end": 2230,
+          "quote": "- snapshot ماندگار fixtureهای عمومی DEV در مسیر ignored پروژه ذخیره و بازخوانی شد. SHA کل فایل، SHA عضویت و مشخصات دو snapshot آزمون در [رسید ماشین‌خوان](2026-12-14_014_R1_DENSE_SNAPSHOT.json) ثبت شده‌اند.",
+          "grade": null
+        },
+        {
+          "handle": "841481512359274b",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 25,
+          "start": 2406,
+          "end": 2545,
+          "quote": "| R1-05 | snapshot Dense نسخه‌دار و اعتبارسنجی فایل با مدل واقعی | checkpoint دسته‌های embedding، Sparse و اندازه‌گیری روی پیکرهٔ نماینده |",
+          "grade": null
+        },
+        {
+          "handle": "87be4001d01897ce",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 17,
+          "start": 1844,
+          "end": 2024,
+          "quote": "- بازنویسی مسیر موجود، revision ناسازگار، فایل کوتاه‌شده، تغییر بایت بردار با SHA بیرونی تازه و وارونگی ترتیب قطعه‌ها رد شدند. نسخهٔ اولیه پس از انتشار نسخهٔ تازه همان SHA را داشت.",
+          "grade": null
+        },
+        {
+          "handle": "a77879ec7a86cb4a",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 30,
+          "start": 2947,
+          "end": 3234,
+          "quote": "گام بعدی R1 ثبت checkpoint قابل ادامه برای دسته‌های embedding با کلید revision و SHA عضویت است. سپس Sparse به همان قرارداد عضویت و نسخه وصل شود. این بسته ذخیرهٔ یکپارچهٔ ZIP روی فایل‌سیستم محلی را آزمود. بارگذاری فعلی بردارها را در حافظه می‌آورد و ظرفیت پیکرهٔ بزرگ هنوز سنجیده نشده است.",
+          "grade": null
+        },
+        {
+          "handle": "b26828790a3ab224",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 22,
+          "start": 2672,
+          "end": 2764,
+          "quote": "| کنترل منفی | فایل Sparse روی عضویت متفاوت Dense و دستهٔ embedding با دادهٔ خراب رد شدند. |",
+          "grade": null
+        },
+        {
+          "handle": "b5ccf3151fed0a1e",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 9,
+          "start": 621,
+          "end": 936,
+          "quote": "بارگذاری SHA-256 کل بسته را با مقدار checkpoint می‌سنجد و سپس هش فایل بردار، نسخهٔ قرارداد، revision مدل، ترتیب قطعه‌ها، manifest، locator، شکل و مقادیر متناهی بردار را کنترل می‌کند. بردارها بدون pickle خوانده می‌شوند. نسخهٔ بارگذاری‌شده همان رابط جست‌وجو و ورودی `previous` برای build افزایشی را دارد. README شیوهٔ",
+          "grade": null
+        },
+        {
+          "handle": "cd3843da9401d6c5",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 15,
+          "start": 1486,
+          "end": 1798,
+          "quote": "qrels دودویی چرخهٔ ۰۰۳ برای ۱۲ پرسش مصنوعی DEV استفاده شد. معیارهای رتبه میانگین ۷ پرسش دارای شاهدند. ۵ پرسش بی‌شاهد جدا ثبت شدند. Recall نسبت شواهد طلایی بازیابی‌شده به کل شواهد طلایی است. MRR@K وارون رتبهٔ اولین شاهد در K و صفر در صورت فقدان آن است. nDCG@K از gain دودویی و تنزیل لگاریتمی با نرمال‌سازی نسبت به",
+          "grade": null
+        },
+        {
+          "handle": "d0c20266cd0bd00b",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 7,
+          "start": 512,
+          "end": 619,
+          "quote": " همگام می‌شود. انتشار اتمیک با hard link در همان فایل‌سیستم انجام می‌شود و مسیر اشغال‌شده بازنویسی نمی‌شود.",
+          "grade": null
+        },
+        {
+          "handle": "d4f86ef30e91c2e9",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 25,
+          "start": 2881,
+          "end": 3061,
+          "quote": "نشد. K=10 در عمل حداکثر چهار قطعه دارد. مقادیر ۱ روی این DEV سقف کوچک، شاهد عبور G2 یا ارزیابی مستقل Test محسوب نمی‌شوند. هیچ آستانهٔ latency در نقشه برای این مرحله تعیین نشده است.",
+          "grade": null
+        },
+        {
+          "handle": "f3cb683deb25fdc4",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 19,
+          "start": 2177,
+          "end": 2352,
+          "quote": "| سازگاری Dense | manifest با نسخهٔ ۰۱۴ برابر بود. بیشینهٔ اختلاف مطلق بردار نسبت به snapshot ۰۱۴ **۵٫۵۸۸×۱۰⁻⁸** در برابر آستانهٔ آزمون **۱۰⁻⁶** بود. پایلوت ۰۱۴ بازاجرا نشد. |",
+          "grade": null
+        },
+        {
+          "handle": "fef3718f31fbc152",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 7,
+          "start": 297,
+          "end": 576,
+          "quote": "- `embedding_checkpoint.py` هر دستهٔ کامل را در یک تراکنش SQLite ثبت می‌کند. کلید دسته به revision، SHA عضویت و ورودی مرتب رمزگذار وابسته است. SHA داده، شکل و مقادیر متناهی بردار قبل از بازاستفاده کنترل می‌شوند. `knowledge_dense.py` گزینهٔ checkpoint را به ساخت موجود وصل می‌کند.",
+          "grade": null
+        }
+      ],
+      "question_status": null
+    },
+    {
+      "id": "B03",
+      "group": "project-execution",
+      "question": "RRF مقایسه چرخه ۰۱۶ با چه ثابتی اجرا شد؟",
+      "candidates": [
+        {
+          "handle": "0ff1b1af79b29c0c",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 26,
+          "start": 2546,
+          "end": 2666,
+          "quote": "| R1-06 | بازیابی از فرایند دیگر و برابری مسیر افزایشی با مسیر بدون restart | شاهد روی پیکره‌های نماینده و شامل Sparse |",
+          "grade": null
+        },
+        {
+          "handle": "1094b535644f62fb",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 7,
+          "start": 298,
+          "end": 617,
+          "quote": "`knowledge_hybrid.py` رتبه‌های Dense و BM25 را با RRF هم‌وزن و ثابت ۶۰، روی عضویت و قطعات یکسان ترکیب می‌کند. ترتیب در امتیاز برابر با شناسهٔ قطعه تعیین می‌شود. در ارزیابی، هر بازو حداکثر چهار نامزد از همان چهار قطعه داشت. Sparse فقط نتایج با همپوشانی واژگانی را برمی‌گرداند. Hybrid اجتماع دو فهرست را رتبه‌بندی می‌کند.",
+          "grade": null
+        },
+        {
+          "handle": "11e8008b829d9942",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 34,
+          "start": 3550,
+          "end": 3724,
+          "quote": "| G1 | **باز.** برای ۴ از ۴ قطعه، SHA منبع، شناسه، نقل‌قول و محدودهٔ خط با TXT اصل تطبیق یافت. | شرط مقایسهٔ کامل بازسازی روی دو پیکره و پوشش کامل قراردادها احراز نشده است. |",
+          "grade": null
+        },
+        {
+          "handle": "21d957dcb8c5681b",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 30,
+          "start": 3498,
+          "end": 3700,
+          "quote": "- **گام بعد:** با حفظ fixture و qrels مرجع، مقایسهٔ Dense، Sparse و Hybrid را با candidate pool ثابت، ثبت Recall/MRR/nDCG و latency روی DEV انجام دهید. آستانه‌های G2 و holdout مستقل هنوز احراز نشده‌اند.",
+          "grade": null
+        },
+        {
+          "handle": "4f5500ed1aec6d79",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 19,
+          "start": 2177,
+          "end": 2352,
+          "quote": "| سازگاری Dense | manifest با نسخهٔ ۰۱۴ برابر بود. بیشینهٔ اختلاف مطلق بردار نسبت به snapshot ۰۱۴ **۵٫۵۸۸×۱۰⁻⁸** در برابر آستانهٔ آزمون **۱۰⁻⁶** بود. پایلوت ۰۱۴ بازاجرا نشد. |",
+          "grade": null
+        },
+        {
+          "handle": "79af66a099a2f496",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 9,
+          "start": 730,
+          "end": 1047,
+          "quote": "دارایی F10 در RAG_finance روی SHA `46ec5a4fc078919f8f2508e8695bd62cb03e2021`، مسیر `notebooks/phase2/16_hybrid_retrieval.ipynb` و blob `11c4e4de24657175518673f0daeb619ed05f5944` تطبیق داده شد. `fuse_rrf_rankings` و `evaluate_ranked_ids` مرجع طراحی ادغام و بازوهای مستقل بودند. پیاده‌سازی روی APIهای Dense/Sparse چرخهٔ",
+          "grade": null
+        },
+        {
+          "handle": "947c92c30b558360",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 7,
+          "start": 569,
+          "end": 728,
+          "quote": "اند. Hybrid اجتماع دو فهرست را رتبه‌بندی می‌کند. تنظیم پارامتر روی معیارها انجام نشد. [مقالهٔ RRF](https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf)",
+          "grade": null
+        },
+        {
+          "handle": "975c42192b655035",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 29,
+          "start": 3313,
+          "end": 3497,
+          "quote": "- **R1-06:** شواهد جدید برای بررسی ناظر شامل تطبیق دلتا و rebuild Sparse و جداسازی شناسهٔ دو پیکره است. آزمایش کامل Dense/Sparse روی دو پیکرهٔ مستقل و نماینده باقی است. **G1** باز است.",
+          "grade": null
+        },
+        {
+          "handle": "9a12fa121707d296",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 13,
+          "start": 1110,
+          "end": 1428,
+          "quote": "`HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 PYTHONPATH=.m00-runtime/deps python3 -B tests/evaluate_r1_hybrid.py --e5 <snapshot>` با خروج ۰ تمام شد. snapshotهای Dense و Sparse با SHA چرخهٔ ۰۱۵ بارگذاری شدند. مدل فقط پرسش‌ها را رمزگذاری کرد. آزمون‌های ساخت قبلی تکرار نشدند. هیچ دادهٔ Test خوانده یا تغییر",
+          "grade": null
+        },
+        {
+          "handle": "aef15810b8986f98",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 33,
+          "start": 3426,
+          "end": 3549,
+          "quote": "| R2-01 / R2-06 | مقایسه و سنجش سه بازو روی DEV ثابت ثبت شد. | DEV تفکیک‌کننده با پوشش بیشتر، holdout مستقل و تحلیل کیفیت |",
+          "grade": null
+        },
+        {
+          "handle": "afcfa75a8ebb0b6c",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 14,
+          "start": 1606,
+          "end": 1922,
+          "quote": "فرمان `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 PYTHONPATH=.m00-runtime/deps python3 -B tests/check_r1_index_resume.py --e5 <snapshot> --output .m00-runtime/r1-015` با خروج ۰ تمام شد. revision مدل `c007d7ef6fd86656326059b28395a7a03a7c5846` بود. فرایند عمداً متوقف‌شده خروج ۷۳ داشت. هشدارهای sysctl و",
+          "grade": null
+        },
+        {
+          "handle": "afefeecabd05ec88",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 13,
+          "start": 1133,
+          "end": 1451,
+          "quote": "فرمان `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 PYTHONPATH=.m00-runtime/deps python3 -B tests/check_r1_dense_snapshot.py --e5 <snapshot>` با E5 محلی `c007d7ef6fd86656326059b28395a7a03a7c5846` و CPU اجرا شد. فرایند اصلی و فرایند خواندن مستقل هر دو خروج ۰ داشتند. pyarrow چند هشدار دسترسی sysctl ثبت کرد",
+          "grade": null
+        },
+        {
+          "handle": "beccbf03d4123ec0",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 19,
+          "start": 2231,
+          "end": 2334,
+          "quote": "- زمان و حافظه به‌عنوان معیار عملکرد اندازه‌گیری نشدند. آزمون‌های تأییدشدهٔ چرخه‌های قبل بازاجرا نشدند.",
+          "grade": null
+        },
+        {
+          "handle": "d98d2a5dce83b57b",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 32,
+          "start": 3265,
+          "end": 3425,
+          "quote": "| R1-06 | شاهد دلتا در ۰۱۵ حفظ شد و این چرخه از artifactهای ذخیره‌شده استفاده کرد. | تطبیق کامل rebuild و دلتا برای هر دو بازیاب روی دو پیکرهٔ مستقل و نماینده |",
+          "grade": null
+        },
+        {
+          "handle": "dfe694d49a163ca1",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 36,
+          "start": 3726,
+          "end": 4043,
+          "quote": "خروجی خام، زمان‌ها، امتیازها و locator هر پرسش در [رسید اجرا](2026-12-14_016_R1_HYBRID_DEV.json) آمده‌اند. [manifest اجرا](2026-12-14_016_R1_HYBRID_MANIFEST.json) SHA qrels، عضویت، نسخهٔ مدل، artifactها و خروجی را ثبت می‌کند. قدم بعد برای G1 آزمون rebuild کامل در برابر دلتا روی پیکرهٔ دوم مستقل و نماینده با حفظ Test",
+          "grade": null
+        },
+        {
+          "handle": "e986d6b7c503928d",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 3,
+          "start": 54,
+          "end": 274,
+          "quote": "۱۴ دسامبر ۲۰۲۶. مبنا checkpoint ۰۱۵ در `6ca2137d84b5a45de8d2a409ea9a77bd87dbf7c2`. محیط Intel x86_64، macOS 12.7.6، Python 3.11.3، E5 محلی روی CPU با چهار thread. نقطهٔ جدید ادامه از commit حاوی همین گزارش به‌دست می‌آید.",
+          "grade": null
+        },
+        {
+          "handle": "f7506653db12ed39",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 1,
+          "start": 0,
+          "end": 52,
+          "quote": "# چرخهٔ ۰۱۶ | مقایسهٔ Dense، Sparse و Hybrid روی DEV",
+          "grade": null
+        }
+      ],
+      "question_status": null
+    },
+    {
+      "id": "B04",
+      "group": "project-execution",
+      "question": "آیا ادغام بازیاب‌ها در چرخهٔ ۰۱۶ امتیاز رتبه پرسش‌های شاهددار را تغییر داد؟",
+      "candidates": [
+        {
+          "handle": "2045d9105ca078fb",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 25,
+          "start": 2613,
+          "end": 2929,
+          "quote": "Hybrid نسبت به Dense در ۴ از ۱۲ پرسش ترتیب کامل و در یک پرسش نتیجهٔ اول را تغییر داد. نسبت به Sparse این اعداد ۱۰ و ۲ بودند. هیچ تغییر در معیارهای رتبهٔ ۷ پرسش شاهددار دیده نشد. در هر سه بازو، هر ۵ پرسش بی‌شاهد دست‌کم یک نامزد گرفت. تصمیم عدم پاسخ در این آزمون سنجیده نشد. K=10 در عمل حداکثر چهار قطعه دارد. مقادیر ۱",
+          "grade": null
+        },
+        {
+          "handle": "298ba12526de0ba3",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 10,
+          "start": 1215,
+          "end": 1529,
+          "quote": "- F09 در همان SHA، مسیر `notebooks/phase2/15_sparse_index.ipynb`، blob `8c05f26a3f228b5c5054eaf77d09759406fadcb4`، نمادهای `build_bm25_index` و `bm25_score_query` مرجع ساخت posting و فرمول امتیاز بودند. نسخهٔ این pilot از نرمال‌سازی موجود فارسی، واژه‌های یکتای پرسش و k1=1.2 و b=0.30 به‌عنوان مقادیر آغازین استفاده",
+          "grade": null
+        },
+        {
+          "handle": "3bffe62d53efdee8",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 9,
+          "start": 999,
+          "end": 1097,
+          "quote": " بودند. پیاده‌سازی روی APIهای Dense/Sparse چرخهٔ ۰۱۵ انجام شد و فایل، پیکره یا وزن مرجع منتقل نشد.",
+          "grade": null
+        },
+        {
+          "handle": "61ac6dd325c73093",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 20,
+          "start": 2353,
+          "end": 2515,
+          "quote": "| Sparse و locator | نتیجهٔ اول برای ۲ از ۲ پرسش واژگانی روی منبع مورد انتظار بود. پرسش بدون همپوشانی صفر hit داشت. این مشاهده معیار تصمیم عدم پاسخ معنایی نیست. |",
+          "grade": null
+        },
+        {
+          "handle": "7f4aa6fb61c44b86",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 1,
+          "start": 0,
+          "end": 52,
+          "quote": "# چرخهٔ ۰۱۶ | مقایسهٔ Dense، Sparse و Hybrid روی DEV",
+          "grade": null
+        },
+        {
+          "handle": "81fea985184b6552",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 19,
+          "start": 2231,
+          "end": 2334,
+          "quote": "- زمان و حافظه به‌عنوان معیار عملکرد اندازه‌گیری نشدند. آزمون‌های تأییدشدهٔ چرخه‌های قبل بازاجرا نشدند.",
+          "grade": null
+        },
+        {
+          "handle": "94269c7e71816f0f",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 15,
+          "start": 1486,
+          "end": 1798,
+          "quote": "qrels دودویی چرخهٔ ۰۰۳ برای ۱۲ پرسش مصنوعی DEV استفاده شد. معیارهای رتبه میانگین ۷ پرسش دارای شاهدند. ۵ پرسش بی‌شاهد جدا ثبت شدند. Recall نسبت شواهد طلایی بازیابی‌شده به کل شواهد طلایی است. MRR@K وارون رتبهٔ اولین شاهد در K و صفر در صورت فقدان آن است. nDCG@K از gain دودویی و تنزیل لگاریتمی با نرمال‌سازی نسبت به",
+          "grade": null
+        },
+        {
+          "handle": "955eb7e463e1e972",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 32,
+          "start": 3265,
+          "end": 3425,
+          "quote": "| R1-06 | شاهد دلتا در ۰۱۵ حفظ شد و این چرخه از artifactهای ذخیره‌شده استفاده کرد. | تطبیق کامل rebuild و دلتا برای هر دو بازیاب روی دو پیکرهٔ مستقل و نماینده |",
+          "grade": null
+        },
+        {
+          "handle": "9cfe89ca11833f40",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 17,
+          "start": 1844,
+          "end": 2024,
+          "quote": "- بازنویسی مسیر موجود، revision ناسازگار، فایل کوتاه‌شده، تغییر بایت بردار با SHA بیرونی تازه و وارونگی ترتیب قطعه‌ها رد شدند. نسخهٔ اولیه پس از انتشار نسخهٔ تازه همان SHA را داشت.",
+          "grade": null
+        },
+        {
+          "handle": "9e5e08bd5f60966b",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 13,
+          "start": 1110,
+          "end": 1428,
+          "quote": "`HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 PYTHONPATH=.m00-runtime/deps python3 -B tests/evaluate_r1_hybrid.py --e5 <snapshot>` با خروج ۰ تمام شد. snapshotهای Dense و Sparse با SHA چرخهٔ ۰۱۵ بارگذاری شدند. مدل فقط پرسش‌ها را رمزگذاری کرد. آزمون‌های ساخت قبلی تکرار نشدند. هیچ دادهٔ Test خوانده یا تغییر",
+          "grade": null
+        },
+        {
+          "handle": "a45eb7300c802306",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 15,
+          "start": 1473,
+          "end": 1641,
+          "quote": "- در دو پرسش، ترتیب، امتیاز، شناسهٔ قطعه، نقل‌قول و locator پس از بارگذاری در فرایند مستقل دقیقاً برابر بودند. آرایهٔ بازخوانی‌شده نیز با آرایهٔ قبل از ذخیره برابر بود.",
+          "grade": null
+        },
+        {
+          "handle": "ca457e7fe2cf7842",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 36,
+          "start": 3726,
+          "end": 4043,
+          "quote": "خروجی خام، زمان‌ها، امتیازها و locator هر پرسش در [رسید اجرا](2026-12-14_016_R1_HYBRID_DEV.json) آمده‌اند. [manifest اجرا](2026-12-14_016_R1_HYBRID_MANIFEST.json) SHA qrels، عضویت، نسخهٔ مدل، artifactها و خروجی را ثبت می‌کند. قدم بعد برای G1 آزمون rebuild کامل در برابر دلتا روی پیکرهٔ دوم مستقل و نماینده با حفظ Test",
+          "grade": null
+        },
+        {
+          "handle": "dc65cbfb585ac60f",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 15,
+          "start": 1750,
+          "end": 1990,
+          "quote": "in دودویی و تنزیل لگاریتمی با نرمال‌سازی نسبت به رتبه‌بندی ایدئال استفاده می‌کند. ۸۴ ترکیب پرسش، بازو و K با محاسبهٔ مستقل تطبیق یافتند و nDCG با scikit-learn 1.6.1 بازسنجی شد. [تعاریف NIST trec_eval](https://github.com/usnistgov/trec_eval)",
+          "grade": null
+        },
+        {
+          "handle": "ee00b561e9e71a02",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 7,
+          "start": 298,
+          "end": 617,
+          "quote": "`knowledge_hybrid.py` رتبه‌های Dense و BM25 را با RRF هم‌وزن و ثابت ۶۰، روی عضویت و قطعات یکسان ترکیب می‌کند. ترتیب در امتیاز برابر با شناسهٔ قطعه تعیین می‌شود. در ارزیابی، هر بازو حداکثر چهار نامزد از همان چهار قطعه داشت. Sparse فقط نتایج با همپوشانی واژگانی را برمی‌گرداند. Hybrid اجتماع دو فهرست را رتبه‌بندی می‌کند.",
+          "grade": null
+        },
+        {
+          "handle": "f998d763d0e2d520",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 23,
+          "start": 2363,
+          "end": 2611,
+          "quote": "Latency پس از گرم‌کردن و بدون بارگذاری مدل، برای ۱۲ پرسش در ۳ تکرار چرخشی در هر بازو سنجیده شد. هزینهٔ رمزگذاری پرسش در Dense و Hybrid و هزینهٔ هر دو بازیاب و ادغام در Hybrid لحاظ شد. اختلاف کوچک Dense و Hybrid در این نمونه تخمین پایدار سربار نیست.",
+          "grade": null
+        }
+      ],
+      "question_status": null
+    },
+    {
+      "id": "B05",
+      "group": "project-execution",
+      "question": "آیا در چرخهٔ ۰۱۴ خروجی یک فرایند دیگر با نتیجهٔ قبل از ذخیره همسان بود؟",
+      "candidates": [
+        {
+          "handle": "020e091c53283414",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 25,
+          "start": 2613,
+          "end": 2929,
+          "quote": "Hybrid نسبت به Dense در ۴ از ۱۲ پرسش ترتیب کامل و در یک پرسش نتیجهٔ اول را تغییر داد. نسبت به Sparse این اعداد ۱۰ و ۲ بودند. هیچ تغییر در معیارهای رتبهٔ ۷ پرسش شاهددار دیده نشد. در هر سه بازو، هر ۵ پرسش بی‌شاهد دست‌کم یک نامزد گرفت. تصمیم عدم پاسخ در این آزمون سنجیده نشد. K=10 در عمل حداکثر چهار قطعه دارد. مقادیر ۱",
+          "grade": null
+        },
+        {
+          "handle": "14ced813c5b95da9",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 16,
+          "start": 1642,
+          "end": 1843,
+          "quote": "- پس از افزودن، جایگزینی و کنارگذاشتن اسناد در ورودی، build از snapshot بازخوانی‌شده با مسیر پیوسته در manifest و نتیجهٔ دو پرسش برابر بود. snapshot جدید دوباره باز شد و بردارهای آن عیناً بازیابی شدند.",
+          "grade": null
+        },
+        {
+          "handle": "1e08ea8bb687cea5",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 14,
+          "start": 1606,
+          "end": 1922,
+          "quote": "فرمان `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 PYTHONPATH=.m00-runtime/deps python3 -B tests/check_r1_index_resume.py --e5 <snapshot> --output .m00-runtime/r1-015` با خروج ۰ تمام شد. revision مدل `c007d7ef6fd86656326059b28395a7a03a7c5846` بود. فرایند عمداً متوقف‌شده خروج ۷۳ داشت. هشدارهای sysctl و",
+          "grade": null
+        },
+        {
+          "handle": "247b09320a25b83b",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 36,
+          "start": 3726,
+          "end": 4043,
+          "quote": "خروجی خام، زمان‌ها، امتیازها و locator هر پرسش در [رسید اجرا](2026-12-14_016_R1_HYBRID_DEV.json) آمده‌اند. [manifest اجرا](2026-12-14_016_R1_HYBRID_MANIFEST.json) SHA qrels، عضویت، نسخهٔ مدل، artifactها و خروجی را ثبت می‌کند. قدم بعد برای G1 آزمون rebuild کامل در برابر دلتا روی پیکرهٔ دوم مستقل و نماینده با حفظ Test",
+          "grade": null
+        },
+        {
+          "handle": "286998ecd07f29ec",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 13,
+          "start": 1110,
+          "end": 1428,
+          "quote": "`HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 PYTHONPATH=.m00-runtime/deps python3 -B tests/evaluate_r1_hybrid.py --e5 <snapshot>` با خروج ۰ تمام شد. snapshotهای Dense و Sparse با SHA چرخهٔ ۰۱۵ بارگذاری شدند. مدل فقط پرسش‌ها را رمزگذاری کرد. آزمون‌های ساخت قبلی تکرار نشدند. هیچ دادهٔ Test خوانده یا تغییر",
+          "grade": null
+        },
+        {
+          "handle": "2e3d8923b9d3be34",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 32,
+          "start": 3265,
+          "end": 3425,
+          "quote": "| R1-06 | شاهد دلتا در ۰۱۵ حفظ شد و این چرخه از artifactهای ذخیره‌شده استفاده کرد. | تطبیق کامل rebuild و دلتا برای هر دو بازیاب روی دو پیکرهٔ مستقل و نماینده |",
+          "grade": null
+        },
+        {
+          "handle": "2f71f2d0dac7adb2",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 36,
+          "start": 3995,
+          "end": 4089,
+          "quote": " دلتا روی پیکرهٔ دوم مستقل و نماینده با حفظ Test است. هزینه و درخواست API در این چرخه صفر بود.",
+          "grade": null
+        },
+        {
+          "handle": "5d368f7458e50659",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 9,
+          "start": 999,
+          "end": 1097,
+          "quote": " بودند. پیاده‌سازی روی APIهای Dense/Sparse چرخهٔ ۰۱۵ انجام شد و فایل، پیکره یا وزن مرجع منتقل نشد.",
+          "grade": null
+        },
+        {
+          "handle": "705d6739a1a80711",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 20,
+          "start": 2353,
+          "end": 2515,
+          "quote": "| Sparse و locator | نتیجهٔ اول برای ۲ از ۲ پرسش واژگانی روی منبع مورد انتظار بود. پرسش بدون همپوشانی صفر hit داشت. این مشاهده معیار تصمیم عدم پاسخ معنایی نیست. |",
+          "grade": null
+        },
+        {
+          "handle": "9d8521f83feda611",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 1,
+          "start": 0,
+          "end": 49,
+          "quote": "# چرخهٔ ۰۱۴ | ذخیره و بازیابی پایدار ایندکس Dense",
+          "grade": null
+        },
+        {
+          "handle": "a36ac3d0b46cd090",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 19,
+          "start": 2177,
+          "end": 2352,
+          "quote": "| سازگاری Dense | manifest با نسخهٔ ۰۱۴ برابر بود. بیشینهٔ اختلاف مطلق بردار نسبت به snapshot ۰۱۴ **۵٫۵۸۸×۱۰⁻⁸** در برابر آستانهٔ آزمون **۱۰⁻⁶** بود. پایلوت ۰۱۴ بازاجرا نشد. |",
+          "grade": null
+        },
+        {
+          "handle": "c28f4636a79e599c",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 15,
+          "start": 1473,
+          "end": 1641,
+          "quote": "- در دو پرسش، ترتیب، امتیاز، شناسهٔ قطعه، نقل‌قول و locator پس از بارگذاری در فرایند مستقل دقیقاً برابر بودند. آرایهٔ بازخوانی‌شده نیز با آرایهٔ قبل از ذخیره برابر بود.",
+          "grade": null
+        },
+        {
+          "handle": "c62ba8fa1bc5013b",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 1,
+          "start": 0,
+          "end": 52,
+          "quote": "# چرخهٔ ۰۱۶ | مقایسهٔ Dense، Sparse و Hybrid روی DEV",
+          "grade": null
+        },
+        {
+          "handle": "d29f7654d379f8de",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 7,
+          "start": 297,
+          "end": 576,
+          "quote": "- `embedding_checkpoint.py` هر دستهٔ کامل را در یک تراکنش SQLite ثبت می‌کند. کلید دسته به revision، SHA عضویت و ورودی مرتب رمزگذار وابسته است. SHA داده، شکل و مقادیر متناهی بردار قبل از بازاستفاده کنترل می‌شوند. `knowledge_dense.py` گزینهٔ checkpoint را به ساخت موجود وصل می‌کند.",
+          "grade": null
+        },
+        {
+          "handle": "d7f298e9612e76fb",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 18,
+          "start": 2013,
+          "end": 2176,
+          "quote": "| ادامه بعد از وقفه | ۲ بردار از ۴ پیش از توقف ثبت شدند. فرایند بعدی فقط ۲ بردار باقیمانده را رمزگذاری کرد. بار بعدی هر ۴ بردار را بدون فراخوانی رمزگذار بازیافت. |",
+          "grade": null
+        },
+        {
+          "handle": "e19525c552c95a2b",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 1,
+          "start": 0,
+          "end": 65,
+          "quote": "# چرخهٔ ۰۱۵ | ادامهٔ embedding پس از وقفه و اتصال Sparse به Dense",
+          "grade": null
+        },
+        {
+          "handle": "f28f5ace56a945ee",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 26,
+          "start": 2546,
+          "end": 2666,
+          "quote": "| R1-06 | بازیابی از فرایند دیگر و برابری مسیر افزایشی با مسیر بدون restart | شاهد روی پیکره‌های نماینده و شامل Sparse |",
+          "grade": null
+        }
+      ],
+      "question_status": null
+    },
+    {
+      "id": "B06",
+      "group": "project-execution",
+      "question": "برای BM25 در چرخه ۰۱۵ چه مقادیری برای k1 و b استفاده شد؟",
+      "candidates": [
+        {
+          "handle": "0e2809c69c7ca12b",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 13,
+          "start": 1110,
+          "end": 1428,
+          "quote": "`HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 PYTHONPATH=.m00-runtime/deps python3 -B tests/evaluate_r1_hybrid.py --e5 <snapshot>` با خروج ۰ تمام شد. snapshotهای Dense و Sparse با SHA چرخهٔ ۰۱۵ بارگذاری شدند. مدل فقط پرسش‌ها را رمزگذاری کرد. آزمون‌های ساخت قبلی تکرار نشدند. هیچ دادهٔ Test خوانده یا تغییر",
+          "grade": null
+        },
+        {
+          "handle": "0f2c2b70eafc588f",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 8,
+          "start": 577,
+          "end": 893,
+          "quote": "- `knowledge_sparse.py` شمارش واژه و postingهای BM25 را از همان عضویت و locatorهای Dense می‌سازد. در دلتا شمارش قطعه‌های مشترک بازاستفاده و آمار پیکره دوباره محاسبه می‌شود. فایل Sparse به SHA عضویت Dense و نسخهٔ tokenizer مقید است. انتشار اتمیک فایل‌های Dense و Sparse از مسیر مشترک `local_artifact.py` انجام می‌شود.",
+          "grade": null
+        },
+        {
+          "handle": "26e5a7da86539d5e",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 3,
+          "start": 67,
+          "end": 262,
+          "quote": "۱۴ دسامبر ۲۰۲۶. مبنا checkpoint ۰۱۴ در `9650796fb125a4935a61e96a571cd73d241d516b`. محیط Intel x86_64، macOS 12.7.6، Python 3.11.3 و E5 محلی روی CPU. checkpoint کد بعدی commit حاوی همین گزارش است.",
+          "grade": null
+        },
+        {
+          "handle": "54e996f8d615551c",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 32,
+          "start": 3265,
+          "end": 3425,
+          "quote": "| R1-06 | شاهد دلتا در ۰۱۵ حفظ شد و این چرخه از artifactهای ذخیره‌شده استفاده کرد. | تطبیق کامل rebuild و دلتا برای هر دو بازیاب روی دو پیکرهٔ مستقل و نماینده |",
+          "grade": null
+        },
+        {
+          "handle": "9363d0dd1897ad58",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 9,
+          "start": 999,
+          "end": 1097,
+          "quote": " بودند. پیاده‌سازی روی APIهای Dense/Sparse چرخهٔ ۰۱۵ انجام شد و فایل، پیکره یا وزن مرجع منتقل نشد.",
+          "grade": null
+        },
+        {
+          "handle": "96a0ea5d27bf1036",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 1,
+          "start": 0,
+          "end": 65,
+          "quote": "# چرخهٔ ۰۱۵ | ادامهٔ embedding پس از وقفه و اتصال Sparse به Dense",
+          "grade": null
+        },
+        {
+          "handle": "97f34e76e9139d43",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 26,
+          "start": 2546,
+          "end": 2666,
+          "quote": "| R1-06 | بازیابی از فرایند دیگر و برابری مسیر افزایشی با مسیر بدون restart | شاهد روی پیکره‌های نماینده و شامل Sparse |",
+          "grade": null
+        },
+        {
+          "handle": "acae59b2b405df6c",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 10,
+          "start": 1481,
+          "end": 1588,
+          "quote": "و k1=1.2 و b=0.30 به‌عنوان مقادیر آغازین استفاده می‌کند. هیچ فایل، وزن یا پیکره‌ای از مخازن مرجع منتقل نشد.",
+          "grade": null
+        },
+        {
+          "handle": "b3482900ce609686",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 7,
+          "start": 243,
+          "end": 560,
+          "quote": "`knowledge_snapshot.py` از `DenseIndex` چرخهٔ ۰۱۳، manifest عضویت و قرارداد Chunk موجود استفاده می‌کند. بستهٔ `dense-snapshot.v1` شامل manifest، revision رمزگذار، شناسه و متن قطعه‌ها، نام و هش منبع، شمارهٔ خط، offset و بردارهای NumPy است. فایل موقت در همان پوشه نوشته و همگام می‌شود. انتشار اتمیک با hard link در همان",
+          "grade": null
+        },
+        {
+          "handle": "cd8a14cb856599b0",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 10,
+          "start": 1215,
+          "end": 1529,
+          "quote": "- F09 در همان SHA، مسیر `notebooks/phase2/15_sparse_index.ipynb`، blob `8c05f26a3f228b5c5054eaf77d09759406fadcb4`، نمادهای `build_bm25_index` و `bm25_score_query` مرجع ساخت posting و فرمول امتیاز بودند. نسخهٔ این pilot از نرمال‌سازی موجود فارسی، واژه‌های یکتای پرسش و k1=1.2 و b=0.30 به‌عنوان مقادیر آغازین استفاده",
+          "grade": null
+        },
+        {
+          "handle": "d5c210e445809e42",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 3,
+          "start": 54,
+          "end": 274,
+          "quote": "۱۴ دسامبر ۲۰۲۶. مبنا checkpoint ۰۱۵ در `6ca2137d84b5a45de8d2a409ea9a77bd87dbf7c2`. محیط Intel x86_64، macOS 12.7.6، Python 3.11.3، E5 محلی روی CPU با چهار thread. نقطهٔ جدید ادامه از commit حاوی همین گزارش به‌دست می‌آید.",
+          "grade": null
+        },
+        {
+          "handle": "edde37fb04c40990",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 9,
+          "start": 888,
+          "end": 1117,
+          "quote": "evious` برای build افزایشی را دارد. README شیوهٔ استفاده و محل ذخیرهٔ بیرون Git را ثبت می‌کند. هیچ کد، داده یا وزنی از سه مخزن مرجع منتقل نشد. مبنای بازاستفاده K48 و F08 همان منشأ ثبت‌شده در [چرخهٔ ۰۱۳](2026-12-14_013_FA.md) است.",
+          "grade": null
+        },
+        {
+          "handle": "fae430c35520c304",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 23,
+          "start": 2363,
+          "end": 2611,
+          "quote": "Latency پس از گرم‌کردن و بدون بارگذاری مدل، برای ۱۲ پرسش در ۳ تکرار چرخشی در هر بازو سنجیده شد. هزینهٔ رمزگذاری پرسش در Dense و Hybrid و هزینهٔ هر دو بازیاب و ادغام در Hybrid لحاظ شد. اختلاف کوچک Dense و Hybrid در این نمونه تخمین پایدار سربار نیست.",
+          "grade": null
+        },
+        {
+          "handle": "fbbb6a2d2bbb2977",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 15,
+          "start": 1486,
+          "end": 1798,
+          "quote": "qrels دودویی چرخهٔ ۰۰۳ برای ۱۲ پرسش مصنوعی DEV استفاده شد. معیارهای رتبه میانگین ۷ پرسش دارای شاهدند. ۵ پرسش بی‌شاهد جدا ثبت شدند. Recall نسبت شواهد طلایی بازیابی‌شده به کل شواهد طلایی است. MRR@K وارون رتبهٔ اولین شاهد در K و صفر در صورت فقدان آن است. nDCG@K از gain دودویی و تنزیل لگاریتمی با نرمال‌سازی نسبت به",
+          "grade": null
+        }
+      ],
+      "question_status": null
+    },
+    {
+      "id": "B07",
+      "group": "project-execution",
+      "question": "شناسهٔ تراکنش بانکی خرید سرور مستقل چیست؟",
+      "candidates": [
+        {
+          "handle": "09f0eaa9cdd8306d",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 36,
+          "start": 3726,
+          "end": 4043,
+          "quote": "خروجی خام، زمان‌ها، امتیازها و locator هر پرسش در [رسید اجرا](2026-12-14_016_R1_HYBRID_DEV.json) آمده‌اند. [manifest اجرا](2026-12-14_016_R1_HYBRID_MANIFEST.json) SHA qrels، عضویت، نسخهٔ مدل، artifactها و خروجی را ثبت می‌کند. قدم بعد برای G1 آزمون rebuild کامل در برابر دلتا روی پیکرهٔ دوم مستقل و نماینده با حفظ Test",
+          "grade": null
+        },
+        {
+          "handle": "18681d247fdf0770",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 15,
+          "start": 1473,
+          "end": 1641,
+          "quote": "- در دو پرسش، ترتیب، امتیاز، شناسهٔ قطعه، نقل‌قول و locator پس از بارگذاری در فرایند مستقل دقیقاً برابر بودند. آرایهٔ بازخوانی‌شده نیز با آرایهٔ قبل از ذخیره برابر بود.",
+          "grade": null
+        },
+        {
+          "handle": "3ea732ee23b3cd6a",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 27,
+          "start": 2667,
+          "end": 2779,
+          "quote": "| G1 | اجزای ذخیره و بارگذاری Dense روی TXT مصنوعی آزموده شدند | معیارهای کامل فرمت، قرارداد و پیکره‌های مستقل |",
+          "grade": null
+        },
+        {
+          "handle": "4fa02746ccc82be3",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 33,
+          "start": 3426,
+          "end": 3549,
+          "quote": "| R2-01 / R2-06 | مقایسه و سنجش سه بازو روی DEV ثابت ثبت شد. | DEV تفکیک‌کننده با پوشش بیشتر، holdout مستقل و تحلیل کیفیت |",
+          "grade": null
+        },
+        {
+          "handle": "6278f54dee39652e",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 9,
+          "start": 894,
+          "end": 1214,
+          "quote": "- F07 از RAG_finance روی SHA `46ec5a4fc078919f8f2508e8695bd62cb03e2021`، مسیر `notebooks/phase2/13_embedding_benchmark.ipynb`، blob `7c13a1fb9b802644eca3eefee8ba791fcf9857f3`، نمادهای `load_embedding_batches` و `hash_sequence` مرجع طرح دسته و هویت ورودی بودند. پیاده‌سازی موجود E5 محلی حفظ و checkpoint تراکنشی اضافه شد.",
+          "grade": null
+        },
+        {
+          "handle": "64f3912408593bd2",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 7,
+          "start": 297,
+          "end": 576,
+          "quote": "- `embedding_checkpoint.py` هر دستهٔ کامل را در یک تراکنش SQLite ثبت می‌کند. کلید دسته به revision، SHA عضویت و ورودی مرتب رمزگذار وابسته است. SHA داده، شکل و مقادیر متناهی بردار قبل از بازاستفاده کنترل می‌شوند. `knowledge_dense.py` گزینهٔ checkpoint را به ساخت موجود وصل می‌کند.",
+          "grade": null
+        },
+        {
+          "handle": "6c350ee118c01ba7",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 28,
+          "start": 2780,
+          "end": 2945,
+          "quote": "| R0-07 / G0A | مالک نرخ فعلی را تأیید کرد. فراخوانی پولی جدید صفر و مصرف جدید صفر بود | موفقیت تولید زنده و هزینهٔ مستند تراکنش قبلی در این بسته اندازه‌گیری نشدند |",
+          "grade": null
+        },
+        {
+          "handle": "7eb768fc2bd79c2c",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 30,
+          "start": 3498,
+          "end": 3700,
+          "quote": "- **گام بعد:** با حفظ fixture و qrels مرجع، مقایسهٔ Dense، Sparse و Hybrid را با candidate pool ثابت، ثبت Recall/MRR/nDCG و latency روی DEV انجام دهید. آستانه‌های G2 و holdout مستقل هنوز احراز نشده‌اند.",
+          "grade": null
+        },
+        {
+          "handle": "872ddd791cea64a6",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 13,
+          "start": 1133,
+          "end": 1451,
+          "quote": "فرمان `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 PYTHONPATH=.m00-runtime/deps python3 -B tests/check_r1_dense_snapshot.py --e5 <snapshot>` با E5 محلی `c007d7ef6fd86656326059b28395a7a03a7c5846` و CPU اجرا شد. فرایند اصلی و فرایند خواندن مستقل هر دو خروج ۰ داشتند. pyarrow چند هشدار دسترسی sysctl ثبت کرد",
+          "grade": null
+        },
+        {
+          "handle": "93884af30cb766f9",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 21,
+          "start": 2516,
+          "end": 2671,
+          "quote": "| تغییر و جداسازی | postingهای Sparse پس از جایگزینی و حذف با بازسازی کامل برابر بودند. دو شناسهٔ پیکره با محتوا و نام یکسان، شناسهٔ قطعهٔ مشترک نداشتند. |",
+          "grade": null
+        },
+        {
+          "handle": "a6f4b77c5f631a1d",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 29,
+          "start": 3313,
+          "end": 3497,
+          "quote": "- **R1-06:** شواهد جدید برای بررسی ناظر شامل تطبیق دلتا و rebuild Sparse و جداسازی شناسهٔ دو پیکره است. آزمایش کامل Dense/Sparse روی دو پیکرهٔ مستقل و نماینده باقی است. **G1** باز است.",
+          "grade": null
+        },
+        {
+          "handle": "a9f8139351483032",
+          "source": "2026-12-14_015_FA.txt",
+          "line": 10,
+          "start": 1215,
+          "end": 1529,
+          "quote": "- F09 در همان SHA، مسیر `notebooks/phase2/15_sparse_index.ipynb`، blob `8c05f26a3f228b5c5054eaf77d09759406fadcb4`، نمادهای `build_bm25_index` و `bm25_score_query` مرجع ساخت posting و فرمول امتیاز بودند. نسخهٔ این pilot از نرمال‌سازی موجود فارسی، واژه‌های یکتای پرسش و k1=1.2 و b=0.30 به‌عنوان مقادیر آغازین استفاده",
+          "grade": null
+        },
+        {
+          "handle": "b0967c8f48460ecd",
+          "source": "2026-12-14_014_FA.txt",
+          "line": 23,
+          "start": 2356,
+          "end": 2391,
+          "quote": "| شناسه | شاهد این چرخه | کار باز |",
+          "grade": null
+        },
+        {
+          "handle": "b14607ac251ed802",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 34,
+          "start": 3550,
+          "end": 3724,
+          "quote": "| G1 | **باز.** برای ۴ از ۴ قطعه، SHA منبع، شناسه، نقل‌قول و محدودهٔ خط با TXT اصل تطبیق یافت. | شرط مقایسهٔ کامل بازسازی روی دو پیکره و پوشش کامل قراردادها احراز نشده است. |",
+          "grade": null
+        },
+        {
+          "handle": "cee232fb0c9213eb",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 36,
+          "start": 3995,
+          "end": 4089,
+          "quote": " دلتا روی پیکرهٔ دوم مستقل و نماینده با حفظ Test است. هزینه و درخواست API در این چرخه صفر بود.",
+          "grade": null
+        },
+        {
+          "handle": "e44444e00f657131",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 29,
+          "start": 3087,
+          "end": 3113,
+          "quote": "| شناسه | شاهد | کار باز |",
+          "grade": null
+        },
+        {
+          "handle": "e5413258c7ad44b8",
+          "source": "2026-12-14_016_FA.txt",
+          "line": 9,
+          "start": 730,
+          "end": 1047,
+          "quote": "دارایی F10 در RAG_finance روی SHA `46ec5a4fc078919f8f2508e8695bd62cb03e2021`، مسیر `notebooks/phase2/16_hybrid_retrieval.ipynb` و blob `11c4e4de24657175518673f0daeb619ed05f5944` تطبیق داده شد. `fuse_rrf_rankings` و `evaluate_ranked_ids` مرجع طراحی ادغام و بازوهای مستقل بودند. پیاده‌سازی روی APIهای Dense/Sparse چرخهٔ",
+          "grade": null
+        }
+      ],
+      "question_status": null
+    }
+  ]
+}

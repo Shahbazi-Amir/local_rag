@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "source_sha256": {
+    "retrieval": "f2490a2f052a7068e18cfea4f1bed5d7cc014ed39cb889dd881362a064d0a593",
+    "rerank": "7f0ce347844b538be634742a8b3a2428bf90fd05830cd3cbf39d7fcd6e9dbd94",
+    "questions": "e64f7ace2a074040f1138dfb4a696dca265c23e68036c1fda27d3e5bdca4322f"
+  },
+  "cases": 14,
+  "pooled_candidates": 220,
+  "review_sha256": "170b2d2ec4a78a3d2a1e53deacca3d991c2eb0ab695f3fd28e46905372d35bac",
+  "key_sha256": "4005483e8d6c2689dce8f42306f80029d5b6db629ef5fd5fbf5480fe191e6382",
+  "human_reviews_received": 0,
+  "test_accessed": false
+}
