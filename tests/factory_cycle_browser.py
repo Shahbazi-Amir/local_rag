@@ -51,7 +51,7 @@ def main():
             doc.save(pdf)
         release = Event()
         entered = Event()
-        loads, calls = [], []
+        loads, calls, rerank_loads = [], [], []
 
         @contextmanager
         def work():
@@ -73,7 +73,12 @@ def main():
             return GenerationResult("fixture", "fixture-only", "answered" if match else "no_evidence",
                                     (Claim(TEXT, (match,)),) if match else (), "extractive")
 
-        service = FactoryJobs(base / "factory", db, e5=base / "fixture-encoder", work=work, loader=load)
+        def load_reranker(path):
+            rerank_loads.append(path.name)
+            return lambda pairs: [float(TEXT in p) for _, p in pairs]
+
+        service = FactoryJobs(base / "factory", db, e5=base / "fixture-encoder", work=work, loader=load,
+                              reranker=base / "fixture-reranker", reranker_loader=load_reranker)
         versions = version_handler(db, {}, before_move=service.activation_guard)
         app = factory_application(service, application(db, generate, versions=versions), generate)
         with make_server("127.0.0.1", 0, app, server_class=FactoryServer,
@@ -217,8 +222,19 @@ def main():
                             headers={"X-Factory": token}, data={"corpus": "fixture",
                                 "question": "جرم آزمایش", **body})
                         assert response.status == 400 and response.json()["error"] == expected_error, response.json()
-                    assert not calls and loads == [1]
+                    assert not calls and loads == [1] and not rerank_loads
                     print("PASS: explicit dense/hybrid browser search, pinned version, invalid mode/limit/query rejected", flush=True)
+                    page.locator("#evidence-mode").select_option("reranked")
+                    with page.expect_response(lambda r: r.url.endswith("/api/evidence")) as response:
+                        page.get_by_role("button", name="جست‌وجوی شواهد").click()
+                    result = response.value.json()
+                    assert response.value.status == 200 and result["mode"] == "local_reranked_retrieval"
+                    assert result["version_id"] == draft["id"] and result["reranker_revision"] == "fixture-reranker"
+                    assert result["hits"][0]["evidence"]["quote"] == TEXT
+                    expect(page.get_by_text("روش: ترکیبی + بازرتبه‌بندی (mMARCO)", exact=True)).to_be_visible()
+                    assert rerank_loads == ["fixture-reranker"] and not calls
+                    page.screenshot(path=out / "reranked-evidence.png", full_page=True)
+                    print("PASS: explicit browser reranker, lazy load, pinned version and original quote", flush=True)
                     page.goto(url + "/chat?corpus=fixture")
                     page.locator('textarea[name="q"]').fill("جرم آزمایش")
                     page.get_by_role("button", name="ارسال", exact=True).click()

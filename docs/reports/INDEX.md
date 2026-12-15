@@ -75,3 +75,5 @@
 - [Q03 — شاهد ردیف و سرستون در Context محلی](execution/2026-12-15_Q03_TABLE_CONTEXT_FA.md)
 
 - [Q03 — Cross-Encoder اختیاری و ablation سرستون](execution/2026-12-15_Q03_RERANKER_FA.md)
+
+- [Q04 — مرز پاسخ و تکمیل integration Q03](execution/2026-12-15_Q04_CHAT_BOUNDARY_FA.md)

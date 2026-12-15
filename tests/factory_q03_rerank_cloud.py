@@ -43,10 +43,11 @@ def download(target):
 def run(target, cross, receipt):
     begin=perf_counter()
     pins=(cross/"pins.txt").read_text()
+    assert pins == (Path(__file__).resolve().parents[1]/"docs/m00/reranker-snapshot.sha256").read_text()
     with TemporaryDirectory() as tmp:
         root=Path(tmp)
         service=FactoryJobs(root/"factory",root/"db.sqlite3",e5=target/MODEL["revision"],
-                 reranker=cross/RERANK_REVISION,reranker_loader=lambda p:load_reranker(p,pins))
+                 reranker=cross/RERANK_REVISION)
         try:
             service.create_corpus("materials","Authored materials")
             docs=upload(service,"materials",{"materials.csv":TABLE,
@@ -63,7 +64,7 @@ def run(target, cross, receipt):
                 assert v==version
                 if service.score_pairs is None:
                     t=perf_counter()
-                    service.score_pairs=service.reranker_loader(service.reranker)
+                    service.score_pairs=load_reranker(service.reranker)
                     load_s=perf_counter()-t
                 t=perf_counter()
                 raw=rerank(q,pool,service.score_pairs,3)

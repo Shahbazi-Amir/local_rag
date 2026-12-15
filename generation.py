@@ -223,3 +223,41 @@ def adapt_pilot(llm, model):
         return request.evidence[int(label) - 1].id
 
     return LocalExtractive(model, select)
+
+
+def validate_result_evidence(result, evidence):
+    """Last structural boundary before chat persistence, not semantic entailment.
+
+    Backend adapters may use a subset of the retrieved evidence; they must never
+    invent a witness, modify a locator, or emit a headerless table-row claim.
+    """
+    from table_context import HEADER, ROW, LEGACY, role, header_map, linked_header
+    if not isinstance(result, GenerationResult) or result.version != VERSION:
+        raise GenerationError("invalid generation result contract")
+    if result.mode not in ("extractive", "generative") or result.status not in ("answered", "no_evidence"):
+        raise GenerationError("invalid generation result status")
+    if not isinstance(result.claims, tuple) or (result.status == "answered") != bool(result.claims):
+        raise GenerationError("claims and status disagree")
+    by_id = {c.id: c for c in evidence}
+    for claim in result.claims:
+        if (not isinstance(claim, Claim) or not isinstance(claim.text, str)
+                or not claim.text.strip() or not isinstance(claim.citations, tuple)
+                or not claim.citations):
+            raise GenerationError("invalid generation claim")
+        seen = set()
+        for citation in claim.citations:
+            if (not isinstance(citation, Chunk) or citation.id in seen
+                    or by_id.get(citation.id) != citation):
+                raise GenerationError("citation differs from retrieved evidence")
+            seen.add(citation.id)
+        if all(role(c) == HEADER for c in claim.citations):
+            raise GenerationError("header alone is not evidence")
+        headers = header_map(claim.citations)
+        for c in claim.citations:
+            if role(c) == LEGACY or (role(c) == ROW and linked_header(c, headers) is None):
+                raise GenerationError("table row lacks matching header")
+        if result.mode == "extractive" and not any(
+            role(c) != HEADER and c.quote == claim.text for c in claim.citations
+        ):
+            raise GenerationError("extractive answer is not an original quote")
+    return result

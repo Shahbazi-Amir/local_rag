@@ -146,3 +146,6 @@ Q03 شاهد جدول روی `f62538312154fb4fae75ed16a56e4cbb6ce76385`: Run 495
 
 ## Q03 — checkpoint بازرتبه‌بندی واقعی
 کد آزموده 340616b004cdda8a02a8a926ac8f1e8b8042a882؛ Run 49511860357 (87 تست)، 49511860388 (دو Chromium)، 49511860391 (E5+mMARCO واقعی) SUCCESS. Top1 Hybrid 4/6→6/6 raw/header، Recall@3 هر سه 6/6، header برتری نشان نداد، p50 hybrid 24.13ms، raw scorer 217.05ms، header full path 368.57ms؛ 6 پین در فایل نسخه‌دار تثبیت شد. [گزارش](../reports/execution/2026-12-15_Q03_RERANKER_FA.md)، [رسید](../reports/execution/2026-12-15_Q03_RERANKER_RECEIPT.json). ادامه: رگرسیون بسته نهایی/مسیر UI reranked و مهاجرت/چت محلی، سپس Q04 با شواهد 073 و ارزیابی عدد/چندشاهدی/no-answer و qrels مستقل. 2 DOCUMENTED/39 PARTIAL/2 TODO، 0/8 گیت؛ هزینه جدید صفر. هیچ اقدام مالک اکنون لازم نیست.
+
+## Q04 — مرز پاسخ و تکمیل integration
+[گزارش](../reports/execution/2026-12-15_Q04_CHAT_BOUNDARY_FA.md): کنترل استناد کامل قبل SQL، رد ساختار نامعتبر و ردیف بدون header، migration و chat fixture واقعی DB، UI reranked و بسته با pin نهایی. CI NOT_RUN؛ ابتدا بررسی/اصلاح CI، سپس مولد واقعی و سنجش چندشاهدی/عدد/no-answer/injection و qrels مستقل. ۰/۸ گیت، هزینه جدید صفر.

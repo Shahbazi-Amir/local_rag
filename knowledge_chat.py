@@ -5,7 +5,7 @@ from dataclasses import asdict
 import json
 import sqlite3
 
-from generation import GenerationResult, adapt_pilot
+from generation import GenerationResult, adapt_pilot, validate_result_evidence
 from generation_context import select_local_context
 from knowledge_versions import active_epoch, search_active
 
@@ -26,7 +26,8 @@ def local_backend(llm, model):
 def chat_turn(db_path, corpus, question, generate):
     version, hits, epoch = search_active(db_path, corpus, question, with_epoch=True,
                                          include_table_headers=getattr(generate, "local_table_context", False) is True)
-    result = generate(question, hits, version)
+    result = validate_result_evidence(generate(question, hits, version),
+                                      (chunk for chunk, _ in hits))
     receipt = {"version_id": version, "question": question, "result": asdict(result)}
     with closing(sqlite3.connect(db_path)) as db, db:
         db.execute("BEGIN IMMEDIATE")

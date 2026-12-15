@@ -34,6 +34,11 @@ class FactoryPackageTests(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(archive.read(path)).hexdigest(), digest)
                 archive.extractall(extracted)
             self.assertIn("packaging/FACTORY_PILOT_FA.md", manifest)
+            pins = (extracted / "docs/m00/reranker-snapshot.sha256").read_text().splitlines()
+            self.assertEqual(len(pins), 6)
+            self.assertTrue(all(re.fullmatch(r"[a-f0-9]{64}  [\w.]+", row) for row in pins))
+            self.assertIn("knowledge_rerank.py", manifest)
+            self.assertIn("table_context.py", manifest)
             env = dict(os.environ, LOCAL_RAG_ARVAN_POLICY="/not-present",
                        LOCAL_RAG_ARVAN_POLICY_SHA="invalid", ARVAN_GATEWAY_API_KEY="",
                        HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
@@ -66,7 +71,7 @@ class FactoryPackageTests(unittest.TestCase):
                 self.assertIn("نسخه", read("/versions").decode())
                 api = "/factory/api/"
                 state = json.loads(read(api + "state"))
-                self.assertFalse(state["gemini"] or state["generation_configured"] or state["index_configured"])
+                self.assertFalse(state["gemini"] or state["generation_configured"] or state["index_configured"] or state["reranker_configured"])
                 read(api + "corpora", {"id": "fixture", "label": "آزمایش بسته"})
                 job = json.loads(read(api + "jobs", {"corpus": "fixture"}))["id"]
                 source = "# آزمون\n\nاین متن صرفاً آزمایشی است.\n".encode()
