@@ -324,7 +324,12 @@ def _main():
     import json
     import sys
 
-    path, folder = map(Path, sys.argv[1:])
+    args=sys.argv[1:]
+    if len(args)==4 and args[2]=="--output-file-limit":
+        from factory_storage import child_file_limit
+        child_file_limit(int(args[3]))
+        args=args[:2]
+    path, folder = map(Path, args)
     source = json.loads((folder / "source.json").read_bytes())
 
     def progress(done, total):

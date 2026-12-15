@@ -57,8 +57,13 @@ class FactoryPackageTests(unittest.TestCase):
             self.assertNotEqual(invalid.returncode, 0)
             self.assertIn(b"requires --gguf", invalid.stderr)
             self.assertFalse(forbidden.exists())
+            badquota=root/"bad-quota"
+            invalid=subprocess.run(command+[str(badquota),"--private-quota-mib","4097","--port","0"],
+                                   cwd=extracted,env=env,capture_output=True,timeout=15)
+            self.assertNotEqual(invalid.returncode,0)
+            self.assertFalse(badquota.exists())
             work = root / "factory"
-            proc = subprocess.Popen(command + [str(work), "--port", "0"], cwd=extracted, env=env,
+            proc = subprocess.Popen(command + [str(work), "--private-quota-mib", "512", "--port", "0"], cwd=extracted, env=env,
                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             try:
                 self.assertTrue(select.select([proc.stdout], [], [], 20)[0], "CLI startup timeout")
@@ -104,6 +109,9 @@ class FactoryPackageTests(unittest.TestCase):
                 api = "/factory/api/"
                 state = json.loads(read(api + "state"))
                 self.assertFalse(state["gemini"] or state["generation_configured"] or state["index_configured"] or state["reranker_configured"])
+                self.assertEqual(state["limits"]["private"],512*1024**2)
+                self.assertEqual(state["storage"]["limit_bytes"],512*1024**2)
+                self.assertEqual(state["storage"]["disk_reserve_bytes"],128*1024**2)
                 read(api + "corpora", {"id": "fixture", "label": "آزمایش بسته"})
                 job = json.loads(read(api + "jobs", {"corpus": "fixture"}))["id"]
                 source = "# آزمون\n\nاین متن صرفاً آزمایشی است.\n".encode()

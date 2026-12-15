@@ -182,6 +182,7 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
     serve.add_argument("--arvan-policy-sha")
     serve.add_argument("--e5", type=Path)
     serve.add_argument("--reranker", type=Path)
+    serve.add_argument("--private-quota-mib", type=int, help="Factory workspace admission limit; 256..4096 MiB")
     serve.add_argument("--local-context-candidates", type=int, choices=(5, 9), default=5,
                        help="explicit local DEV candidate pool; not a quality guarantee")
     args = parser.parse_args(argv)
@@ -204,6 +205,13 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
             parser.error("--local-context-candidates 9 requires --gguf")
         if bool(args.arvan_policy) != bool(args.arvan_policy_sha):
             parser.error("--arvan-policy and --arvan-policy-sha are required together")
+        from factory_storage import PRIVATE_LIMIT,quota_bytes
+        if args.private_quota_mib is not None and not factory:
+            parser.error("--private-quota-mib requires Factory mode")
+        try:
+            private_limit=PRIVATE_LIMIT if args.private_quota_mib is None else quota_bytes(args.private_quota_mib)
+        except ValueError:
+            parser.error("--private-quota-mib must be an integer from 256 to 4096")
         configure_threads()
         local_work = partial(SESSION.work, wait=not owner_pilot)
         with ExitStack() as stack:
@@ -262,7 +270,7 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
                 from factory_jobs import FactoryJobs
 
                 factory_jobs = FactoryJobs(args.db.parent / "factory", args.db, args.e5, work=local_work,
-                                           reranker=args.reranker)
+                                           reranker=args.reranker, private_limit=private_limit)
                 stack.callback(factory_jobs.close)
                 params["server_class"] = FactoryServer
             versions = None

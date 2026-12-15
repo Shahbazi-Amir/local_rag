@@ -173,3 +173,5 @@
 - [Q02 — بازخوانی افزایشی صفحه‌های دیگر PDF](execution/2026-12-15_Q02_INCREMENTAL_PAGE_REVIEW_FA.md)
 
 - [رسید واقعی Q08 ورود 20 PDF کامل ناشر](execution/2026-12-15_Q08_PUBLISHER_FULL_PDF_INTAKE_RECEIPT.json)
+
+- [Q08 — ظرفیت صریح فضای کاری و ذخیره امن](execution/2026-12-15_Q08_WORKSPACE_STORAGE_FA.md)

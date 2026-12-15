@@ -306,7 +306,7 @@ def run(work,host_namespace):
                         service.build(corpus,"replace",[doc["id"]],None)
                     except ValueError as exc:
                         assert str(exc) in ("document_not_approved","pdf_page_repair_required",
-                                            "scan_transcription_required"),str(exc)
+                                            "ocr_page_transcription_required"),str(exc)
                         gate=str(exc)
                     else:
                         raise AssertionError("unapproved PDF staged")

@@ -24,9 +24,10 @@ from factory_validation import (check_embedding_limits, has_unconverted_office_m
                                 check_query_limits)
 from light_runtime import ResourceStop, checkpoint, close_group
 from scientific_conversion import has_unmapped_glyphs, apply_layout_candidates
+from factory_storage import (PRIVATE_LIMIT, METADATA_RESERVE, validate_limit, logical_usage,
+                             storage_status, require_space)
 
 LIMITS = ArchiveLimits()
-PRIVATE_LIMIT = 256 * 1024**2
 ACTIVE_PHASES = {"extracting", "converting", "building", "staging"}
 ROOT = Path(__file__).resolve().parent
 
@@ -63,7 +64,9 @@ def corpus_id(value):
 
 
 class FactoryJobs:
-    def __init__(self, root, db, e5=None, *, work=nullcontext, loader=None, reranker=None, reranker_loader=None):
+    def __init__(self, root, db, e5=None, *, work=nullcontext, loader=None, reranker=None, reranker_loader=None,
+                 private_limit=PRIVATE_LIMIT):
+        self.private_limit=validate_limit(private_limit)
         self.root, self.db, self.e5 = root, db, e5
         self.work, self.loader = work, loader or self._load_e5
         self.lock, self.stop = Lock(), Event()
@@ -114,9 +117,12 @@ class FactoryJobs:
         slug = corpus_id(slug)
         if not isinstance(label, str) or not 1 <= len(label.strip()) <= 120:
             raise ValueError("invalid_label")
-        path = self.root / "corpora" / (slug + ".json")
-        with path.open("x", encoding="utf-8") as stream:
-            json.dump({"id": slug, "label": label.strip()}, stream, ensure_ascii=False)
+        with self.lock:
+            self._idle_mutation()
+            self.require_space(METADATA_RESERVE)
+            path = self.root / "corpora" / (slug + ".json")
+            with path.open("x", encoding="utf-8") as stream:
+                json.dump({"id": slug, "label": label.strip()}, stream, ensure_ascii=False)
 
     def corpora(self):
         from knowledge_versions import active_versions
@@ -140,11 +146,24 @@ class FactoryJobs:
         self._mark(job)
         return job
 
+    def _idle_mutation(self):
+        if self.closed or self.current is not None:
+            raise ValueError("factory_busy")
+
     def new_upload(self, corpus):
-        return self._new_job(corpus_id(corpus), "conversion", phase="receiving", uploads=[], documents=[], rejected=[])
+        with self.lock:
+            self._idle_mutation()
+            self.require_space(METADATA_RESERVE)
+            return self._new_job(corpus_id(corpus), "conversion", phase="receiving", uploads=[], documents=[], rejected=[])
 
     def usage(self):
-        return sum(path.stat().st_size for path in self.root.rglob("*") if path.is_file())
+        return logical_usage(self.root,self.db)
+
+    def storage_status(self):
+        return storage_status(self.root,self.db,self.private_limit)
+
+    def require_space(self, extra=0):
+        return require_space(self.root,self.db,self.private_limit,extra)
 
     def upload(self, ident, name, size, stream):
         name = normalize("NFC", name)
@@ -157,6 +176,7 @@ class FactoryJobs:
         if not 0 < size <= LIMITS.archive_bytes:
             raise ValueError("upload_size_limit")
         with self.lock:
+            self._idle_mutation()
             job = self.get(ident)
             if job["phase"] != "receiving" or self.closed:
                 raise ValueError("upload_closed")
@@ -165,8 +185,7 @@ class FactoryJobs:
                 raise ValueError("upload_batch_limit")
             if any(row["name"].casefold() == name.casefold() for row in files):
                 raise ValueError("duplicate_filename")
-            if self.usage() + size > PRIVATE_LIMIT:
-                raise ValueError("private_quota")
+            self.require_space(size + METADATA_RESERVE)
             directory = self._job_path(ident).parent
             temp = directory / ("upload-" + uuid4().hex + ".tmp")
             target = directory / ("source-" + uuid4().hex + suffix)
@@ -183,6 +202,7 @@ class FactoryJobs:
                         out.write(block)
                         h.update(block)
                         left -= len(block)
+                self.require_space(METADATA_RESERVE)
                 temp.rename(target)
                 row = {"name": name, "bytes": size, "sha256": h.hexdigest(), "stored": target.name}
                 files.append(row)
@@ -205,6 +225,7 @@ class FactoryJobs:
     def _launch(self, job, phase, run):
         if self.closed or self.current is not None:
             raise ValueError("factory_busy")
+        self.require_space(METADATA_RESERVE)
         self.stop.clear()
         self.current = job["id"]
         self._mark(job, phase=phase, error=None)
@@ -296,9 +317,9 @@ class FactoryJobs:
                     if manifest["archive_sha256"] != upload["sha256"]:
                         raise ValueError("archive_sha_mismatch")
                 else:
-                    if self.usage() + LIMITS.total_bytes > PRIVATE_LIMIT:
-                        raise ValueError("private_quota")
+                    self.require_space(LIMITS.total_bytes + METADATA_RESERVE)
                     manifest = stage_zip(path, folder, check_cancel=self._check)
+                    self.require_space(METADATA_RESERVE)
                 members = [row for row in manifest["members"] if row["state"] == "staged"]
                 if (len(sources) + len(members) > LIMITS.entries or
                         sum(meta["bytes"] for _, meta in sources) + sum(row["bytes"] for row in members) > LIMITS.total_bytes):
@@ -334,17 +355,18 @@ class FactoryJobs:
                 "error": None if completed else "no_converted_documents"}
 
     def _convert_one(self, job, directory, path, source, ident):
-        if self.usage() + 16 * 1024**2 > PRIVATE_LIMIT:
-            raise ValueError("private_quota")
+        reservation=16 * 1024**2
+        self.require_space(reservation + METADATA_RESERVE)
         with TemporaryDirectory(prefix=".work-", dir=directory) as work:
             folder = Path(work)
             write_json(folder / "source.json", source)
-            process = subprocess.Popen([sys.executable, "-B", str(ROOT / "document_conversion.py"), str(path), work],
+            process = subprocess.Popen([sys.executable, "-B", str(ROOT / "document_conversion.py"), str(path), work, "--output-file-limit", str(reservation)],
                                        start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             try:
                 deadline = monotonic() + 45
                 while process.poll() is None:
                     self._check(process.pid)
+                    self.require_space(METADATA_RESERVE)
                     if monotonic() > deadline:
                         raise TimeoutError("document_timeout")
                     if (folder / "progress.json").exists():
@@ -359,8 +381,9 @@ class FactoryJobs:
             self._check()
             sidecar = read_json(folder / "result.json")
             md_path = folder / "result.md"
-            if self.usage() + md_path.stat().st_size + (folder / "result.json").stat().st_size > PRIVATE_LIMIT:
-                raise ValueError("private_quota")
+            if md_path.stat().st_size + (folder / "result.json").stat().st_size > reservation:
+                raise ValueError("private_temporary_limit")
+            self.require_space((folder / "result.json").stat().st_size + METADATA_RESERVE)
             published = folder / "publish"
             published.mkdir(mode=0o700)
             markdown_sha = digest(md_path)
@@ -393,6 +416,7 @@ class FactoryJobs:
     def review(self, ident, expected, *, edited=None, reviewer="", note="", approve=False, layout=False,
                block_patch=None, confirm_numbers=False, scan_pages=None, repair_pages=None):
         with self.lock:
+            self._idle_mutation()
             doc, sidecar, md = self.get_document(ident)
             if type(expected) is not int or expected != doc["revision"]:
                 raise ValueError("stale_revision")
@@ -408,8 +432,7 @@ class FactoryJobs:
             if edited is not None or layout or block_patch is not None or scan_pages is not None or repair_pages is not None:
                 if not note.strip():
                     raise ValueError("invalid_revision")
-                if self.usage() + 8 * 1024**2 > PRIVATE_LIMIT:
-                    raise ValueError("private_quota")
+                self.require_space(8 * 1024**2)
                 revision = expected + 1
                 details = {}
                 coverage = None
@@ -457,9 +480,6 @@ class FactoryJobs:
                 if not raw or len(raw) > 2 * 1024**2:
                     raise ValueError("invalid_revision")
                 new_md = folder / f"{revision}.md"
-                staged_md = new_md.with_suffix(".tmp")
-                staged_md.write_bytes(raw)
-                staged_md.replace(new_md)
                 sidecar = {**sidecar, "blocks": blocks, "status": "review_required",
                            "markdown_sha256": sha256(raw).hexdigest(), "parent_markdown_sha256": sidecar["markdown_sha256"],
                            "parent_sidecar_sha256": doc["sidecar_sha256"], "revision": revision,
@@ -468,10 +488,16 @@ class FactoryJobs:
                            "correction": {"reviewer": reviewer, "note": note, "timestamp": time(),
                                           "method": method, **details}}
                 new_sidecar = folder / f"{revision}.json"
+                side_bytes=json.dumps(sidecar,ensure_ascii=False).encode()
+                self.require_space(len(raw)+len(side_bytes)+METADATA_RESERVE)
+                staged_md=new_md.with_suffix(".tmp")
+                staged_md.write_bytes(raw)
+                staged_md.replace(new_md)
                 write_json(new_sidecar, sidecar)
                 doc.update(revision=revision, sidecar_sha256=digest(new_sidecar), approved=None,
                            status="review_required", blocks=len(blocks))
             elif approve:
+                self.require_space(METADATA_RESERVE)
                 method = sidecar.get("correction", {}).get("method")
                 full_manual = expected > 0 and method in (None, "markdown_correction", "page_repair")
                 located = expected > 0 and method == "located_correction"
@@ -532,6 +558,7 @@ class FactoryJobs:
                     raise ValueError("empty_or_unchanged_membership")
             if self.closed or self.current is not None:
                 raise ValueError("factory_busy")
+            self.require_space(METADATA_RESERVE)
             job = self._new_job(corpus, "index", phase="pending", mode=mode, membership=items, expected=expected)
             return self._launch(job, "building", self._index)
 
@@ -626,8 +653,16 @@ class FactoryJobs:
                                      or previous.manifest["normalization"] != "persian.v2"):
             previous = None
 
+        # Reserve a conservative amount for checkpoint vectors/SQLite and
+        # duplicated snapshot staging before starting any expensive encoding.
+        # The exact staged artifact sizes are checked again before publication.
+        estimate=sum(len(c.quote.encode())+len(c.source.encode())+len((c.part or "").encode())+4096
+                     for c,_ in prepared)
+        self.require_space(estimate*3+8*1024**2)
+
         def progress(fields):
             self._check()
+            self.require_space(METADATA_RESERVE)
             self._mark(job, step="embedding", **fields)
 
         directory = self._job_path(job["id"]).parent
@@ -641,10 +676,11 @@ class FactoryJobs:
         self._mark(job, phase="staging", step="publishing_draft")
         with TemporaryDirectory(prefix=".work-", dir=directory) as temp:
             d, s = Path(temp) / "dense.zip", Path(temp) / "sparse.json"
+            self.require_space(estimate*2+8*1024**2)
             a = save_dense_snapshot(dense, d)
+            self.require_space(estimate+METADATA_RESERVE)
             b = save_sparse_index(build_sparse_index(dense), s)
-            if self.usage() + d.stat().st_size + s.stat().st_size > PRIVATE_LIMIT:
-                raise ValueError("private_quota")
+            self.require_space(d.stat().st_size+s.stat().st_size+8*1024**2)
             draft = stage_version(self.db, self.root / "artifacts", d, s, revision=self.e5.name,
                                   dense_sha=a, sparse_sha=b, source_lineage=lineage)
         write_json(self.root / "memberships" / f'{draft["id"]}.json', job["membership"])
@@ -761,6 +797,7 @@ class FactoryJobs:
             if Path(doc["source"]["name"]).suffix.lower()!=".pdf":
                 raise ValueError("pdf_preview_requires_pdf")
             original=verify_private_file(self.root,doc["stored"],doc["source"]["sha256"])
+            self.require_space(MAX_PNG + METADATA_RESERVE)
             self.stop.clear()
             with self.work(),TemporaryDirectory(prefix=".preview-",dir=self.root) as temp:
                 self._check()
@@ -863,11 +900,22 @@ class FactoryJobs:
             require_scan_transcription(sidecar,ref["revision"],md_path.read_bytes().decode())
 
     def bundle(self, ident, file):
-        job = self.get(ident)
+        with self.lock:
+            self._idle_mutation()
+            job=self.get(ident)
+            # ZIP may use a deleted-on-open temporary file that is invisible
+            # to directory accounting. Reserve all uncompressed derivatives
+            # plus conservative ZIP/manifest overhead before writing.
+            docs=[self.get_document(value) for value in job["documents"]]
+            total=sum(md.stat().st_size+len(json.dumps(side,ensure_ascii=False).encode())
+                      for _,side,md in docs)
+            self.require_space(total+METADATA_RESERVE+len(json.dumps(job,ensure_ascii=False).encode())*2)
+            return self._bundle(job,docs,file)
+
+    def _bundle(self,job,docs,file):
         with ZipFile(file, "w", ZIP_DEFLATED) as archive:
             rows = []
-            for value in job["documents"]:
-                doc, sidecar, md = self.get_document(value)
+            for doc, sidecar, md in docs:
                 prefix = doc["id"]
                 archive.write(md, f"{prefix}.md")
                 archive.writestr(f"{prefix}.json", json.dumps(sidecar, ensure_ascii=False))

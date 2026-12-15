@@ -11,6 +11,9 @@
   const errors = {invalid_or_over_limit_zip:'ZIP خراب، ناایمن یا خارج از محدودیت است.', document_invalid_or_limit:'فایل خراب یا خارج از ظرفیت مبدل است.', unsupported_format:'فرمت فایل پشتیبانی نمی‌شود.', no_converted_documents:'هیچ سندی برای بازبینی تولید نشد.', duplicate_filename:'نام فایل تکراری است.', upload_size_limit:'حجم فایل از سقف مجاز بیشتر است.', upload_batch_limit:'سقف تعداد یا حجم دسته رعایت نشده است.', private_quota:'سهمیهٔ فضای خصوصی کافی نیست.', archive_sha_mismatch:'هش آرشیو تغییر کرده است.', incomplete_upload:'ارسال فایل ناتمام ماند.', upload_timeout:'مهلت دریافت فایل پایان یافت.', expanded_batch_limit:'سقف بازشدهٔ دسته رعایت نشده است.', document_timeout:'مهلت تبدیل سند پایان یافت.', resource_limit:'شرایط منابع مک اجازهٔ ادامه نداد.', factory_busy:'یک پردازش دیگر در حال اجراست.', stale_revision:'نسخهٔ بازبینی تغییر کرده است. صفحه را تازه کنید.', stale_active_version:'نسخهٔ فعال تغییر کرده است. صفحه را تازه کنید.', document_not_approved:'تأیید تبدیل یکی از سندها ثبت نشده است.', explicit_membership_required:'نوع تغییر و سندهای موردنظر را مشخص کنید.', empty_or_unchanged_membership:'عضویت باید تغییر کند و دست‌کم یک سند بماند.', review_note_required:'شمارهٔ شاهد، اصلاح یا دلیل تأیید را در یادداشت ثبت کنید.', invalid_revision:'متن اصلاحی و دلیل تغییر را ثبت کنید.', reviewer_required:'نام بازبین لازم است.', index_model_unconfigured:'مدل E5 برای ساخت دانش پیکربندی نشده است.', encoder_revision_mismatch:'نسخه E5 با نسخه پین‌شده سازگار نیست.', encoder_file_missing:'یکی از فایل‌های مدل E5 در مسیر پین‌شده وجود ندارد.', encoder_sha_mismatch:'هش مدل E5 با پین پروژه یکسان نیست؛ بارگذاری انجام نشد.', legacy_seed_requires_explicit_replace:'این نسخه از پایلوت قبلی است. برای تغییر آن جایگزینی صریح لازم است.', ocr_review_required:'صفحهٔ اسکن به بازبینی انسانی نیاز دارد.', pdf_layout_and_formula_require_review:'ترتیب صفحه، جدول و فرمول را با اصل مقابله کنید.', office_math_requires_review:'فرمول Office Math نیاز به بازبینی دارد.', embedded_visual_or_math_requires_review:'تصویر یا فرمول تعبیه‌شده نیاز به بازبینی دارد.', merged_table_cells_require_review:'سلول‌های ادغام‌شده نیاز به مقابله دارند.'};
   Object.assign(errors, {
     original_sha_mismatch:'فایل اصلی تغییر کرده است. سند را دوباره از منبع معتبر وارد کنید.',
+    private_disk_headroom:'فضای آزاد دیسک پس از حفظ حاشیه امن کافی نیست.',
+    private_temporary_limit:'خروجی موقت تبدیل از حد مجاز عبور کرد؛ فایل اصلی حفظ شد.',
+    invalid_private_storage_entry:'ورودی نامعتبر در فضای خصوصی؛ عملیات متوقف شد.',
     invalid_private_path:'فایل اصلی در فضای خصوصی پروژه یافت نشد.',
     source_metadata_mismatch:'اطلاعات منشأ سند ناسازگار است.',
     duplicate_source_membership:'دو سند با مسیر منبع یکسان انتخاب شده‌اند. فقط نسخهٔ مدنظر را نگه دارید.',
@@ -100,6 +103,8 @@
     banner('پیشخوان کارخانهٔ اسناد','از فایل منبع تا Markdown بازبینی‌شده و دانش نسخه‌دار.',link('ورود منابع','/factory/upload','button'));
     const tiles = [[n(state.corpora.length),'پیکره'],[n(state.documents.length),'سند تبدیل‌شده'],[state.gemini?'Gemini':state.generation_configured?'محلی':'فقط شواهد','حالت پاسخ']];
     root.append(el('div',{class:'metrics'},tiles.map(([value,text])=>el('section',{class:'metric'},el('strong',{},value),el('small',{},text)))));
+    const st=state.storage;
+    if(st) root.append(panel(el('h2',{},'فضای خصوصی'),p('مصرف: '+size(st.used_bytes)+' از '+size(st.limit_bytes)),p('فضای قابل تخصیص فعلی: '+size(st.admissible_bytes)+' · ذخیره امن دیسک: '+size(st.disk_reserve_bytes),'muted'),st.over_quota||st.disk_low?p('فضای کافی نیست؛ داده موجود حذف نمی‌شود.','notice'):null));
     root.append(panel(el('h2',{},'کارهای اخیر'),state.jobs.length?table(['پیکره','عملیات','وضعیت','زمان','جزئیات'],state.jobs.slice(0,10).map(j=>[label(state,j.corpus),j.kind==='index'?'ساخت دانش':'تبدیل',statusTag(j),date(j.updated),link('مشاهده',destination(j))])):p('هنوز کاری ثبت نشده است.','empty')));
   }
   function corpusPage(state) {
@@ -167,7 +172,7 @@
       feedback.textContent=bad.join(' · ');watch(work,job.id,state);
     }catch(err){showError(feedback,err);}finally{submit.disabled=false;}}}},field('پیکره',select),drop,listing,submit,feedback);
     choose([]);
-    root.append(el('div',{class:'grid'},panel(form,p('PDF متن‌دار، Markdown، TXT، CSV، DOCX، HTML و ZIP. سقف هر فایل ۱۶ MiB، دسته ۳۲ MiB، ۲۰۰ مدخل و متن ساده ۲ MiB.','muted'),link('ایجاد پیکره','/factory/corpora')),work));
+    root.append(el('div',{class:'grid'},panel(form,p('PDF متن‌دار، Markdown، TXT، CSV، DOCX، HTML و ZIP. سقف هر فایل ۱۶ MiB، دسته ۳۲ MiB، ۲۰۰ مدخل و متن ساده ۲ MiB. سقف فضای خصوصی: '+size(state.limits.private)+'.','muted'),link('ایجاد پیکره','/factory/corpora')),work));
     if(qs.has('job')) watch(work,qs.get('job'),state);
   }
   function previewBlock(block) {

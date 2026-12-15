@@ -9,7 +9,7 @@ from tempfile import TemporaryFile
 from urllib.parse import parse_qs, quote, urlencode
 from wsgiref.simple_server import WSGIServer
 
-from factory_jobs import LIMITS, PRIVATE_LIMIT, ROOT, corpus_id
+from factory_jobs import LIMITS, ROOT, corpus_id
 from light_runtime import ResourceStop
 
 MENU = (("/", "پیشخوان"), ("/factory/corpora", "پیکره‌ها"), ("/factory/upload", "ورود و تبدیل"),
@@ -210,8 +210,9 @@ def factory_application(service, older, generator):
                                          "generation_configured": generator is not None,
                                          "index_configured": bool(service.e5), "model_loaded": service.embedder is not None,
                                          "reranker_configured": bool(service.reranker),
+                                         "storage": service.storage_status(),
                                          "limits": {"file": LIMITS.archive_bytes, "batch": LIMITS.total_bytes,
-                                                    "count": LIMITS.entries, "private": PRIVATE_LIMIT,
+                                                    "count": LIMITS.entries, "private": service.private_limit,
                                                     "text": 2 * 1024**2}})
                 if len(parts) >= 2 and parts[0] == "jobs":
                     if len(parts) == 2:

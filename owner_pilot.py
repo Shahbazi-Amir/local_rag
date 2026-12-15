@@ -241,6 +241,8 @@ def main():
     factory.add_argument("--gguf", type=Path)
     factory.add_argument("--local-context-candidates", type=int, choices=(5, 9), default=5)
     factory.add_argument("--port", type=int, default=8765)
+    factory.add_argument("--private-quota-mib", type=int, default=256,
+                         help="explicit local workspace admission limit, 256..4096 MiB; default 256")
     retention = actions.add_parser("audit-orphans", help="offline audit of unreferenced Factory artifacts")
     retention.add_argument("--workspace", type=Path, required=True)
     retention.add_argument("--older-than-ns", type=int, required=True)
@@ -274,6 +276,11 @@ def main():
                                                 preview_sha=args.apply_preview)
             print(json.dumps({**result, "applied": args.apply_preview is not None}, ensure_ascii=False))
     elif args.action == "factory":
+        from factory_storage import quota_bytes
+        try:
+            quota_bytes(args.private_quota_mib)
+        except ValueError:
+            parser.error("--private-quota-mib must be an integer from 256 to 4096")
         if args.local_context_candidates != 5 and not args.gguf:
             parser.error("--local-context-candidates 9 requires --gguf")
         if args.workspace.is_symlink():
@@ -296,7 +303,8 @@ def main():
                     json.dump({"schema": "local-rag-factory-pilot.v1"}, stream)
             elif json.loads(marker.read_text()) != {"schema": "local-rag-factory-pilot.v1"}:
                 raise ValueError("invalid factory workspace marker")
-            command = ["--db", str(args.workspace / DB), "serve", "--port", str(args.port)]
+            command = ["--db", str(args.workspace / DB), "serve", "--port", str(args.port),
+                       "--private-quota-mib", str(args.private_quota_mib)]
             if args.e5:
                 command += ["--e5", str(args.e5)]
             if args.gguf:
