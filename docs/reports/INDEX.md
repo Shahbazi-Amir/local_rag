@@ -117,3 +117,5 @@
 - [Q02 — کنترل PDF ترکیبی](execution/2026-12-15_Q02_PARTIAL_SCAN_GUARD_FA.md)
 
 - [Q04 — تولید محدود آزمایشی](execution/2026-12-15_Q04_BOUNDED_GENERATION_FA.md)
+
+- [Q07 — ظرفیت سریالی آفلاین](execution/2026-12-15_Q07_SERIAL_LATENCY_FA.md)

@@ -240,3 +240,6 @@ Fast-forward main به 22b92ca2172453675c846040e41d44dff7cadcb3 موفق. [کن�
 
 ## Q04 تولید محدود آزمایشی
 [گزارش](../reports/execution/2026-12-15_Q04_BOUNDED_GENERATION_FA.md)؛ CI NOT_RUN؛ مدل محصول ثابت. ادامه Q07 و Q08. API صفر.
+
+## Q07 ظرفیت سریالی
+[گزارش](../reports/execution/2026-12-15_Q07_SERIAL_LATENCY_FA.md)؛ CI NOT_RUN. ادامه پیش‌بررسی پیکره Q08، Q09. API صفر.

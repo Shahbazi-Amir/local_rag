@@ -241,3 +241,5 @@ Q02 و preflight Mac رگرسیون نهایی 49531384720 و مرورگر 49531
 Q02: [کنترل PDF ترکیبی](../reports/execution/2026-12-15_Q02_PARTIAL_SCAN_GUARD_FA.md)؛ CI NOT_RUN؛ R1 PARTIAL/G1 باز.
 
 Q04: [تولید محدود آزمایشی](../reports/execution/2026-12-15_Q04_BOUNDED_GENERATION_FA.md)؛ CI NOT_RUN، G2 باز.
+
+Q07: [ظرفیت سریالی](../reports/execution/2026-12-15_Q07_SERIAL_LATENCY_FA.md)؛ CI NOT_RUN، G6 باز.

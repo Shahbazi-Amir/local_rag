@@ -14,6 +14,7 @@ import signal
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from statistics import median, quantiles
 from time import monotonic, sleep
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener, ProxyHandler
@@ -25,7 +26,22 @@ QUESTION = "جرم نمونه خیالی آذر چند گرم است؟"
 TEXT = "جرم نمونه خیالی آذر برابر ۱۲٫۵ گرم است."
 
 
-def run(e5, gguf):
+def latency_summary(turns):
+    result={}
+    for status in ("answered","no_evidence"):
+        values=[row["seconds"] for row in turns if row["status"]==status]
+        if values:
+            result[status]={"count":len(values),"first_seconds":values[0],
+                            "subsequent_p50_seconds":median(values[1:]) if len(values)>1 else None,
+                            "p50_seconds":median(values),
+                            "p95_seconds":quantiles(values,n=100,method="inclusive")[94] if len(values)>1 else None,
+                            "max_seconds":max(values)}
+    return result
+
+
+def run(e5, gguf, repeats=1):
+    if type(repeats) is not int or not 1<=repeats<=10:
+        raise ValueError("repeats must be between 1 and 10")
     verify_sources()
     started = monotonic()
     env = dict(os.environ, HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
@@ -111,7 +127,7 @@ def run(e5, gguf):
                     hits[mode] = {"first_source":result["hits"][0]["evidence"]["source"], "seconds":monotonic()-t}
                 chat_token = re.search(r'name="token" value="([^"]+)"', request("/chat?corpus=fixture").decode())[1]
                 turns = []
-                for question in (QUESTION, "zzzznomatch"):
+                for question in (QUESTION, "zzzznomatch") * repeats:
                     t = monotonic()
                     result = json.loads(request("/api/v1/chat", json.dumps({
                         "token":chat_token,"corpus":"fixture","q":question}).encode(),
@@ -128,9 +144,10 @@ def run(e5, gguf):
                         assert answer["status"] == "no_evidence" and not answer["claims"]
                     turns.append({"status":answer["status"], "seconds":monotonic()-t, "model":answer["model"]})
                 history = json.loads(request("/api/v1/chat?corpus=fixture"))
-                assert [t["result"]["status"] for t in history["turns"]] == ["answered", "no_evidence"]
+                assert [t["result"]["status"] for t in history["turns"]] == ["answered", "no_evidence"] * repeats
                 return {"fixture_members":draft["members"],"version_id":draft["id"],"retrieval":hits,
                         "stage_seconds":stage_seconds,"turns":turns,"history_count":len(history["turns"]),
+                        "repeats":repeats,"latency":latency_summary(turns),
                         "elapsed_seconds":monotonic()-started,"actual_e5_gguf":True,"external_generation":False}
             finally:
                 if proc.poll() is None:
@@ -152,7 +169,8 @@ if __name__ == "__main__":
     p.add_argument("--e5", type=Path, required=True)
     p.add_argument("--gguf", type=Path, required=True)
     p.add_argument("--receipt", type=Path, required=True)
+    p.add_argument("--repeats",type=int,default=1)
     a = p.parse_args()
-    report = run(a.e5.resolve(), a.gguf.resolve())
+    report = run(a.e5.resolve(), a.gguf.resolve(),a.repeats)
     a.receipt.write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(json.dumps(report, ensure_ascii=False))
