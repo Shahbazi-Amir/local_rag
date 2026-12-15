@@ -218,3 +218,5 @@ Q06: [نصب Linux تازه مدل‌-آزاد](../reports/execution/2026-12-15_
 Q06: [Q06 — قفل مستقل از دریافت مجدد wheelهای Linux](../reports/execution/2026-12-15_Q06_LINUX_WHEEL_REPLAY_FA.md)؛ قفل از رسید قبلی، آزمون replay جدید NOT_RUN، R6-02 PARTIAL و G5 باز.
 
 Q06: [Q06 — نصب کامل آزمایشی Linux با مدل واقعی](../reports/execution/2026-12-15_Q06_FULL_OFFLINE_REAL_FA.md)؛ CI NOT_RUN، R5/R6 PARTIAL و G5 باز.
+
+Q04/Q06: [Q04 — مقایسه دو وزن واقعی با شاهد و بودجه یکسان](../reports/execution/2026-12-15_Q04_PAIRED_MODELS_FA.md)؛ ۱۲ DEV و دو وزن پین‌شده، CI NOT_RUN، R2/R5 PARTIAL و G2/G5 باز.

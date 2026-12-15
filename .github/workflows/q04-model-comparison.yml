@@ -1,0 +1,69 @@
+name: Q04 paired public local model DEV
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/q04-model-candidates.json'
+      - 'tests/q04-model-dev.json'
+      - 'tests/q04_model_comparison.py'
+      - '.github/workflows/q04-model-comparison.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_ETAG_TIMEOUT: '20'
+      HF_HUB_DOWNLOAD_TIMEOUT: '90'
+      ARVAN_GATEWAY_API_KEY: ''
+      PYTHONPATH: '.'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install bounded CPU model tooling
+        run: |
+          set -euo pipefail
+          python -m pip install --timeout 60 --only-binary=:all: numpy==1.24.3 huggingface-hub==0.33.4 diskcache==5.6.3 jinja2==3.1.6 typing-extensions==4.14.1
+          python -m pip install --timeout 60 --only-binary=:all: --no-deps --index-url https://abetlen.github.io/llama-cpp-python/whl/cpu llama-cpp-python==0.3.29
+          python -m pip check
+          python -m pip freeze
+          python -B -m unittest discover -s tests -p test_q04_model_diagnostic.py -v
+      - name: Download only the two exact licensed GGUF identities
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/q04-models"
+          for model in baseline candidate; do
+            python -B tests/q04_model_comparison.py download --target "$RUNNER_TEMP/q04-models" --model "$model"
+          done
+      - name: Run separate CPU processes under loopback-only kernel isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          host_ns="$(readlink /proc/self/ns/net)"
+          for model in baseline candidate; do
+            sudo unshare --net -- bash -c '
+              set -euo pipefail
+              ip link set lo up
+              exec runuser -u "$1" -- env PYTHONPATH="$2" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ARVAN_GATEWAY_API_KEY="" OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 "$3" -B "$2/tests/q04_model_comparison.py" run --target "$4" --model "$5" --receipt "$4/$5.json" --host-namespace "$6"
+            ' _ "$(id -un)" "$GITHUB_WORKSPACE" "$(command -v python)" "$RUNNER_TEMP/q04-models" "$model" "$host_ns"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q04-paired-dev-receipts
+          path: |
+            ${{ runner.temp }}/q04-models/baseline.json
+            ${{ runner.temp }}/q04-models/candidate.json
+          retention-days: 7
+          if-no-files-found: warn

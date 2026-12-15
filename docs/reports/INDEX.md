@@ -103,3 +103,5 @@
 - [Q06 — قفل مستقل از دریافت مجدد wheelهای Linux](execution/2026-12-15_Q06_LINUX_WHEEL_REPLAY_FA.md)
 
 - [Q06 — نصب کامل آزمایشی Linux با مدل واقعی](execution/2026-12-15_Q06_FULL_OFFLINE_REAL_FA.md)
+
+- [Q04 — مقایسه دو وزن واقعی با شاهد و بودجه یکسان](execution/2026-12-15_Q04_PAIRED_MODELS_FA.md)
