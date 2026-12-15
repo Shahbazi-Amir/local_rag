@@ -63,7 +63,7 @@ def corpus_id(value):
 
 
 class FactoryJobs:
-    def __init__(self, root, db, e5=None, *, work=nullcontext, loader=None):
+    def __init__(self, root, db, e5=None, *, work=nullcontext, loader=None, reranker=None, reranker_loader=None):
         self.root, self.db, self.e5 = root, db, e5
         self.work, self.loader = work, loader or self._load_e5
         self.lock, self.stop = Lock(), Event()
@@ -71,6 +71,8 @@ class FactoryJobs:
         self.current = None
         self.closed = False
         self.embedder = None
+        self.reranker, self.reranker_loader = reranker, reranker_loader
+        self.score_pairs = None
         for folder in ("jobs", "docs", "corpora", "memberships"):
             (root / folder).mkdir(mode=0o700, parents=True, exist_ok=True)
         for path in (root / "jobs").glob("*/job.json"):
@@ -619,12 +621,14 @@ class FactoryJobs:
         if (not isinstance(question, str) or len(question) > 1024
                 or not normalize_persian(question, "persian.v2").text):
             raise ValueError("invalid_question")
-        if mode not in ("sparse", "dense", "hybrid"):
+        if mode not in ("sparse", "dense", "hybrid", "reranked"):
             raise ValueError("invalid_retrieval_mode")
         if type(top_k) is not int or not 1 <= top_k <= 10:
             raise ValueError("invalid_retrieval_limit")
         if not self.db.exists():
             raise LookupError("active corpus unavailable")
+        if mode == "reranked" and not self.reranker:
+            raise ValueError("reranker_unconfigured")
         if mode == "sparse":
             return search_active(self.db, corpus, question, top_k, mode=mode)
         if not self.e5:
@@ -641,7 +645,11 @@ class FactoryJobs:
                 self._check()
                 if self.embedder is None:
                     self.embedder = self.loader()
+                if mode == "reranked" and self.score_pairs is None:
+                    from knowledge_rerank import load_reranker
+                    self.score_pairs = (self.reranker_loader or load_reranker)(self.reranker)
                 result = search_active(self.db, corpus, question, top_k, mode=mode,
+                                       score_pairs=self.score_pairs if mode == "reranked" else None,
                                        embedder=self.embedder, revision=self.e5.name,
                                        validate_query=lambda model, q, policy:
                                            check_query_limits(model, q, policy, check=self._check))

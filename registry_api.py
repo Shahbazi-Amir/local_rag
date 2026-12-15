@@ -139,6 +139,7 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
     backend.add_argument("--arvan-policy", type=Path)
     serve.add_argument("--arvan-policy-sha")
     serve.add_argument("--e5", type=Path)
+    serve.add_argument("--reranker", type=Path)
     args = parser.parse_args(argv)
     if args.command == "stage":
         row = stage_version(args.db, args.store or args.db.parent / "artifacts",
@@ -211,7 +212,8 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
                 from factory_http import FactoryServer, factory_application
                 from factory_jobs import FactoryJobs
 
-                factory_jobs = FactoryJobs(args.db.parent / "factory", args.db, args.e5, work=local_work)
+                factory_jobs = FactoryJobs(args.db.parent / "factory", args.db, args.e5, work=local_work,
+                                           reranker=args.reranker)
                 stack.callback(factory_jobs.close)
                 params["server_class"] = FactoryServer
             versions = None

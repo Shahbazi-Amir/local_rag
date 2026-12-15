@@ -230,16 +230,18 @@ def active_epoch(db, corpus):
 
 
 def search_active(db_path, corpus, question, top_k=5, *, embedder=None, revision=None,
-                  with_epoch=False, mode=None, validate_query=None, include_table_headers=False):
+                  with_epoch=False, mode=None, validate_query=None, include_table_headers=False, score_pairs=None, rerank_with_header=True):
     """Retrieve from one committed version. Legacy callers keep their prior policy."""
     from knowledge_hybrid import HybridIndex
 
     if mode is None:
         mode = "sparse" if embedder is None else "hybrid"
-    if mode not in ("sparse", "dense", "hybrid"):
+    if mode not in ("sparse", "dense", "hybrid", "reranked"):
         raise ValueError("invalid_retrieval_mode")
     if type(top_k) is not int or top_k < 1:
         raise ValueError("invalid_retrieval_limit")
+    if mode == "reranked" and (score_pairs is None or top_k > 20):
+        raise ValueError("reranker_unconfigured")
     if mode != "sparse" and embedder is None:
         raise ValueError("index_model_unconfigured")
     with closing(sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
@@ -257,8 +259,14 @@ def search_active(db_path, corpus, question, top_k=5, *, embedder=None, revision
             if mode == "dense":
                 hits = next(dense.search(embedder, revision, [question], top_k))
             else:
-                hits = HybridIndex(dense, sparse).search(embedder, revision, question, top_k,
+                hits = HybridIndex(dense, sparse).search(embedder, revision, question,
+                                                        20 if mode == "reranked" else top_k,
                                                         candidate_k=max(top_k, 20))
+                if mode == "reranked":
+                    from knowledge_rerank import rerank, table_passage_for
+                    hits = rerank(question, hits, score_pairs, top_k,
+                                  passage_for=table_passage_for(dense.chunks) if rerank_with_header
+                                  else lambda c: c.quote)
         if include_table_headers:
             from table_context import append_linked_headers
             hits = append_linked_headers(hits, dense.chunks)

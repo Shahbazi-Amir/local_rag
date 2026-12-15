@@ -134,6 +134,7 @@ def factory_application(service, older, generator):
                         return reply(start, {"error": "retrieval_failed"}, "503 Service Unavailable")
                     return reply(start, {"version_id": version, "mode": "local_" + mode + "_retrieval",
                                          "encoder_revision": service.e5.name if mode != "sparse" else None,
+                                         "reranker_revision": service.reranker.name if mode == "reranked" else None,
                                          "hits": [{"evidence": asdict(chunk), "score": score} for chunk, score in hits]})
                 if parts == ["build"]:
                     return reply(start, service.build(data["corpus"], data["mode"], data["selection"], data["expected"]),
@@ -162,6 +163,7 @@ def factory_application(service, older, generator):
                                          "documents": service.documents(), "gemini": isinstance(generator, ArvanChat),
                                          "generation_configured": generator is not None,
                                          "index_configured": bool(service.e5), "model_loaded": service.embedder is not None,
+                                         "reranker_configured": bool(service.reranker),
                                          "limits": {"file": LIMITS.archive_bytes, "batch": LIMITS.total_bytes,
                                                     "count": LIMITS.entries, "private": PRIVATE_LIMIT,
                                                     "text": 2 * 1024**2}})

@@ -38,6 +38,10 @@
     invalid_layout_candidate:'ترتیب پیشنهادی معتبر نیست.',
     active_corpus_unavailable:'ابتدا یک نسخهٔ آزمایشی برای این پیکره فعال کنید.',
     incomplete_factory_publication:'ثبت پیش‌نویس کامل نشده است. وضعیت ساخت دانش را بررسی کنید.',
+    reranker_unconfigured:'مدل بازرتبه‌بندی پیکربندی نشده است.',
+    reranker_pins_unavailable:'هش‌های مدل بازرتبه‌بندی تأیید نشده‌اند.',
+    reranker_files_unexpected:'فایل‌های مدل بازرتبه‌بندی با فهرست مجاز برابر نیستند.',
+    reranker_pair_too_long:'زوج پرسش و شاهد از ظرفیت بازرتبه‌بندی بزرگ‌تر است؛ جست‌وجو بدون حذف متن متوقف شد.',
     invalid_retrieval_mode:'روش بازیابی معتبر نیست.',
     invalid_retrieval_limit:'تعداد شواهد باید بین یک تا ده باشد.',
     embedding_query_too_long:'پرسش از ظرفیت توکن مدل E5 بزرگ‌تر است؛ آن را کوتاه‌تر کنید. بخشی از پرسش حذف نشده است.',
@@ -239,9 +243,9 @@
     banner('جست‌وجوی شواهد محلی','روش واژگانی، معنایی یا ترکیبی را از نسخهٔ فعال انتخاب کنید. هیچ پرسش یا متن سندی به API خارجی ارسال نمی‌شود.');
     const select=corpusSelect({...state,corpora:state.corpora.filter(c=>c.active)},qs.get('corpus'));
     const question=el('textarea',{id:'evidence-question',maxlength:1024,required:true,dir:'auto',placeholder:'عبارت مورد جست‌وجو'});
-    const modes={sparse:'واژگانی (BM25)',dense:'معنایی (E5)',hybrid:'ترکیبی (E5 + BM25)'};
+    const modes={sparse:'واژگانی (BM25)',dense:'معنایی (E5)',hybrid:'ترکیبی (E5 + BM25)',reranked:'ترکیبی + بازرتبه‌بندی (mMARCO)'};
     const method=el('select',{id:'evidence-mode'},Object.entries(modes).map(([value,label])=>
-      el('option',{value,disabled:value!=='sparse'&&!state.index_configured},label)));
+      el('option',{value,disabled:(value!=='sparse'&&!state.index_configured)||(value==='reranked'&&!state.reranker_configured)},label)));
     const limit=el('select',{id:'evidence-limit'},[3,5,10].map(v=>el('option',{value:v,selected:v===5},n(v))));
     const result=panel(p('نتیجهٔ جست‌وجو در اینجا دیده می‌شود.','empty'));
     result.setAttribute('aria-live','polite');
@@ -253,6 +257,7 @@
         const data=await api('evidence',{corpus:select.value,question:question.value,mode:method.value,top_k:Number(limit.value)});
         result.replaceChildren(el('h2',{},'شواهد بازیابی‌شده'),p('این موارد پاسخ تولیدشده یا تضمین پاسخ‌پذیری نیستند.','notice'),p('روش: '+modes[data.mode.split('_')[1]]),p('نسخهٔ فعال'),hash(data.version_id));
         if(data.encoder_revision) result.append(p('نسخهٔ E5','muted'),hash(data.encoder_revision));
+        if(data.reranker_revision) result.append(p('نسخهٔ بازرتبه‌بندی','muted'),hash(data.reranker_revision));
         if(!data.hits.length) result.append(p(data.mode==='local_sparse_retrieval'?'شاهدی با تطابق واژگانی پیدا نشد.':'شاهدی بازیابی نشد.','empty'));
         for(const hit of data.hits){
           const c=hit.evidence;

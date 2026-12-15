@@ -191,6 +191,7 @@ def main():
     factory = actions.add_parser("factory", help="isolated local document factory; no external API")
     factory.add_argument("--workspace", type=Path, required=True)
     factory.add_argument("--e5", type=Path)
+    factory.add_argument("--reranker", type=Path)
     factory.add_argument("--gguf", type=Path)
     factory.add_argument("--port", type=int, default=8765)
     copy = actions.add_parser("restore-copy")
@@ -227,6 +228,8 @@ def main():
                 command += ["--e5", str(args.e5)]
             if args.gguf:
                 command += ["--gguf", str(args.gguf)]
+            if args.reranker:
+                command += ["--reranker", str(args.reranker)]
             registry_main(command, owner_pilot=True, factory=True, allow_env_policy=False)
     else:
         config = read_manifest(args.workspace)
