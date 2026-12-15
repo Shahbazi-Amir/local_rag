@@ -1,0 +1,22 @@
+{
+  "exit": 0,
+  "draft": {
+    "id": "ed6f18e361a60504fa668a16ae5e49d55d310f3e20d0267061836acf64036680",
+    "corpus_id": "synthetic-dev",
+    "membership_sha256": "2b5527cfe89e372c79530d0cc602bfbe9ce5573c9f92717e6c416a776ccea9ad",
+    "model_revision": "c007d7ef6fd86656326059b28395a7a03a7c5846",
+    "dense_sha256": "6f5eec2b2ffc292618d72610f1e2e8f5721549f0d9c99d6e06c7eb982068d2ff",
+    "sparse_sha256": "31383fa32d3cbca86999be8faf3bb019e4c6e1815598950418b8cf7ab766599c",
+    "state": "draft",
+    "members": 4
+  },
+  "api_status": [
+    "200 OK",
+    "405 Method Not Allowed",
+    "404 Not Found",
+    "503 Service Unavailable"
+  ],
+  "idempotent": true,
+  "tampered_pin_rejected": true,
+  "rtl_preview": true
+}

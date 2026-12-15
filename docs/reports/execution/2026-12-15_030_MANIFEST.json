@@ -1,0 +1,10 @@
+{
+  "base": "38505cfb271494e51032d450131dc5d994e4873a",
+  "exit": 0,
+  "output_sha256": "26326b48e19d55c54fd9ed29a3289aebcd4b602026824a1597e0b68c08a4c59e",
+  "source_revision": "392248b26a966f7ab5460a3e98a5424753f8f470",
+  "source_blobs": {
+    "A30": "742f5fb86a1287be5ccc614a9c5ed8aac54130f5",
+    "A32": "6f7e70f52303f9caf909f9dba987dd83a656ad07"
+  }
+}
