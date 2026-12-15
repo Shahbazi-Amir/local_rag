@@ -234,3 +234,6 @@ Q06 پنج wheel replay PASS؛ کامل 49530093040 نصب و وزن PASS اما
 
 ## checkpoint نهایی این نشست
 main تاییدشده 4b107cf56430cab8ac5e41e3ece0f726575ddbdd؛ 112/112 regression 49531384720 و browser 49531384735 موفق؛ full replay 49531384887 SUCCESS [رسید](../reports/execution/2026-12-15_Q06_FULL_LOCK_REPLAY_RECEIPT.json). Q04 49530895069 SUCCESS اجرای آزمون، single 5/12 vs 7/12، multi 1/12 vs 2/12، free invalid 10/12 vs 12/12 [رسید](../reports/execution/2026-12-15_Q04_PAIRED_MODELS_RECEIPT.json). مدل محصول ثابت. update_ref main سه بار Action failed با HEAD بدون drift؛ هیچ force، شاخه resume-q07-20261215 از 165317c6ae4edce64742b1cf69fcbc71b54f6db5 ایجاد و احراز شد. این شاخه حاوی Q07 worksheet و شواهد جدید است؛ ابتدا main و شاخه را بررسی و در صورت اختیار fast-forward عادی، سپس تست Q07 و ادامه benchmark/Q08/Q09. نه پذیرش علمی نه Mac جدید و نه سرور، 0/8 گیت، هزینه جدید API صفر.
+
+## بازیابی و Q02
+Fast-forward main به 22b92ca2172453675c846040e41d44dff7cadcb3 موفق. [کنترل PDF ترکیبی](../reports/execution/2026-12-15_Q02_PARTIAL_SCAN_GUARD_FA.md)؛ CI NOT_RUN. ادامه Q04/Q07/Q08/Q09. 0/8 گیت؛ API صفر.

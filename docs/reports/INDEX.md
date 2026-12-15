@@ -113,3 +113,5 @@
 - [Q06 — قفل کامل ۳۵ wheel از اجرای واقعی](execution/2026-12-15_Q06_FULL_LOCK_REPLAY_FA.md)
 
 - [Q07 — حساسیت ظرفیت مقصد مستقل](execution/2026-12-15_Q07_CAPACITY_ENVELOPE_FA.md)
+
+- [Q02 — کنترل PDF ترکیبی](execution/2026-12-15_Q02_PARTIAL_SCAN_GUARD_FA.md)

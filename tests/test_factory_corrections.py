@@ -150,3 +150,34 @@ class LocatedCorrectionTests(TestCase):
                 service.review(ident,1,approve=True,reviewer="fixture",note="excluded part not resolved")
             self.assertFalse(service.db.exists())
             service.close()
+
+    def test_partial_scan_cannot_be_approved_without_manual_transcription(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)/"factory"
+            service = FactoryJobs(root,Path(temp)/"registry.sqlite3")
+            path = root/"mixed.pdf"
+            with pymupdf.open() as pdf:
+                p=pdf.new_page()
+                p.insert_text((40,60),"Native text")
+                p=pdf.new_page()
+                p.draw_rect(pymupdf.Rect(30,40,120,70),fill=(0,0,0))
+                pdf.save(path)
+            source={"name":path.name,"sha256":digest(path)}
+            md,side=convert_document(path,source)
+            self.assertIn("ocr_review_required",side["warnings"])
+            self.assertEqual(side["pages_without_text"],[2])
+            ident="b"*64
+            folder=root/"docs"/ident
+            folder.mkdir()
+            (folder/"0.md").write_text(md,encoding="utf-8")
+            side["markdown_sha256"]=digest(folder/"0.md")
+            write_json(folder/"0.json",side)
+            write_json(folder/"doc.json",{"source":source,"stored":path.name,"revision":0,
+                "sidecar_sha256":digest(folder/"0.json"),"status":"review_required","approved":None})
+            with self.assertRaisesRegex(ValueError,"ocr_page_transcription_required"):
+                service.review(ident,0,approve=True,reviewer="fixture",note="not enough")
+            service.review(ident,0,edited=md+"\n\nManual transcription fixture for page two.",reviewer="fixture",note="fixture only")
+            approved=service.review(ident,1,approve=True,reviewer="fixture",note="fixture manually reviewed")
+            self.assertTrue(approved["approved"])
+            self.assertFalse(service.db.exists())
+            service.close()

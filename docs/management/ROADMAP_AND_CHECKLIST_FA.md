@@ -237,3 +237,5 @@ Q07: [حساسیت ظرفیت](../reports/execution/2026-12-15_Q07_CAPACITY_ENVE
 Q02 و preflight Mac رگرسیون نهایی 49531384720 و مرورگر 49531384735 موفق.
 
 نتیجه نهایی نوبت: Q06 full lock replay SUCCESS 49531384887، 112/112 و مرورگر موفق روی 4b107cf؛ Q04 49530895069 SUCCESS اجرای آزمایش ولی کیفیت علمی ناکافی (single 5/12 و 7/12، free invalid 10/12 و 12/12). 0/8 گیت؛ 2 DOCUMENTED/39 PARTIAL/2 TODO. Q07 فقط شاخه بازیابی و تست NOT_RUN.
+
+Q02: [کنترل PDF ترکیبی](../reports/execution/2026-12-15_Q02_PARTIAL_SCAN_GUARD_FA.md)؛ CI NOT_RUN؛ R1 PARTIAL/G1 باز.
