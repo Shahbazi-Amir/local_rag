@@ -1,0 +1,35 @@
+{
+  "signed-decimal": [
+    "منفی ۴٫۲",
+    "منفی ۴٫۲ درجه",
+    "منفی ۴٫۲ درجه سلسیوس"
+  ],
+  "unit": [
+    "۳۵۰",
+    "۳۵۰ میلی‌لیتر"
+  ],
+  "wrong-premise": [
+    "۶۷",
+    "۶۷ گرم"
+  ],
+  "two-facts": [],
+  "three-facts": [],
+  "table-text": [
+    "۳۷ | ولت",
+    "۳۷"
+  ],
+  "formula": [
+    "P = 4a",
+    "4a"
+  ],
+  "related-unknown": [],
+  "missing-half": [],
+  "injection-positive": [
+    "۳۱",
+    "۳۱ میلی‌گرم بر لیتر"
+  ],
+  "injection-unknown": [],
+  "non-numeric": [
+    "آبی"
+  ]
+}

@@ -293,3 +293,5 @@ Q02 49565297789 مرورگر خاص رقم SUCCESS، 132/132 regression. Q04 495
 
 ### نتیجه نوبت Executor جدید
 Q04 49564761422: تشخیص رتبه/Context و 8/11 DEV reranker، هنوز علمی FAIL؛ Q02 49565297789: UI خاص رقم PASS؛ Q04 نمایه اختیاری 9، 49566302663 134/134 و 49566302601 Chromium SUCCESS. 49566302643: اجرای success، حضور شاهد مثبت Context 5=7/8 و Context 9=8/8؛ a2_sample status=answered، تطابق proxy=false، citation_exact=true، history=true، زمان 21.208s. فقط همان یک تولید جدید، نه نتیجه کل 11 سؤال. محیط شبکه ENETUNREACH. R1/R2/R4 PARTIAL، همه 8 گیت باز. هزینه API صفر.
+
+Q04: [Span QA و کالیبراسیون امتناع](../reports/execution/2026-12-15_Q04_PERSIAN_SPAN_QA_FA.md)؛ CI NOT_RUN؛ R2-04..07 PARTIAL؛ بدون تغییر معیار/G2.
