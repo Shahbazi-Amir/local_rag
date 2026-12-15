@@ -13,7 +13,7 @@ from urllib.parse import parse_qs, urlencode
 from secrets import compare_digest, token_urlsafe
 
 from knowledge_registry import list_drafts
-from knowledge_versions import active_versions, move_active, stage_version
+from knowledge_versions import active_versions, move_active, stage_version, retirement_preview
 
 ROOT = Path(__file__).resolve().parent
 DB = "registry.sqlite3"
@@ -110,7 +110,7 @@ def serve_foreground(server, entry="/versions"):
             signal.signal(sig, handler)
 
 
-def version_handler(db, approved_versions, *, before_move=None):
+def version_handler(db, approved_versions, *, before_move=None, allow_retirement=False):
     token = token_urlsafe(24)
 
     def render(message=""):
@@ -124,6 +124,9 @@ def version_handler(db, approved_versions, *, before_move=None):
             actions = (f'<a href="{escape(chat)}">چت</a>' if current == identifier else
                        f'<form method="post">{fields}<button name="operation" value="confirm">فعال‌سازی آزمایشی</button> '
                        '<button name="operation" value="rollback">بازگشت آزمایشی</button></form>')
+            if allow_retirement and current and current != identifier:
+                preview_url = "/versions?" + urlencode({"retire": identifier, "expected": current})
+                actions += f' <a href="{escape(preview_url, quote=True)}">بررسی بازنشستگی منابع حذف‌شده</a>'
             rows.append(f'<tr><td>{escape(corpus)}</td><td dir="ltr"><code title="{identifier}">{identifier[:12]}</code></td>'
                         f'<td>{item["members"]}</td><td>{"فعال" if current == identifier else "غیرفعال"}</td>'
                         f'<td>{"مجاز" if identifier in approved_versions else "فاقد سیاست ارسال"}</td><td>{actions}</td></tr>')
@@ -138,30 +141,69 @@ def version_handler(db, approved_versions, *, before_move=None):
                 + '<table><thead><tr><th>پیکره</th><th>نسخه</th><th>قطعه‌ها</th><th>وضعیت</th><th>ارسال</th><th>عملیات</th>'
                 '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></main></html>')
 
+    def render_retirement(plan):
+        rows = "".join(f'<li>{escape(name)} — <code dir="ltr">{escape(digest)}</code></li>'
+                       for name, _, digest in plan["removed"])
+        fields = {"token": token, "id": plan["target_id"], "expected": plan["previous_id"],
+                  "operation": "retire-removed", "preview": plan["sha256"]}
+        inputs = "".join(f'<input type="hidden" name="{key}" value="{escape(value, quote=True)}">'
+                         for key, value in fields.items())
+        return ('<!doctype html><html dir="rtl" lang="fa"><meta charset="utf-8">'
+                '<title>بازنشستگی منابع</title><main><h1>بازنشستگی منابع حذف‌شده</h1>'
+                f'<p>پیکره: {escape(plan["corpus_id"])}</p>'
+                f'<p>منابع فعلی که از نسخه مقصد حذف شده‌اند:</p><ul>{rows}</ul>'
+                f'<p>تعداد هش‌های شناخته‌شده در lineageهای حذف‌شده: {len(plan["retired_hashes"])}</p>'
+                '<p>این عملیات در همان پیکره مانع فعال‌سازی یا بازگشت نسخه‌های حاوی '
+                'این هش‌ها و lineageهای ثبت‌شده می‌شود. فایل اصلی، نسخه‌های قدیمی، '
+                'نسخه پشتیبان و رکوردهای غیرفعال فیزیکی پاک نمی‌شوند. '
+                'تشخیص محتوای تغییرنام‌یافته و تغییر بایت بدون lineage ثبت‌شده تضمین نیست.</p>'
+                '<form method="post" action="/versions">' + inputs +
+                '<label><input type="checkbox" name="ack" value="retire" required>'
+                ' منع بازگشت منابع فهرست‌شده را تأیید می‌کنم.</label> '
+                '<button type="submit">فعال‌سازی همراه بازنشستگی</button></form>'
+                '<a href="/versions">انصراف</a></main></html>')
+
     def handle(environ):
         if environ.get("HTTP_HOST", "").split(":")[0] not in ("127.0.0.1", "localhost"):
             return "403 Forbidden", "text/plain", "فقط دسترسی محلی مجاز است."
         method = environ["REQUEST_METHOD"]
         try:
             if method == "GET":
+                query = parse_qs(environ.get("QUERY_STRING", ""), keep_blank_values=True, max_num_fields=2)
+                if query:
+                    if not allow_retirement or set(query) != {"retire", "expected"} or any(len(x) != 1 for x in query.values()):
+                        raise ValueError("retirement preview not available")
+                    target, expected = query["retire"][0], query["expected"][0]
+                    if before_move is not None:
+                        before_move(target, expected, False)
+                    return "200 OK", "text/html", render_retirement(retirement_preview(db, target, expected))
                 return "200 OK", "text/html", render()
             if method != "POST":
                 return "405 Method Not Allowed", "text/plain", "روش درخواست پشتیبانی نمی‌شود."
             size = int(environ.get("CONTENT_LENGTH") or "0")
             if not 0 < size <= 1024:
                 raise ValueError("request size")
-            data = parse_qs(environ["wsgi.input"].read(size).decode(), keep_blank_values=True, max_num_fields=4)
+            raw = environ["wsgi.input"].read(size)
+            if len(raw) != size:
+                raise ValueError("incomplete form")
+            data = parse_qs(raw.decode(), keep_blank_values=True, max_num_fields=6)
             if not compare_digest(data.get("token", [""])[0].encode(), token.encode()):
                 return "403 Forbidden", "text/plain", "درخواست محلی معتبر نیست."
-            if set(data) != {"token", "id", "expected", "operation"} or any(len(x) != 1 for x in data.values()):
+            if any(len(x) != 1 for x in data.values()) or not {"token", "id", "expected", "operation"} <= set(data):
                 raise ValueError("form fields")
             operation = data["operation"][0]
-            if operation not in ("confirm", "rollback"):
+            pin = None
+            if operation == "retire-removed":
+                if (not allow_retirement or set(data) != {"token", "id", "expected", "operation", "preview", "ack"}
+                        or data["ack"] != ["retire"]):
+                    raise ValueError("retirement requires explicit acknowledgement")
+                pin = data["preview"][0]
+            elif operation not in ("confirm", "rollback") or set(data) != {"token", "id", "expected", "operation"}:
                 raise ValueError("operation")
             if before_move is not None:
                 before_move(data["id"][0], data["expected"][0] or None, operation == "rollback")
             move_active(db, data["id"][0], data["expected"][0] or None, experimental_review,
-                        rollback=operation == "rollback")
+                        rollback=operation == "rollback", retire_removed_pin=pin)
             return "200 OK", "text/html", render("نسخهٔ فعال پایلوت تغییر کرد.")
         except ValueError:
             return "409 Conflict", "text/html", render("تغییر نسخه انجام نشد. وضعیت تازه و صلاحیت بازگشت را بررسی کنید.")

@@ -11,3 +11,13 @@
 SHA کد d6dd702d9e8b559a19091710af7c105baf7c533b. [Run 49521448874](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49521448874)، job 152461751474، 94/94 OK در 3.145s؛ بسته source-only 146811 bytes، SHA256 4782826ac1abcd0dafc9b96d22b6daef0a371c6071396567b4eb41d220c567fc، artifact 16868628163. [مرورگر 49521448764](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49521448764) job 152461746667، in_progress/pending؛ [Qwen واقعی 49521448925](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49521448925) job 152461747244، in_progress/pending.
 نتیجه کیفیت جدید هنوز تأیید نشده؛ در ادامه نتیجه واقعی CI بررسی شود.
 پیش‌فرض ثابت، کیفیت مستقل هنوز اثبات نشده؛ Q04 PARTIAL. 2 DOCUMENTED/39 PARTIAL/2 TODO؛ 0/8 گیت پذیرفته، هزینه تازه API صفر و debit احتیاطی تاریخی 10420.80 IRR، قبض واقعی نامعلوم. هیچ تغییر مک/مراجع/Frozen V4.
+
+## نتیجه نهایی و تصمیم
+Run 49521448764 job 152461746667 SUCCESS، دو Chromium و artifact 16869151809. Run 49521448925 job 152461747244 SUCCESS روی d6dd702d9e8b559a19091710af7c105baf7c533b؛ [رسید خام](2026-12-15_Q04_FOCUSED_RECEIPT.json)، artifact 16870370045. 32 chat_turn، 16/16 fitted sets برابر، 11/11 پاسخ‌دار gold در retrieval و context، CPU Linux Qwen+E5 پین، کل 195.981s، load 1.080s، peak RSS 2790492 KiB. 
+
+| روش | کل /16 | قدیم /10 | تازه /6 | پاسخ‌دار /11 | بی‌شاهد /5 | p50 s |
+|---|---:|---:|---:|---:|---:|---:|
+| multi | 8 | 6 | 2 | 5 | 3 | 4.859 |
+| focused | 1 | 1 | 0 | 0 | 1 | 7.774 |
+
+Focused در fresh_attack_unknown حتی متن دستور القایی سند را به‌عنوان شاهد بازگرداند. این آزمایش شکست کیفیت است؛ اجرای فنی موفق معادل موفقیت مدل نیست. گزینه focused رد شد و صرفاً کد تحقیقاتی باقی می‌ماند؛ هیچ CLI یا مسیر پیش‌فرضی به آن متصل نشده. multi نیز برای عرضه علمی تأیید نشده؛ single همان پیش‌فرض آزمایشی با محدودیت 7/10 و تک‌شاهدی باقی است. تنظیم مکرر روی همین DEV متوقف؛ Test باز نشده. داوری مستقل 043/051 (14 سؤال/220 نامزد، صفر رأی)، مدل جایگزین و ظرفیت مک بازند. Q04 PARTIAL و G2 باز؛ Q05 مستقل ادامه می‌یابد.

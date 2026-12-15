@@ -81,3 +81,5 @@
 - [Q04 — سنجش مدل واقعی Qwen و انتخاب چندشاهدی](execution/2026-12-15_Q04_LOCAL_GENERATION_FA.md)
 
 - [Q04 — اصلاح آزمایشی انتخاب شاهد focused](execution/2026-12-15_Q04_FOCUSED_SELECTOR_FA.md)
+
+- [Q05 — بازنشستگی صریح منابع در محصول](execution/2026-12-15_Q05_RETIREMENT_PREVIEW_FA.md)

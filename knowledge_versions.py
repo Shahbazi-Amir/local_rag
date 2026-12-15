@@ -109,20 +109,67 @@ def _retirement_tables(db):
                corpus TEXT NOT NULL, lineage TEXT NOT NULL, PRIMARY KEY (corpus, lineage))""")
 
 
+def _checked_target(db, identifier):
+    row = db.execute("""SELECT corpus,dense,sparse,confirmed,receipt
+                        FROM knowledge_versions_v1 JOIN knowledge_drafts_v1 USING(id)
+                        WHERE id=?""", (identifier,)).fetchone()
+    if row is None:
+        raise ValueError("unknown staged version")
+    corpus, dense_path, sparse_path, confirmed, encoded = row
+    if sha256(encoded.encode()).hexdigest() != identifier:
+        raise ValueError("staged receipt SHA-256 mismatch")
+    receipt = json.loads(encoded)
+    dense = load_dense_snapshot(Path(dense_path), receipt["model_revision"], receipt["dense_sha256"])
+    load_sparse_index(dense, Path(sparse_path), receipt["sparse_sha256"])
+    if (dense.manifest["corpus_id"] != corpus
+            or dense.manifest["version_sha256"] != receipt["membership_sha256"]):
+        raise ValueError("staged receipt does not match artifact")
+    if any(is_ocr_part(chunk.part) for chunk in dense.chunks):
+        raise ValueError("unreviewed OCR evidence cannot become active")
+    return corpus, dense, confirmed, receipt
+
+
+def _retirement_plan(db, corpus, identifier, expected, dense):
+    epoch = active_epoch(db, corpus)
+    if not expected or epoch is None or epoch[0] != expected or identifier == expected:
+        raise ValueError("active version conflict")
+    _, old, _ = _load_active(db, corpus)
+    target = _lineage(db, identifier, dense)
+    retained_keys = {key for _, key, _ in target}
+    removed = sorted(row for row in _lineage(db, expected, old) if row[1] not in retained_keys)
+    if not removed:
+        raise ValueError("no removed source lineage")
+    keys = {key for _, key, _ in removed}
+    hashes = {digest for _, _, digest in removed}
+    # Refuse plans that would also retire an alias in the target.
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name='knowledge_source_lineage_v1'").fetchone():
+        hashes.update(digest for key, digest in db.execute(
+            "SELECT l.lineage,l.sha FROM knowledge_source_lineage_v1 l "
+            "JOIN knowledge_versions_v1 v ON v.id=l.version WHERE v.corpus=?", (corpus,)
+        ) if key in keys)
+    if hashes & {digest for _, _, digest in target}:
+        raise ValueError("retirement conflicts with retained source")
+    plan = {"corpus_id": corpus, "target_id": identifier, "previous_id": expected,
+            "epoch": epoch[1], "removed": [list(row) for row in removed],
+            "retired_hashes": sorted(hashes)}
+    pin = sha256(json.dumps(plan, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    return {**plan, "sha256": pin}
+
+
+def retirement_preview(db_path, identifier, expected_current):
+    """Read-only plan for retiring all lineages removed by one explicit release."""
+    with closing(sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        db.execute("BEGIN")
+        corpus, dense, _, _ = _checked_target(db, identifier)
+        return _retirement_plan(db, corpus, identifier, expected_current, dense)
+
+
 def move_active(db_path, identifier, expected_current, review, *, rollback=False,
-                retire_source_hashes=()):
+                retire_source_hashes=(), retire_removed_pin=None):
     """Compare-and-swap a pointer after revalidation and independent gate callback."""
     with closing(sqlite3.connect(db_path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
-        row = db.execute("""SELECT corpus,dense,sparse,confirmed,receipt
-                            FROM knowledge_versions_v1 JOIN knowledge_drafts_v1 USING(id)
-                            WHERE id=?""", (identifier,)).fetchone()
-        if row is None:
-            raise ValueError("unknown staged version")
-        corpus, dense_path, sparse_path, confirmed, encoded = row
-        if sha256(encoded.encode()).hexdigest() != identifier:
-            raise ValueError("staged receipt SHA-256 mismatch")
-        receipt = json.loads(encoded)
+        corpus, dense, confirmed, receipt = _checked_target(db, identifier)
         current = db.execute("SELECT id FROM knowledge_active_v1 WHERE corpus=?",
                              (corpus,)).fetchone()
         previous = current[0] if current else None
@@ -130,13 +177,13 @@ def move_active(db_path, identifier, expected_current, review, *, rollback=False
             raise ValueError("active version conflict")
         if rollback and not confirmed:
             raise ValueError("rollback target was never confirmed")
-        dense = load_dense_snapshot(Path(dense_path), receipt["model_revision"], receipt["dense_sha256"])
-        load_sparse_index(dense, Path(sparse_path), receipt["sparse_sha256"])
-        if (dense.manifest["corpus_id"] != corpus
-                or dense.manifest["version_sha256"] != receipt["membership_sha256"]):
-            raise ValueError("staged receipt does not match artifact")
-        if any(is_ocr_part(chunk.part) for chunk in dense.chunks):
-            raise ValueError("unreviewed OCR evidence cannot become active")
+        if retire_removed_pin is not None:
+            if rollback or retire_source_hashes:
+                raise ValueError("retirement requires an explicit replacement")
+            plan = _retirement_plan(db, corpus, identifier, previous, dense)
+            if plan["sha256"] != retire_removed_pin:
+                raise ValueError("stale retirement preview")
+            retire_source_hashes = [digest for _, _, digest in plan["removed"]]
         _retirement_tables(db)
         retired = {sha for sha, in db.execute(
             "SELECT sha FROM knowledge_retired_sources_v1 WHERE corpus=?", (corpus,)
@@ -177,7 +224,9 @@ def move_active(db_path, identifier, expected_current, review, *, rollback=False
         db.execute("UPDATE knowledge_versions_v1 SET confirmed=1 WHERE id=?", (identifier,))
         db.execute("INSERT OR REPLACE INTO knowledge_active_v1 VALUES (?, ?)", (corpus, identifier))
         db.execute("INSERT INTO knowledge_events_v1(corpus,previous,target,operation,evidence) VALUES (?,?,?,?,?)",
-                   (corpus, previous, identifier, "rollback" if rollback else "confirm", evidence))
+                   (corpus, previous, identifier, "rollback" if rollback else "confirm",
+                    evidence if retire_removed_pin is None else
+                    f"{evidence}; retirement-preview-sha256={retire_removed_pin}"))
     return {"corpus_id": corpus, "active_id": identifier, "previous_id": previous}
 
 

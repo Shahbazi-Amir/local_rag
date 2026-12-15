@@ -79,7 +79,7 @@ def main():
 
         service = FactoryJobs(base / "factory", db, e5=base / "fixture-encoder", work=work, loader=load,
                               reranker=base / "fixture-reranker", reranker_loader=load_reranker)
-        versions = version_handler(db, {}, before_move=service.activation_guard)
+        versions = version_handler(db, {}, before_move=service.activation_guard, allow_retirement=True)
         app = factory_application(service, application(db, generate, versions=versions), generate)
         with make_server("127.0.0.1", 0, app, server_class=FactoryServer,
                          handler_class=LocalRequestHandler) as server:
@@ -247,6 +247,47 @@ def main():
                     assert calls == [("جرم آزمایش", draft["id"])]
                     assert history[0]["result"]["backend"] == "fixture"
                     page.screenshot(path=out / "fixture-chat.png", full_page=True)
+                    # Remove one document from membership, then explicitly retire it.
+                    paper = next(d for d in state["documents"] if d["source"]["name"] != "table.pdf")
+                    request = page.request.post(url + "/factory/api/build", headers={"X-Factory": token},
+                        data={"corpus":"fixture","mode":"remove","selection":[paper["id"]],"expected":draft["id"]})
+                    assert request.status == 202, request.text()
+                    service.worker.join(timeout=30)
+                    removal = service.get(request.json()["id"])
+                    assert removal["phase"] == "staged", removal
+                    target = removal["draft"]["id"]
+                    assert active_versions(db)[0]["active_id"] == draft["id"]
+                    page.goto(url + "/versions")
+                    target_row = page.locator("tr").filter(has=page.locator(f'code[title="{target}"]'))
+                    target_row.get_by_role("link", name="بررسی بازنشستگی منابع حذف‌شده").click()
+                    expect(page.get_by_role("heading", name="بازنشستگی منابع حذف‌شده")).to_be_visible()
+                    expect(page.get_by_text("paper.zip/paper.md", exact=False)).to_be_visible()
+                    expect(page.get_by_text("فیزیکی پاک نمی‌شوند", exact=False)).to_be_visible()
+                    page.screenshot(path=out / "retirement-preview.png", full_page=True)
+                    # The action is unavailable without an explicit checkbox.
+                    form = page.locator('form[action="/versions"]')
+                    fields = {e.get_attribute("name"):e.get_attribute("value")
+                              for e in form.locator('input[type="hidden"]').all()}
+                    assert page.request.post(url+"/versions", form=fields).status == 409
+                    assert page.request.post(url+"/versions", form={**fields,"ack":"retire","preview":"0"*64}).status == 409
+                    assert active_versions(db)[0]["active_id"] == draft["id"]
+                    form.locator('input[name="ack"]').check()
+                    form.get_by_role("button", name="فعال‌سازی همراه بازنشستگی").click()
+                    expect(page.get_by_role("status")).to_contain_text("نسخهٔ فعال پایلوت تغییر کرد")
+                    assert active_versions(db)[0]["active_id"] == target
+                    old_row = page.locator("tr").filter(has=page.locator(f'code[title="{draft["id"]}"]'))
+                    with page.expect_response(lambda r:r.url.endswith("/versions") and r.request.method=="POST") as blocked:
+                        old_row.get_by_role("button", name="بازگشت آزمایشی").click()
+                    assert blocked.value.status == 409
+                    assert active_versions(db)[0]["active_id"] == target
+                    assert not chat_history(db,"fixture")
+                    page.goto(url + "/factory/evidence?corpus=fixture")
+                    page.locator("#evidence-question").fill("جرم آزمایش")
+                    page.get_by_role("button", name="جست‌وجوی شواهد").click()
+                    expect(page.get_by_text("شاهدی با تطابق واژگانی پیدا نشد.", exact=True)).to_be_visible()
+                    assert (service.root / paper["stored"]).is_file()
+                    page.screenshot(path=out / "retirement-no-evidence.png", full_page=True)
+                    print("PASS: explicit retirement preview and acknowledgement, old rollback blocked, active evidence/history hidden, original retained", flush=True)
                     assert not errors, errors
                     browser.close()
                     print("PASS: real browser cancel/retry -> review -> explicit fixture index -> CAS confirm -> local evidence -> fixture chat and SQL history")

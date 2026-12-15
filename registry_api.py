@@ -221,7 +221,8 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
                 from owner_pilot import serve_foreground, version_handler
 
                 versions = version_handler(args.db, getattr(generate, "versions", {}),
-                                           before_move=factory_jobs.activation_guard if factory_jobs else None)
+                                           before_move=factory_jobs.activation_guard if factory_jobs else None,
+                                           allow_retirement=factory_jobs is not None)
             app = application(args.db, generate, jobs, versions=versions)
             if factory_jobs:
                 app = factory_application(factory_jobs, app, generate)

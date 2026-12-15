@@ -164,3 +164,6 @@ Q03 شاهد جدول روی `f62538312154fb4fae75ed16a56e4cbb6ce76385`: Run 495
 
 ## Q04 — checkpoint focused
 کد d6dd702d9e8b559a19091710af7c105baf7c533b، 49521448874 94/94 PASS؛ مرورگر 49521448764 in_progress/pending، مدل واقعی 49521448925 in_progress/pending. [گزارش](../reports/execution/2026-12-15_Q04_FOCUSED_SELECTOR_FA.md). ادامه: بررسی خروجی مدل، تحلیل خطا و عدم تنظیم مکرر روی DEV؛ داوری مستقل 043/051، تثبیت پروتکل و پیشروی مستقل Q05 در صورت مانع داوری. 0/8 گیت، هزینه جدید صفر.
+
+## Q05 — شروع بازنشستگی منابع
+Q04 49521448925 SUCCESS ولی focused 1/16 vs multi 8/16، رد و عدم تغییر default؛ [رسید](../reports/execution/2026-12-15_Q04_FOCUSED_RECEIPT.json). 49521448764 دو Chromium SUCCESS. Q05: preview صریح بازنشستگی همه lineageهای حذف‌شده، pin مقید به target/base/epoch، ack و CAS اتمیک و رد rollback؛ اصل فیزیکی باقی می‌ماند. [گزارش](../reports/execution/2026-12-15_Q05_RETIREMENT_PREVIEW_FA.md)، CI NOT_RUN. ادامه: نتیجه CI، رقابت/lineage، restore و retention؛ Q04 علمی باز، 0/8 گیت، هزینه جدید صفر.
