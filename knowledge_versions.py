@@ -229,18 +229,36 @@ def active_epoch(db, corpus):
     return row
 
 
-def search_active(db_path, corpus, question, top_k=5, *, embedder=None, revision=None, with_epoch=False):
-    """Retrieve from one committed version, with optional local Hybrid encoding."""
+def search_active(db_path, corpus, question, top_k=5, *, embedder=None, revision=None,
+                  with_epoch=False, mode=None, validate_query=None):
+    """Retrieve from one committed version. Legacy callers keep their prior policy."""
     from knowledge_hybrid import HybridIndex
 
+    if mode is None:
+        mode = "sparse" if embedder is None else "hybrid"
+    if mode not in ("sparse", "dense", "hybrid"):
+        raise ValueError("invalid_retrieval_mode")
+    if type(top_k) is not int or top_k < 1:
+        raise ValueError("invalid_retrieval_limit")
+    if mode != "sparse" and embedder is None:
+        raise ValueError("index_model_unconfigured")
     with closing(sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='knowledge_active_v1'").fetchone():
+            raise LookupError("active corpus unavailable")
         identifier, dense, sparse = _load_active(db, corpus)
-        if embedder is None:
+        if mode == "sparse":
             hits = sparse.search(question, top_k)
         else:
-            hits = HybridIndex(dense, sparse).search(embedder, revision, question, top_k,
-                                                    candidate_k=max(top_k, 20))
+            if dense.model_revision != revision:
+                raise ValueError("encoder_revision_mismatch")
+            if validate_query is not None:
+                validate_query(embedder, question, dense.manifest["normalization"])
+            if mode == "dense":
+                hits = next(dense.search(embedder, revision, [question], top_k))
+            else:
+                hits = HybridIndex(dense, sparse).search(embedder, revision, question, top_k,
+                                                        candidate_k=max(top_k, 20))
         return (identifier, hits, active_epoch(db, corpus)) if with_epoch else (identifier, hits)
 
 

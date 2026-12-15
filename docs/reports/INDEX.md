@@ -69,3 +69,5 @@
 - [Q02 — مداخله کنترل‌شده متن و Unicode](execution/2026-12-15_Q02_TEXT_FLAGS_FA.md)
 
 - [Q03 — جدول بلند و دلتا/rebuild کارخانه](execution/2026-12-15_Q03_FACTORY_DELTA_FA.md)
+
+- [Q03 — بازیابی صریح و ارزیابی سطح ردیف](execution/2026-12-15_Q03_RETRIEVAL_MODES_FA.md)

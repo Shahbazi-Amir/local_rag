@@ -158,3 +158,5 @@ Q02: Run 49505578806 روی 6ad8a40 هر دو چکیده واقعی MEASURED؛ C
 Q03: [جدول بلند و چرخه دلتا](../reports/execution/2026-12-15_Q03_FACTORY_DELTA_FA.md)، ساخت دانش سطرمحور با tokenizer واقعی و آزمون E5 دو پیکره چندفرمتی اضافه شد؛ CI هنوز NOT_RUN. R0-04/05/R1-04/05/06/R2-01..03 PARTIAL؛ G1/G2 باز. بدون ارتقای پذیرش.
 
 Q03: روی `96214d5306963d607561156b44c2f7e942fd863d`، 49507317110 (79 تست)، 49507317086 (دو Chromium)، 49507317105 (E5 واقعی) PASS؛ دو پیکره تألیفی مختلط، 15 قطعه، 11 reuse/4 ورودی تازه، بازسازی کامل بردار و برابری manifest/postings/رتبه، دو جدول بلند با slice دقیق، 6/6 source-level در سه بازو. [شواهد و حدود](../reports/execution/2026-12-15_Q03_FACTORY_DELTA_FA.md). R0-04/05/R1-04/05/06/R2-01..03 PARTIAL؛ corpus مقاله، relevance مستقل، rerank/Context، G1/G2 باز. بدون پذیرش.
+
+Q03: [بازیابی صریح و ظرفیت پرسش](../reports/execution/2026-12-15_Q03_RETRIEVAL_MODES_FA.md)، UI/API و آزمون ردیف DEV افزوده شد؛ CI هنوز NOT_RUN. R2-01..03 و G1/G2 باز، وضعیت مرکزی بدون تغییر.

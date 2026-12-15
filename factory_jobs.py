@@ -20,7 +20,8 @@ from conversion_archive import ArchiveLimits, BLOCK, SUPPORTED, stage_zip
 from document_conversion import SCHEMA, markdown_blocks, render_blocks
 from factory_corrections import correct_located_pdf, numeric_audit
 from factory_validation import (check_embedding_limits, has_unconverted_office_math,
-                                source_name, verify_private_file, verify_encoder_pins, table_passage_spans)
+                                source_name, verify_private_file, verify_encoder_pins, table_passage_spans,
+                                check_query_limits)
 from light_runtime import ResourceStop, checkpoint, close_group
 from scientific_conversion import has_unmapped_glyphs, apply_layout_candidates
 
@@ -602,6 +603,44 @@ class FactoryJobs:
                                   dense_sha=a, sparse_sha=b, source_lineage=lineage)
         write_json(self.root / "memberships" / f'{draft["id"]}.json', job["membership"])
         self._mark(job, phase="staged", draft=draft)
+
+    def search_evidence(self, corpus, question, mode="sparse", top_k=5):
+        """Explicit local evidence search; never call a generator or fall back."""
+        from knowledge_versions import search_active
+        from knowledge import normalize_persian
+
+        corpus = corpus_id(corpus)
+        if (not isinstance(question, str) or len(question) > 1024
+                or not normalize_persian(question, "persian.v2").text):
+            raise ValueError("invalid_question")
+        if mode not in ("sparse", "dense", "hybrid"):
+            raise ValueError("invalid_retrieval_mode")
+        if type(top_k) is not int or not 1 <= top_k <= 10:
+            raise ValueError("invalid_retrieval_limit")
+        if not self.db.exists():
+            raise LookupError("active corpus unavailable")
+        if mode == "sparse":
+            return search_active(self.db, corpus, question, top_k, mode=mode)
+        if not self.e5:
+            raise ValueError("index_model_unconfigured")
+        # Serialize model load and inference against Factory worker startup.
+        # A long index job is not silently interrupted, and no fallback occurs.
+        with self.lock:
+            if self.closed or (self.worker is not None and self.worker.is_alive()):
+                raise ValueError("factory_busy")
+            self.stop.clear()
+            if not any(row["id"] == corpus and row.get("active") for row in self.corpora()):
+                raise LookupError("active corpus unavailable")
+            with self.work():
+                self._check()
+                if self.embedder is None:
+                    self.embedder = self.loader()
+                result = search_active(self.db, corpus, question, top_k, mode=mode,
+                                       embedder=self.embedder, revision=self.e5.name,
+                                       validate_query=lambda model, q, policy:
+                                           check_query_limits(model, q, policy, check=self._check))
+                self._check()
+                return result
 
     def activation_guard(self, ident, expected, rollback):
         """Factory drafts may only be confirmed against their recorded build base."""

@@ -130,3 +130,19 @@ def table_passage_spans(embedder, text, *, check=None):
     if end != len(text):
         raise ValueError("embedding_table_structure_unverified")
     return spans
+
+
+def check_query_limits(embedder, question, normalization, check=None):
+    """Check exactly the E5 input used by DenseIndex.search, not raw characters."""
+    from knowledge import normalize_persian
+    from local_rag import normalize as encoder_normalize
+
+    value = normalize_persian(question, normalization).text
+    if not value:
+        raise ValueError("invalid_question")
+    try:
+        check_embedding_limits(embedder, ["query: " + encoder_normalize(value)], check=check)
+    except ValueError as exc:
+        if str(exc) == "embedding_block_too_long":
+            raise ValueError("embedding_query_too_long") from exc
+        raise

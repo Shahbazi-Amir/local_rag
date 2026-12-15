@@ -197,6 +197,28 @@ def main():
                     page.locator("#evidence-question").fill("zzzznomatch")
                     page.get_by_role("button", name="جست‌وجوی شواهد").click()
                     expect(page.get_by_text("شاهدی با تطابق واژگانی پیدا نشد.", exact=True)).to_be_visible()
+                    for mode, label in (("dense", "معنایی (E5)"), ("hybrid", "ترکیبی (E5 + BM25)")):
+                        page.locator("#evidence-mode").select_option(mode)
+                        page.locator("#evidence-limit").select_option("3")
+                        page.locator("#evidence-question").fill("جرم آزمایش")
+                        with page.expect_response(lambda r: r.url.endswith("/api/evidence")) as response:
+                            page.get_by_role("button", name="جست‌وجوی شواهد").click()
+                        result = response.value.json()
+                        assert response.value.status == 200 and result["mode"] == f"local_{mode}_retrieval"
+                        assert result["encoder_revision"] == "fixture-encoder"
+                        assert result["version_id"] == draft["id"] and 0 < len(result["hits"]) <= 3
+                        expect(page.get_by_text("روش: " + label, exact=True)).to_be_visible()
+                    for body, expected_error in [
+                        ({"mode": "unknown"}, "invalid_retrieval_mode"),
+                        ({"mode": "dense", "top_k": 11}, "invalid_retrieval_limit"),
+                        ({"mode": "dense", "question": "x " * 511}, "embedding_query_too_long"),
+                    ]:
+                        response = page.request.post(url + "/factory/api/evidence",
+                            headers={"X-Factory": token}, data={"corpus": "fixture",
+                                "question": "جرم آزمایش", **body})
+                        assert response.status == 400 and response.json()["error"] == expected_error, response.json()
+                    assert not calls and loads == [1]
+                    print("PASS: explicit dense/hybrid browser search, pinned version, invalid mode/limit/query rejected", flush=True)
                     page.goto(url + "/chat?corpus=fixture")
                     page.locator('textarea[name="q"]').fill("جرم آزمایش")
                     page.get_by_role("button", name="ارسال", exact=True).click()

@@ -38,6 +38,10 @@
     invalid_layout_candidate:'ترتیب پیشنهادی معتبر نیست.',
     active_corpus_unavailable:'ابتدا یک نسخهٔ آزمایشی برای این پیکره فعال کنید.',
     incomplete_factory_publication:'ثبت پیش‌نویس کامل نشده است. وضعیت ساخت دانش را بررسی کنید.',
+    invalid_retrieval_mode:'روش بازیابی معتبر نیست.',
+    invalid_retrieval_limit:'تعداد شواهد باید بین یک تا ده باشد.',
+    embedding_query_too_long:'پرسش از ظرفیت توکن مدل E5 بزرگ‌تر است؛ آن را کوتاه‌تر کنید. بخشی از پرسش حذف نشده است.',
+    retrieval_failed:'بازیابی معنایی کامل نشد؛ روش دیگری خودکار اجرا نشده است.',
     invalid_question:'پرسش کوتاه و غیرخالی وارد کنید.',
     restart:'پردازش با توقف برنامه قطع شد. از دادهٔ موجود ادامه دهید.',
     not_cancellable:'پردازش به مرز غیرقابل لغو رسیده یا پایان یافته است.',
@@ -232,9 +236,13 @@
     root.append(el('div',{class:'grid'},panel(form),work));if(qs.has('job')) watch(work,qs.get('job'),state);
   }
   function evidencePage(state) {
-    banner('جست‌وجوی شواهد محلی','بازیابی واژگانی BM25 از نسخهٔ فعال؛ هیچ پرسش یا متن سندی به API خارجی ارسال نمی‌شود.');
+    banner('جست‌وجوی شواهد محلی','روش واژگانی، معنایی یا ترکیبی را از نسخهٔ فعال انتخاب کنید. هیچ پرسش یا متن سندی به API خارجی ارسال نمی‌شود.');
     const select=corpusSelect({...state,corpora:state.corpora.filter(c=>c.active)},qs.get('corpus'));
     const question=el('textarea',{id:'evidence-question',maxlength:1024,required:true,dir:'auto',placeholder:'عبارت مورد جست‌وجو'});
+    const modes={sparse:'واژگانی (BM25)',dense:'معنایی (E5)',hybrid:'ترکیبی (E5 + BM25)'};
+    const method=el('select',{id:'evidence-mode'},Object.entries(modes).map(([value,label])=>
+      el('option',{value,disabled:value!=='sparse'&&!state.index_configured},label)));
+    const limit=el('select',{id:'evidence-limit'},[3,5,10].map(v=>el('option',{value:v,selected:v===5},n(v))));
     const result=panel(p('نتیجهٔ جست‌وجو در اینجا دیده می‌شود.','empty'));
     result.setAttribute('aria-live','polite');
     const submit=el('button',{type:'submit'},'جست‌وجوی شواهد');
@@ -242,9 +250,10 @@
       ev.preventDefault();submit.disabled=true;
       result.replaceChildren(p('در حال جست‌وجوی نسخهٔ فعال…','muted'));
       try{
-        const data=await api('evidence',{corpus:select.value,question:question.value});
-        result.replaceChildren(el('h2',{},'شواهد بازیابی‌شده'),p('این موارد پاسخ تولیدشده یا تضمین پاسخ‌پذیری نیستند.','notice'),p('نسخهٔ فعال'),hash(data.version_id));
-        if(!data.hits.length) result.append(p('شاهدی با تطابق واژگانی پیدا نشد.','empty'));
+        const data=await api('evidence',{corpus:select.value,question:question.value,mode:method.value,top_k:Number(limit.value)});
+        result.replaceChildren(el('h2',{},'شواهد بازیابی‌شده'),p('این موارد پاسخ تولیدشده یا تضمین پاسخ‌پذیری نیستند.','notice'),p('روش: '+modes[data.mode.split('_')[1]]),p('نسخهٔ فعال'),hash(data.version_id));
+        if(data.encoder_revision) result.append(p('نسخهٔ E5','muted'),hash(data.encoder_revision));
+        if(!data.hits.length) result.append(p(data.mode==='local_sparse_retrieval'?'شاهدی با تطابق واژگانی پیدا نشد.':'شاهدی بازیابی نشد.','empty'));
         for(const hit of data.hits){
           const c=hit.evidence;
           result.append(el('article',{class:'evidence-hit'},el('h3',{dir:'auto'},c.source),
@@ -253,7 +262,7 @@
         }
       }catch(e){result.replaceChildren(p(e.message,'error'));}
       finally{submit.disabled=false;}
-    }}},field('پیکرهٔ فعال',select),field('پرسش یا عبارت',question),submit);
+    }}},field('پیکرهٔ فعال',select),field('روش بازیابی',method),field('حداکثر شواهد',limit),field('پرسش یا عبارت',question),submit);
     root.append(el('div',{class:'grid'},panel(form,p('فقط نسخهٔ فعال خوانده می‌شود. برای پاسخ مدل از صفحهٔ چت استفاده کنید.','muted')),result));
   }
   api('state').then(state=>{

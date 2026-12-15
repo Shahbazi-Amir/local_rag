@@ -10,6 +10,7 @@ from urllib.parse import parse_qs, quote
 from wsgiref.simple_server import WSGIServer
 
 from factory_jobs import LIMITS, PRIVATE_LIMIT, ROOT, corpus_id
+from light_runtime import ResourceStop
 
 MENU = (("/", "پیشخوان"), ("/factory/corpora", "پیکره‌ها"), ("/factory/upload", "ورود و تبدیل"),
         ("/factory/review", "بازبینی"), ("/versions", "نسخه‌ها"),
@@ -121,18 +122,18 @@ def factory_application(service, older, generator):
                 if parts == ["jobs"]:
                     return reply(start, service.new_upload(data["corpus"]), "201 Created")
                 if parts == ["evidence"]:
-                    from knowledge_versions import search_active
-                    corpus = corpus_id(data["corpus"])
-                    question = data["question"]
-                    if not isinstance(question, str) or not question.strip() or len(question) > 1024:
-                        raise ValueError("invalid_question")
-                    if not service.db.exists():
-                        return reply(start, {"error": "active_corpus_unavailable"}, "404 Not Found")
+                    mode = data.get("mode", "sparse")
                     try:
-                        version, hits = search_active(service.db, corpus, question)
+                        version, hits = service.search_evidence(data["corpus"], data["question"],
+                                                               mode, data.get("top_k", 5))
                     except LookupError:
                         return reply(start, {"error": "active_corpus_unavailable"}, "404 Not Found")
-                    return reply(start, {"version_id": version, "mode": "local_sparse_retrieval",
+                    except ResourceStop:
+                        return reply(start, {"error": "resource_limit"}, "503 Service Unavailable")
+                    except RuntimeError:
+                        return reply(start, {"error": "retrieval_failed"}, "503 Service Unavailable")
+                    return reply(start, {"version_id": version, "mode": "local_" + mode + "_retrieval",
+                                         "encoder_revision": service.e5.name if mode != "sparse" else None,
                                          "hits": [{"evidence": asdict(chunk), "score": score} for chunk, score in hits]})
                 if parts == ["build"]:
                     return reply(start, service.build(data["corpus"], data["mode"], data["selection"], data["expected"]),
