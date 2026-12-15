@@ -19,6 +19,7 @@ from knowledge_chat import chat_history
 from knowledge_versions import active_versions
 from owner_pilot import version_handler
 from registry_api import LocalRequestHandler, application, local_http_boundary
+from test_factory_page_repair import make_digit_risk_pdf
 
 TEXT = "جرم آزمایش ۱۲ کیلوگرم است."
 
@@ -58,6 +59,8 @@ def main():
             page_image.insert_image(page_image.rect,pixmap=source.get_pixmap())
             assert not page_image.get_text().strip()
             mixed_doc.save(mixed)
+        digit_pdf=base/"digit-risk.pdf"
+        make_digit_risk_pdf(digit_pdf)
         release = Event()
         entered = Event()
         loads, calls, rerank_loads = [], [], []
@@ -359,6 +362,74 @@ def main():
                     expect(page.locator(".evidence-hit blockquote").first).to_contain_text("999 kg")
                     page.screenshot(path=out/"explicit-scan-evidence.png",full_page=True)
                     print("PASS: browser unrelated correction denied; explicit page transcription, approval, activation and page-only evidence",flush=True)
+                    # Exercise the actual newly visible page-risk UI, not just Python review.
+                    page.goto(url+"/factory/corpora")
+                    page.locator("#corpus-id").fill("digit-risk")
+                    page.locator("#corpus-label").fill("آزمایش رقم PDF")
+                    page.get_by_role("button",name="ایجاد پیکره").click()
+                    page.wait_for_url("**/factory/upload?corpus=digit-risk")
+                    page.locator("#sources").set_input_files(digit_pdf)
+                    page.get_by_role("button",name="شروع تبدیل",exact=True).click()
+                    expect(page.get_by_text("آمادهٔ بازبینی",exact=True)).to_be_visible(timeout=60000)
+                    page.get_by_role("link",name="بازبینی سندها").click()
+                    page.get_by_role("row",name="digit-risk.pdf").get_by_role("link",name="بازبینی",exact=True).click()
+                    expect(page.get_by_role("heading",name="جایگزینی کامل صفحات مشکوک")).to_be_visible()
+                    expect(page.locator("#markdown-editor")).to_have_count(0)
+                    page.locator("#reviewer").fill("Fixture review")
+                    page.locator("#review-note").fill("Do not approve incorrect extraction")
+                    with page.expect_response(lambda r:r.url.endswith("/review") and r.request.method=="POST") as blocked:
+                        page.get_by_role("button",name="تأیید تبدیل").click()
+                    assert blocked.value.status==400 and blocked.value.json()["error"]=="pdf_page_repair_required"
+                    with page.expect_response(lambda r:"/pdf-page?number=2" in r.url) as raster:
+                        page.get_by_role("button",name="نمایش اصل همین صفحه").click()
+                    assert raster.value.status==200 and raster.value.headers["content-type"]=="image/png"
+                    page.wait_for_function("document.querySelector('#pdf-page-image').naturalWidth > 0")
+                    region=page.locator("#digit-risk-regions")
+                    expect(region).to_be_visible()
+                    expect(region.get_by_role("cell",name="۱",exact=True)).to_have_count(1)
+                    expect(region.get_by_role("cell",name="۶",exact=True)).to_have_count(1)
+                    expect(page.locator(".pdf-extracted")).to_contain_text("1234517890")
+                    page.screenshot(path=out/"digit-risk-regions.png",full_page=True)
+                    page.locator("#repair-page-2").fill("1234567890")
+                    page.locator("#repair-attest-2").check()
+                    with page.expect_response(lambda r:r.url.endswith("/review") and r.request.method=="POST") as no_numeric_ack:
+                        page.get_by_role("button",name="ثبت بازخوانی صفحات مشکوک").click()
+                    assert no_numeric_ack.value.status==400 and no_numeric_ack.value.json()["error"]=="numeric_change_confirmation_required"
+                    page.locator("#confirm-numbers").check()
+                    page.locator("#review-note").fill("Known authored fixture; compared original page")
+                    page.get_by_role("button",name="ثبت بازخوانی صفحات مشکوک").click()
+                    expect(page.get_by_text("بازبینی ۱",exact=False)).to_be_visible()
+                    detail=page.request.get(url+"/factory/api/docs/"+re.search(r"doc=([a-f0-9]+)",page.url)[1]).json()
+                    assert "1234517890" not in detail["markdown"] and "1234567890" in detail["markdown"]
+                    page.locator("#reviewer").fill("Fixture review")
+                    page.locator("#review-note").fill("Known source only, not product acceptance")
+                    page.get_by_role("button",name="تأیید تبدیل").click()
+                    expect(page.get_by_text("تأییدشده",exact=True)).to_be_visible()
+                    page.get_by_role("link",name="ساخت دانش پیکره").click()
+                    page.locator("#membership-mode").select_option("replace")
+                    page.locator("#available-docs input[type=checkbox]").check()
+                    page.locator("#build-submit").click()
+                    expect(page.locator(".job .tag")).to_have_text("پیش‌نویس ثبت شد",timeout=60000)
+                    state=page.request.get(url+"/factory/api/state").json()
+                    digit_job=next(j for j in state["jobs"] if j["kind"]=="index" and j["corpus"]=="digit-risk")
+                    digit_target=digit_job["draft"]["id"]
+                    page.goto(url+"/versions")
+                    page.locator("tr").filter(has=page.locator(f'code[title="{digit_target}"]')).get_by_role("button",name="فعال‌سازی آزمایشی").click()
+                    expect(page.get_by_role("status")).to_contain_text("نسخهٔ فعال پایلوت تغییر کرد")
+                    page.goto(url+"/factory/evidence?corpus=digit-risk")
+                    page.locator("#evidence-question").fill("1234567890")
+                    with page.expect_response(lambda r:r.url.endswith("/api/evidence")) as found:
+                        page.get_by_role("button",name="جست‌وجوی شواهد").click()
+                    witness,=[h["evidence"] for h in found.value.json()["hits"] if "1234567890" in h["evidence"]["quote"]]
+                    assert witness["part"]=="page:2:manual-transcription:block:1:review:1" and witness["part_bbox"] is None
+                    assert detail["markdown"][witness["start"]:witness["end"]]==witness["quote"]
+                    expect(page.locator(".evidence-hit blockquote").first).to_contain_text("1234567890")
+                    page.locator("#evidence-question").fill("1234517890")
+                    with page.expect_response(lambda r:r.url.endswith("/api/evidence")) as absent:
+                        page.get_by_role("button",name="جست‌وجوی شواهد").click()
+                    assert absent.value.json()["hits"]==[]
+                    page.screenshot(path=out/"digit-risk-repaired-no-old-evidence.png",full_page=True)
+                    print("PASS: browser numeric-risk locations and original PNG; repair acknowledgement; exact replacement and old number absent",flush=True)
                     assert not errors, errors
                     browser.close()
                     print("PASS: real browser cancel/retry -> review -> explicit fixture index -> CAS confirm -> local evidence -> fixture chat and SQL history")

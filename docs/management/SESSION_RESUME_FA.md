@@ -313,3 +313,6 @@ HEAD اجرایی 0e9a3aa764714745d00f7ba8b04db0209dafb6a5. تغییر مدیر�
 
 ## Q04 تشخیص شاهد بر اساس Executor جدید
 [گزارش](../reports/execution/2026-12-15_Q04_PUBLISHER_CONTEXT_DIAGNOSIS_FA.md)؛ CI NOT_RUN. مقایسه بدون replay تولید Qwen، 11 DEV ثابت، بررسی کل membership/رتبه/context و window640/96 + cross-encoder. قدم بعد از دریافت نتیجه: محل شکست a2_sample، اصلاح قابل اثبات در محصول با حفظ پیش‌فرض مدل و تست مستقل. PDF کامل هنوز تأیید علمی نشده. API صفر.
+
+## Q02 بازخوانی رقم در مرورگر
+[گزارش](../reports/execution/2026-12-15_Q02_DIGIT_RISK_BROWSER_FA.md)؛ نمایش مستقیم صفحه و اختلاف‌ها؛ CI NOT_RUN. Q04 تشخیص context و rerank 49564761422 در حال اجرا؛ PDF ناشر هنوز از محیط چت بصری قابل دریافت نیست. هیچ مدل یا گیت جدید، API صفر.

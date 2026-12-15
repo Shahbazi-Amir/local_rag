@@ -10,6 +10,20 @@ from test_factory_retrieval_modes import Encoder
 from knowledge_versions import move_active, search_active
 
 
+def make_digit_risk_pdf(path):
+    font=pymupdf.Font("helv")
+    with pymupdf.open() as pdf:
+        pdf.new_page().insert_text((40,60),"untouched measurement")
+        page=pdf.new_page()
+        xref=page.insert_font(fontname="AuditFont",fontbuffer=font.buffer)
+        page.insert_text((40,60),"1234567890",fontname="AuditFont")
+        ref=int(pdf.xref_get_key(xref,"ToUnicode")[1].split()[0])
+        header=b"/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo <</Registry(Adobe)/Ordering(UCS)/Supplement 0>> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n10 beginbfchar\n"
+        body=b"".join(f"<{font.has_glyph(cp,fallback=False):04X}> <{(49 if cp==54 else cp):04X}>\n".encode() for cp in range(48,58))
+        pdf.update_stream(ref,header+body+b"endbfchar\nendcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n")
+        pdf.save(path)
+
+
 class WideEncoder(Encoder):
     max_seq_length=512
 
@@ -19,17 +33,7 @@ class PageRepairTests(TestCase):
         with TemporaryDirectory() as temp:
             root=Path(temp)
             path=root/"broken.pdf"
-            font=pymupdf.Font("helv")
-            with pymupdf.open() as pdf:
-                pdf.new_page().insert_text((40,60),"untouched measurement")
-                page=pdf.new_page()
-                xref=page.insert_font(fontname="AuditFont",fontbuffer=font.buffer)
-                page.insert_text((40,60),"1234567890",fontname="AuditFont")
-                ref=int(pdf.xref_get_key(xref,"ToUnicode")[1].split()[0])
-                header=b"/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo <</Registry(Adobe)/Ordering(UCS)/Supplement 0>> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n10 beginbfchar\n"
-                body=b"".join(f"<{font.has_glyph(cp,fallback=False):04X}> <{(49 if cp==54 else cp):04X}>\n".encode() for cp in range(48,58))
-                pdf.update_stream(ref,header+body+b"endbfchar\nendcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n")
-                pdf.save(path)
+            make_digit_risk_pdf(path)
             service=FactoryJobs(root/"factory",root/"db.sqlite3",e5=root/"fixture",loader=WideEncoder)
             try:
                 service.create_corpus("fixture","Fixture")

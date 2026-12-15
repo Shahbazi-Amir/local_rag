@@ -216,6 +216,11 @@
         const hits=side.digit_audit?.pages?.find(p=>p.page===page)?.disagreements||[];
         return {page,area,check,view:el('section',{},el('h3',{},'صفحه '+n(page)),
           p('اختلاف نگاشت رقم: '+n(hits.length)+' · از تصویر اصل استفاده کنید؛ رقم پیشنهادی خودکار نیست.','notice'),
+          button('نمایش اصل همین صفحه',()=>{
+            const pageNumber=document.querySelector('#pdf-page-number');
+            const display=document.querySelector('#show-pdf-page');
+            if(pageNumber&&display){pageNumber.value=page;display.click();display.scrollIntoView({block:'center'});}
+          },'quiet'),
           field('متن کامل صفحه، با جدول و فرمول Markdown',area),field('تمام صفحه را با اصل مقابله کرده‌ام.',check))};
       });
       preview.prepend(panel(el('h2',{},'جایگزینی کامل صفحات مشکوک'),p('متن قدیمی این صفحات در بازبینی جدید جایگزین می‌شود. برای حفظ منشأ، بازخوانی همه صفحات مشخص‌شده لازم است؛ مختصات متن جدید فقط در سطح صفحه است.','notice'),
@@ -249,9 +254,21 @@
         const blocks=side.blocks.filter(b=>b.page===page);
         const excluded=(side.excluded_parts||[]).filter(b=>b.page===page);
         const risks=blocks.filter(b=>/[\uFFFD\p{Co}]/u.test(b.text));
+        const differences=side.digit_audit?.pages?.find(p=>p.page===page)?.disagreements||[];
+        const shown=differences.slice(0,100);
+        const digitRegions=differences.length&&el('details',{id:'digit-risk-regions',open:true},
+          el('summary',{},'محدوده‌های اختلاف نگاشت رقم ('+n(differences.length)+')'),
+          p('اعداد زیر فقط مقایسهٔ استخراج و نگاشت فونت هستند؛ هیچ‌کدام بدون مقابلهٔ تصویر اصل، عدد صحیح قطعی نیست. مختصات در دستگاه مختصات متن PDF، برحسب point، ثبت شده‌اند.','notice'),
+          table(['مختصات PDF','رقم استخراج‌شده','رقم نگاشت فونت'],shown.map(d=>[
+            el('bdi',{dir:'ltr'},d.bbox.map(x=>Math.round(x*10)/10).join(', ')),
+            d.extracted_decimal===null?'بدون رقم معتبر':n(d.extracted_decimal),
+            n(d.embedded_map_decimal)
+          ])),
+          differences.length>shown.length&&p('۱۰۰ مورد اول نمایش داده شده‌اند؛ همه محدوده‌ها در پرونده منشأ موجودند.','muted'));
         extracted.replaceChildren(el('h3',{},'متن و ساختار ثبت‌شده صفحه '+n(page)),
           p('بلوک: '+n(blocks.length)+' · نویسه مشکوک: '+n(risks.length)+' · کنارگذاشته‌شده: '+n(excluded.length),'muted'),
           repair.includes(page)&&p('صفحه نیازمند بازخوانی کامل است؛ اختلاف‌های ثبت‌شده نشانه بررسی‌اند، نه عدد صحیح قطعی.','notice'),
+          digitRegions,
           side.pages_without_text?.includes(page)&&p('این صفحه لایه متن قابل استفاده نداشته است. بازخوانی دستی جداگانه لازم است.','notice'),
           !blocks.length&&p('بلوک دارای منشأ این صفحه موجود نیست؛ در اصلاح عمومی، نگاشت صفحه لزوماً حفظ نمی‌شود.','notice'),
           ...blocks.map(b=>el('section',{},/[\uFFFD\p{Co}]/u.test(b.text)&&badge('نویسه مشکوک','warn'),previewBlock(b))),
@@ -260,7 +277,7 @@
       const compare=panel(el('h2',{},'مقابله با اصل صفحه PDF'),
         p('نمایش درخواستی و محلی از فایل اصلی با هش کنترل‌شده؛ تصویر OCR یا تأیید علمی نیست. متن سمت دیگر از sidecar همین بازبینی است.','notice'),
         field(side.pdf_page_count?'شماره صفحه (۱ تا '+n(side.pdf_page_count)+')':'شماره صفحه',number),
-        button('نمایش اصل صفحه',showPage,'quiet'),feedback,
+        el('button',{id:'show-pdf-page',type:'button',class:'quiet',on:{click:showPage}},'نمایش اصل صفحه'),feedback,
         el('div',{class:'pdf-review-grid'},imageBox,extracted));
       preview.prepend(compare);
     }
