@@ -182,3 +182,6 @@ Q04 49521448925 SUCCESS ولی focused 1/16 vs multi 8/16، رد و عدم تغ�
 
 ## Q05 — نتیجه نهایی alias closure
 49524954486 روی e53e2f21 SUCCESS، دو Chromium و بازنشستگی کامل journey؛ artifact 16870209318. 49524954478 97/97 PASS، بسته بایت‌برابر؛ 49524899206 چهار قرارداد مستقل fixture SUCCESS. [گزارش](../reports/execution/2026-12-15_Q05_ALIAS_CLOSURE_FA.md). مرحله بعد Q05 حفظ تاریخچه identity در restore و کنترل اعتماد/retention و امنیت local-only؛ Q04 علمی و G3/G4 باز، 0/8 گیت، هزینه جدید API صفر.
+
+## Q05 — حفظ تاریخچه هویت در restore
+[گزارش](../reports/execution/2026-12-15_Q05_IDENTITY_RESTORE_FA.md): active-export.v2، metadata تاریخی مستقل از artifact، پین identity_head و retirement_head و manifest، رد v1 و backup قدیمی حتی بدون retirement. آزمون restore قبل retirement و حذف edge/دستکاری و چهار قرارداد قدیمی به‌روزرسانی شد؛ CI NOT_RUN. ادامه: نتیجه CI و اصلاح، سپس retention و local security. Q04 علمی و G3/G4 باز، 0/8 گیت، هزینه جدید صفر.

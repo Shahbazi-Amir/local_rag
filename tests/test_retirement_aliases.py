@@ -11,7 +11,7 @@ from knowledge_dense import build_dense_index
 from knowledge_snapshot import save_dense_snapshot
 from knowledge_sparse import build_sparse_index, save_sparse_index
 from knowledge_versions import stage_version, move_active, retirement_preview, search_active, active_versions
-from knowledge_restore import export_active, restore_active, retirement_head
+from knowledge_restore import export_active, restore_active, retirement_head, identity_head
 from test_factory_table_chat import FixtureEncoder
 
 
@@ -82,7 +82,7 @@ class RetirementAliasesTests(TestCase):
             pin=export_active(db,"lab",folder)
             head=retirement_head(db,"lab")
             dest=root/"restore"
-            restored=restore_active(folder,pin,dest,review,latest_retirement_sha=head)
+            restored=restore_active(folder,pin,dest,review,latest_retirement_sha=head, latest_identity_sha=identity_head(db,"lab"))
             self.assertEqual(retirement_head(restored,"lab"),head)
             for spec in (new_alias,new_revision):
                 with self.assertRaisesRegex(ValueError,"retired source alias"):

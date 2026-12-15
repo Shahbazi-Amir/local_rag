@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from generation import Claim, GenerationResult
 from knowledge_chat import chat_history, chat_turn, prune_inactive_history
 from knowledge_dense import build_dense_index
-from knowledge_restore import RestoreSource, export_active, restore_active_set, retirement_head
+from knowledge_restore import RestoreSource, export_active, restore_active_set, retirement_head, identity_head
 from knowledge_snapshot import save_dense_snapshot
 from knowledge_sparse import build_sparse_index, save_sparse_index
 from knowledge_versions import active_versions, move_active, search_active, stage_version
@@ -110,9 +110,9 @@ def main():
 
         a_export, b_export = root / "export-A", root / "export-B"
         head_a, head_b = retirement_head(db, "A"), retirement_head(db, "B")
-        a_spec = RestoreSource(a_export, export_active(db, "A", a_export), head_a, a2_review)
-        b_spec = RestoreSource(b_export, export_active(db, "B", b_export), head_b, b_review)
-        stale = RestoreSource(stale_path, stale_sha, head_a, a1_review)
+        a_spec = RestoreSource(a_export, export_active(db, "A", a_export), head_a, a2_review, identity_head(db, "A"))
+        b_spec = RestoreSource(b_export, export_active(db, "B", b_export), head_b, b_review, identity_head(db, "B"))
+        stale = RestoreSource(stale_path, stale_sha, head_a, a1_review, identity_head(db, "A"))
         destination = root / "restored"
         reject(lambda: restore_active_set([b_spec, stale], destination), "trusted current state")
         assert not destination.exists()

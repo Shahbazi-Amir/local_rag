@@ -61,7 +61,7 @@ def _write_manifest(workspace, policy_sha):
 
 def restore_copy(workspace, destination):
     from tempfile import TemporaryDirectory
-    from knowledge_restore import RestoreSource, export_active, restore_active_set, retirement_head
+    from knowledge_restore import RestoreSource, export_active, restore_active_set, retirement_head, identity_head
 
     config = read_manifest(workspace)
     policy = (workspace / POLICY).read_bytes()
@@ -74,8 +74,9 @@ def restore_copy(workspace, destination):
         for i, row in enumerate(active_versions(db)):
             corpus, folder = row["corpus_id"], Path(temp) / str(i)
             head = retirement_head(db, corpus)
+            identity = identity_head(db, corpus)
             digest = export_active(db, corpus, folder)
-            sources.append(RestoreSource(folder, digest, head, experimental_review))
+            sources.append(RestoreSource(folder, digest, head, experimental_review, identity))
         restore_active_set(sources, destination)
     (destination / POLICY).write_bytes(policy)
     _write_manifest(destination, config["policy_sha256"])

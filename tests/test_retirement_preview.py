@@ -9,7 +9,7 @@ from factory_jobs import FactoryJobs
 from factory_q03_cloud import upload, activate, wait
 from test_factory_table_chat import FixtureEncoder
 from knowledge_versions import move_active, retirement_preview, search_active, active_versions
-from knowledge_restore import export_active, restore_active, retirement_head
+from knowledge_restore import export_active, restore_active, retirement_head, identity_head
 
 
 class RetirementPreviewTests(TestCase):
@@ -59,11 +59,11 @@ class RetirementPreviewTests(TestCase):
                         move_active(service.db,old,c,review,rollback=True)
                 latest=retirement_head(service.db,"lab")
                 with self.assertRaisesRegex(ValueError,"trusted current state"):
-                    restore_active(old_export,old_pin,root/"stale",review,latest_retirement_sha=latest)
+                    restore_active(old_export,old_pin,root/"stale",review,latest_retirement_sha=latest, latest_identity_sha=identity_head(service.db,"lab"))
                 self.assertFalse((root/"stale").exists())
                 export=root/"new-export"
                 pin=export_active(service.db,"lab",export)
-                restored=restore_active(export,pin,root/"restored",review,latest_retirement_sha=latest)
+                restored=restore_active(export,pin,root/"restored",review,latest_retirement_sha=latest, latest_identity_sha=identity_head(service.db,"lab"))
                 self.assertEqual(search_active(restored,"lab","کتابخانه")[0],c)
                 self.assertFalse(search_active(restored,"lab","کبود")[1])
                 self.assertEqual(retirement_head(restored,"lab"),latest)

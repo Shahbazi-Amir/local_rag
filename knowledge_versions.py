@@ -92,6 +92,8 @@ def stage_version(db_path, store, dense_path, sparse_path, *, revision, dense_sh
                            ((draft["id"], *entry) for entry in lineage))
             db.execute("INSERT OR IGNORE INTO knowledge_versions_v1 VALUES (?, ?, ?, ?, 0)",
                        (draft["id"], draft["corpus_id"], *(str(path) for path in artifact_names)))
+            # Keep identity edges independent of retained version artifacts.
+            _remember_identity_edges(db, draft["corpus_id"], _identity_edges(db, draft["corpus_id"]))
     return draft
 
 
@@ -115,6 +117,27 @@ def _retirement_tables(db):
                corpus TEXT NOT NULL, lineage TEXT NOT NULL, PRIMARY KEY (corpus, lineage))""")
 
 
+def _identity_edges(db, corpus):
+    """Deduplicated lineage/hash links, including metadata-only restored history."""
+    result = set()
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name='knowledge_identity_edges_v1'").fetchone():
+        result.update(db.execute(
+            "SELECT lineage,sha FROM knowledge_identity_edges_v1 WHERE corpus=?", (corpus,)))
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name='knowledge_source_lineage_v1'").fetchone():
+        result.update(db.execute(
+            "SELECT DISTINCT l.lineage,l.sha FROM knowledge_source_lineage_v1 l "
+            "JOIN knowledge_versions_v1 v ON v.id=l.version WHERE v.corpus=?", (corpus,)))
+    return result
+
+
+def _remember_identity_edges(db, corpus, edges):
+    db.execute("""CREATE TABLE IF NOT EXISTS knowledge_identity_edges_v1 (
+               corpus TEXT NOT NULL, lineage TEXT NOT NULL, sha TEXT NOT NULL,
+               PRIMARY KEY(corpus,lineage,sha))""")
+    db.executemany("INSERT OR IGNORE INTO knowledge_identity_edges_v1 VALUES (?, ?, ?)",
+                   ((corpus, key, digest) for key, digest in edges))
+
+
 def _lineage_closure(db, corpus, keys=(), hashes=(), *, extra=()):
     """Connected component(s) of declared lineage keys and exact source hashes.
 
@@ -123,14 +146,10 @@ def _lineage_closure(db, corpus, keys=(), hashes=(), *, extra=()):
     """
     from collections import defaultdict
     edges = defaultdict(set)
-    if db.execute("SELECT 1 FROM sqlite_master WHERE name='knowledge_source_lineage_v1'").fetchone():
-        for key, digest in db.execute(
-            "SELECT DISTINCT l.lineage,l.sha FROM knowledge_source_lineage_v1 l "
-            "JOIN knowledge_versions_v1 v ON v.id=l.version WHERE v.corpus=?", (corpus,)
-        ):
-            a, b = ("lineage", key), ("sha", digest)
-            edges[a].add(b)
-            edges[b].add(a)
+    for key, digest in _identity_edges(db, corpus):
+        a, b = ("lineage", key), ("sha", digest)
+        edges[a].add(b)
+        edges[b].add(a)
     for _, key, digest in extra:
         a, b = ("lineage", key), ("sha", digest)
         edges[a].add(b)

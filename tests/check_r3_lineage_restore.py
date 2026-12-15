@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from knowledge_dense import build_dense_index
-from knowledge_restore import export_active, restore_active, retirement_head
+from knowledge_restore import export_active, restore_active, retirement_head, identity_head
 from knowledge_snapshot import save_dense_snapshot
 from knowledge_sparse import build_sparse_index, save_sparse_index
 from knowledge_versions import move_active, search_active, stage_version
@@ -46,7 +46,7 @@ def main():
         move_active(db, clean, revised, review, retire_source_hashes=[digest])
         latest = retirement_head(db, "lineage-dev")
         try:
-            restore_active(stale, stale_pin, root / "stale-dest", review, latest_retirement_sha=latest)
+            restore_active(stale, stale_pin, root / "stale-dest", review, latest_retirement_sha=latest, latest_identity_sha=identity_head(db,"lineage-dev"))
         except ValueError as exc:
             assert "trusted current state" in str(exc) and not (root / "stale-dest").exists()
         else:
@@ -60,7 +60,7 @@ def main():
         export = root / "export"
         pin = export_active(db, "lineage-dev", export)
         fresh = root / "fresh"
-        restored = restore_active(export, pin, fresh, review, latest_retirement_sha=latest)
+        restored = restore_active(export, pin, fresh, review, latest_retirement_sha=latest, latest_identity_sha=identity_head(db,"lineage-dev"))
         current, hits = search_active(restored, "lineage-dev", "کتابخانه")
         assert current == clean and hits[0][0].source == "current.txt"
         assert not search_active(restored, "lineage-dev", "کبود")[1]
@@ -73,7 +73,7 @@ def main():
         else:
             raise AssertionError("restore lost retirement ledger")
         try:
-            restore_active(export, "0" * 64, root / "bad", review, latest_retirement_sha=latest)
+            restore_active(export, "0" * 64, root / "bad", review, latest_retirement_sha=latest, latest_identity_sha=identity_head(db,"lineage-dev"))
         except ValueError:
             assert not (root / "bad").exists()
         else:
