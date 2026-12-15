@@ -1,0 +1,115 @@
+"""Scientific PDF region correction: real geometry, injected/manual fixture edits."""
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+
+import pymupdf
+
+from document_conversion import convert_document
+from factory_corrections import correct_located_pdf, number_sequence, numeric_audit
+from factory_jobs import FactoryJobs, digest, write_json
+
+
+def sample(path):
+    with pymupdf.open() as pdf:
+        page = pdf.new_page(width=500, height=440)
+        page.insert_text((55, 45), "Mass 42 kg")
+        for x in (45, 170, 295, 420):
+            page.draw_line((x, 65), (x, 155))
+        for y in (65, 95, 125, 155):
+            page.draw_line((45, y), (420, y))
+        rows = [["Item", "Value", "Unit"], ["Mass", "42", "kg"], ["Rate", "1.25", ""]]
+        for i, row in enumerate(rows):
+            for j, text in enumerate(row):
+                if text:
+                    page.insert_text((55+j*125, 85+i*30), text, fontsize=12)
+        page.insert_htmlbox(pymupdf.Rect(45,180,400,240), "<p>E = mc<sup>2</sup></p>")
+        pdf.save(path)
+
+
+class LocatedCorrectionTests(TestCase):
+    def test_numeric_sequence_preserves_sign_separator_order_and_exponent(self):
+        self.assertEqual(number_sequence("−۱۲٫۵٪ و ۱e-۳ و ۲/۳"), ["−12٫5٪", "1e-3", "2/3"])
+        self.assertFalse(numeric_audit("۱۲", "12", False)["changed"])
+        for a,b in (("12.5", "125"), ("12 5", "5 12"), ("-3", "3"), ("1e-3", "1e3")):
+            with self.assertRaisesRegex(ValueError, "numeric_change_confirmation_required"):
+                numeric_audit(a,b,False)
+            self.assertTrue(numeric_audit(a,b,True)["changed"])
+
+    def test_table_cell_and_formula_keep_source_and_shift_review_offsets(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp)/"paper.pdf"
+            sample(path)
+            _, side = convert_document(path, {"name":path.name,"sha256":digest(path)})
+            table, = [b for b in side["blocks"] if b["type"] == "table"]
+            formula, = [b for b in side["blocks"] if b["type"] == "formula"]
+            value = next(c for c in table["cells"] if c["row"] == 2 and c["column"] == 2)
+            patch = {"block_id":table["id"],"cell_part":value["part"],"text":"43.5"}
+            with self.assertRaisesRegex(ValueError, "numeric_change_confirmation_required"):
+                correct_located_pdf(side,patch,False)
+            blocks, md, details = correct_located_pdf(side,patch,True)
+            revised = next(b for b in blocks if b["id"] == table["id"])
+            cell = next(c for c in revised["cells"] if c["part"] == value["part"])
+            self.assertEqual(cell["bbox"],value["bbox"])
+            self.assertEqual(cell["source_text"],value["text"])
+            self.assertEqual(cell["source_range"],value["original_range"])
+            self.assertIsNone(cell["original_range"])
+            self.assertEqual(revised["rows"][1][1],"43.5")
+            self.assertEqual(revised["rows"][2][1],table["rows"][2][1])
+            self.assertEqual(revised["bbox"],table["bbox"])
+            self.assertEqual(revised["source_text"],table["text"])
+            lo,hi = revised["revision_range"]
+            self.assertEqual(md[lo:hi],revised["text"])
+            self.assertTrue(details["numbers"]["changed"])
+            self.assertEqual(table["rows"][1][1].strip(),"42")
+            # A second edit to a preceding block shifts Markdown offsets,
+            # without changing the table's source bounds.
+            earlier = next(b for b in blocks if b["type"] == "paragraph")
+            second, md2, _ = correct_located_pdf(dict(side,blocks=blocks),
+                {"block_id":earlier["id"],"text":"Mass 42 kg, corrected fixture heading"},False)
+            revised2 = next(b for b in second if b["id"] == table["id"])
+            lo2,hi2 = revised2["revision_range"]
+            self.assertGreater(lo2,lo)
+            self.assertEqual(md2[lo2:hi2],revised["text"])
+            self.assertEqual(revised2["bbox"],table["bbox"])
+            third, _, _ = correct_located_pdf(dict(side,blocks=second),
+                {"block_id":formula["id"],"text":"$$E=mc^{3}$$"},True)
+            fixed_formula = next(b for b in third if b["id"] == formula["id"])
+            self.assertEqual(fixed_formula["native_text"],formula["native_text"])
+            self.assertEqual(fixed_formula["bbox"],formula["bbox"])
+            with self.assertRaisesRegex(ValueError,"located_region_not_found"):
+                correct_located_pdf(side,dict(patch,cell_part="missing"),True)
+            with self.assertRaisesRegex(ValueError,"invalid_located_correction"):
+                correct_located_pdf(side,dict(patch,bbox=[0,0,1,1]),True)
+
+    def test_noop_full_edit_and_partial_excluded_review_fail_closed(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)/"factory"
+            service = FactoryJobs(root,Path(temp)/"registry.sqlite3")
+            path = root/"paper.pdf"
+            sample(path)
+            source = {"name":path.name,"sha256":digest(path)}
+            md,side = convert_document(path,source)
+            side["warnings"].append("unreadable_parts_require_review")
+            side["excluded_parts"] = [{"text":"\ufffd","part":"page:1:block:99"}]
+            ident = "a"*64
+            folder = root/"docs"/ident
+            folder.mkdir()
+            (folder/"0.md").write_text(md,encoding="utf-8")
+            side["markdown_sha256"] = digest(folder/"0.md")
+            write_json(folder/"0.json",side)
+            write_json(folder/"doc.json",{"source":source,"stored":path.name,"revision":0,
+                "sidecar_sha256":digest(folder/"0.json"),"status":"review_required","approved":None})
+            with self.assertRaisesRegex(ValueError,"unchanged_correction"):
+                service.review(ident,0,edited=md,reviewer="fixture",note="not a correction")
+            block = next(b for b in side["blocks"] if b["type"] == "paragraph")
+            with self.assertRaisesRegex(ValueError,"review_action_required"):
+                service.review(ident,0,approve=True,block_patch={"block_id":block["id"],"text":"Mass 42 kg."},
+                               reviewer="fixture",note="must not approve")
+            service.review(ident,0,block_patch={"block_id":block["id"],"text":"Mass 42 kg, fixture."},
+                           reviewer="fixture",note="fixture edit")
+            with self.assertRaisesRegex(ValueError,"unreadable_parts_correction_required"):
+                service.review(ident,1,approve=True,reviewer="fixture",note="excluded part not resolved")
+            self.assertFalse(service.db.exists())
+            service.close()

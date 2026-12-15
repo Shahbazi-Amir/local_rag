@@ -18,6 +18,7 @@ from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
 
 from conversion_archive import ArchiveLimits, BLOCK, SUPPORTED, stage_zip
 from document_conversion import SCHEMA, markdown_blocks, render_blocks
+from factory_corrections import correct_located_pdf, numeric_audit
 from factory_validation import (check_embedding_limits, has_unconverted_office_math,
                                 source_name, verify_private_file, verify_encoder_pins)
 from light_runtime import ResourceStop, checkpoint, close_group
@@ -378,7 +379,8 @@ class FactoryJobs:
         verify_private_file(self.root, doc["stored"], doc["source"]["sha256"])
         return doc, sidecar, md
 
-    def review(self, ident, expected, *, edited=None, reviewer="", note="", approve=False, layout=False):
+    def review(self, ident, expected, *, edited=None, reviewer="", note="", approve=False, layout=False,
+               block_patch=None, confirm_numbers=False):
         with self.lock:
             doc, sidecar, md = self.get_document(ident)
             if type(expected) is not int or expected != doc["revision"]:
@@ -387,21 +389,31 @@ class FactoryJobs:
                     or not isinstance(note, str) or len(note) > 2000):
                 raise ValueError("reviewer_required")
             folder = md.parent
-            if type(layout) is not bool or sum((edited is not None, approve, layout)) != 1:
+            if (type(layout) is not bool or type(confirm_numbers) is not bool
+                    or sum((edited is not None, approve, layout, block_patch is not None)) != 1):
                 raise ValueError("review_action_required")
-            if edited is not None or layout:
+            if edited is not None or layout or block_patch is not None:
                 if not note.strip():
                     raise ValueError("invalid_revision")
                 if self.usage() + 8 * 1024**2 > PRIVATE_LIMIT:
                     raise ValueError("private_quota")
                 revision = expected + 1
-                if layout:
+                details = {}
+                if block_patch is not None:
+                    blocks, edited, details = correct_located_pdf(sidecar, block_patch, confirm_numbers)
+                    method = "located_correction"
+                elif layout:
                     blocks = apply_layout_candidates(sidecar["blocks"], sidecar.get("layout_candidates", []))
                     edited = render_blocks(blocks)
                     method = "layout_permutation"
                 else:
-                    if not isinstance(edited, str) or not edited.strip():
+                    if not isinstance(edited, str) or not edited.strip() or len(edited.encode()) > 2 * 1024**2:
                         raise ValueError("invalid_revision")
+                    previous_text = md.read_bytes().decode()
+                    if edited == previous_text:
+                        raise ValueError("unchanged_correction")
+                    if sidecar["source"]["name"].lower().endswith(".pdf"):
+                        details["numbers"] = numeric_audit(previous_text, edited, confirm_numbers)
                     blocks = list(markdown_blocks(edited))
                     for i, block in enumerate(blocks):
                         block["id"] = sha256(f"{ident}:{revision}:{i}".encode()).hexdigest()
@@ -419,20 +431,25 @@ class FactoryJobs:
                            "parent_sidecar_sha256": doc["sidecar_sha256"], "revision": revision,
                            "layout_candidates": [],
                            "correction": {"reviewer": reviewer, "note": note, "timestamp": time(),
-                                          "method": method}}
+                                          "method": method, **details}}
                 new_sidecar = folder / f"{revision}.json"
                 write_json(new_sidecar, sidecar)
                 doc.update(revision=revision, sidecar_sha256=digest(new_sidecar), approved=None,
                            status="review_required", blocks=len(blocks))
             elif approve:
-                manual = expected > 0 and sidecar.get("correction", {}).get("method") != "layout_permutation"
-                if "unreadable_parts_require_review" in sidecar["warnings"] and not manual:
+                method = sidecar.get("correction", {}).get("method")
+                full_manual = expected > 0 and method in (None, "markdown_correction")
+                located = expected > 0 and method == "located_correction"
+                if "unreadable_parts_require_review" in sidecar["warnings"] and not full_manual:
                     raise ValueError("unreadable_parts_correction_required")
                 if "office_math_requires_review" in sidecar["warnings"] and (
-                        not manual or has_unconverted_office_math(sidecar["blocks"])):
+                        not full_manual or has_unconverted_office_math(sidecar["blocks"])):
                     raise ValueError("office_math_correction_required")
                 if "pdf_unmapped_glyphs_require_review" in sidecar["warnings"] and (
-                        not manual or any(has_unmapped_glyphs(b["text"]) for b in sidecar["blocks"])):
+                        not (full_manual or located)
+                        or any(has_unmapped_glyphs(b["text"]) for b in sidecar["blocks"])
+                        or (located and any(has_unmapped_glyphs(b["text"])
+                                            for b in sidecar.get("excluded_parts", [])))):
                     raise ValueError("pdf_glyph_correction_required")
                 if not sidecar["blocks"] or (doc["status"] == "review_required" and not note.strip()):
                     raise ValueError("review_note_required")
@@ -512,7 +529,9 @@ class FactoryJobs:
                     if not text_for_search:
                         continue
                     part = block["part"] + (f':review:{ref["revision"]}' if ref["revision"] else "")
-                    if block.get("original_range") is None and block.get("revision_range") is None:
+                    if block.get("located_correction"):
+                        part += ":located-correction"
+                    elif block.get("original_range") is None and block.get("revision_range") is None:
                         part += ":derived-markdown"
                     cid = sha256(f"{job['corpus']}:{ident}:{ref['revision']}:{block['id']}:{start}:{end}".encode()).hexdigest()
                     box = block.get("bbox")

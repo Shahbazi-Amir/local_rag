@@ -122,6 +122,34 @@ def main():
                         page.goto(url + "/factory/review?doc=" + doc["id"])
                         page.locator("#reviewer").fill("Fixture review")
                         page.locator("#review-note").fill("Synthetic original compared; not human/product acceptance.")
+                        if doc["source"]["name"] == "table.pdf":
+                            endpoint = url + "/factory/api/docs/" + doc["id"]
+                            original = page.request.get(endpoint).json()
+                            block, = original["sidecar"]["blocks"]
+                            page.locator("#located-editor summary").click()
+                            page.locator("#located-target").select_option(block["id"])
+                            page.locator("#located-text").fill("Fixture corrected measurement: 43 kg")
+                            with page.expect_response(lambda response: response.url.endswith("/review")) as denied:
+                                page.get_by_role("button", name="ثبت اصلاح موضعی").click()
+                            assert denied.value.status == 400
+                            assert denied.value.json()["error"] == "numeric_change_confirmation_required"
+                            assert page.request.get(endpoint).json()["document"]["revision"] == 0
+                            page.locator("#confirm-numbers").check()
+                            with page.expect_response(lambda response: response.url.endswith("/review")) as saved:
+                                page.get_by_role("button", name="ثبت اصلاح موضعی").click()
+                            assert saved.value.status == 200
+                            expect(page.get_by_role("heading", name="تغییر عدد ثبت‌شده")).to_be_visible()
+                            corrected = page.request.get(endpoint).json()
+                            corrected_block, = corrected["sidecar"]["blocks"]
+                            assert corrected["document"]["revision"] == 1 and not corrected["document"]["approved"]
+                            assert corrected_block["bbox"] == block["bbox"]
+                            assert corrected_block["source_text"] == block["text"]
+                            assert corrected["sidecar"]["parent_sidecar_sha256"] == original["document"]["sidecar_sha256"]
+                            lo, hi = corrected_block["revision_range"]
+                            assert corrected["markdown"][lo:hi] == corrected_block["text"]
+                            page.locator("#reviewer").fill("Fixture review")
+                            page.locator("#review-note").fill("Synthetic correction path only; not scientific adjudication")
+                            print("PASS: real browser located correction, numeric acknowledgement, source bbox and revision offsets", flush=True)
                         page.get_by_role("button", name="تأیید تبدیل").click()
                         expect(page.get_by_text("تأییدشده", exact=True)).to_be_visible()
                     page.get_by_role("link", name="ساخت دانش پیکره").click()
@@ -158,6 +186,14 @@ def main():
                     expect(page.locator(".evidence-hit blockquote").first).to_contain_text(TEXT)
                     assert not calls
                     page.screenshot(path=out / "local-evidence.png", full_page=True)
+                    located = page.request.post(url + "/factory/api/evidence",
+                        headers={"X-Factory": token}, data={"corpus": "fixture", "question": "corrected measurement"}).json()
+                    hit = next(h["evidence"] for h in located["hits"] if "43 kg" in h["evidence"]["quote"])
+                    assert hit["part"].endswith(":review:1:located-correction")
+                    assert hit["part_bbox"] == corrected_block["bbox"]
+                    assert corrected["markdown"][hit["start"]:hit["end"]] == hit["quote"]
+                    assert not any("42 kg" in h["evidence"]["quote"] for h in located["hits"])
+                    print("PASS: active sparse snapshot cites corrected Markdown range and original PDF bbox", flush=True)
                     page.locator("#evidence-question").fill("zzzznomatch")
                     page.get_by_role("button", name="جست‌وجوی شواهد").click()
                     expect(page.get_by_text("شاهدی با تطابق واژگانی پیدا نشد.", exact=True)).to_be_visible()
