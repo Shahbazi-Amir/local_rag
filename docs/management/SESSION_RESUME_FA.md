@@ -280,3 +280,7 @@ main کد 2005e6b31b26c3ead0caa14c19732c8f572420e9؛ [جمع‌بندی](../repo
 [گزارش](../reports/execution/2026-12-15_FACTORY_REOPEN_FULL_ARTICLE_FA.md)؛ CI NOT_RUN؛ دو PDF کامل پین‌شده تا مرز review واقعی، کنترل تألیفی با E5/GGUF و بازگشایی. نتیجه CI و اصلاح نخستین مانع؛ هیچ ارتقای گیت، API صفر.
 
 اصلاح fixture مرورگر: 49546886415 document closed به علت shadowing نام pdf؛ اصلاح شد. CI جدید و full offline 49547253175 را بررسی کن.
+
+## checkpoint اجرای مسیر واقعی طبق Executor-FA
+رگرسیون 49547345196 SUCCESS 126/126. مرورگر 49547345207 FAIL فقط locator مبهم لینک بازبینی (منو و ردیف)، با انتخاب ردیف mixed.pdf در 4253dd8 اصلاح شد؛ CI 49547731751 in_progress/pending؛ رگرسیون 49547731822 completed/success.
+آفلاین 49547253175 SUCCESS، [گزارش](../reports/execution/2026-12-15_FACTORY_REOPEN_FULL_ARTICLE_FA.md)، [رسید](../reports/execution/2026-12-15_FACTORY_REOPEN_FULL_ARTICLE_RECEIPT.json)، artifact 16882533322. E5/GGUF واقعی با بازگشایی و ۶ نوبت کنترل تألیفی؛ ۲ مقاله کامل ۲۶ صفحه تا review_required، build رد و generation NOT_RUN. پوشش صفحه اسکن و منع نسخه ناقص در regression PASS؛ آزمون مرورگر جدید را از نتیجه واقعی دنبال کن. Q04 bounded 3/12 برای هر مدل، کیفیت نپذیرفته. ادامه علمی: بازبینی واقعی اعداد/جدول/فرمول دو مقاله، فقط پس از آن build و پرسش/بی‌شاهد، سپس مقیاس و مقصد. هیچ گیت جدید، API صفر.

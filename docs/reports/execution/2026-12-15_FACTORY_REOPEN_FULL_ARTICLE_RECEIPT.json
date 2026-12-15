@@ -1,0 +1,255 @@
+{
+  "run_id": 49547253175,
+  "job_id": 152551669103,
+  "commit": "d785d1b5bf21b1066f58cc321800bdaa8bfaf916",
+  "artifact_id": 16882533322,
+  "conclusion": "success",
+  "scope": "fresh Linux x86_64 CPU E5/GGUF packaged Factory HTTP smoke; not Mac or scientific acceptance",
+  "exit": 0,
+  "isolation": {
+    "namespace": "net:[4026532750]",
+    "acquisition_namespace": "net:[4026531833]",
+    "network_devices": [
+      "lo"
+    ],
+    "nonloopback_probe": "ENETUNREACH",
+    "loopback_bind": true
+  },
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "python": "Python 3.11.18 (main, Oct 26 2026, 02:48:34) [GCC 13.3.0]",
+  "pip_check": true,
+  "frozen": [
+    "certifi==2025.4.26",
+    "charset-normalizer==3.3.2",
+    "diskcache==5.6.3",
+    "filelock==3.18.0",
+    "fsspec==2025.5.1",
+    "hf-xet==1.1.5",
+    "huggingface-hub==0.33.4",
+    "idna==3.7",
+    "Jinja2==3.1.6",
+    "joblib==1.4.2",
+    "llama_cpp_python==0.3.29",
+    "lxml==5.2.2",
+    "MarkupSafe==3.0.2",
+    "mpmath==1.3.0",
+    "networkx==2.8.8",
+    "numpy==1.24.3",
+    "packaging==23.2",
+    "pillow==10.3.0",
+    "PyMuPDF==1.26.4",
+    "python-docx==1.1.2",
+    "PyYAML==6.0.2",
+    "regex==2024.11.6",
+    "requests==2.31.0",
+    "safetensors==0.5.3",
+    "scikit-learn==1.6.1",
+    "scipy==1.13.1",
+    "sentence-transformers==5.0.0",
+    "sympy==1.13.1",
+    "threadpoolctl==3.6.0",
+    "tokenizers==0.21.2",
+    "torch==2.5.1+cpu",
+    "tqdm==4.67.1",
+    "transformers==4.53.2",
+    "typing_extensions==4.14.1",
+    "urllib3==2.2.1"
+  ],
+  "wheel_pin_provenance": "all 35 hashes pinned from successful run 49530895195",
+  "bundle_sha256": "1ef0b30571a06f1eab0f9986b13d16afc36ab22773a8d5ada361960850f7b620",
+  "bundle_bytes": 172857,
+  "real_model_smoke": {
+    "fixture_members": 2,
+    "version_id": "33b33fbfd9b0a12f8976a925fa9188f5a7bd78be08f28fbc33c7ffca91a9d6d7",
+    "retrieval": {
+      "sparse": {
+        "first_source": "mass.txt",
+        "seconds": 0.002321721000043908,
+        "exact_quote": true
+      },
+      "dense": {
+        "first_source": "mass.txt",
+        "seconds": 0.041050320999943324,
+        "exact_quote": true
+      },
+      "hybrid": {
+        "first_source": "mass.txt",
+        "seconds": 0.0396027450000247,
+        "exact_quote": true
+      }
+    },
+    "stage_seconds": 4.486343759999954,
+    "turns": [
+      {
+        "status": "answered",
+        "seconds": 8.909102538999946,
+        "model": "Qwen2-1.5B-Instruct-Q4_K_M",
+        "expected_witness_matched": true
+      },
+      {
+        "status": "no_evidence",
+        "seconds": 0.016436953000038557,
+        "model": "Qwen2-1.5B-Instruct-Q4_K_M",
+        "expected_witness_matched": true
+      }
+    ],
+    "history_count": 6,
+    "repeats": 1,
+    "latency": {
+      "answered": {
+        "count": 1,
+        "first_seconds": 8.909102538999946,
+        "subsequent_p50_seconds": null,
+        "p50_seconds": 8.909102538999946,
+        "p95_seconds": null,
+        "max_seconds": 8.909102538999946
+      },
+      "no_evidence": {
+        "count": 1,
+        "first_seconds": 0.016436953000038557,
+        "subsequent_p50_seconds": null,
+        "p50_seconds": 0.016436953000038557,
+        "p95_seconds": null,
+        "max_seconds": 0.016436953000038557
+      }
+    },
+    "novel_diagnostic": [
+      {
+        "case": "rephrased",
+        "status": "answered",
+        "seconds": 0.6576912530000527,
+        "model": "Qwen2-1.5B-Instruct-Q4_K_M",
+        "expected_witness_matched": true
+      },
+      {
+        "case": "second_document",
+        "status": "answered",
+        "seconds": 2.067694252000024,
+        "model": "Qwen2-1.5B-Instruct-Q4_K_M",
+        "expected_witness_matched": true
+      },
+      {
+        "case": "unknown",
+        "status": "no_evidence",
+        "seconds": 0.016499516999942898,
+        "model": "Qwen2-1.5B-Instruct-Q4_K_M",
+        "expected_witness_matched": true
+      }
+    ],
+    "derivative_export": {
+      "documents": 2,
+      "zip_sha256": "f571f2c80b5a087fed0ad5f7cec10b894333685d226f8a015b9e2144eacbdb0b",
+      "manifest_and_bytes_match": true
+    },
+    "reopened_export": {
+      "documents": 2,
+      "zip_sha256": "5e4ea7d8bc291161c0a3dfd92578731be9b8f6e7036269b47390516887004d4a",
+      "manifest_and_bytes_match": true
+    },
+    "public_full_articles": [
+      {
+        "doi": "10.34172/mj.026.35318",
+        "pdf_sha256": "4972ee0de8c494188dfd88ca564a12f7bd9fe49d55021c59487b59e0fa3aae4f",
+        "pdf_bytes": 706228,
+        "pages": 10,
+        "license": "CC-BY-4.0",
+        "acquisition": "verified",
+        "conversion_seconds": 2.9108855240000366,
+        "conversion_status": "review_required",
+        "blocks": 387,
+        "warnings": [
+          "pdf_layout_and_formula_require_review",
+          "pdf_table_overlap_requires_review",
+          "pdf_unmapped_glyphs_require_review"
+        ],
+        "pages_without_text": [],
+        "pages_with_blocks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "doi_in_converted_text": true,
+        "derivative_export": {
+          "documents": 1,
+          "zip_sha256": "e1e1ede8cc2d2b3ac0ed3b056c15e609bad57cb4232dabb64d42139f4d32ffce",
+          "manifest_and_bytes_match": true
+        },
+        "build": "BLOCKED_PENDING_REVIEW",
+        "guard": "document_not_approved",
+        "generation": "NOT_RUN"
+      },
+      {
+        "doi": "10.34172/mj.2023.017",
+        "pdf_sha256": "dee86e7bd4d5d88a918acb5f1b80d32fcc1b0bab2baee44e01e12cfaefa61232",
+        "pdf_bytes": 3227218,
+        "pages": 16,
+        "license": "CC-BY-4.0",
+        "acquisition": "verified",
+        "conversion_seconds": 21.813090576000036,
+        "conversion_status": "review_required",
+        "blocks": 487,
+        "warnings": [
+          "pdf_layout_and_formula_require_review",
+          "pdf_reading_order_candidate",
+          "pdf_table_overlap_requires_review",
+          "pdf_unmapped_glyphs_require_review",
+          "unreadable_parts_require_review"
+        ],
+        "pages_without_text": [],
+        "pages_with_blocks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "doi_in_converted_text": true,
+        "derivative_export": {
+          "documents": 1,
+          "zip_sha256": "fb02c95a80d9208a6c7aca7c28646e6da2a85da7c325d7e374cacc19207bc218",
+          "manifest_and_bytes_match": true
+        },
+        "build": "BLOCKED_PENDING_REVIEW",
+        "guard": "document_not_approved",
+        "generation": "NOT_RUN"
+      }
+    ],
+    "reopen": {
+      "active_preserved": true,
+      "history_preserved": true,
+      "originals_preserved": true,
+      "sparse_without_e5": true,
+      "answer": {
+        "status": "answered",
+        "seconds": 8.938495441999976,
+        "model": "Qwen2-1.5B-Instruct-Q4_K_M",
+        "expected_witness_matched": true
+      },
+      "seconds": 9.723662973000046
+    },
+    "elapsed_seconds": 52.87770126599992,
+    "actual_e5_gguf": true,
+    "external_generation": false
+  },
+  "elapsed_seconds": 77.21890810699995,
+  "peak_child_rss_kib": 2558768,
+  "new_api_dispatches": 0
+}
