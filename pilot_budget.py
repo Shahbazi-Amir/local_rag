@@ -66,7 +66,7 @@ class Budget:
 
 
 def run_once(path: Path, key: str, budget: Budget, dispatch, prerequisite: str | None = None):
-    """Store pending before dispatch; block on pending or unknown across processes."""
+    """Reserve before dispatch; count unresolved reservations toward cumulative budget."""
     with closing(sqlite3.connect(path)) as db:
         with db:
             db.execute("""
@@ -82,13 +82,15 @@ def run_once(path: Path, key: str, budget: Budget, dispatch, prerequisite: str |
                 if row[0] == "complete":
                     return json.loads(row[1])
                 raise GenerationError("existing failed, pending or unknown dispatch cannot be retried")
-            if db.execute("SELECT 1 FROM attempts WHERE state IN ('pending', 'unknown')").fetchone():
-                raise GenerationError("pending or unknown dispatch requires reconciliation")
+            if db.execute("SELECT 1 FROM attempts WHERE state IN ('pending', 'overrun')").fetchone():
+                raise GenerationError("pending or overrun dispatch requires reconciliation")
             if prerequisite is not None and not db.execute(
                 "SELECT 1 FROM attempts WHERE key = ? AND state = 'complete'", (prerequisite,)
             ).fetchone():
                 raise GenerationError("reviewed canary checkpoint is missing")
-            used, = db.execute("SELECT COALESCE(SUM(rated), 0) FROM attempts").fetchone()
+            used, = db.execute("""SELECT COALESCE(SUM(
+                CASE WHEN state = 'unknown' THEN reserved ELSE COALESCE(rated, 0) END
+                ), 0) FROM attempts""").fetchone()
             if used + budget.reservation > budget.approved_total_rial * 1_000_000:
                 raise GenerationError("next reservation exceeds the approved budget")
             db.execute("INSERT INTO attempts VALUES (?, 'pending', ?, NULL, NULL)",
@@ -117,11 +119,23 @@ def run_once(path: Path, key: str, budget: Budget, dispatch, prerequisite: str |
             encoded = json.dumps(receipt, ensure_ascii=False)
         except Exception as exc:
             diagnostics = getattr(exc, "arvan_diagnostics", None)
+            observed = observed or {}
             if diagnostics is not None:
-                observed = {"envelope": diagnostics, "latency_seconds": monotonic() - start}
+                observed["envelope"] = diagnostics
+            observed["latency_seconds"] = monotonic() - start
+            usage = observed.get("usage") or {}
+            counts = (observed.get("envelope") or {}).get("usage_counts") or {}
+            values = ((usage.get("input_tokens"), budget.input_limit),
+                      (usage.get("output_tokens"), budget.output_limit),
+                      (usage.get("reasoning_tokens"), budget.reasoning_limit),
+                      (counts.get("prompt_tokens"), budget.input_limit),
+                      (counts.get("completion_tokens"), budget.output_limit),
+                      (counts.get("reasoning_tokens"), budget.reasoning_limit),
+                      (counts.get("nested_reasoning_tokens"), budget.reasoning_limit))
+            state = "overrun" if any(type(n) is int and n > cap for n, cap in values) else "unknown"
             with db:
-                db.execute("UPDATE attempts SET state = 'unknown', receipt = ? WHERE key = ?",
-                           (json.dumps(observed), key))
+                db.execute("UPDATE attempts SET state = ?, receipt = ? WHERE key = ?",
+                           (state, json.dumps(observed), key))
             raise
         with db:
             db.execute("UPDATE attempts SET state = 'complete', rated = ?, receipt = ? WHERE key = ?",
@@ -139,7 +153,7 @@ def reconcile_unknown(path: Path, key: str, actual_charge_rial: Decimal, receipt
     with closing(sqlite3.connect(path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
         row = db.execute("SELECT state, receipt FROM attempts WHERE key = ?", (key,)).fetchone()
-        if row is None or row[0] != "unknown":
+        if row is None or row[0] not in ("unknown", "overrun"):
             raise GenerationError("only an unknown dispatch can be reconciled")
         receipt = {
             "prior_observation": json.loads(row[1] or "null"),
@@ -163,7 +177,7 @@ def checkpoint_totals(path: Path):
     return {
         "attempts": {state: count for state, count, _, _ in rows},
         "unresolved_reserve_rial": str(Decimal(sum(
-            reserved for state, _, reserved, _ in rows if state in ("unknown", "pending")
+            reserved for state, _, reserved, _ in rows if state in ("unknown", "pending", "overrun")
         )) / 1_000_000),
         "accounted_budget_debit_rial": str(Decimal(sum(rated for _, _, _, rated in rows)) / 1_000_000),
         "verified_panel_rial": (

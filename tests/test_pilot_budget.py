@@ -38,26 +38,34 @@ class BudgetTest(unittest.TestCase):
         self.assertEqual(separate.rated_usage(RESULT.usage), 83_200_000)
         self.assertGreater(separate.reservation, POLICY.reservation)
 
-    def test_billing_unknown_blocks_new_dispatch(self):
-        for usage in (None, Usage(10, 10), Usage(10, 10, 11), Usage(3001, 1, 0)):
-            with self.subTest(usage=usage), tempfile.TemporaryDirectory() as root:
-                ledger = Path(root) / "ledger.sqlite"
-                send = Mock(return_value=replace(RESULT, usage=usage))
-                with self.assertRaises(GenerationError):
-                    run_once(ledger, "a", POLICY, send)
-                with self.assertRaisesRegex(GenerationError, "pending or unknown"):
-                    run_once(ledger, "b", POLICY, send)
-                send.assert_called_once()
-                with sqlite3.connect(ledger) as db:
-                    state, data = db.execute("SELECT state, receipt FROM attempts").fetchone()
-                self.assertEqual(state, "unknown")
-                self.assertIn("usage", json.loads(data))
+    def test_unknown_reserve_counts_but_does_not_globally_block(self):
+        send = Mock(side_effect=TimeoutError)
+        with self.assertRaises(TimeoutError):
+            run_once(self.ledger, "a", POLICY, send)
+        run_once(self.ledger, "b", POLICY, Mock(return_value=RESULT))
+        self.assertEqual(checkpoint_totals(self.ledger)["attempts"], {"complete": 1, "unknown": 1})
+        limited = replace(POLICY, approved_total_rial=2000)
+        other = Mock()
+        with self.assertRaisesRegex(GenerationError, "budget"):
+            run_once(self.ledger, "c", limited, other)
+        other.assert_not_called()
+        with self.assertRaises(GenerationError):
+            run_once(self.ledger, "a", POLICY, send)
+        send.assert_called_once()
+
+    def test_overrun_blocks_new_dispatch(self):
+        send = Mock(return_value=replace(RESULT, usage=Usage(3001, 1, 0)))
+        with self.assertRaises(GenerationError):
+            run_once(self.ledger, "a", POLICY, send)
+        with self.assertRaisesRegex(GenerationError, "overrun"):
+            run_once(self.ledger, "b", POLICY, send)
+        send.assert_called_once()
 
     def test_pending_blocks_concurrent_dispatch_and_timeout_keeps_checkpoint(self):
         other = Mock()
 
         def dispatch():
-            with self.assertRaisesRegex(GenerationError, "pending or unknown"):
+            with self.assertRaisesRegex(GenerationError, "pending or overrun"):
                 run_once(self.ledger, "b", POLICY, other)
             raise TimeoutError
 

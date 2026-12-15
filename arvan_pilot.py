@@ -5,6 +5,7 @@ from dataclasses import asdict
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 from time import monotonic
 
 from arvan import ArvanGemini, ArvanSettings, ENDPOINT, MODEL, post_arvan
@@ -18,7 +19,8 @@ DEV = ROOT / "docs/reports/execution/2026-12-14_003_API_PREFLIGHT.json"
 RUNTIME = ROOT / ".m00-runtime"
 LEDGER = RUNTIME / "arvan-dev-checkpoints.sqlite3"
 CANARY = "DEV-01"
-PROJECT_CEILING_IRR = 999_999
+SILENT_CEILING_IRR = 999_999
+PROJECT_CEILING_IRR = 4_999_999
 
 
 def canonical(value):
@@ -55,6 +57,14 @@ def build_cases(adapter):
     return manifest, cases
 
 
+def canary_checkpoint_key(payload_sha, label=None):
+    if label is None:
+        return payload_sha
+    if not isinstance(label, str) or not re.fullmatch(r"[A-Za-z0-9._-]{1,64}", label):
+        raise GenerationError("invalid canary attempt label")
+    return sha256(canonical({"payload_sha256": payload_sha, "attempt": label})).hexdigest()
+
+
 def verify_approval(approval, manifest, cases, phase):
     digest = sha256(canonical(manifest)).hexdigest()
     if approval.get("manifest_sha256") != digest or approval.get("phase") != phase:
@@ -68,7 +78,13 @@ def verify_approval(approval, manifest, cases, phase):
         raise GenerationError("batch requires canary review evidence")
     budget = Budget(**approval["budget"])
     if budget.approved_total_rial > PROJECT_CEILING_IRR:
-        raise GenerationError("approval exceeds the cumulative project ceiling")
+        raise GenerationError("budget at or above 500,000 toman requires owner authorization")
+    if budget.approved_total_rial > SILENT_CEILING_IRR and not (
+        isinstance(approval.get("owner_notice_reference"), str)
+        and approval["owner_notice_reference"].strip()
+    ):
+        raise GenerationError("notify owner before entering the 100,000–500,000 toman tier")
+    canary_checkpoint_key("validation", approval.get("canary_attempt"))
     # The proof of the provider token bound must come from preflight. Wire bytes
     # are an extra conservative size limit, not a provider token count.
     if any(row["serialized_payload_bytes"] > budget.input_limit or
@@ -84,13 +100,15 @@ def execute(approval_path, phase):
     manifest, cases = build_cases(adapter)
     budget = verify_approval(approval, manifest, cases, phase)
     RUNTIME.mkdir(mode=0o700, exist_ok=True)
-    canary = next(row["payload_sha256"] for row, _ in cases if row["id"] == CANARY)
+    canary = canary_checkpoint_key(
+        next(row["payload_sha256"] for row, _ in cases if row["id"] == CANARY),
+        approval.get("canary_attempt"))
     for row, req in cases:
         is_canary = row["id"] == CANARY
         if is_canary != (phase == "canary"):
             continue
         start = monotonic()
-        result = run_once(LEDGER, row["payload_sha256"], budget,
+        result = run_once(LEDGER, canary if is_canary else row["payload_sha256"], budget,
                           lambda: adapter.generate(req), None if is_canary else canary)
         print(json.dumps({"case": row["id"], "elapsed_seconds": monotonic() - start,
                           "receipt": result}, ensure_ascii=False), flush=True)
