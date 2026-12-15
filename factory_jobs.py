@@ -486,8 +486,14 @@ class FactoryJobs:
                     if doc["corpus"] != corpus or not doc["approved"] or not sidecar["blocks"]:
                         raise ValueError("document_not_approved")
                     items[value] = {"revision": doc["revision"], "sha256": doc["approved"]["sha256"]}
-            if not items or items == current:
+            if not items:
                 raise ValueError("empty_or_unchanged_membership")
+            if items == current:
+                from knowledge_versions import active_dense_index
+                from table_context import role, LEGACY
+                previous = active_dense_index(self.db, corpus) if active and mode == "replace" else None
+                if previous is None or not any(role(c) == LEGACY for c in previous.chunks):
+                    raise ValueError("empty_or_unchanged_membership")
             if self.worker and self.worker.is_alive():
                 raise ValueError("factory_busy")
             job = self._new_job(corpus, "index", phase="pending", mode=mode, membership=items, expected=expected)
@@ -562,14 +568,14 @@ class FactoryJobs:
                 expanded.append((chunk, copy))
                 continue
             split_tables += 1
-            for lo, hi in spans:
+            from table_context import individual_row_spans
+            for lo, hi, suffix in individual_row_spans(chunk.quote):
+                self._check()
                 quote = chunk.quote[lo:hi]
-                identity = sha256(f"{chunk.id}:table-row-spans.v1:{lo}:{hi}".encode()).hexdigest()
-                # Whole table bbox remains the conservative source region; offsets
-                # identify the exact row group within the original/reviewed block.
+                identity = sha256(f"{chunk.id}:table-individual.v1:{lo}:{hi}:{suffix}".encode()).hexdigest()
                 piece = replace(chunk, id=identity, start=chunk.start + lo,
                                 end=chunk.start + hi, quote=quote,
-                                part=chunk.part + ":table-row-span")
+                                part=chunk.part + suffix)
                 expanded.append((piece, replace(piece, quote=normalize_persian(quote, "persian.v2").text)))
         prepared = expanded
         self._mark(job, step="validating_token_lengths", chunks=len(prepared), split_tables=split_tables)

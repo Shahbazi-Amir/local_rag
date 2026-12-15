@@ -19,11 +19,13 @@ def local_backend(llm, model):
             return GenerationResult("local", model, "no_evidence", (), "extractive")
         return generator.generate(context.request)
 
+    generate.local_table_context = True
     return generate
 
 
 def chat_turn(db_path, corpus, question, generate):
-    version, hits, epoch = search_active(db_path, corpus, question, with_epoch=True)
+    version, hits, epoch = search_active(db_path, corpus, question, with_epoch=True,
+                                         include_table_headers=getattr(generate, "local_table_context", False) is True)
     result = generate(question, hits, version)
     receipt = {"version_id": version, "question": question, "result": asdict(result)}
     with closing(sqlite3.connect(db_path)) as db, db:

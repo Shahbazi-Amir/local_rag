@@ -121,7 +121,8 @@ def compare(service, corpus, active, staged):
             pieces = sorted((c for c in matching if c.line == n), key=lambda c: c.start)
             assert len(pieces) > 1
             assert "".join(c.quote for c in pieces) == block["text"]
-            assert all(":table-row-span" in c.part for c in pieces)
+            assert pieces[0].part.endswith(":table-header.v1")
+            assert all(c.part.endswith(":table-row.v1") for c in pieces[1:])
     check_embedding_limits(service.embedder, ("passage: " + normalize(c.quote) for _, c in prepared))
     metrics = {arm: {"top1": 0, "recall_at_3": 0} for arm in ("dense", "sparse", "hybrid")}
     ranks = {}

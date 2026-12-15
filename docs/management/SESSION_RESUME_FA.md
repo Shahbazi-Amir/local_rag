@@ -135,3 +135,6 @@ SHA `f274262e826d56f170dfb6bcadcaee0418a4c6e0`: [Run 49505066245](https://github
 
 ## Q03 — checkpoint بازیابی صریح و سطح ردیف
 کد `38f1e139fb085ebb4d68218cf75ba878aa3e16a9`، Run 49508934523 (81 تست)، 49508934552 (دو Chromium)، 49508934724 (E5 واقعی) SUCCESS. [گزارش](../reports/execution/2026-12-15_Q03_RETRIEVAL_MODES_FA.md) و [رسید](../reports/execution/2026-12-15_Q03_RETRIEVAL_MODES_RECEIPT.json). 6/6 gold row chunk در top3 هر سه بازو؛ top1 Sparse 4/6، Dense/Hybrid 5/6، MRR .833/.889/.889. query overflow رد؛ Context E5 diagnostic دو نامزد حذف کرد، gold retention NOT_MEASURED، tokenizer مولد/جدول و reranker جدید NOT_RUN. شواهد 025/026/062 موجود، پیش‌فرض/چت بدون تغییر. ادامه: Context ردیفی و header/locator بدون جعل، gold-retention، tokenizer مولد و reranker اختیاری پین‌شده، سپس Q04. Q02 علمی باز؛ 2 DOCUMENTED/39 PARTIAL/2 TODO، 0/8 گیت، هزینه جدید صفر. هیچ اقدام مالک اکنون لازم نیست.
+
+## Q03 — شاهد ردیف و سرستون
+[گزارش](../reports/execution/2026-12-15_Q03_TABLE_CONTEXT_FA.md): ردیف/سرستون مستقل با offset، header از snapshot فعال، Context اتمیک و دو citation محلی، مهاجرت با replace صریح همان عضویت قدیمی. آزمون E5 و GGUF پین واقعی برای gold retention و budget؛ NOT_RUN. ابتدا CI همان SHA، سپس اصلاح و بررسی reranker و Q04. بدون تغییر سیاست API، بدون پذیرش.

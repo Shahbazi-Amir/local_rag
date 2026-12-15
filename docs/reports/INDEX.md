@@ -71,3 +71,5 @@
 - [Q03 — جدول بلند و دلتا/rebuild کارخانه](execution/2026-12-15_Q03_FACTORY_DELTA_FA.md)
 
 - [Q03 — بازیابی صریح و ارزیابی سطح ردیف](execution/2026-12-15_Q03_RETRIEVAL_MODES_FA.md)
+
+- [Q03 — شاهد ردیف و سرستون در Context محلی](execution/2026-12-15_Q03_TABLE_CONTEXT_FA.md)

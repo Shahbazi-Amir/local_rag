@@ -10,7 +10,7 @@ FILES = (
     ".env.example", "arvan.py", "arvan_chat.py", "arvan_pilot.py", "pilot_budget.py",
     "docs/reports/execution/2026-12-14_003_API_PREFLIGHT.json",
     "fixtures/m00/garden.txt", "fixtures/m00/library.txt",
-    "registry_api.py", "owner_pilot.py", "docs/reports/execution/2026-12-15_073_ARVAN.json", "chat_http.py", "generation.py", "generation_context.py",
+    "registry_api.py", "owner_pilot.py", "docs/reports/execution/2026-12-15_073_ARVAN.json", "chat_http.py", "generation.py", "generation_context.py", "table_context.py",
     "ingest_http.py", "ingest_jobs.py", "embedding_checkpoint.py", "knowledge.py",
     "conversion_archive.py", "document_conversion.py", "scientific_conversion.py", "factory_corrections.py", "factory_jobs.py", "factory_http.py",
     "factory_validation.py", "factory_assets/factory.css", "factory_assets/factory.js",

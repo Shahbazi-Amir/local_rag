@@ -48,6 +48,8 @@ def _validate(index):
                 or chunk.start < 0 or chunk.end <= chunk.start
                 or chunk.end - chunk.start != len(chunk.quote)):
             raise ValueError("invalid snapshot locator")
+    from table_context import validate_table_chunks
+    validate_table_chunks(index.chunks)
     policy = index.manifest["normalization"]
     prepared = [(chunk, replace(chunk, quote=normalize_persian(chunk.quote, policy).text))
                 for chunk in index.chunks]

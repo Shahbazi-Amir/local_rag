@@ -230,7 +230,7 @@ def active_epoch(db, corpus):
 
 
 def search_active(db_path, corpus, question, top_k=5, *, embedder=None, revision=None,
-                  with_epoch=False, mode=None, validate_query=None):
+                  with_epoch=False, mode=None, validate_query=None, include_table_headers=False):
     """Retrieve from one committed version. Legacy callers keep their prior policy."""
     from knowledge_hybrid import HybridIndex
 
@@ -259,6 +259,9 @@ def search_active(db_path, corpus, question, top_k=5, *, embedder=None, revision
             else:
                 hits = HybridIndex(dense, sparse).search(embedder, revision, question, top_k,
                                                         candidate_k=max(top_k, 20))
+        if include_table_headers:
+            from table_context import append_linked_headers
+            hits = append_linked_headers(hits, dense.chunks)
         return (identifier, hits, active_epoch(db, corpus)) if with_epoch else (identifier, hits)
 
 

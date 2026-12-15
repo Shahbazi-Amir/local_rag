@@ -107,8 +107,22 @@ def prompt_text(text):
 
 
 def render_evidence_prompt(question, candidates):
-    evidence = "\n".join(f"{i}: {prompt_text(chunk.quote)}"
-                         for i, (chunk, _) in enumerate(candidates, 1))
+    from table_context import HEADER, ROW, role, header_map, linked_header
+    candidates = tuple(candidates)
+    headers = header_map(c for c, _ in candidates)
+    labels = {c.id: i for i, (c, _) in enumerate(candidates, 1)}
+    lines = []
+    for i, (chunk, _) in enumerate(candidates, 1):
+        prefix = ""
+        if role(chunk) == HEADER:
+            prefix = "[Table columns only; not an answer] "
+        elif role(chunk) == ROW:
+            header = linked_header(chunk, headers)
+            if header is None:
+                raise ValueError("table row lacks matching header")
+            prefix = f"[Table row; columns in evidence {labels[header.id]}] "
+        lines.append(f"{i}: {prefix}{prompt_text(chunk.quote)}")
+    evidence = "\n".join(lines)
     return (
         "<|im_start|>system\n"
         "Select the single evidence line that explicitly answers the question. "
@@ -167,15 +181,22 @@ def answer(llm, question, candidates):
     if choice == "NONE":
         return {"status": "no_evidence", "answer": None, "citations": [], "hits": hits}
     chunk = selected[int(choice) - 1]
-    citation = {
-        "source": chunk.source, "source_sha256": chunk.sha256, "line": chunk.line,
-        "start": chunk.start, "end": chunk.end, "chunk_id": chunk.id,
-    }
-    if chunk.part is not None:
-        citation.update(part=chunk.part, extractor=chunk.extractor)
-    if chunk.part_bbox is not None:
-        citation["part_bbox"] = list(chunk.part_bbox)
-    return {"status": "answered", "answer": chunk.quote, "citations": [citation], "hits": hits}
+    from table_context import citation_pair
+    witnesses = citation_pair(chunk, selected)
+    if not witnesses:
+        return {"status": "no_evidence", "answer": None, "citations": [], "hits": hits}
+    citations = []
+    for witness in witnesses:
+        citation = {
+            "source": witness.source, "source_sha256": witness.sha256, "line": witness.line,
+            "start": witness.start, "end": witness.end, "chunk_id": witness.id,
+        }
+        if witness.part is not None:
+            citation.update(part=witness.part, extractor=witness.extractor)
+        if witness.part_bbox is not None:
+            citation["part_bbox"] = list(witness.part_bbox)
+        citations.append(citation)
+    return {"status": "answered", "answer": chunk.quote, "citations": citations, "hits": hits}
 
 
 def main():

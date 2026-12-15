@@ -203,6 +203,8 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
                             local_generate = load_local()
                         return local_generate(question, hits, version)
 
+                generate.local_table_context = True
+
             params = {"handler_class": LocalRequestHandler}
             factory_jobs = None
             if factory:

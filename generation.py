@@ -138,8 +138,12 @@ class LocalExtractive:
         chunk = next((item for item in request.evidence if item.id == selected), None)
         if chunk is None:
             raise GenerationError("local selector returned an unknown evidence ID")
+        from table_context import citation_pair
+        citations = citation_pair(chunk, request.evidence)
+        if not citations:
+            return GenerationResult("local", self.model, "no_evidence", (), "extractive")
         return GenerationResult(
-            "local", self.model, "answered", (Claim(chunk.quote, (chunk,)),), "extractive",
+            "local", self.model, "answered", (Claim(chunk.quote, citations),), "extractive",
         )
 
 
