@@ -219,3 +219,6 @@ Q04 49521448925 SUCCESS ولی focused 1/16 vs multi 8/16، رد و عدم تغ�
 
 ## اصلاح پس از CI اولیه
 Q06 پنج wheel replay PASS؛ کامل 49530093040 نصب و وزن PASS اما build HTTP 400؛ Q04 49530466725 سه تست PASS، کاندیدا metadata FAIL. اصلاح retry فقط factory_busy و ثبت خطای HTTP؛ انتخاب revision پس از LICENSE با همان SHA و الزام license. بررسی CI جدید، سپس Q02 و آماده‌سازی Mac. 0/8 گیت، هزینه جدید API صفر.
+
+## Q02 — ممیزی notation علمی
+[گزارش](../reports/execution/2026-12-15_Q02_NUMERIC_NOTATION_FA.md)؛ نگهبان v2 و تست تغییر نقش عدد در PDF fixture، CI NOT_RUN. محدودیت OCR، جدول و فرمول واقعی و داوری مستقل باقی است. ادامه آماده‌سازی Mac و نتیجه CI Q04/Q06. 0/8 گیت، هزینه جدید API صفر.

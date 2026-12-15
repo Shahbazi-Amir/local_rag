@@ -223,3 +223,6 @@ Q04/Q06: [Q04 — مقایسه دو وزن واقعی با شاهد و بودج�
 
 ### نتیجه و اصلاح Q06/Q04
 Replay پنج wheel PASS؛ نصب ۳۵ wheel و acquisition مدل PASS، مسیر HTTP build FAIL؛ Q04 تست قرارداد PASS اما metadata کاندیدا FAIL. اصلاح محدود و اجرای مجدد؛ هیچ گیت ارتقا ندارد.
+
+### Q02 ممیزی notation
+[R1 شواهد جدید](../reports/execution/2026-12-15_Q02_NUMERIC_NOTATION_FA.md)؛ اصلاح عدد/توان/زیرنویس و تأیید صریح، CI NOT_RUN؛ R1 PARTIAL/G1 باز.

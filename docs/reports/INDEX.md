@@ -105,3 +105,5 @@
 - [Q06 — نصب کامل آزمایشی Linux با مدل واقعی](execution/2026-12-15_Q06_FULL_OFFLINE_REAL_FA.md)
 
 - [Q04 — مقایسه دو وزن واقعی با شاهد و بودجه یکسان](execution/2026-12-15_Q04_PAIRED_MODELS_FA.md)
+
+- [Q02 — ممیزی تغییر عدد و نقش نماد](execution/2026-12-15_Q02_NUMERIC_NOTATION_FA.md)

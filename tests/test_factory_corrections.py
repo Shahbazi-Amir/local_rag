@@ -37,6 +37,43 @@ class LocatedCorrectionTests(TestCase):
                 numeric_audit(a,b,False)
             self.assertTrue(numeric_audit(a,b,True)["changed"])
 
+
+    def test_numeric_guard_spaced_sign_words_percent_super_subscript(self):
+        for old, new in (
+                ("− ۱۲٫۵", "۱۲٫۵"), ("منفی ۳", "مثبت ۳"),
+                ("minus 7", "plus 7"), ("۱۲ ٪", "۱۲"),
+                ("10⁻³", "10³"), ("H₂O", "H₃O"),
+                ("x^{2}", "x_{2}"), ("a ± ۳", "a + ۳"),
+                ("x²", "x2"), ("۳ ∓ ۲", "۳ ± ۲")):
+            with self.subTest(old=old, new=new):
+                with self.assertRaisesRegex(ValueError, "numeric_change_confirmation_required"):
+                    numeric_audit(old, new, False)
+                receipt = numeric_audit(old, new, True)
+                self.assertEqual(receipt["schema"], "numeric-audit.v2")
+                self.assertTrue(receipt["changed"] and receipt["confirmed"])
+                self.assertNotEqual(receipt["before"]["sha256"], receipt["after"]["sha256"])
+        self.assertFalse(numeric_audit("منفی ۱۲٫۵٪", "منفی 12٫5٪", False)["changed"])
+        self.assertFalse(numeric_audit("x² و عدد ۴", "x² و مقدار 4", False)["changed"])
+
+    def test_pdf_formula_notation_change_needs_confirmation(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp)/"paper.pdf"
+            sample(path)
+            _, side = convert_document(path, {"name":path.name,"sha256":digest(path)})
+            formula, = [b for b in side["blocks"] if b["type"] == "formula"]
+            # Use two reviewed revisions; same digit, different mathematical role.
+            blocks, _, _ = correct_located_pdf(side, {"block_id":formula["id"],
+                         "text":"$x^{2}$"}, True)
+            reviewed = dict(side, blocks=blocks)
+            patch = {"block_id":formula["id"], "text":"$x_{2}$"}
+            with self.assertRaisesRegex(ValueError,"numeric_change_confirmation_required"):
+                correct_located_pdf(reviewed,patch,False)
+            revised, _, audit = correct_located_pdf(reviewed,patch,True)
+            changed = next(b for b in revised if b["id"] == formula["id"])
+            self.assertEqual(changed["bbox"],formula["bbox"])
+            self.assertEqual(changed["native_text"],formula["native_text"])
+            self.assertTrue(audit["numbers"]["changed"])
+
     def test_table_cell_and_formula_keep_source_and_shift_review_offsets(self):
         with TemporaryDirectory() as temp:
             path = Path(temp)/"paper.pdf"

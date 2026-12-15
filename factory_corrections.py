@@ -14,11 +14,20 @@ from unicodedata import decimal
 from document_conversion import render_blocks, table_markdown
 from scientific_conversion import has_unmapped_glyphs
 
-NUMBER = re.compile(r"[+\-−]?\d+(?:[.,٫٬/:]\d+)*(?:[eE][+\-−]?\d+)?[%٪]?")
+# Preserve notation that changes a numeric assertion even when digits do not.
+# This is a conservative lexical guard, not a mathematical or linguistic parser.
+NUMBER = re.compile(
+    r"(?:(?<!\w)(?:منفی|مثبت|minus|plus)[ \t\u200c]+|[+\-−±∓][ \t]*)?"
+    r"(?:[\^_][ \t]*\{?[ \t]*)?"
+    r"(?:\d+(?:[.,٫٬/:]\d+)*(?:[eE][+\-−]?\d+)?"
+    r"|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+|[₀₁₂₃₄₅₆₇₈₉₊₋]+)"
+    r"(?:[ \t]*[%٪])?",
+    re.IGNORECASE,
+)
 
 
 def number_sequence(text):
-    """Lexical audit only: digit script is canonical, punctuation/order retained."""
+    """Lexical audit only: digit script canonical; sign, notation and order retained."""
     return ["".join(str(decimal(c)) if c.isdecimal() else c for c in m.group())
             for m in NUMBER.finditer(text)]
 
@@ -36,7 +45,7 @@ def numeric_audit(before, after, confirmed):
                 "sha256": sha256(json.dumps(values, ensure_ascii=False,
                                             separators=(",", ":")).encode()).hexdigest()}
 
-    return {"changed": changed, "confirmed": confirmed if changed else False,
+    return {"schema": "numeric-audit.v2", "changed": changed, "confirmed": confirmed if changed else False,
             "before": record(old), "after": record(new)}
 
 
