@@ -17,3 +17,19 @@ class ModelDiagnosticTests(unittest.TestCase):
         self.assertTrue(score({"gold":[],"numbers":[]},"answered",[1],["متن"])["false_answer"])
     def test_lexical_digits_not_semantic(self):
         self.assertEqual(lexical_numbers("منفی ۴٫۲ و ١٦:۴۵"),["4.2","16","45"])
+
+    def test_bounded_schema_and_output_failures(self):
+        from q04_model_comparison import bounded_schema, classify_output, chunks
+        from generation import OUTPUT_SCHEMA
+        case=CASES[0]
+        evidence=chunks(case)
+        schema=bounded_schema(evidence)
+        ids=schema["properties"]["claims"]["items"]["properties"]["evidence_ids"]
+        self.assertEqual(ids["items"]["enum"],["1","2","3"])
+        self.assertNotIn("enum",OUTPUT_SCHEMA["properties"]["claims"]["items"]["properties"]["evidence_ids"]["items"])
+        for raw,finish,error in (
+            ('{}','length','incomplete'), ('{','stop','invalid_json'),
+            ('{"status":"answered","status":"no_evidence","claims":[]}','stop','invalid_json'),
+            ('{"status":"answered","claims":[{"text":"x","evidence_ids":["9"]}]}','stop','contract')):
+            self.assertEqual(classify_output(raw,finish,case,evidence,256)[0],error)
+        self.assertIsNone(classify_output('{"status":"no_evidence","claims":[]}',"stop",case,evidence,256)[0])

@@ -239,3 +239,5 @@ Q02 و preflight Mac رگرسیون نهایی 49531384720 و مرورگر 49531
 نتیجه نهایی نوبت: Q06 full lock replay SUCCESS 49531384887، 112/112 و مرورگر موفق روی 4b107cf؛ Q04 49530895069 SUCCESS اجرای آزمایش ولی کیفیت علمی ناکافی (single 5/12 و 7/12، free invalid 10/12 و 12/12). 0/8 گیت؛ 2 DOCUMENTED/39 PARTIAL/2 TODO. Q07 فقط شاخه بازیابی و تست NOT_RUN.
 
 Q02: [کنترل PDF ترکیبی](../reports/execution/2026-12-15_Q02_PARTIAL_SCAN_GUARD_FA.md)؛ CI NOT_RUN؛ R1 PARTIAL/G1 باز.
+
+Q04: [تولید محدود آزمایشی](../reports/execution/2026-12-15_Q04_BOUNDED_GENERATION_FA.md)؛ CI NOT_RUN، G2 باز.

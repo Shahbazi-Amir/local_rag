@@ -237,3 +237,6 @@ main تاییدشده 4b107cf56430cab8ac5e41e3ece0f726575ddbdd؛ 112/112 regress
 
 ## بازیابی و Q02
 Fast-forward main به 22b92ca2172453675c846040e41d44dff7cadcb3 موفق. [کنترل PDF ترکیبی](../reports/execution/2026-12-15_Q02_PARTIAL_SCAN_GUARD_FA.md)؛ CI NOT_RUN. ادامه Q04/Q07/Q08/Q09. 0/8 گیت؛ API صفر.
+
+## Q04 تولید محدود آزمایشی
+[گزارش](../reports/execution/2026-12-15_Q04_BOUNDED_GENERATION_FA.md)؛ CI NOT_RUN؛ مدل محصول ثابت. ادامه Q07 و Q08. API صفر.

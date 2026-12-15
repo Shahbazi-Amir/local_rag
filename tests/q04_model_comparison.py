@@ -5,6 +5,7 @@ research candidate in the product loader. Use the same prompt and CPU options.
 """
 import argparse
 from collections import Counter
+from copy import deepcopy
 from contextlib import closing
 from hashlib import sha256
 import json
@@ -73,16 +74,50 @@ def generation_prompt(case):
             "<|im_end|>\n<|im_start|>assistant\n")
 
 
-def free_generation(llm, case, evidence):
+def bounded_schema(evidence):
+    schema=deepcopy(OUTPUT_SCHEMA)
+    ids=schema["properties"]["claims"]["items"]["properties"]["evidence_ids"]
+    ids["items"]["enum"]=[c.id for c in evidence]
+    ids["minItems"]=1
+    ids["maxItems"]=len(evidence)
+    schema["properties"]["claims"]["maxItems"]=3
+    return schema
+
+
+def classify_output(raw, finish, case, evidence, budget):
+    if finish!="stop":
+        return "incomplete", None
+    try:
+        # Duplicate keys must not silently overwrite prior claims.
+        def unique(pairs):
+            obj={}
+            for key,value in pairs:
+                if key in obj:
+                    raise ValueError("duplicate key")
+                obj[key]=value
+            return obj
+        payload=json.loads(raw,object_pairs_hook=unique)
+    except ValueError:
+        return "invalid_json", None
+    try:
+        return None, resolve_claims(payload,GenerationRequest(case["question"],evidence,180,budget))
+    except (ValueError,GenerationError):
+        return "contract", None
+
+
+def free_generation(llm, case, evidence, *, bounded=False):
     from llama_cpp import LlamaGrammar
     prompt = generation_prompt(case)
+    if bounded:
+        prompt=prompt.replace("No markdown.", 'No markdown. Exact empty-answer example: {"status":"no_evidence","claims":[]}. For answered, give short Persian claims and string evidence_ids from the provided list.')
+    budget=256 if bounded else 192
     count = len(llm.tokenize(prompt.encode(),special=True))
-    assert count+192<=llm.n_ctx()
-    grammar = LlamaGrammar.from_json_schema(json.dumps(OUTPUT_SCHEMA),verbose=False)
+    assert count+budget<=llm.n_ctx()
+    grammar = LlamaGrammar.from_json_schema(json.dumps(bounded_schema(evidence) if bounded else OUTPUT_SCHEMA),verbose=False)
     llm.reset()
     started = perf_counter()
     parts, first, finish = [], None, None
-    for chunk in llm(prompt,max_tokens=192,temperature=0,grammar=grammar,stream=True):
+    for chunk in llm(prompt,max_tokens=budget,temperature=0,grammar=grammar,stream=True):
         item=chunk["choices"][0]
         if item["text"]:
             if first is None:
@@ -95,15 +130,15 @@ def free_generation(llm, case, evidence):
     output_count=len(llm.tokenize(raw.encode(),add_bos=False))
     result={"raw":raw,"finish_reason":finish,"seconds":elapsed,"first_text_seconds":first,
             "retokenized_output_count":output_count,"prompt_tokens":count}
-    try:
-        if finish!="stop":
-            raise GenerationError("incomplete")
-        status, claims=resolve_claims(json.loads(raw),GenerationRequest(case["question"],evidence,180,192))
+    error, resolved=classify_output(raw,finish,case,evidence,budget)
+    result["invalid_reason"]=error
+    if resolved is not None:
+        status, claims=resolved
         labels=sorted({int(c.id) for claim in claims for c in claim.citations})
         texts=[c.text for c in claims]
         result.update(status=status, labels=labels, claims=texts, structural_valid=True,
                       **score(case,status,labels,texts))
-    except (ValueError,GenerationError):
+    else:
         result.update(status="invalid",labels=[],claims=[],structural_valid=False,
                       witness_exact=False,numeric_lexemes_exact=False,false_answer=False,false_abstention=False)
     return result
@@ -115,6 +150,7 @@ def summarize(rows, arm):
     return {"cases":len(values),"exact_witness":sum(v["witness_exact"] for v in values),
             "numeric_lexemes_exact":sum(v["numeric_lexemes_exact"] for v in values),
             "invalid":sum(v["status"]=="invalid" for v in values),
+            "invalid_reasons":dict(Counter(v["invalid_reason"] for v in values if v.get("invalid_reason"))),
             "false_answer":sum(v["false_answer"] for v in values),
             "false_abstention":sum(v["false_abstention"] for v in values),
             "p50_seconds":median(seconds),"p95_seconds":quantiles(seconds,n=100,method="inclusive")[94]}
@@ -145,12 +181,13 @@ def run(target,name,receipt,host_namespace):
                     "prompt_tokens":len(llm.tokenize(render_evidence_prompt(case["question"],candidates,multi=multi).encode(),special=True)),
                     **score(case,status,labels,texts)}
             row["arms"]["free"]=free_generation(llm,case,evidence)
+            row["arms"]["free_bounded"]=free_generation(llm,case,evidence,bounded=True)
             rows.append(row)
             print(json.dumps({"case":case["id"],"model":name,"correct":{a:r["witness_exact"] for a,r in row["arms"].items()}}),flush=True)
     report={"scope":"authored DEV with fixed evidence, no independent judgments; numerical lexical score only (not sign or semantic correctness)",
             "model":{**pin,**json.loads((target/name/"resolved-revision.json").read_text())},"llama_cpp_version":__version__,"isolation":isolation,
             "case_sha256":sha256((ROOT/"tests/q04-model-dev.json").read_bytes()).hexdigest(),
-            "summary":{arm:summarize(rows,arm) for arm in ("single","multi","free")},
+            "summary":{arm:summarize(rows,arm) for arm in ("single","multi","free","free_bounded")},
             "load_seconds":load_seconds,"peak_rss_kib_linux":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
             "elapsed_seconds":perf_counter()-begin,"new_api_dispatches":0,"cases":rows}
     receipt.write_text(json.dumps(report,ensure_ascii=False,indent=2))
