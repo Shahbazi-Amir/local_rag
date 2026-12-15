@@ -181,3 +181,13 @@ class LocatedCorrectionTests(TestCase):
             self.assertTrue(approved["approved"])
             self.assertFalse(service.db.exists())
             service.close()
+
+    def test_partial_scan_guard_applies_to_pinned_old_revision(self):
+        from factory_jobs import require_scan_transcription
+        base={"warnings":["ocr_review_required"],"pages_without_text":[2]}
+        for revision,method in ((0,None),(1,None),(1,"located_correction"),(2,"layout_permutation")):
+            with self.subTest(revision=revision,method=method):
+                with self.assertRaisesRegex(ValueError,"ocr_page_transcription_required"):
+                    require_scan_transcription(dict(base,correction={"method":method}),revision)
+        require_scan_transcription(dict(base,correction={"method":"markdown_correction"}),1)
+        require_scan_transcription({"warnings":[]},0)

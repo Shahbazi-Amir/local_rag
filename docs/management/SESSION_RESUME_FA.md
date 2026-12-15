@@ -249,3 +249,6 @@ Fast-forward main به 22b92ca2172453675c846040e41d44dff7cadcb3 موفق. [کن�
 
 ## Q08 چرخه ۲۰۰ سند مصنوعی
 [گزارش](../reports/execution/2026-12-15_Q08_SYNTHETIC_LIFECYCLE_FA.md)؛ CI NOT_RUN. بعد از نتیجه، Q09 کنترل ماتریس؛ مقیاس مقاله واقعی و مقصد مستقل باز. API صفر.
+
+## Q02 کنترل عضویت قبلی
+[گزارش](../reports/execution/2026-12-15_Q02_PINNED_SCAN_MEMBERSHIP_FA.md)؛ CI NOT_RUN؛ ادامه Q09 و ثبت نتایج. API صفر.

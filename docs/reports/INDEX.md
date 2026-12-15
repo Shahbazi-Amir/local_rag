@@ -123,3 +123,5 @@
 - [Q08 — پیش‌بررسی دو پیکره](execution/2026-12-15_Q08_CORPUS_PREFLIGHT_FA.md)
 
 - [Q08 — چرخه ۲۰۰ سند مصنوعی](execution/2026-12-15_Q08_SYNTHETIC_LIFECYCLE_FA.md)
+
+- [Q02 — کنترل revision پین‌شده اسکن](execution/2026-12-15_Q02_PINNED_SCAN_MEMBERSHIP_FA.md)

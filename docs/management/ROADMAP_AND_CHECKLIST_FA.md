@@ -247,3 +247,5 @@ Q07: [ظرفیت سریالی](../reports/execution/2026-12-15_Q07_SERIAL_LATENC
 Q08: [پیش‌بررسی دو پیکره](../reports/execution/2026-12-15_Q08_CORPUS_PREFLIGHT_FA.md)؛ CI NOT_RUN؛ R7 PARTIAL، G7 باز.
 
 Q08: [چرخه ۲۰۰ سند مصنوعی](../reports/execution/2026-12-15_Q08_SYNTHETIC_LIFECYCLE_FA.md)؛ CI NOT_RUN، G7 باز.
+
+Q02: [کنترل revision پین‌شده](../reports/execution/2026-12-15_Q02_PINNED_SCAN_MEMBERSHIP_FA.md)؛ CI NOT_RUN، G1 باز.

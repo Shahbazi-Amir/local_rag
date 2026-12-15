@@ -62,6 +62,13 @@ def corpus_id(value):
     return value
 
 
+def require_scan_transcription(sidecar, revision):
+    """Apply the same conservative guard to approval and each pinned membership."""
+    if ("ocr_review_required" in sidecar["warnings"] and
+            not (revision > 0 and sidecar.get("correction", {}).get("method") == "markdown_correction")):
+        raise ValueError("ocr_page_transcription_required")
+
+
 class FactoryJobs:
     def __init__(self, root, db, e5=None, *, work=nullcontext, loader=None, reranker=None, reranker_loader=None):
         self.root, self.db, self.e5 = root, db, e5
@@ -443,8 +450,7 @@ class FactoryJobs:
                 method = sidecar.get("correction", {}).get("method")
                 full_manual = expected > 0 and method in (None, "markdown_correction")
                 located = expected > 0 and method == "located_correction"
-                if "ocr_review_required" in sidecar["warnings"] and not full_manual:
-                    raise ValueError("ocr_page_transcription_required")
+                require_scan_transcription(sidecar, expected)
                 if "unreadable_parts_require_review" in sidecar["warnings"] and not full_manual:
                     raise ValueError("unreadable_parts_correction_required")
                 if "office_math_requires_review" in sidecar["warnings"] and (
@@ -487,9 +493,7 @@ class FactoryJobs:
             else:
                 for value in selected:
                     doc, sidecar, _ = self.get_document(value)
-                    if ("ocr_review_required" in sidecar["warnings"] and
-                            not (doc["revision"] > 0 and sidecar.get("correction", {}).get("method") == "markdown_correction")):
-                        raise ValueError("ocr_page_transcription_required")
+                    require_scan_transcription(sidecar, doc["revision"])
                     if doc["corpus"] != corpus or not doc["approved"] or not sidecar["blocks"]:
                         raise ValueError("document_not_approved")
                     items[value] = {"revision": doc["revision"], "sha256": doc["approved"]["sha256"]}
@@ -523,6 +527,7 @@ class FactoryJobs:
             if digest(data) != ref["sha256"]:
                 raise ValueError("sidecar_sha_mismatch")
             sidecar = read_json(data)
+            require_scan_transcription(sidecar, ref["revision"])
             doc = read_json(path)
             source = sidecar["source"]
             if doc["corpus"] != job["corpus"] or source != doc["source"]:
