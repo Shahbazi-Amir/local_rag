@@ -1,0 +1,6 @@
+{
+  "base": "31ed7fd",
+  "exit": 0,
+  "output_sha256": "c8b44c211317acf2e470491eb810fc81b7d5fff846ded5533ab9bca5c0dd0d46",
+  "release": "isolated_fixture_only"
+}

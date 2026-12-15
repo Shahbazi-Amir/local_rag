@@ -44,7 +44,7 @@ def main():
         _, html = request("/")
         assert 'dir="rtl"' in html and "پیش‌نویس" in html
         blocked, _ = request("/api/v1/drafts", "POST")
-        missing, _ = request("/api/v1/active")
+        missing, _ = request("/api/v1/unknown")
         assert blocked.startswith("405") and missing.startswith("404")
         print(json.dumps({"exit": 0, "draft": staged, "api_status": [ok, blocked, missing, unavailable],
                           "idempotent": True, "tampered_pin_rejected": True, "rtl_preview": True},

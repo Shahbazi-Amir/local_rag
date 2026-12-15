@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "confirmed": 2,
+  "rolled_back": true,
+  "active_api_and_ui": true,
+  "stale_pointer_rejected": true,
+  "missing_evidence_rejected": true,
+  "final": [
+    {
+      "corpus_id": "synthetic-dev",
+      "active_id": "9b5f4b3297c2315e8b6a13778cac158e26f21ba99b595ca0b0483ec6b2f1d829"
+    }
+  ]
+}
