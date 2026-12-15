@@ -30,9 +30,9 @@ DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد 
 | R2-07 | TODO | پژوهش گلوگاه و آزمایش منفی؛ regression مالی مجاز؛ گیت کیفیت | F16/F17 |
 | R3-01 | PARTIAL | registry پیکره/نسخه، Stage/Confirm، job/checkpoint و idempotency | A30/A32/F16 |
 | R3-02 | TODO | افزودن/اصلاح/حذف، delta و cache invalidation | R1-06 |
-| R3-03 | TODO | publish اتمیک، job رقیب، شکست stage و حفظ active | R3-01/02 و G2 |
+| R3-03 | PARTIAL | publish اتمیک، job رقیب، شکست stage و حفظ active | R3-01/02 و G2 |
 | R3-04 | TODO | حذف از dense/sparse/context/citation/cache؛ retention و منع rollback داده ممنوع | R3-02/03 |
-| R3-05 | TODO | rollback مجاز و restore، consistency manifest | R3-03/04 |
+| R3-05 | PARTIAL | rollback مجاز و restore، consistency manifest | R3-03/04 |
 | R4-01 | PARTIAL | API/DTO نسخه‌دار، errors، health/readiness/capability | A27/A28/F17 |
 | R4-02 | PARTIAL | DB/migration/ledger، ownership/auth مطابق دامنه مصوب | A27/A32/A41 |
 | R4-03 | TODO | UI چت RTL، تاریخچه، استناد، retry/cancel، mobile/keyboard | A24–A29 |
@@ -95,4 +95,8 @@ R0 سپس R1/R2 با DTO مشترک، سپس R3/R4؛ UI/DB مستقل می‌ت�
 
 ## به‌روزرسانی ناظر پس از checkpoint 030 — ۱۵ دسامبر ۲۰۲۶
 مبنا 3e077b2482b0eb4b466e3cac21752e8fb51cddcc. R3-01 و R4-01/02/04 به PARTIAL: ثبت پیش‌نویس معتبر در SQLite و API خواندنی و پیش‌نمایش RTL با آزمون WSGI ثبت شدند؛ Confirm، انتشار، نسخه فعال، migration/ownership و UI واقعی بازند. R1-02/03 و R2-01 همان PARTIAL: ترتیب هندسی PDF متقارن و علت افت B03 در cutoff RRF بررسی شدند. G0A/G1/G2/G3/G4 باز. [گزارش مستقل](../reports/supervision/2026-12-15_031_FA.md).
+
+
+## به‌روزرسانی ناظر پس از checkpoint 034 — ۱۵ دسامبر ۲۰۲۶
+مبنا 115be5d9cdc257e861ca9038ef9643f33dbe0a1d. R3-03/05 به PARTIAL: اشاره‌گر فعال تراکنشی، کنترل نسخه مورد انتظار و rollback با snapshotهای هم‌عضویت و callback آزمایشی شاهد دارند؛ داوری واقعی، رقابت هم‌زمان، حذف و جلوگیری از بازگشت داده حذف‌شده و restore بازند. R1-03 و R2-01 همان PARTIAL: persian.v2 با نگاشت offset و آزمایش عمق RRF روی DEV تشخیصی انجام شده است. G0A/G1/G2/G3/G4 باز. [گزارش مستقل](../reports/supervision/2026-12-15_035_FA.md).
 
