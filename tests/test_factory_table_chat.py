@@ -88,6 +88,15 @@ class TableChatIntegration(TestCase):
                 self.assertEqual(len(claims),1)
                 self.assertEqual(claims[0]["text"],gold.quote)
                 self.assertEqual([c["id"] for c in claims[0]["citations"]],[gold.id,header.id])
+                for selected in (gold,header):
+                    detail=service.witness_detail("lab",new,selected.id)
+                    self.assertEqual(detail["quote"],selected.quote)
+                    self.assertEqual(detail["before"]+detail["quote"]+detail["after"],text)
+                    self.assertEqual(detail["part"],selected.part)
+                with self.assertRaises(LookupError):
+                    service.witness_detail("lab",legacy,gold.id)
+                with self.assertRaises(LookupError):
+                    service.witness_detail("lab",new,"f"*64)
                 self.assertEqual(len(chat_history(service.db,"lab")),1)
                 self.assertEqual(chat_history(service.db,"lab")[0]["version_id"],new)
                 with self.assertRaisesRegex(ValueError,"empty_or_unchanged_membership"):

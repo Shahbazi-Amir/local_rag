@@ -441,10 +441,13 @@ def main():
                     assert witness["part"]=="page:2:manual-transcription:block:1:review:1" and witness["part_bbox"] is None
                     assert detail["markdown"][witness["start"]:witness["end"]]==witness["quote"]
                     expect(page.locator(".evidence-hit blockquote").first).to_contain_text("1234567890")
-                    page.get_by_role("link",name="بررسی منشأ همین شاهد").first.click()
+                    with page.expect_response(lambda r:"/factory/api/witness-page?" in r.url) as original:
+                        page.get_by_role("link",name="بررسی منشأ همین شاهد").first.click()
+                    assert original.value.status==200 and original.value.headers["content-type"]=="image/png"
+                    assert original.value.body().startswith(b"\x89PNG\r\n\x1a\n")
                     expect(page.locator("pre mark")).to_have_text("1234567890")
                     expect(page.get_by_role("heading",name="تصویر اصل صفحه 2")).to_be_visible()
-                    page.wait_for_function("document.querySelector('.pdf-original img').naturalWidth > 0")
+                    assert page.locator(".pdf-original img").evaluate("img => img.decode().then(() => img.naturalWidth > 0)")
                     expect(page.get_by_text("1234517890",exact=True)).to_have_count(0)
                     page.screenshot(path=out/"pinned-pdf-witness.png",full_page=True)
                     page.goto(url+"/factory/evidence?corpus=digit-risk")
