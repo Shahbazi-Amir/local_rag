@@ -1,0 +1,22 @@
+{
+  "exit": 0,
+  "restored_corpora": [
+    {
+      "corpus_id": "A",
+      "active_id": "c9bef4e0bbcf1a5f7c0c8b42810f93f042f987fcbbc43bb312f2a289a38edb02"
+    },
+    {
+      "corpus_id": "B",
+      "active_id": "f683f8fd07ef808f3dd50499aca4274bb1e73f86d7d822dadb94fb285b1265d0"
+    }
+  ],
+  "stale_manifest_rejected": true,
+  "wrong_signed_review_rejected": true,
+  "no_registry_on_partial_failure": true,
+  "retry_on_same_path": true,
+  "restored_store_accepts_staging": true,
+  "retirement_survives_restore": true,
+  "fixture_inactive_rows_pruned": 1,
+  "active_and_other_corpus_history_preserved": true,
+  "backup_scope": "active only"
+}

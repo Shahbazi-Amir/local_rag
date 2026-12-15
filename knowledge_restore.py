@@ -1,10 +1,14 @@
 """Portable active-only export with retirement ledger and pinned artifact digests."""
 
-from contextlib import closing
+from contextlib import closing, suppress
+from dataclasses import dataclass
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import sqlite3
+from tempfile import TemporaryDirectory
+from typing import Callable
 
 from knowledge_versions import (_lineage, _load_active, _pin, _retirement_tables,
                                 move_active, stage_version)
@@ -55,22 +59,32 @@ def export_active(db_path, corpus, folder):
     return sha256(raw).hexdigest()
 
 
-def restore_active(bundle, manifest_sha, destination, review, *, latest_retirement_sha):
-    raw = (bundle / "manifest.json").read_bytes()
-    if sha256(raw).hexdigest() != manifest_sha:
+@dataclass(frozen=True)
+class RestoreSource:
+    bundle: Path
+    manifest_sha: str
+    latest_retirement_sha: str
+    review: Callable[[dict, bool], str | None]
+
+
+def _checked_manifest(source):
+    raw = (source.bundle / "manifest.json").read_bytes()
+    if sha256(raw).hexdigest() != source.manifest_sha:
         raise ValueError("restore manifest SHA-256 mismatch")
     manifest = json.loads(raw)
     if manifest["schema"] != "active-export.v1":
         raise ValueError("unsupported restore schema")
-    receipt = manifest["receipt"]
-    if _retirement_digest(receipt["corpus_id"], manifest["retirements"]) != latest_retirement_sha:
+    if (_retirement_digest(manifest["receipt"]["corpus_id"], manifest["retirements"])
+            != source.latest_retirement_sha):
         raise ValueError("restore retirement ledger does not match trusted current state")
-    destination.mkdir(mode=0o700)
-    db_path = destination / "registry.sqlite3"
-    draft = stage_version(db_path, destination / "artifacts", bundle / "dense.zip",
-                          bundle / "sparse.json", revision=receipt["model_revision"],
-                          dense_sha=receipt["dense_sha256"], sparse_sha=receipt["sparse_sha256"],
-                          source_lineage=manifest["lineage"])
+    return manifest
+
+
+def _restore_one(source, manifest, db_path, store):
+    receipt = manifest["receipt"]
+    draft = stage_version(db_path, store, source.bundle / "dense.zip", source.bundle / "sparse.json",
+                          revision=receipt["model_revision"], dense_sha=receipt["dense_sha256"],
+                          sparse_sha=receipt["sparse_sha256"], source_lineage=manifest["lineage"])
     if draft != {"id": manifest["active_id"], **receipt}:
         raise ValueError("restore receipt mismatch")
     corpus = receipt["corpus_id"]
@@ -80,5 +94,46 @@ def restore_active(bundle, manifest_sha, destination, review, *, latest_retireme
                        ((corpus, value) for value in manifest["retirements"]["sha"]))
         db.executemany("INSERT INTO knowledge_retired_lineage_v1 VALUES (?, ?)",
                        ((corpus, value) for value in manifest["retirements"]["lineage"]))
-    move_active(db_path, draft["id"], None, review)
+    move_active(db_path, draft["id"], None, source.review)
+
+
+def restore_active_set(sources, destination):
+    """Restore independently pinned active exports into one fresh registry."""
+    checked = [(source, _checked_manifest(source)) for source in sources]
+    corpora = {manifest["receipt"]["corpus_id"] for _, manifest in checked}
+    if not checked or len(checked) != len(corpora):
+        raise ValueError("restore requires at least one source and unique corpora")
+    if destination.exists() or destination.is_symlink():
+        raise FileExistsError(destination)
+    destination = destination.resolve()
+    db_path, store = destination / "registry.sqlite3", destination / "artifacts"
+    with TemporaryDirectory(prefix=".restore-", dir=destination.parent) as work:
+        staged_db, staged_store = Path(work) / "registry.sqlite3", Path(work) / "artifacts"
+        for source, manifest in checked:
+            _restore_one(source, manifest, staged_db, staged_store)
+        with closing(sqlite3.connect(staged_db)) as db, db:
+            rows = db.execute("SELECT id,dense,sparse FROM knowledge_versions_v1").fetchall()
+            db.executemany("UPDATE knowledge_versions_v1 SET dense=?,sparse=? WHERE id=?",
+                           ((str(store / Path(dense).name), str(store / Path(sparse).name), ident)
+                            for ident, dense, sparse in rows))
+        (staged_store / ".registry-owner").write_text(str(db_path), encoding="utf-8")
+        destination.mkdir(mode=0o700)
+        moved_store = False
+        try:
+            staged_store.rename(store)
+            moved_store = True
+            # The registry becomes discoverable only after every artifact is in place.
+            os.link(staged_db, db_path)
+        except BaseException:
+            if moved_store:
+                with suppress(OSError):
+                    store.rename(staged_store)
+            with suppress(OSError):
+                destination.rmdir()
+            raise
     return db_path
+
+
+def restore_active(bundle, manifest_sha, destination, review, *, latest_retirement_sha):
+    return restore_active_set((RestoreSource(bundle, manifest_sha, latest_retirement_sha, review),),
+                              destination)

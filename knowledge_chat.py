@@ -46,3 +46,22 @@ def chat_history(db_path, corpus):
                              JOIN knowledge_active_v1 a ON a.corpus=h.corpus AND a.id=h.version
                              WHERE h.corpus=? ORDER BY h.seq DESC LIMIT 25""", (corpus,)).fetchall()
     return [json.loads(row[0]) for row in reversed(rows)]
+
+
+def prune_inactive_history(db_path, corpus, through_sequence, *, dry_run=True):
+    """Count or trim inactive-version chat receipts through an explicit sequence cutoff."""
+    if (not isinstance(corpus, str) or not corpus.strip()
+            or type(through_sequence) is not int or through_sequence < 1):
+        raise ValueError("corpus and a positive history sequence are required")
+    mode = "ro" if dry_run else "rw"
+    with closing(sqlite3.connect(db_path.resolve().as_uri() + f"?mode={mode}", uri=True)) as db, db:
+        db.execute("BEGIN" if dry_run else "BEGIN IMMEDIATE")
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='chat_history_v1'").fetchone():
+            return 0
+        where = """WHERE corpus=? AND seq<=? AND EXISTS (
+                       SELECT 1 FROM knowledge_active_v1 a
+                       WHERE a.corpus=chat_history_v1.corpus AND a.id<>chat_history_v1.version)"""
+        args = (corpus, through_sequence)
+        if dry_run:
+            return db.execute(f"SELECT COUNT(*) FROM chat_history_v1 {where}", args).fetchone()[0]
+        return db.execute(f"DELETE FROM chat_history_v1 {where}", args).rowcount
