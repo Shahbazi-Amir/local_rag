@@ -1,0 +1,28 @@
+{
+  "version_id": "ed6f18e361a60504fa668a16ae5e49d55d310f3e20d0267061836acf64036680",
+  "payload_sha256": "15dee8e7915ceb2886d05a5e05a6f71c05fb28220d6cda94e7d039e58dc4aa98",
+  "exit": 0,
+  "status": "answered",
+  "usage": {
+    "input_tokens": 504,
+    "output_tokens": 227,
+    "reasoning_tokens": 0,
+    "reasoning_in_completion": true
+  },
+  "rated_cost_rial": "451.84",
+  "latency_seconds": 2.700744059999124,
+  "locators": [
+    "garden.txt:1",
+    "library.txt:1"
+  ],
+  "ledger": {
+    "attempts": {
+      "complete": 13,
+      "reconciled": 1
+    },
+    "unresolved_reserve_rial": "0",
+    "accounted_budget_debit_rial": "5450.8",
+    "verified_panel_rial": "386"
+  },
+  "review": "manual diagnostic assessment on public fixture"
+}
