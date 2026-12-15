@@ -1,2 +1,4 @@
 # Q08 — رگرسیون چرخه 100+100→100 سند مصنوعی
 مبنا efe9db172db1400627b45d7ff37022136699a568. 200 فایل TXT تألیفی متمایز، encoder ساختگی 384بعدی، رجیستر/manifest/SQLite/dense/sparse واقعی؛ A→A+B→rollback مجاز→A+B→B، شکست گیت پیش از confirm، reuse ورودی، بازنشستگی 100 هش، جست‌وجو، پنهان شدن تاریخچه فعال، منع rollback و restore قدیمی، restore فعال در مقصد تازه. گزارش stage و زمان و شمار ورودی در log. این فقط آزمون قرارداد registry است؛ UI، E5، PDF مقاله کامل، داوری، اعتماد مالک و حذف فیزیکی را ثابت نمی‌کند. CI NOT_RUN؛ R7 PARTIAL/G7 باز. API صفر.
+
+نتیجه 49532657204/job 152500715793 SUCCESS؛ 121/121 رگرسیون. A=100/100 ورودی تازه، A+B=200/100 تازه، B=100/0 تازه؛ reject گیت و rollback بازنشسته و restore قدیمی، restore فعال و تاریخچه همگی PASS. [رسید](2026-12-15_Q08_SYNTHETIC_LIFECYCLE_RECEIPT.json). Encoder fixture، نه مقاله واقعی.

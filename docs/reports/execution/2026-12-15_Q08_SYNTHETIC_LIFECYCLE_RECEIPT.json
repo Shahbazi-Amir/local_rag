@@ -1,0 +1,37 @@
+{
+  "stages": [
+    {
+      "tag": "A",
+      "documents": 100,
+      "chunks": 100,
+      "new_inputs": 100,
+      "seconds": 0.03259175499999856
+    },
+    {
+      "tag": "AB",
+      "documents": 200,
+      "chunks": 200,
+      "new_inputs": 100,
+      "seconds": 0.05671411000000148
+    },
+    {
+      "tag": "B",
+      "documents": 100,
+      "chunks": 100,
+      "new_inputs": 0,
+      "seconds": 0.03189495499998429
+    }
+  ],
+  "fixture_only": true,
+  "gate_reject": true,
+  "rollback_before_retirement": true,
+  "retired_rollback_reject": true,
+  "stale_restore_reject": true,
+  "active_restore": true,
+  "active_history_hidden": true,
+  "actual_models": false,
+  "full_articles": false,
+  "run_id": 49532657204,
+  "job_id": 152500715793,
+  "commit": "eba9e1377826c19a12c092cdb8a91a25c9c6bdb1"
+}
