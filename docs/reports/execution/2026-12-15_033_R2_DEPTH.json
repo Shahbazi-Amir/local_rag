@@ -1,0 +1,571 @@
+{
+  "exit": 0,
+  "qrels_sha256": "e64f7ace2a074040f1138dfb4a696dca265c23e68036c1fda27d3e5bdca4322f",
+  "revision": "c007d7ef6fd86656326059b28395a7a03a7c5846",
+  "corpora": {
+    "project-architecture": {
+      "cases": [
+        {
+          "id": "A01",
+          "scores": {
+            "10/10": {
+              "recall": 1.0,
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "union_recall": 1.0
+            },
+            "10/60": {
+              "recall": 1.0,
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "union_recall": 1.0
+            },
+            "20/10": {
+              "recall": 1.0,
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "union_recall": 1.0
+            },
+            "20/60": {
+              "recall": 1.0,
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "union_recall": 1.0
+            },
+            "30/10": {
+              "recall": 1.0,
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "union_recall": 1.0
+            },
+            "30/60": {
+              "recall": 1.0,
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "union_recall": 1.0
+            }
+          }
+        },
+        {
+          "id": "A02",
+          "scores": {
+            "10/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "10/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "20/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "20/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "30/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "30/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            }
+          }
+        },
+        {
+          "id": "A03",
+          "scores": {
+            "10/10": {
+              "recall": 1.0,
+              "mrr": 0.5,
+              "ndcg": 0.6934264036172708,
+              "union_recall": 1.0
+            },
+            "10/60": {
+              "recall": 1.0,
+              "mrr": 0.5,
+              "ndcg": 0.6934264036172708,
+              "union_recall": 1.0
+            },
+            "20/10": {
+              "recall": 1.0,
+              "mrr": 0.5,
+              "ndcg": 0.6934264036172708,
+              "union_recall": 1.0
+            },
+            "20/60": {
+              "recall": 1.0,
+              "mrr": 0.5,
+              "ndcg": 0.6934264036172708,
+              "union_recall": 1.0
+            },
+            "30/10": {
+              "recall": 1.0,
+              "mrr": 0.5,
+              "ndcg": 0.6934264036172708,
+              "union_recall": 1.0
+            },
+            "30/60": {
+              "recall": 1.0,
+              "mrr": 0.5,
+              "ndcg": 0.6934264036172708,
+              "union_recall": 1.0
+            }
+          }
+        },
+        {
+          "id": "A04",
+          "scores": {
+            "10/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "10/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "20/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "20/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "30/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "30/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            }
+          }
+        },
+        {
+          "id": "A05",
+          "scores": {
+            "10/10": {
+              "recall": 0.0,
+              "mrr": 0,
+              "ndcg": 0.0,
+              "union_recall": 0.0
+            },
+            "10/60": {
+              "recall": 0.0,
+              "mrr": 0,
+              "ndcg": 0.0,
+              "union_recall": 0.0
+            },
+            "20/10": {
+              "recall": 1.0,
+              "mrr": 0.1111111111111111,
+              "ndcg": 0.3010299956639812,
+              "union_recall": 1.0
+            },
+            "20/60": {
+              "recall": 1.0,
+              "mrr": 0.14285714285714285,
+              "ndcg": 0.3333333333333333,
+              "union_recall": 1.0
+            },
+            "30/10": {
+              "recall": 0.0,
+              "mrr": 0,
+              "ndcg": 0.0,
+              "union_recall": 1.0
+            },
+            "30/60": {
+              "recall": 1.0,
+              "mrr": 0.1111111111111111,
+              "ndcg": 0.3010299956639812,
+              "union_recall": 1.0
+            }
+          }
+        },
+        {
+          "id": "A06",
+          "scores": {
+            "10/10": {
+              "recall": 1.0,
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "union_recall": 1.0
+            },
+            "10/60": {
+              "recall": 1.0,
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "union_recall": 1.0
+            },
+            "20/10": {
+              "recall": 1.0,
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "union_recall": 1.0
+            },
+            "20/60": {
+              "recall": 1.0,
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "union_recall": 1.0
+            },
+            "30/10": {
+              "recall": 1.0,
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "union_recall": 1.0
+            },
+            "30/60": {
+              "recall": 1.0,
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "union_recall": 1.0
+            }
+          }
+        }
+      ],
+      "summary": {
+        "10/10": {
+          "recall": 0.8333333333333334,
+          "ndcg": 0.6373926928647881,
+          "union_recall": 0.8333333333333334
+        },
+        "10/60": {
+          "recall": 0.8333333333333334,
+          "ndcg": 0.6373926928647881,
+          "union_recall": 0.8333333333333334
+        },
+        "20/10": {
+          "recall": 1.0,
+          "ndcg": 0.687564358808785,
+          "union_recall": 1.0
+        },
+        "20/60": {
+          "recall": 1.0,
+          "ndcg": 0.6929482484203436,
+          "union_recall": 1.0
+        },
+        "30/10": {
+          "recall": 0.8333333333333334,
+          "ndcg": 0.6373926928647881,
+          "union_recall": 1.0
+        },
+        "30/60": {
+          "recall": 1.0,
+          "ndcg": 0.687564358808785,
+          "union_recall": 1.0
+        }
+      }
+    },
+    "project-execution": {
+      "cases": [
+        {
+          "id": "B01",
+          "scores": {
+            "10/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "10/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "20/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "20/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "30/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "30/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            }
+          }
+        },
+        {
+          "id": "B02",
+          "scores": {
+            "10/10": {
+              "recall": 0.5,
+              "mrr": 0.5,
+              "ndcg": 0.38685280723454163,
+              "union_recall": 1.0
+            },
+            "10/60": {
+              "recall": 0.5,
+              "mrr": 0.5,
+              "ndcg": 0.38685280723454163,
+              "union_recall": 1.0
+            },
+            "20/10": {
+              "recall": 0.5,
+              "mrr": 0.5,
+              "ndcg": 0.38685280723454163,
+              "union_recall": 1.0
+            },
+            "20/60": {
+              "recall": 0.5,
+              "mrr": 0.5,
+              "ndcg": 0.38685280723454163,
+              "union_recall": 1.0
+            },
+            "30/10": {
+              "recall": 0.5,
+              "mrr": 0.5,
+              "ndcg": 0.38685280723454163,
+              "union_recall": 1.0
+            },
+            "30/60": {
+              "recall": 0.5,
+              "mrr": 0.5,
+              "ndcg": 0.38685280723454163,
+              "union_recall": 1.0
+            }
+          }
+        },
+        {
+          "id": "B03",
+          "scores": {
+            "10/10": {
+              "recall": 0.0,
+              "mrr": 0,
+              "ndcg": 0.0,
+              "union_recall": 1.0
+            },
+            "10/60": {
+              "recall": 0.0,
+              "mrr": 0,
+              "ndcg": 0.0,
+              "union_recall": 1.0
+            },
+            "20/10": {
+              "recall": 1.0,
+              "mrr": 0.14285714285714285,
+              "ndcg": 0.3333333333333333,
+              "union_recall": 1.0
+            },
+            "20/60": {
+              "recall": 1.0,
+              "mrr": 0.16666666666666666,
+              "ndcg": 0.3562071871080222,
+              "union_recall": 1.0
+            },
+            "30/10": {
+              "recall": 1.0,
+              "mrr": 0.14285714285714285,
+              "ndcg": 0.3333333333333333,
+              "union_recall": 1.0
+            },
+            "30/60": {
+              "recall": 1.0,
+              "mrr": 0.16666666666666666,
+              "ndcg": 0.3562071871080222,
+              "union_recall": 1.0
+            }
+          }
+        },
+        {
+          "id": "B04",
+          "scores": {
+            "10/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "10/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "20/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "20/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "30/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "30/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            }
+          }
+        },
+        {
+          "id": "B05",
+          "scores": {
+            "10/10": {
+              "recall": 1.0,
+              "mrr": 0.25,
+              "ndcg": 0.43067655807339306,
+              "union_recall": 1.0
+            },
+            "10/60": {
+              "recall": 1.0,
+              "mrr": 0.25,
+              "ndcg": 0.43067655807339306,
+              "union_recall": 1.0
+            },
+            "20/10": {
+              "recall": 1.0,
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "union_recall": 1.0
+            },
+            "20/60": {
+              "recall": 1.0,
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "union_recall": 1.0
+            },
+            "30/10": {
+              "recall": 1.0,
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "union_recall": 1.0
+            },
+            "30/60": {
+              "recall": 1.0,
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "union_recall": 1.0
+            }
+          }
+        },
+        {
+          "id": "B06",
+          "scores": {
+            "10/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "10/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "20/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "20/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "30/10": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            },
+            "30/60": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "union_recall": 1.0
+            }
+          }
+        }
+      ],
+      "summary": {
+        "10/10": {
+          "recall": 0.75,
+          "ndcg": 0.6362548942179891,
+          "union_recall": 1.0
+        },
+        "10/60": {
+          "recall": 0.75,
+          "ndcg": 0.6362548942179891,
+          "union_recall": 1.0
+        },
+        "20/10": {
+          "recall": 0.9166666666666666,
+          "ndcg": 0.7033643567613125,
+          "union_recall": 1.0
+        },
+        "20/60": {
+          "recall": 0.9166666666666666,
+          "ndcg": 0.7071766657237606,
+          "union_recall": 1.0
+        },
+        "30/10": {
+          "recall": 0.9166666666666666,
+          "ndcg": 0.7033643567613125,
+          "union_recall": 1.0
+        },
+        "30/60": {
+          "recall": 0.9166666666666666,
+          "ndcg": 0.7071766657237606,
+          "union_recall": 1.0
+        }
+      }
+    }
+  }
+}

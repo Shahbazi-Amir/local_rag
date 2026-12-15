@@ -7,12 +7,14 @@ from dataclasses import dataclass
 RRF_K = 60
 
 
-def reciprocal_rank_fusion(rankings, top_k):
+def reciprocal_rank_fusion(rankings, top_k, *, rank_constant=RRF_K):
+    if type(rank_constant) is not int or rank_constant < 1:
+        raise ValueError("RRF requires a positive rank constant")
     scores = defaultdict(float)
     chunks = {}
     for ranking in rankings:
         for rank, (chunk, _) in enumerate(ranking, 1):
-            scores[chunk.id] += 1 / (RRF_K + rank)
+            scores[chunk.id] += 1 / (rank_constant + rank)
             chunks[chunk.id] = chunk
     ids = sorted(scores, key=lambda key: (-scores[key], key))
     return [(chunks[key], scores[key]) for key in ids[:top_k]]
