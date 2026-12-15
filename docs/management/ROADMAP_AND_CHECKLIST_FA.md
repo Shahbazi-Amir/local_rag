@@ -178,3 +178,5 @@ Q04: 4b9ef72379da81d945bf8be06f77a1b2ca3f8bb7، Run 49515436845 90/90 PASS؛ mig
 Q04: 49515437629 روی 4b9ef723 SUCCESS، دو Chromium و reranked. [Qwen و انتخاب چندشاهدی DEV](../reports/execution/2026-12-15_Q04_LOCAL_GENERATION_FA.md) افزوده شد؛ CI هنوز NOT_RUN. R2-04..07 PARTIAL؛ پیش‌فرض محصول بدون تغییر، G2 باز.
 
 Q04: 6984430e63af4114d57137ab0034aa00e6b2c1a9، 49516490328 92/92 PASS، 49516490323 دو Chromium SUCCESS؛ Qwen واقعی 49516490603 in_progress/pending. [شواهد](../reports/execution/2026-12-15_Q04_LOCAL_GENERATION_FA.md). R2-04..07 PARTIAL، G2 باز، پیش‌فرض محصول بدون تغییر.
+
+Q04: 49516490603 روی 6984430 SUCCESS؛ single 7/10، multi 6/10، چندمنبعی 0/2→2/2 و افت no-answer/injection، gold retention 7/7. [رسید](../reports/execution/2026-12-15_Q04_LOCAL_GENERATION_RECEIPT.json). [focused آزمایشی](../reports/execution/2026-12-15_Q04_FOCUSED_SELECTOR_FA.md) افزوده شد؛ CI هنوز NOT_RUN. R2-04..07 PARTIAL، G2 باز.

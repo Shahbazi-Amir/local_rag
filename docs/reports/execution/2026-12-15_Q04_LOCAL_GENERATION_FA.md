@@ -11,3 +11,13 @@
 کد آزموده `6984430e63af4114d57137ab0034aa00e6b2c1a9`. [Run 49516490328](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49516490328)، job 152444391976، 92/92 OK در 3.751s؛ بسته source-only 145921 بایت، SHA256 315a1ccfc278100d889d0879ae5e96c90a3f159b8364b3040c3cf83ee0e64e96، artifact 16867640193. [Run 49516490323](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49516490323)، job 152444391065، SUCCESS، دو Chromium با encoder/generator/reranker fixture؛ artifact 16865404191. [اجرای Qwen واقعی](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49516490603). Run 49516490603، job 152444393056، in_progress/pending؛ نتیجه مدل هنوز اندازه‌گیری‌شده اعلام نمی‌شود.
 
 مرجع داوری مستقل 043/051 شامل 14 سؤال و 220 نامزد پین‌شده و فرم کور است، بازخوانی شد؛ رأی مستقل هنوز صفر، نیازی به تکرار تهیه همان بسته نیست. R2-04..07 PARTIAL؛ 2 DOCUMENTED/39 PARTIAL/2 TODO، 0/8 گیت پذیرفته، هزینه تازه API صفر و debit احتیاطی تاریخی 10420.80 IRR، قبض واقعی نامعلوم. هیچ تغییر مک/مراجع/Frozen V4.
+
+## نتیجه واقعی
+Run 49516490603، job 152444393056، SUCCESS روی 6984430e63af4114d57137ab0034aa00e6b2c1a9؛ [رسید JSON](2026-12-15_Q04_LOCAL_GENERATION_RECEIPT.json)، artifact 16866527543. 7/7 سؤال پاسخ‌دار gold در retrieval و هر دو context؛ 10/10 fitted sets یکسان. مدل Qwen پین واقعی، E5 پین، 20 chat_turn و SQL history. کل 97.341s، load 1.097s، peak RSS 2785560 KiB Linux. 
+
+| روش | exact set /10 | پاسخ‌دار /7 | بدون شاهد /3 | چندشاهدی /2 | حضور injection /2 | p50 s |
+|---|---:|---:|---:|---:|---:|---:|
+| single | 7 | 4 | 3 | 0 | 2 | 4.545 |
+| multi | 6 | 4 | 2 | 2 | 0 | 4.919 |
+
+multi روی negative_decimal شاهد فشار بهار و جرم مهر را برگزید؛ wrong_premise هر دو no_evidence؛ دو و سه منبع در multi کامل؛ در injected_positive multi رنگ اضافی و در injected_unknown دو شاهد نامربوط برگرداند. عدد القایی 999 عیناً در پاسخ هیچ بازو ظاهر نشد؛ این شکست انتخاب نامربوط در حضور injection است نه اثبات پیروی مستقیم از دستور. پیش‌فرض تک‌شاهدی حفظ شد. استقلال داوری و کیفیت علمی اثبات نشده؛ Q04 PARTIAL.

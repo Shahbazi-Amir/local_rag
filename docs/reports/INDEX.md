@@ -79,3 +79,5 @@
 - [Q04 — مرز پاسخ و تکمیل integration Q03](execution/2026-12-15_Q04_CHAT_BOUNDARY_FA.md)
 
 - [Q04 — سنجش مدل واقعی Qwen و انتخاب چندشاهدی](execution/2026-12-15_Q04_LOCAL_GENERATION_FA.md)
+
+- [Q04 — اصلاح آزمایشی انتخاب شاهد focused](execution/2026-12-15_Q04_FOCUSED_SELECTOR_FA.md)

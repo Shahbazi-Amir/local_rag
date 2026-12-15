@@ -158,3 +158,6 @@ Q03 شاهد جدول روی `f62538312154fb4fae75ed16a56e4cbb6ce76385`: Run 495
 
 ## Q04 — checkpoint Qwen و multi selector
 کد 6984430e63af4114d57137ab0034aa00e6b2c1a9، Run 49516490328 92/92 PASS، 49516490323 دو Chromium SUCCESS؛ مرورگر قبلی 49515437629 هم SUCCESS. Qwen واقعی Run 49516490603 in_progress/pending؛ نتیجه نهایی باید خوانده شود. [گزارش](../reports/execution/2026-12-15_Q04_LOCAL_GENERATION_FA.md). گزینه آزمایشی multi=True، پیش‌فرض ثابت. ادامه: ثبت نتیجه یا اصلاح CI، تحلیل خطاهای عدد/چندشاهدی/عدم پاسخ/injection، داوری مستقل و قفل پروتکل. 043/051 از پیش بسته داوری 14/220 دارد، رأی مستقل صفر. 2 DOCUMENTED/39 PARTIAL/2 TODO، 0/8 گیت، هزینه جدید صفر.
+
+## Q04 — نتیجه واقعی و focused selector
+49516490603 SUCCESS، single 7/10 و multi 6/10، multi-source 0/2→2/2 ولی abstention و سناریوهای injection افت؛ 7/7 gold retention، نه مشکل retrieval. [رسید](../reports/execution/2026-12-15_Q04_LOCAL_GENERATION_RECEIPT.json). گزینه آزمایشی focused multi با JSON و حداقل شاهد/فرض غلط/عدم پاسخ و grammar بدون header، پیش‌فرض ثابت. [گزارش](../reports/execution/2026-12-15_Q04_FOCUSED_SELECTOR_FA.md)، CI NOT_RUN. ادامه: مقایسه 10 DEV قبلی + 6 fresh، بررسی خطا و عدم تنظیم Test، داوری مستقل 043/051 هنوز صفر؛ ۰/۸ گیت، هزینه جدید صفر.

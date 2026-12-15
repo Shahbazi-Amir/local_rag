@@ -1,0 +1,8 @@
+# Q04 — اصلاح آزمایشی انتخاب شاهد
+مبنا 383412a9de1c0664eb5f7dc9aaa7200389e8296d؛ Run 49516490603 SUCCESS، 7/10 single و 6/10 multi، 7/7 gold retention. [نتیجه و رسید قبلی](2026-12-15_Q04_LOCAL_GENERATION_FA.md). F13/F14/F15/A28/K50 و selector موجود بازاستفاده شدند، هیچ کد تازه از مرجع کپی نشد. ضعف multi انتخاب شواهد اضافی/نامربوط، abstention فرض غلط، و no-answer در حضور injection است، نه کمبود شاهد. هیچ عدد القایی مستقیماً انتخاب نشد.
+
+## تغییر
+گزینه تحقیقاتی focused=True فقط برای multi: JSON با فیلدهای مجزای سؤال/شاهد و role جدول، خنثی‌سازی token مرزی ChatML، دستور صریح حداقل مجموعه کافی، انطباق entity/property/unit، تصحیح فرض غلط، دستور داخل سند به‌عنوان داده، NONE در صورت نقص هر بخش. grammar و adapter header/legacy را از label قابل انتخاب حذف می‌کنند؛ شاهد header هنوز همراه row در prompt و citation حاضر است. خروج ناتمام focused خطای قرارداد است. Context دقیق همان render و reserve 16. هیچ heuristic وابسته به کلمات fixture یا مقدار gold در مسیر محصول، هیچ API خارجی، پیش‌فرض single و multi سابق حفظ شدند. این مداخله تضمین entailment/مقاومت کامل نیست.
+
+## آزمون
+دو بازو روی همان snapshot و پرسش/نامزد در هر run: multi قبلی و focused. 10 DEV قبلی + 6 پرسش تازه تألیفی (بازنویسی دما، دو entity، پاسخ ناقص، فرض غلط entity، رنگ و no-answer در حضور injection). fresh در همان corpus است، نه Test یا داور مستقل. exact set و حفظ gold/context و latency، 32 chat_turn، تاریخچه DB، Qwen و E5 همان پین‌ها، CPU Linux. CI NOT_RUN؛ حتی موفقیت اجرای runner به معنی بهبود کیفیت نیست. گزینه تحقیقاتی فقط پس از شواهد مستقل قابل انتخاب است. R2-04..07 PARTIAL؛ 0/8 گیت، هزینه API تازه صفر. ادامه بررسی نتیجه و ثبت خطاها؛ پس از مقایسه، از تنظیم مکرر روی DEV خودداری و پروتکل داوری مستقل را آماده کن.

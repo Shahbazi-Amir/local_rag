@@ -10,12 +10,15 @@ from generation_context import select_local_context
 from knowledge_versions import active_epoch, search_active
 
 
-def local_backend(llm, model, *, multi=False):
-    # Multi is an explicit research option; the CLI still uses the single selector.
-    generator = adapt_multi_pilot(llm, model) if multi else adapt_pilot(llm, model)
+def local_backend(llm, model, *, multi=False, focused=False):
+    # Research options are explicit; CLI still uses the original single selector.
+    if focused and not multi:
+        raise ValueError("focused selector requires multi mode")
+    generator = adapt_multi_pilot(llm, model, focused=focused) if multi else adapt_pilot(llm, model)
 
     def generate(question, hits, _version):
-        context = select_local_context(llm, question, (chunk for chunk, _ in hits), multi=multi)
+        context = select_local_context(llm, question, (chunk for chunk, _ in hits), multi=multi,
+                                       focused=focused)
         if context.request is None:
             return GenerationResult("local", model, "no_evidence", (), "extractive")
         return generator.generate(context.request)

@@ -297,7 +297,7 @@ class LocalMultiExtractive:
                                 tuple(claims), "extractive")
 
 
-def adapt_multi_pilot(llm, model):
+def adapt_multi_pilot(llm, model, *, focused=False):
     from local_rag import evidence_labels, select_evidence
 
     def select(request):
@@ -305,10 +305,16 @@ def adapt_multi_pilot(llm, model):
             raise GenerationError("multi selector requires at most nine chunks and sixteen tokens")
         candidates = tuple((item, 0.0) for item in request.evidence)
         try:
-            label = select_evidence(llm, request.question, candidates, multi=True)
+            label = select_evidence(llm, request.question, candidates, multi=True,
+                                    focused=focused)
         except ValueError as exc:
             raise GenerationError("multi selector rejected context or output") from exc
-        if label not in evidence_labels(len(candidates), multi=True):
+        allowed = None
+        if focused:
+            from table_context import HEADER, LEGACY, role
+            allowed = tuple(i for i, c in enumerate(request.evidence, 1)
+                            if role(c) not in (HEADER, LEGACY))
+        if label not in evidence_labels(len(candidates), multi=True, allowed=allowed):
             raise GenerationError("invalid multi evidence selection")
         if label == "NONE":
             return ()
