@@ -65,3 +65,5 @@
 - [Q02 — مقایسه مستقل PDF مقاله فارسی دارای مجوز](execution/2026-12-15_Q02_PUBLIC_PDF_FA.md)
 
 - [Q02 — اصلاح موضعی علمی و حفظ استناد](execution/2026-12-15_Q02_LOCATED_REVIEW_FA.md)
+
+- [Q02 — مداخله کنترل‌شده متن و Unicode](execution/2026-12-15_Q02_TEXT_FLAGS_FA.md)

@@ -48,13 +48,13 @@ def norm(text):
     return normalize_persian(text, "persian.v2").text
 
 
-def abstract_from_html(raw):
+def abstract_from_html(raw, doi=DOI):
     from bs4 import BeautifulSoup, NavigableString, Tag
 
     soup = BeautifulSoup(raw, "html.parser")
     whole = soup.get_text(" ", strip=True)
     license_links = [a.get("href", "") for a in soup.find_all("a")]
-    if DOI not in whole or not (
+    if doi not in whole or not (
             "creativecommons.org/licenses/by/4.0" in whole
             or any("creativecommons.org/licenses/by/4.0" in x for x in license_links)):
         raise ValueError("publisher_identity_or_license_unverified")
