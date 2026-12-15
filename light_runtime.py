@@ -83,13 +83,13 @@ def check_macos_pressure():
         report["memory_free_percent"] = None
     try:
         thermal = subprocess.check_output(["/usr/bin/pmset", "-g", "therm"], text=True, timeout=3)
-        limited = re.search(r"CPU_(?:Speed|Scheduler)_Limit\s*=\s*(\d+)", thermal)
-        warning = re.search(r"(?:Thermal|Performance) Warning Level\s*=\s*(\d+)", thermal)
+        limits = re.findall(r"CPU_(?:Speed|Scheduler)_Limit\s*[:=]\s*(\d+)", thermal)
+        warnings = re.findall(r"(?:Thermal|Performance) Warning Level\s*[:=]\s*(\d+)", thermal)
         if "failed to get" in thermal.lower() or "no cpu power status" in thermal.lower():
             report["thermal_pressure_high"] = None
         else:
-            report["thermal_pressure_high"] = bool((limited and int(limited[1]) < 100)
-                                                    or (warning and int(warning[1]) > 0))
+            report["thermal_pressure_high"] = (any(int(limit) < 100 for limit in limits)
+                                               or any(int(level) > 0 for level in warnings))
     except (OSError, subprocess.SubprocessError):
         report["thermal_pressure_high"] = None
     return report

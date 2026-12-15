@@ -87,7 +87,9 @@ class IngestJobs:
                                         (identifier,)).fetchone()
                 if existing and existing[0] in ("queued", "indexing", "staging", "cancelling", "staged"):
                     return identifier
-                if self._worker is not None and self._worker.is_alive():
+                if (self._worker is not None and self._worker.is_alive()) or conn.execute(
+                    "SELECT 1 FROM ingest_jobs_v1 WHERE phase IN ('queued','indexing','staging','cancelling')"
+                ).fetchone():
                     raise RuntimeError("another import is running")
                 conn.execute("INSERT OR REPLACE INTO ingest_jobs_v1 VALUES (?, 'queued', NULL)",
                              (identifier,))

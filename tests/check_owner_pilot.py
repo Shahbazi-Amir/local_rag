@@ -56,14 +56,16 @@ def make_pdf():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--e5", type=Path, required=True)
+    parser.add_argument("--focused", action="store_true", help="exercise the 077 cached response policy")
     args = parser.parse_args()
     before = checkpoint_totals(LEDGER)
     with TemporaryDirectory() as work:
         workspace = Path(work) / "pilot"
         dest = Path(work) / "recovered"
-        source = ROOT / ".m00-runtime/arvan-public-073/chat-policy.json"
-        seed = json.loads(invoke("prepare", "--workspace", workspace, "--policy", source, "--policy-sha",
-                                 "af97113eeeb0fe6fcea5627d2cbd269b3160323bcf582731b73418c732f032fe"))
+        policy, pin = (("chat-policy-focused-v3.json", "2ac90dcdd4c564c9fabf32f16c8cfd7078615393d7ca1341d7a3db4b626b3a43")
+                       if args.focused else ("chat-policy.json", "af97113eeeb0fe6fcea5627d2cbd269b3160323bcf582731b73418c732f032fe"))
+        source = ROOT / ".m00-runtime/arvan-public-073" / policy
+        seed = json.loads(invoke("prepare", "--workspace", workspace, "--policy", source, "--policy-sha", pin))
         with (Path(work) / "startup.log").open("w+") as log:
             proc = subprocess.Popen([sys.executable, "-B", str(ROOT / "owner_pilot.py"), "start", "--workspace",
                                      str(workspace), "--e5", str(args.e5.resolve()), "--port", "0"],
@@ -117,6 +119,8 @@ def main():
                                                        "operation": "rollback"}, form=True)[0] == 200
                 status, chat = exchange(base, "/chat", chat_fields, form=True)
                 assert status == 200 and "<blockquote" in chat and "۹٫۹۳۸" in chat
+                if args.focused:
+                    assert chat.count("<blockquote") == 2
             finally:
                 if proc.poll() is None:
                     proc.terminate()

@@ -24,19 +24,23 @@ FILES = (
 )
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
+def write_bundle(output, files):
     checksums = {}
-    with ZipFile(args.output, "x", compression=ZIP_DEFLATED) as archive:
-        for path in FILES:
+    with ZipFile(output, "x", compression=ZIP_DEFLATED) as archive:
+        for path in files:
             raw = (ROOT / path).read_bytes()
             checksums[path] = sha256(raw).hexdigest()
             archive.writestr(ZipInfo(path), raw, compress_type=ZIP_DEFLATED)
         archive.writestr(ZipInfo("SOURCE_SHA256.json"), json.dumps(checksums, sort_keys=True))
-    print(json.dumps({"zip_sha256": sha256(args.output.read_bytes()).hexdigest(),
-                      "files": len(FILES), "archive_bytes": args.output.stat().st_size}, indent=2))
+    return {"zip_sha256": sha256(output.read_bytes()).hexdigest(),
+            "files": len(files), "archive_bytes": output.stat().st_size}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(write_bundle(args.output, FILES), indent=2))
 
 
 if __name__ == "__main__":

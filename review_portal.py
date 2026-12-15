@@ -9,12 +9,16 @@ from urllib.parse import parse_qs
 from wsgiref.simple_server import make_server
 
 
+from generation_review import SCHEMA, generation_votes, render_generation_cases, validate_generation_cases
+
+
 def load_packet(path, expected_sha):
     raw = path.read_bytes()
     if sha256(raw).hexdigest() != expected_sha:
         raise ValueError("review packet SHA-256 mismatch")
     packet = json.loads(raw)
-    if packet.get("split") != "diagnostic_dev":
+    if (packet.get("split") != "diagnostic_dev"
+            and (packet.get("schema"), packet.get("split")) != (SCHEMA, "diagnostic-dev")):
         raise ValueError("only diagnostic DEV packets are accepted")
     return packet
 
@@ -30,6 +34,9 @@ def validate_review(packet, document, packet_sha):
     case_ids = {row["id"] for row in packet["cases"]}
     if not isinstance(document["cases"], dict) or set(document["cases"]) != case_ids:
         raise ValueError("review must cover every case")
+    if packet.get("schema") == SCHEMA:
+        validate_generation_cases(packet, document["cases"])
+        return document
     for case in packet["cases"]:
         vote = document["cases"][case["id"]]
         if not isinstance(vote, dict) or set(vote) != {"status", "grades", "note"}:
@@ -51,7 +58,7 @@ def validate_review(packet, document, packet_sha):
     return document
 
 
-def render_form(packet):
+def render_retrieval_cases(packet):
     sections = []
     for case in packet["cases"]:
         key = escape(case["id"])
@@ -68,15 +75,23 @@ def render_form(packet):
         sections.append(f'<section><h2>{key} · {escape(case["question"])}</h2>{status}'
                         f'<label>دلیل یا شاهد خارج از بسته <textarea name="{key}:note" '
                         f'maxlength="2000"></textarea></label>{candidates}</section>')
+    return "".join(sections)
+
+
+def render_form(packet):
+    generation = packet.get("schema") == SCHEMA
+    sections = render_generation_cases(packet) if generation else render_retrieval_cases(packet)
+    kind = "پاسخ مولد" if generation else "بازیابی"
     return ('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>داوری مستقل DEV</title><style>body{font:1rem system-ui;max-width:65rem;margin:2rem auto;'
             'padding:0 1rem;color:#17233a;background:#f7f9fd}fieldset,section{margin:1rem 0;padding:1rem}'
             'fieldset{background:white;border:1px solid #dfe5ef}label{display:block;margin:.5rem 0}'
-            'button,select,input{font:inherit}</style><main><h1>داوری مستقل DEV</h1>'
+            'button,select,input,textarea{font:inherit}textarea{display:block;width:95%;min-height:3rem}</style><main>'
+            f'<h1>داوری مستقل {kind} DEV</h1>'
             '<p>برای بی‌شاهد یا نیاز به بررسی، دلیل را ثبت کنید. فرم پس از ثبت یک JSON برای دانلود می‌دهد.</p>'
             '<form method="post"><label>مرجع داور <input name="reviewer" required maxlength="200"></label>'
-            + "".join(sections) + '<button>دریافت فایل داوری</button></form></main></html>')
+            + sections + '<button>دریافت فایل داوری</button></form></main></html>')
 
 
 def _votes(packet, packet_sha, data):
@@ -102,19 +117,21 @@ def application(packet, packet_sha):
         elif method == "POST":
             try:
                 size = int(env.get("CONTENT_LENGTH") or "0")
-                if not 0 < size <= 100_000:
+                if not 0 < size <= 450_000:
                     raise ValueError("invalid review size")
                 fields = parse_qs(env["wsgi.input"].read(size).decode(), keep_blank_values=True,
                                   max_num_fields=1000)
                 if any(len(values) != 1 for values in fields.values()):
                     raise ValueError("duplicate form values")
                 data = {field: values[0] for field, values in fields.items()}
-                document = validate_review(packet, _votes(packet, packet_sha, data), packet_sha)
+                votes = generation_votes if packet.get("schema") == SCHEMA else _votes
+                document = validate_review(packet, votes(packet, packet_sha, data), packet_sha)
             except (KeyError, ValueError):
                 status, body = "400 Bad Request", "داوری ناقص یا ناسازگار است."
             else:
                 status, media = "200 OK", "application/json"
-                headers.append(("Content-Disposition", 'attachment; filename="dev-review.json"'))
+                filename = "generation-dev-review.json" if packet.get("schema") == SCHEMA else "dev-review.json"
+                headers.append(("Content-Disposition", f'attachment; filename="{filename}"'))
                 body = json.dumps(document, ensure_ascii=False, indent=2)
         else:
             status, body = "405 Method Not Allowed", "Method not allowed"
@@ -130,7 +147,16 @@ if __name__ == "__main__":
     parser.add_argument("--packet", type=Path, required=True)
     parser.add_argument("--sha256", required=True)
     parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument("--validate", type=Path, help="validate a previously downloaded review and exit")
     args = parser.parse_args()
-    with make_server("127.0.0.1", args.port,
-                     application(load_packet(args.packet, args.sha256), args.sha256)) as server:
-        server.serve_forever()
+    packet = load_packet(args.packet, args.sha256)
+    if args.validate:
+        validate_review(packet, json.loads(args.validate.read_bytes()), args.sha256)
+        print(json.dumps({"valid": True, "packet_sha256": args.sha256, "cases": len(packet["cases"])}))
+    else:
+        with make_server("127.0.0.1", args.port, application(packet, args.sha256)) as server:
+            print(f"http://127.0.0.1:{server.server_port}/", flush=True)
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                pass

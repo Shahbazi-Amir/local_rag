@@ -1,0 +1,69 @@
+{
+  "owner-build": {
+    "zip_sha256": "5d6f7221a85f4b4e059544b79100a33b511c07ddc6d58f61ba08a0d475aba818",
+    "files": 48,
+    "archive_bytes": 90425
+  },
+  "reviewer-build": {
+    "zip_sha256": "0ad99ba1b96062ee8b709e244fb80069d74b2c3453a69b46429ab6f6a6a5b79d",
+    "files": 7,
+    "archive_bytes": 33543
+  },
+  "prepared": {
+    "id": "12e55e081ef17a9160a6090a644b82fcfa30a681e104fbb5283061fc6ad0c335",
+    "corpus_id": "execution",
+    "membership_sha256": "1a09d14b5a24d1cc9b65e2a2b46cc45e8cec433f2453973bc1302e65dd494bc6",
+    "model_revision": "c007d7ef6fd86656326059b28395a7a03a7c5846",
+    "dense_sha256": "20bbe99c73df78661001038cfb309d65f504016f047684734c8512ad55cb9781",
+    "sparse_sha256": "6b3a1b9492629f6542bc7b2b6a8c4dfe716136bcdb40500d3bce6cf7d85dc139",
+    "state": "draft",
+    "members": 614
+  },
+  "review-test": {
+    "exit": 0,
+    "retrieval": {
+      "loopback": "http://127.0.0.1:51224/",
+      "cases": 14,
+      "sha256": "170b2d2ec4a78a3d2a1e53deacca3d991c2eb0ab695f3fd28e46905372d35bac",
+      "valid_export": true
+    },
+    "generation": {
+      "loopback": "http://127.0.0.1:51229/",
+      "cases": 6,
+      "sha256": "141e73e6788ab28d3b1d0e9b9a01df6ffc9c01267a5b9874c2934041583a8c67",
+      "valid_export": true
+    },
+    "incomplete_and_inconsistent_votes_rejected": true,
+    "human_reviews_received": 0
+  },
+  "pilot-test": {
+    "exit": 0,
+    "loopback": "http://127.0.0.1:51236",
+    "ocr_quarantined_pages": [
+      2
+    ],
+    "native_member_count": 1,
+    "activation_and_rollback": true,
+    "stale_switch_denied": true,
+    "unapproved_chat_denied": true,
+    "gemini_cached_citation_rendered": true,
+    "restore_copy": true,
+    "signal_exit": 0,
+    "port_closed": true,
+    "new_dispatches": 0
+  },
+  "archive-prepare": {
+    "id": "12e55e081ef17a9160a6090a644b82fcfa30a681e104fbb5283061fc6ad0c335",
+    "corpus_id": "execution",
+    "membership_sha256": "1a09d14b5a24d1cc9b65e2a2b46cc45e8cec433f2453973bc1302e65dd494bc6",
+    "model_revision": "c007d7ef6fd86656326059b28395a7a03a7c5846",
+    "dense_sha256": "20bbe99c73df78661001038cfb309d65f504016f047684734c8512ad55cb9781",
+    "sparse_sha256": "6b3a1b9492629f6542bc7b2b6a8c4dfe716136bcdb40500d3bce6cf7d85dc139",
+    "state": "draft",
+    "members": 614
+  },
+  "reproducible_zip_bytes": true,
+  "archive_prepare_and_restore_exit": 0,
+  "unittest_passed": 49,
+  "new_dispatches_in_delivery_test": 0
+}
