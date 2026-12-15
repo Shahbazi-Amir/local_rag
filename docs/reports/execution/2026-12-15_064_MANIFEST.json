@@ -1,0 +1,10 @@
+{
+  "base": "b4ef1e4",
+  "checkpoint": 64,
+  "test_accessed": false,
+  "sha256": {
+    "docs/reports/execution/2026-12-15_064_OCR.json": "6df8f3d4ceea020203984de9671f7e1275373bbee1b0d540ddff974c624c92fd",
+    "docs/reports/execution/2026-12-15_064_FA.md": "11754660dbc86fb2b0c25494a86456f95583baebcb58a22a63eb13da7eac1a41",
+    "tests/check_lr01_wikisource_scan.py": "88970ac341e298f745511c8b824103f21fc9863f46e4521318fae8d64fa36d65"
+  }
+}

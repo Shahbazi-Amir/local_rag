@@ -23,18 +23,21 @@ def main():
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--data-sha", required=True)
+    parser.add_argument("--dpi", type=int, default=200)
     args = parser.parse_args()
     from bs4 import BeautifulSoup
     import fitz
 
     originals = [4, 11]
-    engine = TesseractPersian(args.runtime, args.data_sha, dpi=200)
+    engine = TesseractPersian(args.runtime, args.data_sha, dpi=args.dpi)
     with TemporaryDirectory() as work:
         subset = Path(work) / "selected.pdf"
+        page_rects = []
         with fitz.open(args.source / "source.pdf") as book, fitz.open() as selected:
             for number in originals:
                 page = book[number - 1]
                 assert not page.get_text().strip() and page.get_images()
+                page_rects.append(page.rect)
                 selected.insert_pdf(book, from_page=number - 1, to_page=number - 1)
             selected.save(subset)
         t0 = perf_counter()
@@ -55,8 +58,10 @@ def main():
                      if name.startswith(f"page:{i}:ocr-block:")]
             observed = normalize_persian(" ".join(text for _, text in parts), "persian.v2").text
             assert len(reference) > 400 and parts
-            assert all(0 <= bounds[key][0] < bounds[key][2] <= 1250
-                       and 0 <= bounds[key][1] < bounds[key][3] <= 1524 for key, _ in parts)
+            rect = page_rects[i - 1]
+            assert all(rect.x0 <= bounds[key][0] < bounds[key][2] <= rect.x1 + 1
+                       and rect.y0 <= bounds[key][1] < bounds[key][3] <= rect.y1 + 1
+                       for key, _ in parts)
             revisions = sorted(set(re.findall(rb'oldid=(\d+)', raw)))
             numbers = lambda text: [int(value) for value in re.findall(r"\d+", text)]
             results.append({
