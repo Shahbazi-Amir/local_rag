@@ -13,7 +13,7 @@ DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد 
 | R0-04 | PARTIAL | preflight E5/GGUF/runtime و مدل/نسخه/API profile | K47/F07؛ E5/GGUF محلی گزارش شده |
 | R0-05 | PARTIAL | TXT→normalization→chunk→E5→NumPy، شناسه/offset و تکرارپذیری؛ دو corpus مستقل | K42/K45/K48/F01/F02؛ smoke کوچک موجود |
 | R0-06 | PARTIAL | DTO و adapter مشترک API/Local، backend صریح، timeout و بدون fallback پنهان | K50/K51/F13/A28 |
-| R0-07 | BLOCKED | preflight API و pilot مجاز؛ پاسخ فارسی مولد و citation واقعی، no-answer؛ usage/cost | R0-05/06 |
+| R0-07 | PARTIAL | preflight API و pilot مجاز؛ پاسخ فارسی مولد و citation واقعی، no-answer؛ usage/cost | R0-05/06 |
 | R0-08 | PARTIAL | آزمون mismatch، نبود وزن، context، خطا و عدم تکرار درخواست؛ رسید و گیت | R0-03..07 |
 | R1-01 | PARTIAL | Schema نسخه‌دار Document/Chunk/Locator؛ ID پایدار منبع و نسخه محتوا جدا | F01/K44/A36 |
 | R1-02 | PARTIAL | TXT/HTML/PDF/DOCX/CSV مصوب؛ locator، خطا/قرنطینه؛ OCR مستقل | K42/K43/A31 |
@@ -40,10 +40,10 @@ DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد 
 | R4-05 | PARTIAL | journey browser→API→engine→citation→DB؛ خطا و isolation | R4-01..04 |
 | R5-01 | PARTIAL | backend بومی Mac، GGUF و مدل کاندیدا، hash/license/CPU؛ Qwen smoke موجود | K50/K51/PILOT_RUN |
 | R5-02 | PARTIAL | benchmark Mac: TTFT، tokens/s، p50/p95، RSS، context و فشار حافظه؛ دو اجرای کوچک قبلی کافی نیست | R5-01 |
-| R5-03 | BLOCKED | مقایسه API/Local با evidence و سؤال مشترک، generation آزاد فارسی و داوری مستقل | R2-04..07 |
+| R5-03 | PARTIAL | مقایسه API/Local با evidence و سؤال مشترک، generation آزاد فارسی و داوری مستقل | R2-04..07 |
 | R5-04 | PARTIAL | air-gap واقعی extraction/retrieval/generation/eval/UI؛ فقط CLI شاهد کوچک موجود | R5-01..03/R4 |
-| R6-01 | TODO | workload/هزینه و مشخصات سرور از benchmark؛ تصویب مالک قبل از خرید/اجاره | R5-02/03 |
-| R6-02 | TODO | بسته نصب مستقل، pin platform، model manifest، native/container benchmark | A35–A38 |
+| R6-01 | PARTIAL | workload/هزینه و مشخصات سرور از benchmark؛ تصویب مالک قبل از خرید/اجاره | R5-02/03 |
+| R6-02 | PARTIAL | بسته نصب مستقل، pin platform، model manifest، native/container benchmark | A35–A38 |
 | R6-03 | TODO | نصب مجاز سرور مستقل، امنیت، backup/restore؛ سرور مالی دست‌نخورده | R6-01/02 |
 | R6-04 | TODO | کیفیت/ظرفیت/latency/هزینه روی سرور؛ همان Test و حالت API | R6-03 |
 | R7-01 | TODO | پیکره A صد مقاله: ingest از UI، ارزیابی، انتشار بدون تغییر کد | R1..R4/R6 |
@@ -114,3 +114,7 @@ R0 سپس R1/R2 با DTO مشترک، سپس R3/R4؛ UI/DB مستقل می‌ت�
 
 ## اصلاح سیاست هزینه و بازیابی API — ۱۵ دسامبر
 مالک اختلاف موجودی ۳۸۶ ریال و قواعد جدید هزینه را اعلام کرد. توقف سراسری unknown با حسابداری رزرو در بودجه جایگزین شد و canary جدید با شناسه مستقل ممکن است. G0A هنوز باز و R0-07/R5-03 تا نتیجه اجرای مک و پاسخ معتبر نهایی نشده‌اند. [دستور بازیابی](ARVAN_RECOVERY_FA.md).
+
+## به‌روزرسانی ناظر پس از checkpoint 064 — ۱۵ دسامبر ۲۰۲۶
+مبنا 33a12c9e655fa3bec1c972a04f1b1438045accd1. R0-07 و R5-03 از BLOCKED به PARTIAL: ۱۶ اجرای تازه Gemini، سه مورد مسیر مرورگر و ledger بدون رزرو باز؛ مقایسه واقعی مولد محلی و تطبیق مالی پنل باز است. R6-01/02 از TODO به PARTIAL: طرح ظرفیت اولیه و بسته هسته قابل نصب Intel Mac، نه نصب سرور کامل. G0A شاهد عملیاتی دارد اما پذیرش رسمی ثبت نشده؛ G1/G2/G3/G4/G5 و G6/G7 باز. [گزارش ناظر 065](../reports/supervision/2026-12-15_065_FA.md). مرجع شروع نشست جدید: [دفترچه اجرایی](SESSION_RESUME_FA.md).
+
