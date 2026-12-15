@@ -31,10 +31,17 @@ def _pin(path, target, digest):
             raise ValueError("stored artifact SHA-256 mismatch")
 
 
-def stage_version(db_path, store, dense_path, sparse_path, *, revision, dense_sha, sparse_sha):
+def stage_version(db_path, store, dense_path, sparse_path, *, revision, dense_sha, sparse_sha, source_lineage=None):
     # Parse and check membership before storing either artifact.
     dense = load_dense_snapshot(dense_path, revision, dense_sha)
     load_sparse_index(dense, sparse_path, sparse_sha)
+    members = {(chunk.source, chunk.sha256) for chunk in dense.chunks}
+    names = {name for name, _ in members}
+    source_lineage = source_lineage or {}
+    if source_lineage.keys() - names or any(not isinstance(key, str) or not key.strip()
+                                             for key in source_lineage.values()):
+        raise ValueError("invalid source lineage declaration")
+    lineage = {(name, source_lineage.get(name, name), digest) for name, digest in members}
     store = store.resolve()
     store.mkdir(mode=0o700, parents=True, exist_ok=True)
     artifact_names = (store / f"{dense_sha}.zip", store / f"{sparse_sha}.json")
@@ -51,9 +58,38 @@ def stage_version(db_path, store, dense_path, sparse_path, *, revision, dense_sh
         db.execute("""CREATE TABLE IF NOT EXISTS knowledge_events_v1 (
                    seq INTEGER PRIMARY KEY, corpus TEXT NOT NULL, previous TEXT,
                    target TEXT NOT NULL, operation TEXT NOT NULL, evidence TEXT NOT NULL)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS knowledge_source_lineage_v1 (
+                   version TEXT NOT NULL, source TEXT NOT NULL, lineage TEXT NOT NULL,
+                   sha TEXT NOT NULL, PRIMARY KEY(version, source, sha))""")
+        recorded = set(db.execute("SELECT source,lineage,sha FROM knowledge_source_lineage_v1 "
+                                  "WHERE version=?", (draft["id"],)))
+        if recorded and recorded != lineage:
+            raise ValueError("version lineage declaration differs from recorded identity")
+        db.executemany("INSERT OR IGNORE INTO knowledge_source_lineage_v1 VALUES (?, ?, ?, ?)",
+                       ((draft["id"], *entry) for entry in lineage))
         db.execute("INSERT OR IGNORE INTO knowledge_versions_v1 VALUES (?, ?, ?, ?, 0)",
                    (draft["id"], draft["corpus_id"], *(str(path) for path in artifact_names)))
     return draft
+
+
+def _lineage(db, version, dense):
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name='knowledge_source_lineage_v1'").fetchone():
+        rows = set(db.execute("SELECT source,lineage,sha FROM knowledge_source_lineage_v1 "
+                              "WHERE version=?", (version,)))
+        if rows:
+            if {(source, digest) for source, _, digest in rows} != {
+                (chunk.source, chunk.sha256) for chunk in dense.chunks
+            }:
+                raise ValueError("version lineage differs from index membership")
+            return rows
+    return {(chunk.source, chunk.source, chunk.sha256) for chunk in dense.chunks}
+
+
+def _retirement_tables(db):
+    db.execute("""CREATE TABLE IF NOT EXISTS knowledge_retired_sources_v1 (
+               corpus TEXT NOT NULL, sha TEXT NOT NULL, PRIMARY KEY (corpus, sha))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS knowledge_retired_lineage_v1 (
+               corpus TEXT NOT NULL, lineage TEXT NOT NULL, PRIMARY KEY (corpus, lineage))""")
 
 
 def move_active(db_path, identifier, expected_current, review, *, rollback=False,
@@ -82,18 +118,34 @@ def move_active(db_path, identifier, expected_current, review, *, rollback=False
         if (dense.manifest["corpus_id"] != corpus
                 or dense.manifest["version_sha256"] != receipt["membership_sha256"]):
             raise ValueError("staged receipt does not match artifact")
-        db.execute("""CREATE TABLE IF NOT EXISTS knowledge_retired_sources_v1 (
-                   corpus TEXT NOT NULL, sha TEXT NOT NULL, PRIMARY KEY (corpus, sha))""")
+        _retirement_tables(db)
         retired = {sha for sha, in db.execute(
             "SELECT sha FROM knowledge_retired_sources_v1 WHERE corpus=?", (corpus,)
         )}
+        retired_lineage = {key for key, in db.execute(
+            "SELECT lineage FROM knowledge_retired_lineage_v1 WHERE corpus=?", (corpus,)
+        )}
         additions = set(retire_source_hashes)
+        lineage_additions = set()
         if additions and (rollback or previous is None):
             raise ValueError("retirement requires replacement of an active version")
         if additions:
             _, old_dense, _ = _load_active(db, corpus)
             if not additions <= {chunk.sha256 for chunk in old_dense.chunks}:
                 raise ValueError("retirement must reference active source hashes")
+            lineage_additions = {key for _, key, digest in _lineage(db, previous, old_dense)
+                                 if digest in additions}
+            if lineage_additions and db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='knowledge_source_lineage_v1'"
+            ).fetchone():
+                additions.update(digest for key, digest in db.execute(
+                    "SELECT l.lineage,l.sha FROM knowledge_source_lineage_v1 l "
+                    "JOIN knowledge_versions_v1 v ON v.id=l.version WHERE v.corpus=?", (corpus,)
+                ) if key in lineage_additions)
+        if (retired_lineage | lineage_additions) & {
+            key for _, key, _ in _lineage(db, identifier, dense)
+        }:
+            raise ValueError("target version contains a retired source lineage")
         if (retired | additions) & {chunk.sha256 for chunk in dense.chunks}:
             raise ValueError("target version contains a retired source")
         evidence = review({"id": identifier, **receipt}, rollback)
@@ -101,6 +153,8 @@ def move_active(db_path, identifier, expected_current, review, *, rollback=False
             raise ValueError("release review evidence required")
         db.executemany("INSERT OR IGNORE INTO knowledge_retired_sources_v1 VALUES (?, ?)",
                        ((corpus, digest) for digest in additions))
+        db.executemany("INSERT OR IGNORE INTO knowledge_retired_lineage_v1 VALUES (?, ?)",
+                       ((corpus, key) for key in lineage_additions))
         db.execute("UPDATE knowledge_versions_v1 SET confirmed=1 WHERE id=?", (identifier,))
         db.execute("INSERT OR REPLACE INTO knowledge_active_v1 VALUES (?, ?)", (corpus, identifier))
         db.execute("INSERT INTO knowledge_events_v1(corpus,previous,target,operation,evidence) VALUES (?,?,?,?,?)",

@@ -1,0 +1,9 @@
+{
+  "exit": 0,
+  "manifest_sha256": "a9f551a4e83e02097bf04d89b71c412ecadfb259a5ef64948a72d874455d1002",
+  "active_id": "9e13118ddaa2d37099b69cca5cd20b072f6c03e81fe3617a1789c41a54679142",
+  "rollback_of_changed_revision_rejected": true,
+  "restore_fresh_success": true,
+  "retirement_enforced_after_restore": true,
+  "bad_manifest_rejected": true
+}
