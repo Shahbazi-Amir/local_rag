@@ -13,12 +13,12 @@
   "candidate": {
     "family": "Qwen2.5-1.5B-Instruct",
     "repository": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
-    "revision": "dd26da440ef0330c47919d1ecae0966d24022222",
+    "revision": "a615a81",
     "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
     "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
     "bytes": 1117320736,
     "license": "apache-2.0",
-    "provenance": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/raw/dd26da440ef0330c47919d1ecae0966d24022222/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "provenance": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/commits/main (update README & LICENSE; resolve prefix to full SHA and verify same LFS SHA/bytes before download)",
     "scope": "research only; no runtime enablement"
   }
 }

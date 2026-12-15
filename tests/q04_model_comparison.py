@@ -41,13 +41,17 @@ def download(target, name):
     from huggingface_hub import HfApi, hf_hub_download
     pin = PINS[name]
     info = HfApi().model_info(pin["repository"], revision=pin["revision"], files_metadata=True, token=False)
-    assert info.sha==pin["revision"] and info.card_data and info.card_data.license==pin["license"]
+    license_value = info.card_data.license if info.card_data else None
+    print(json.dumps({"name":name,"resolved_revision":info.sha,"license":license_value}),flush=True)
+    assert re.fullmatch(r"[a-f0-9]{40}",info.sha) and info.sha.startswith(pin["revision"])
+    assert license_value==pin["license"], "license metadata mismatch"
     item, = (x for x in info.siblings if x.rfilename==pin["filename"])
     assert item.lfs.sha256==pin["sha256"] and item.size==pin["bytes"] and 0<item.size<1200*1024**2
-    path = Path(hf_hub_download(pin["repository"], pin["filename"], revision=pin["revision"],
+    path = Path(hf_hub_download(pin["repository"], pin["filename"], revision=info.sha,
                                token=False, local_dir=target/name))
     _verify_gguf_file(path, pin)
-    print(json.dumps({"name":name, "revision":pin["revision"], "sha256":pin["sha256"],
+    (target/name/"resolved-revision.json").write_text(json.dumps({"revision":info.sha,"license":license_value}))
+    print(json.dumps({"name":name, "revision":info.sha, "sha256":pin["sha256"],
                       "bytes":pin["bytes"], "license":pin["license"]}), flush=True)
 
 
@@ -144,7 +148,7 @@ def run(target,name,receipt,host_namespace):
             rows.append(row)
             print(json.dumps({"case":case["id"],"model":name,"correct":{a:r["witness_exact"] for a,r in row["arms"].items()}}),flush=True)
     report={"scope":"authored DEV with fixed evidence, no independent judgments; numerical lexical score only (not sign or semantic correctness)",
-            "model":pin,"llama_cpp_version":__version__,"isolation":isolation,
+            "model":{**pin,**json.loads((target/name/"resolved-revision.json").read_text())},"llama_cpp_version":__version__,"isolation":isolation,
             "case_sha256":sha256((ROOT/"tests/q04-model-dev.json").read_bytes()).hexdigest(),
             "summary":{arm:summarize(rows,arm) for arm in ("single","multi","free")},
             "load_seconds":load_seconds,"peak_rss_kib_linux":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,

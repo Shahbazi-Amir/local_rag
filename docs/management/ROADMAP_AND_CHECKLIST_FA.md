@@ -220,3 +220,6 @@ Q06: [Q06 — قفل مستقل از دریافت مجدد wheelهای Linux](..
 Q06: [Q06 — نصب کامل آزمایشی Linux با مدل واقعی](../reports/execution/2026-12-15_Q06_FULL_OFFLINE_REAL_FA.md)؛ CI NOT_RUN، R5/R6 PARTIAL و G5 باز.
 
 Q04/Q06: [Q04 — مقایسه دو وزن واقعی با شاهد و بودجه یکسان](../reports/execution/2026-12-15_Q04_PAIRED_MODELS_FA.md)؛ ۱۲ DEV و دو وزن پین‌شده، CI NOT_RUN، R2/R5 PARTIAL و G2/G5 باز.
+
+### نتیجه و اصلاح Q06/Q04
+Replay پنج wheel PASS؛ نصب ۳۵ wheel و acquisition مدل PASS، مسیر HTTP build FAIL؛ Q04 تست قرارداد PASS اما metadata کاندیدا FAIL. اصلاح محدود و اجرای مجدد؛ هیچ گیت ارتقا ندارد.

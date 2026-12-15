@@ -17,6 +17,7 @@ from tempfile import TemporaryDirectory
 from time import monotonic, sleep
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener, ProxyHandler
+from urllib.error import HTTPError
 
 from smoke_core import ROOT, verify_sources
 
@@ -45,8 +46,13 @@ def run(e5, gguf):
                 assert re.fullmatch(r"http://127\.0\.0\.1:\d+", url), "non-loopback CLI address"
                 opener = build_opener(ProxyHandler({}))
                 def request(path, data=None, headers=None):
-                    with opener.open(Request(url+path, data=data, headers=headers or {}), timeout=120) as response:
-                        return response.read()
+                    try:
+                        with opener.open(Request(url+path, data=data, headers=headers or {}), timeout=120) as response:
+                            return response.read()
+                    except HTTPError as exc:
+                        # Synthetic fixtures only. Preserve the server error code.
+                        detail = json.loads(exc.read()) if path.startswith("/factory/api/") else {}
+                        raise RuntimeError(f"{path}: HTTP {exc.code}: {detail.get('error', 'non_factory_response')}") from exc
                 page = request("/").decode()
                 token = re.search(r'name="factory-token" content="([^"]+)"', page)[1]
                 def api(path, body=None, raw=None):
@@ -70,14 +76,26 @@ def run(e5, gguf):
                 api(f"jobs/{job}/files?name=garden.txt", raw="باغ خیالی در فصل بهار شکوفه می‌دهد.".encode())
                 api(f"jobs/{job}/start", {})
                 converted = wait(job, "converted")
+                assert len(converted["documents"]) == 2, converted
                 assert not api("state")["model_loaded"]
                 for ident in converted["documents"]:
                     doc = api("docs/"+ident)["document"]
-                    api(f"docs/{ident}/review", {"revision":doc["revision"], "reviewer":"CI fixture",
+                    approved = api(f"docs/{ident}/review", {"revision":doc["revision"], "reviewer":"CI fixture",
                         "note":"Synthetic smoke only, not independent review", "approve":True})
+                    assert approved["approved"], approved
                 t = monotonic()
-                index = api("build", {"corpus":"fixture", "mode":"replace",
-                                     "selection":converted["documents"], "expected":None})["id"]
+                # A conversion may publish its final phase before the worker exits
+                # its resource context. Retry only the explicit pre-create busy rejection.
+                deadline = monotonic()+10
+                while True:
+                    try:
+                        index = api("build", {"corpus":"fixture", "mode":"replace",
+                                             "selection":converted["documents"], "expected":None})["id"]
+                        break
+                    except RuntimeError as exc:
+                        if not str(exc).endswith("HTTP 400: factory_busy") or monotonic()>=deadline:
+                            raise
+                        sleep(.2)
                 draft = wait(index, "staged")["draft"]
                 stage_seconds = monotonic()-t
                 assert api("state")["model_loaded"]
