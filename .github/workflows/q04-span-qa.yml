@@ -80,5 +80,6 @@ jobs:
           path: |
             ${{ runner.temp }}/span-qa/span-qa.json
             ${{ runner.temp }}/span-qa/qa-manifest.json
+            ${{ runner.temp }}/span-qa/qa-acquisition.json
           retention-days: 7
           if-no-files-found: warn

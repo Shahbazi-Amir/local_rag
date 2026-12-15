@@ -328,3 +328,5 @@ HEAD اجرایی ad7f3b3b0988ab610ded072d76222b277f8f8287. 49564761422 SUCCESS�
 
 ## Q04 مسیر متفاوت span QA
 [گزارش](../reports/execution/2026-12-15_Q04_PERSIAN_SPAN_QA_FA.md)؛ CI NOT_RUN. کاندید Persian QA با احراز license/revision/hash در acquisition، بازه quote و null margin، کالیبراسیون DEV قبلی 12، holdout گروهی تألیفی جدید و publisher DEV title/no-title؛ پیش‌فرض ثابت. نتیجه CI و بررسی کیفیت پیش از اتصال runtime؛ PDF کامل هنوز قرنطینه، API صفر.
+
+Q04 span QA: 49577819688 FAIL preflight required/size بدون دانلود وزن. جایگزین تحقیقاتی با revision قابل مشاهده و همان کنترل؛ relevance مستقل از شکست candidate. 136/136 model-free PASS. نتیجه اجرای جدید را بخوان؛ پذیرش باز.

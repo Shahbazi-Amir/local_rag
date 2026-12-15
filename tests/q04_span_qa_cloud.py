@@ -24,7 +24,8 @@ ROOT=Path(__file__).resolve().parents[1]
 DEV=ROOT/"tests/q04-model-dev.json"
 DEV_ANS=ROOT/"tests/q04-span-dev-answers.json"
 HOLDOUT=ROOT/"tests/q04-span-holdout.json"
-REPO="Z-Jafari/bert-fa-base-uncased-finetuned-PersianQuAD-val-100"
+REPO="tarane8/Finetuned-ParsBERT-on-PersianQA"
+REVISION="beb22fc65409fdf2ee21d22e8b7c8cd879b81f45"
 FILES={"config.json","model.safetensors","tokenizer.json","tokenizer_config.json","special_tokens_map.json","vocab.txt"}
 REQUIRED={"config.json","model.safetensors","tokenizer.json","tokenizer_config.json"}
 
@@ -35,12 +36,13 @@ def acquire(work):
     Never accept pickle or executable code, and do not send corpus or questions.
     """
     from huggingface_hub import HfApi,snapshot_download
-    info=HfApi().model_info(REPO,files_metadata=True,token=False)
-    assert re.fullmatch(r"[a-f0-9]{40}",info.sha)
+    info=HfApi().model_info(REPO,revision=REVISION,files_metadata=True,token=False)
+    assert info.sha==REVISION
     assert info.card_data and info.card_data.license=="apache-2.0","candidate_license_unverified"
     assert info.pipeline_tag=="question-answering"
     files={f.rfilename:f for f in info.siblings if f.rfilename in FILES}
-    assert REQUIRED<=set(files) and sum(f.size for f in files.values())<800*1024**2
+    assert REQUIRED<=set(files), {"missing":sorted(REQUIRED-set(files))}
+    assert sum(f.size for f in files.values())<800*1024**2, "candidate_size_limit"
     assert files["model.safetensors"].lfs and re.fullmatch(r"[a-f0-9]{64}",files["model.safetensors"].lfs.sha256)
     folder=work/"qa"/info.sha
     snapshot_download(REPO,revision=info.sha,token=False,allow_patterns=sorted(files),local_dir=folder,max_workers=2)
@@ -69,7 +71,7 @@ def load(work):
     from transformers import AutoTokenizer,AutoModelForQuestionAnswering
     manifest=json.loads((work/"qa-manifest.json").read_text())
     assert manifest["repository"]==REPO and manifest["license"]=="apache-2.0"
-    assert re.fullmatch(r"[a-f0-9]{40}",manifest["revision"])
+    assert manifest["revision"]==REVISION
     assert REQUIRED<=set(manifest["files"])<=FILES
     path=work/"qa"/manifest["revision"]
     assert {p.name for p in path.iterdir() if p.name!=".cache"}==set(manifest["files"])
@@ -80,8 +82,10 @@ def load(work):
             assert file_digest(stream,"sha256").hexdigest()==meta["sha256"]
     torch=configure_torch()
     tokenizer=AutoTokenizer.from_pretrained(str(path),local_files_only=True,trust_remote_code=False,use_fast=True)
-    model=AutoModelForQuestionAnswering.from_pretrained(str(path),local_files_only=True,
-                trust_remote_code=False,use_safetensors=True).eval()
+    model,loading=AutoModelForQuestionAnswering.from_pretrained(str(path),local_files_only=True,
+                trust_remote_code=False,use_safetensors=True,output_loading_info=True)
+    assert not loading["missing_keys"] and not loading["mismatched_keys"] and not loading["error_msgs"],"qa_incomplete_weights"
+    model=model.eval()
     assert tokenizer.is_fast and model.config.model_type=="bert" and model.config.num_labels==2
     return manifest,tokenizer,model,torch
 
@@ -217,78 +221,104 @@ def run(work,host_namespace,receipt):
     cross=load_reranker(work/"reranker"/RERANK_REVISION)
     relevance_dev=[(c,cross([(c["question"],e) for e in c["evidence"]])) for c in dev]
     rel_threshold,rel_cal=choose_threshold(relevance_dev,"relevance")
-    manifest,tokenizer,model,torch=load(work)
     qa_rows={}
     options=[]
-    for orientation in ("question-first","context-first"):
-        rows=[(c,[propose(tokenizer,model,torch,c["question"],e,orientation) for e in c["evidence"]]) for c in dev]
-        threshold,cal=choose_threshold(rows,"qa")
-        qa_rows[orientation]=rows
-        options.append(((cal["unsupported"],-cal["correct_answered"],orientation),orientation,threshold,cal))
-    options.sort(key=lambda x:x[0])
-    _,orientation,threshold,cal=options[0]
-    frozen={"qa":{"orientation":orientation,"threshold":threshold,"calibration":cal},
+    acquisition=json.loads((work/"qa-acquisition.json").read_text())
+    manifest=None
+    qa_status=acquisition["qa_status"]
+    if qa_status=="verified":
+        try:
+            manifest,tokenizer,model,torch=load(work)
+        except (ValueError,AssertionError,OSError,RuntimeError) as exc:
+            qa_status="BLOCKED_LOAD_"+type(exc).__name__
+            print("QA_LOAD_BLOCKED "+qa_status,flush=True)
+        else:
+            qa_status="MEASURED"
+            for orientation in ("question-first","context-first"):
+                rows=[(c,[propose(tokenizer,model,torch,c["question"],e,orientation) for e in c["evidence"]]) for c in dev]
+                threshold,cal=choose_threshold(rows,"qa")
+                qa_rows[orientation]=rows
+                options.append(((cal["unsupported"],-cal["correct_answered"],orientation),orientation,threshold,cal))
+            options.sort(key=lambda x:x[0])
+            _,orientation,threshold,cal=options[0]
+    frozen={"qa":({"orientation":orientation,"threshold":threshold,"calibration":cal} if qa_status=="MEASURED" else None),
             "relevance":{"threshold":rel_threshold,"calibration":rel_cal},
             "dev_sha256":digest(DEV.read_bytes()),"dev_answers_sha256":digest(DEV_ANS.read_bytes()),
             "holdout_sha256":digest(HOLDOUT.read_bytes()),
             "rule":"minimize unsupported DEV answers, maximize correct answered; fixed grid; no holdout tuning"}
     print("FROZEN_POLICY "+json.dumps(frozen),flush=True)
     result={"scope":"authored group-disjoint holdout, not independent human or final G2; publisher abstract DEV only; no product default change",
-            "model":manifest,"isolation":isolation,"frozen":frozen,
-            "dev":{"relevance":evaluate_fixed(relevance_dev,"relevance",rel_threshold),
-                   "qa":evaluate_fixed(qa_rows[orientation],"qa",threshold)},
+            "model":manifest,"qa_status":qa_status,"acquisition":acquisition,"isolation":isolation,"frozen":frozen,
+            "dev":{"relevance":evaluate_fixed(relevance_dev,"relevance",rel_threshold)},
             "qa_orientation_dev":[{"orientation":o,"threshold":t,"calibration":v} for _,o,t,v in options],
             "new_api_dispatches":0}
     held=heldout_cases(dev)
     result["holdout"]={
-        "relevance":evaluate_fixed([(c,cross([(c["question"],e) for e in c["evidence"]])) for c in held],"relevance",rel_threshold),
-        "qa":evaluate_fixed([(c,[propose(tokenizer,model,torch,c["question"],e,orientation) for e in c["evidence"]]) for c in held],"qa",threshold)}
+        "relevance":evaluate_fixed([(c,cross([(c["question"],e) for e in c["evidence"]])) for c in held],"relevance",rel_threshold)}
+    if qa_status=="MEASURED":
+        result["dev"]["qa"]=evaluate_fixed(qa_rows[orientation],"qa",threshold)
+        result["holdout"]["qa"]=evaluate_fixed([(c,[propose(tokenizer,model,torch,c["question"],e,orientation) for e in c["evidence"]]) for c in held],"qa",threshold)
+    # Use previously measured publisher cross-encoder logits, not a replay.
+    old=json.loads((ROOT/"docs/reports/execution/2026-12-15_Q04_PUBLISHER_CONTEXT_DIAGNOSIS_RECEIPT.json").read_text())["receipt"]
+    applied=[]
+    for row in old["cases"]:
+        score=row["arms"]["baseline"]["rerank"]["top_score"]
+        answered=rel_threshold is not None and score>rel_threshold
+        match=(row["arms"]["baseline"]["rerank"]["rank"]==1 if answered else not row["expected_answer"])
+        applied.append({"case":row["case"],"answered":answered,"match":match,"unsupported":answered and not match,
+                        "false_abstention":not answered and row["expected_answer"]})
+    result["publisher_relevance_replay"]={"source_run":49564761422,"threshold":rel_threshold,"cases":applied,
+        "matches":sum(x["match"] for x in applied),"unsupported":sum(x["unsupported"] for x in applied),
+        "false_abstentions":sum(x["false_abstention"] for x in applied)}
     # Publisher stage uses actual E5, fixed source pins and previous qrels.
     # This is DEV, never used to alter the frozen threshold in this run.
-    previous=json.loads(PRIOR.read_text())["receipt"]
-    qrels=json.loads(QRELS.read_text())
-    assert digest(QRELS.read_bytes())==previous["qrels_sha256"]
-    models=json.loads((ROOT/"packaging/model-manifest.json").read_text())["models"]
-    with TemporaryDirectory() as temp:
-        service=FactoryJobs(Path(temp)/"factory",Path(temp)/"registry.sqlite3",e5=work/"model"/models["e5"]["revision"])
-        try:
-            corpus,version,docs=stage(work,service,previous)
-            titles={name:next((b["text"] for b in data["sidecar"]["blocks"] if b["type"]=="heading"),"")
-                    for name,data in docs.items()}
-            rows=[]
-            for case in qrels:
-                q=case["question"]
-                v,hits=search_active(service.db,corpus,q,20,embedder=service.embedder,revision=models["e5"]["revision"])
-                assert v==version
-                row={"case":case["id"],"expected_answer":case["source"] is not None,"arms":{}}
+    if qa_status=="MEASURED" and acquisition["publisher_status"]=="verified":
+        previous=json.loads(PRIOR.read_text())["receipt"]
+        qrels=json.loads(QRELS.read_text())
+        assert digest(QRELS.read_bytes())==previous["qrels_sha256"]
+        models=json.loads((ROOT/"packaging/model-manifest.json").read_text())["models"]
+        with TemporaryDirectory() as temp:
+            service=FactoryJobs(Path(temp)/"factory",Path(temp)/"registry.sqlite3",e5=work/"model"/models["e5"]["revision"])
+            try:
+                corpus,version,docs=stage(work,service,previous)
+                titles={name:next((b["text"] for b in data["sidecar"]["blocks"] if b["type"]=="heading"),"")
+                        for name,data in docs.items()}
+                rows=[]
+                for case in qrels:
+                    q=case["question"]
+                    v,hits=search_active(service.db,corpus,q,20,embedder=service.embedder,revision=models["e5"]["revision"])
+                    assert v==version
+                    row={"case":case["id"],"expected_answer":case["source"] is not None,"arms":{}}
+                    for arm in ("quote","title_quote"):
+                        proposals=[propose(tokenizer,model,torch,q,c.quote,orientation,
+                            title=titles[c.source] if arm=="title_quote" else "") for c,_ in hits]
+                        chosen=select_proposal(proposals,threshold)
+                        out={"status":"no_evidence","witness_match":case["source"] is None,
+                             "numeric_span_match":case["source"] is None,"candidate_count":len(hits)}
+                        if chosen:
+                            i,p=chosen
+                            chunk=hits[i][0]
+                            assert citation_exact(asdict(chunk),docs)
+                            lo,hi=source_range(chunk,p)
+                            expected=case.get("number")
+                            # Numeric span proxy is stricter than witness co-occurrence.
+                            nums=re.findall(r"(?<![\d.,/٫٬])\d+(?:[.,/٫٬]\d+)*(?![\d.,/٫٬])",canonical(p.text))
+                            out.update(status="answered",witness_match=witness(chunk,case),
+                                numeric_span_match=witness(chunk,case) and expected in nums,
+                                margin=p.margin,chunk_sha256=digest(chunk.quote.encode()),span_sha256=digest(p.text.encode()),
+                                source=chunk.source,line=chunk.line,start=lo,end=hi)
+                        row["arms"][arm]=out
+                    rows.append(row)
+                result["publisher_dev"]={"cases":rows,"summary":{}}
                 for arm in ("quote","title_quote"):
-                    proposals=[propose(tokenizer,model,torch,q,c.quote,orientation,
-                        title=titles[c.source] if arm=="title_quote" else "") for c,_ in hits]
-                    chosen=select_proposal(proposals,threshold)
-                    out={"status":"no_evidence","witness_match":case["source"] is None,
-                         "numeric_span_match":case["source"] is None,"candidate_count":len(hits)}
-                    if chosen:
-                        i,p=chosen
-                        chunk=hits[i][0]
-                        assert citation_exact(asdict(chunk),docs)
-                        lo,hi=source_range(chunk,p)
-                        expected=case.get("number")
-                        # Numeric span proxy is stricter than witness co-occurrence.
-                        nums=re.findall(r"(?<![\d.,/٫٬])\d+(?:[.,/٫٬]\d+)*(?![\d.,/٫٬])",canonical(p.text))
-                        out.update(status="answered",witness_match=witness(chunk,case),
-                            numeric_span_match=witness(chunk,case) and expected in nums,
-                            margin=p.margin,chunk_sha256=digest(chunk.quote.encode()),span_sha256=digest(p.text.encode()),
-                            source=chunk.source,line=chunk.line,start=lo,end=hi)
-                    row["arms"][arm]=out
-                rows.append(row)
-            result["publisher_dev"]={"cases":rows,"summary":{}}
-            for arm in ("quote","title_quote"):
-                values=[row["arms"][arm] for row in rows]
-                result["publisher_dev"]["summary"][arm]={"witness_matches":sum(x["witness_match"] for x in values),
-                    "numeric_span_matches":sum(x["numeric_span_match"] for x in values),
-                    "false_answers":sum(x["status"]=="answered" and not row["expected_answer"] for x,row in zip(values,rows))}
-        finally:
-            service.close()
+                    values=[row["arms"][arm] for row in rows]
+                    result["publisher_dev"]["summary"][arm]={"witness_matches":sum(x["witness_match"] for x in values),
+                        "numeric_span_matches":sum(x["numeric_span_match"] for x in values),
+                        "false_answers":sum(x["status"]=="answered" and not row["expected_answer"] for x,row in zip(values,rows))}
+            finally:
+                service.close()
+    else:
+        result["publisher_dev"]={"status":"NOT_RUN_QA_OR_SOURCE_UNAVAILABLE"}
     result.update(elapsed_seconds=perf_counter()-begin,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     receipt.write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print("SPAN_QA_FINAL "+json.dumps(result,ensure_ascii=False),flush=True)
@@ -302,7 +332,22 @@ if __name__=="__main__":
     p.add_argument("--receipt",type=Path)
     args=p.parse_args()
     if args.action=="acquire":
-        acquire(args.work)
-        prepare_abstracts(args.work)
+        status={"qa_status":"NOT_RUN","publisher_status":"NOT_RUN"}
+        try:
+            acquire(args.work)
+        except Exception as exc:
+            status["qa_status"]="BLOCKED_"+type(exc).__name__
+            print("QA_ACQUISITION_BLOCKED "+status["qa_status"],flush=True)
+        else:
+            status["qa_status"]="verified"
+            try:
+                prepare_abstracts(args.work)
+            except Exception as exc:
+                status["publisher_status"]="BLOCKED_"+type(exc).__name__
+                print("PUBLISHER_ACQUISITION_BLOCKED "+status["publisher_status"],flush=True)
+            else:
+                status["publisher_status"]="verified"
+        (args.work/"qa-acquisition.json").write_text(json.dumps(status,indent=2))
+        print("QA_ACQUISITION "+json.dumps(status),flush=True)
     else:
         run(args.work,args.host_namespace,args.receipt)
