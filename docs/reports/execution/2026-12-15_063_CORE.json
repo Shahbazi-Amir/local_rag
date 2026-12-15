@@ -1,0 +1,21 @@
+{
+  "archive": {
+    "zip_sha256": "abb66a579458aa5786237bf6dc9f93636abdf2eb64c85c21a087f033f849303a",
+    "files": 31,
+    "archive_bytes": 56711
+  },
+  "cmp_exit": 0,
+  "install_exit": 0,
+  "smoke": {
+    "exit": 0,
+    "numpy": "1.24.3",
+    "python": "3.11.3",
+    "venv": true,
+    "network_denied": true,
+    "ready_without_active": false,
+    "ready_with_fixture_active": true,
+    "artifact_tamper_rejected": true,
+    "draft_members": 4,
+    "install_profile": "snapshot-core"
+  }
+}
