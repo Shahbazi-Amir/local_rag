@@ -246,3 +246,6 @@ Fast-forward main به 22b92ca2172453675c846040e41d44dff7cadcb3 موفق. [کن�
 
 ## Q08 قرارداد پیکره
 [گزارش](../reports/execution/2026-12-15_Q08_CORPUS_PREFLIGHT_FA.md)؛ CI NOT_RUN؛ دو مجموعه 100 مقاله واقعی هنوز احراز نشده‌اند. ادامه آزمون lifecycle مصنوعی 100+100 و Q09. API صفر.
+
+## Q08 چرخه ۲۰۰ سند مصنوعی
+[گزارش](../reports/execution/2026-12-15_Q08_SYNTHETIC_LIFECYCLE_FA.md)؛ CI NOT_RUN. بعد از نتیجه، Q09 کنترل ماتریس؛ مقیاس مقاله واقعی و مقصد مستقل باز. API صفر.
