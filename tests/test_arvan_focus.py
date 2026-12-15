@@ -59,3 +59,46 @@ class FocusTests(unittest.TestCase):
             answer = chat("نسخه؟", [(direct, 2), (extra, 1)], "version")
         self.assertEqual(answer.status, "answered")
         self.assertEqual(answer.claims[0].citations, (direct,))
+
+
+    def test_external_split_tables_rejected_before_budget_or_transport(self):
+        from dataclasses import replace
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from unittest.mock import Mock
+        from generation import GenerationError
+        from table_context import LEGACY
+        from test_table_context import make
+        header, row, _ = make()
+        legacy = replace(row, id="legacy", part="table"+LEGACY)
+        ordinary = chunk("public", "نسخهٔ 6.0.1")
+        all_evidence = (header, row, legacy, ordinary)
+        transport = Mock()
+        adapter = ArvanGemini(ArvanSettings(MODEL,"fixture"),transport)
+        pins = {item.id: chunk_pin(item) for item in all_evidence}
+        with TemporaryDirectory() as work:
+            ledger=Path(work)/"ledger.sqlite3"
+            chat=ArvanChat(adapter,ledger,None,"canary",{"version":pins},8192)
+            with patch("arvan_chat.run_once") as debit:
+                for evidence in ((row,), (header,), (legacy,), (row,header,ordinary)):
+                    with self.assertRaisesRegex(GenerationError,"split table evidence"):
+                        chat("پرسش",[(c,1) for c in evidence],"version")
+                with self.assertRaisesRegex(GenerationError,"differs from approved"):
+                    chat("پرسش",[(replace(row,quote="changed"),1)],"version")
+                debit.assert_not_called()
+            transport.assert_not_called()
+            self.assertFalse(ledger.exists())
+            request=chat.prepare("نسخه؟",[(ordinary,1)],"version")
+            self.assertEqual(request.evidence,(ordinary,))
+
+    def test_cache_structural_validation_before_numeric_filter(self):
+        from generation import GenerationError
+        source=chunk("a","نسخه 6.0.1")
+        adapter=ArvanGemini(ArvanSettings(MODEL,"fixture"),None,focused=True)
+        chat=ArvanChat(adapter,None,None,"canary",{"version":{"a":chunk_pin(source)}},8192)
+        data={"version":VERSION,"model":MODEL,"backend":"arvan","status":"answered",
+              "claims":[{"text":"نسخهٔ ۶.۰.۱","citations":[{"id":"a"},{"id":"a"}]}],
+              "usage":{"input_tokens":9,"output_tokens":8},"provider_response_id":"fixture"}
+        with patch("arvan_chat.run_once",return_value=data):
+            with self.assertRaises(GenerationError):
+                chat("نسخه؟",[(source,1)],"version")

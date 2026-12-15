@@ -204,3 +204,5 @@ Q05: [ممیزی orphan](../reports/execution/2026-12-15_Q05_ORPHAN_RETENTION_FA
 Q05: 905433d8e521c0f8c9d1238cdf290b9ce0b5fbb3، 49526340083 99/99 PASS؛ CLI retention fixture و حفظ همه ارجاعات/هویت، 49526340153 چهار قرارداد SUCCESS؛ مرورگر completed/success. [شواهد](../reports/execution/2026-12-15_Q05_ORPHAN_RETENTION_FA.md). R3-01..05/R4-04..05 PARTIAL، G3/G4 باز.
 
 Q05: [مرز HTTP](../reports/execution/2026-12-15_Q05_LOCAL_HTTP_FA.md) همه routeهای serve؛ CI NOT_RUN؛ R4 PARTIAL، G4 باز.
+
+Q05/Q04: [external guard](../reports/execution/2026-12-15_Q05_EXTERNAL_GUARD_FA.md) رد split table پیش از dispatch، اعتبار cache؛ CI NOT_RUN؛ R2/R4 PARTIAL.

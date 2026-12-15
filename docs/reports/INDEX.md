@@ -91,3 +91,5 @@
 - [Q05 — ممیزی و نگهداشت فایل‌های بدون مرجع](execution/2026-12-15_Q05_ORPHAN_RETENTION_FA.md)
 
 - [Q05 — مرز HTTP محلی](execution/2026-12-15_Q05_LOCAL_HTTP_FA.md)
+
+- [Q05 — مرز ارسال خارجی](execution/2026-12-15_Q05_EXTERNAL_GUARD_FA.md)

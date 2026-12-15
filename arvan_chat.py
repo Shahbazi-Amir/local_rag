@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from arvan import ArvanGemini, ArvanSettings, MODEL, post_arvan
 from arvan_pilot import (CANARY, LEDGER, ROOT, build_cases, canonical, canary_checkpoint_key,
                          verify_approval)
-from generation import Claim, GenerationError, GenerationResult, Usage, VERSION
+from generation import Claim, GenerationError, GenerationResult, Usage, VERSION, validate_result_evidence
 from generation_context import select_context
 from knowledge_ingest import is_ocr_part
 from pilot_budget import run_once
@@ -67,6 +67,12 @@ class ArvanChat:
         if any(approved.get(chunk.id) != chunk_pin(chunk) for chunk in evidence):
             raise GenerationError("evidence differs from approved external snapshot")
 
+        # The approved external request contract predates split tables. Do not
+        # silently append headers, remove a row, or spend a dispatch on context
+        # that the response boundary would reject. Check ALL pins first.
+        from table_context import role
+        if any(role(chunk) is not None for chunk in evidence):
+            raise GenerationError("split table evidence is not supported by the approved external contract")
         evidence = tuple(chunk for chunk in evidence if not is_ocr_part(chunk.part))
 
         def render(prompt, chunks):
@@ -100,11 +106,13 @@ class ArvanChat:
                            for row in data["claims"])
         except (KeyError, TypeError) as exc:
             raise GenerationError("cached citation not in approved evidence") from exc
+        result = GenerationResult(data["backend"], data["model"], data["status"], claims, "generative",
+                                  Usage(**data["usage"]), data["provider_response_id"])
+        validate_result_evidence(result, request.evidence)
         if self.adapter.focused:
             claims = retain_numeric_support(claims)
         status = "answered" if claims else "no_evidence"
-        return GenerationResult(data["backend"], data["model"], status, claims, "generative",
-                                Usage(**data["usage"]), data["provider_response_id"])
+        return validate_result_evidence(replace(result, status=status, claims=claims), request.evidence)
 
 
 def load_arvan_chat(path, expected_sha, *, ledger=None):
