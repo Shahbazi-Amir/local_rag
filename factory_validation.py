@@ -146,3 +146,55 @@ def check_query_limits(embedder, question, normalization, check=None):
         if str(exc) == "embedding_block_too_long":
             raise ValueError("embedding_query_too_long") from exc
         raise
+
+
+def _verify_gguf_file(path, pin, check=None):
+    """Stream the audited weight, check exact format/size/SHA before native load."""
+    import os
+    import stat
+    from hashlib import sha256
+
+    if (type(pin.get("bytes")) is not int or pin["bytes"] <= 4
+            or not re.fullmatch(r"[a-f0-9]{64}", pin.get("sha256", ""))):
+        raise ValueError("gguf_pin_invalid")
+    try:
+        # HF blob symlinks are accepted only after resolving and hashing target.
+        target = Path(path).resolve(strict=True)
+        if not stat.S_ISREG(target.stat().st_mode):
+            raise ValueError("gguf_file_invalid")
+        fd = os.open(target, os.O_RDONLY | os.O_NOFOLLOW)
+        with os.fdopen(fd, "rb") as stream:
+            before = os.fstat(stream.fileno())
+            if not stat.S_ISREG(before.st_mode) or before.st_size != pin["bytes"]:
+                raise ValueError("gguf_size_mismatch")
+            if stream.read(4) != b"GGUF":
+                raise ValueError("gguf_format_mismatch")
+            stream.seek(0)
+            digest = sha256()
+            while block := stream.read(1024**2):
+                if check:
+                    check()
+                digest.update(block)
+            after = os.fstat(stream.fileno())
+            current = target.stat()
+            identity = lambda st: (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+            if identity(before) != identity(after) or identity(before) != identity(current):
+                raise ValueError("gguf_changed_during_verification")
+            if digest.hexdigest() != pin["sha256"]:
+                raise ValueError("gguf_sha_mismatch")
+        return target
+    except OSError as exc:
+        raise ValueError("gguf_file_missing") from exc
+
+
+def verify_local_gguf(path, check=None):
+    import json
+    manifest = json.loads((Path(__file__).resolve().parent / "packaging/model-manifest.json").read_bytes())
+    return _verify_gguf_file(path, manifest["models"]["qwen"], check=check)
+
+
+def load_pinned_gguf(path, *, check=None, **options):
+    # No native import/parse before the exact public weight is verified.
+    target = verify_local_gguf(path, check=check)
+    from llama_cpp import Llama
+    return Llama(model_path=str(target), **options)

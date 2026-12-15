@@ -95,3 +95,5 @@
 - [Q05 — مرز ارسال خارجی](execution/2026-12-15_Q05_EXTERNAL_GUARD_FA.md)
 
 - [Q05 — مرجع مستقل بازیابی](execution/2026-12-15_Q05_RESTORE_AUTHORITY_FA.md)
+
+- [Q06 — احراز وزن GGUF](execution/2026-12-15_Q06_GGUF_PINS_FA.md)

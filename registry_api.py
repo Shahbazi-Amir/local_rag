@@ -222,12 +222,13 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
                 from knowledge_chat import local_backend
 
                 def load_local():
-                    from llama_cpp import Llama
-                    llm = stack.enter_context(closing(Llama(
-                        model_path=str(args.gguf.resolve()), n_ctx=2048, n_threads=THREADS,
+                    from factory_validation import load_pinned_gguf
+                    from light_runtime import checkpoint
+                    llm = stack.enter_context(closing(load_pinned_gguf(
+                        args.gguf, check=checkpoint, n_ctx=2048, n_threads=THREADS,
                         n_threads_batch=THREADS, n_batch=BATCH_SIZE, n_gpu_layers=0, verbose=False,
                     )))
-                    return local_backend(llm, args.gguf.name)
+                    return local_backend(llm, "Qwen2-1.5B-Instruct-Q4_K_M")
 
                 local_generate = None
                 if not factory:

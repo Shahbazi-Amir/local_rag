@@ -40,7 +40,8 @@ def main():
     for row in (ROOT / e5["files_sha256"]).read_text().splitlines():
         digest, relative = row.split(maxsplit=1)
         verify_hash(args.e5 / relative, digest)
-    verify_hash(args.gguf, manifest["qwen"]["sha256"])
+    from factory_validation import verify_local_gguf, load_pinned_gguf
+    verify_local_gguf(args.gguf)
 
     torch = configure_torch()
     from sentence_transformers import SentenceTransformer
@@ -71,9 +72,7 @@ def main():
         del jobs, embedder
         collect()
 
-        from llama_cpp import Llama
-
-        with closing(Llama(model_path=str(args.gguf.resolve()), n_ctx=1024, n_threads=THREADS,
+        with closing(load_pinned_gguf(args.gguf, n_ctx=1024, n_threads=THREADS,
                            n_threads_batch=THREADS, n_batch=BATCH_SIZE, n_gpu_layers=0,
                            seed=0, verbose=False)) as llm:
             generated = answer(llm, question, hits)
