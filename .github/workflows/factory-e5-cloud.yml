@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'tests/factory_e5_cloud.py'
+      - 'tests/factory_q03_cloud.py'
       - '.github/workflows/factory-e5-cloud.yml'
   workflow_dispatch:
 permissions:
@@ -42,11 +43,11 @@ jobs:
           python -m pip freeze
       - name: Fetch and verify only pinned public E5 files
         run: python -B tests/factory_e5_cloud.py download --target "$RUNNER_TEMP/model"
-      - name: Real E5 local-only inference and Factory lifecycle
+      - name: Real E5 mixed-format delta, rebuild, and reload
         env:
           HF_HUB_OFFLINE: '1'
           TRANSFORMERS_OFFLINE: '1'
-        run: python -B tests/factory_e5_cloud.py run --target "$RUNNER_TEMP/model" --receipt "$RUNNER_TEMP/e5-receipt.json"
+        run: python -B tests/factory_q03_cloud.py --target "$RUNNER_TEMP/model" --receipt "$RUNNER_TEMP/e5-receipt.json"
       - uses: actions/upload-artifact@v4
         with:
           name: factory-e5-cloud-receipt

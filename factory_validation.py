@@ -81,3 +81,52 @@ def verify_encoder_pins(model, revision, pins, check=None):
             raise ValueError("encoder_file_missing") from exc
         if actual != expected:
             raise ValueError("encoder_sha_mismatch")
+
+
+def table_passage_spans(embedder, text, *, check=None):
+    """Keep fitting tables atomic; split oversized Markdown tables on whole rows.
+
+    All returned ranges are exact, contiguous slices of the reviewed text.
+    The header and separator stay together. No synthetic repeated headers,
+    no partial rows, no guessed cell coordinates, and no truncation.
+    A single oversized row fails closed, as do ambiguous table boundaries.
+    """
+    from document_conversion import DIVIDER
+    from knowledge import normalize_persian
+    from local_rag import normalize as encoder_normalize
+
+    def fits(value):
+        try:
+            check_embedding_limits(embedder, ["passage: " + encoder_normalize(
+                normalize_persian(value, "persian.v2").text)], check=check)
+            return True
+        except ValueError as exc:
+            if str(exc) != "embedding_block_too_long":
+                raise
+            return False
+
+    if fits(text):
+        return [(0, len(text))]
+    lines = text.splitlines(keepends=True)
+    if (len(lines) < 3 or not DIVIDER.fullmatch(lines[1])
+            or any("|" not in line or not line.strip() for line in lines)):
+        raise ValueError("embedding_table_structure_unverified")
+    units = [lines[0] + lines[1], *lines[2:]]
+    spans = []
+    start = end = 0
+    for unit in units:
+        if check:
+            check()
+        next_end = end + len(unit)
+        # Limit the size of intermediate tokenizer calls as well.
+        if end > start and not fits(text[start:next_end]):
+            spans.append((start, end))
+            start = end
+        if start == end and not fits(unit):
+            raise ValueError("embedding_table_row_too_long")
+        end = next_end
+    if end > start:
+        spans.append((start, end))
+    if end != len(text):
+        raise ValueError("embedding_table_structure_unverified")
+    return spans

@@ -67,3 +67,5 @@
 - [Q02 — اصلاح موضعی علمی و حفظ استناد](execution/2026-12-15_Q02_LOCATED_REVIEW_FA.md)
 
 - [Q02 — مداخله کنترل‌شده متن و Unicode](execution/2026-12-15_Q02_TEXT_FLAGS_FA.md)
+
+- [Q03 — جدول بلند و دلتا/rebuild کارخانه](execution/2026-12-15_Q03_FACTORY_DELTA_FA.md)

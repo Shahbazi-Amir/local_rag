@@ -20,7 +20,7 @@ from conversion_archive import ArchiveLimits, BLOCK, SUPPORTED, stage_zip
 from document_conversion import SCHEMA, markdown_blocks, render_blocks
 from factory_corrections import correct_located_pdf, numeric_audit
 from factory_validation import (check_embedding_limits, has_unconverted_office_math,
-                                source_name, verify_private_file, verify_encoder_pins)
+                                source_name, verify_private_file, verify_encoder_pins, table_passage_spans)
 from light_runtime import ResourceStop, checkpoint, close_group
 from scientific_conversion import has_unmapped_glyphs, apply_layout_candidates
 
@@ -501,6 +501,7 @@ class FactoryJobs:
         from local_rag import Chunk, chunk_spans, normalize
 
         prepared, lineage, seen_sources = [], {}, set()
+        table_ids = set()
         for ident, ref in sorted(job["membership"].items()):
             self._check()
             path = self._doc_path(ident)
@@ -538,6 +539,8 @@ class FactoryJobs:
                     chunk = Chunk(cid, name, source["sha256"], n, offset + start, offset + end, quote,
                                   part, sidecar["parser"], tuple(box) if box else None)
                     prepared.append((chunk, replace(chunk, quote=text_for_search)))
+                    if block["type"] == "table":
+                        table_ids.add(cid)
             if len(prepared) == before:
                 raise ValueError("empty_document")
         if not prepared:
@@ -547,6 +550,28 @@ class FactoryJobs:
             self._mark(job, step="loading_model", chunks=len(prepared))
             self.embedder = self.loader()
         self._mark(job, step="validating_token_lengths", chunks=len(prepared))
+        expanded, split_tables = [], 0
+        for chunk, copy in prepared:
+            self._check()
+            if chunk.id not in table_ids:
+                expanded.append((chunk, copy))
+                continue
+            spans = table_passage_spans(self.embedder, chunk.quote, check=self._check)
+            if spans == [(0, len(chunk.quote))]:
+                expanded.append((chunk, copy))
+                continue
+            split_tables += 1
+            for lo, hi in spans:
+                quote = chunk.quote[lo:hi]
+                identity = sha256(f"{chunk.id}:table-row-spans.v1:{lo}:{hi}".encode()).hexdigest()
+                # Whole table bbox remains the conservative source region; offsets
+                # identify the exact row group within the original/reviewed block.
+                piece = replace(chunk, id=identity, start=chunk.start + lo,
+                                end=chunk.start + hi, quote=quote,
+                                part=chunk.part + ":table-row-span")
+                expanded.append((piece, replace(piece, quote=normalize_persian(quote, "persian.v2").text)))
+        prepared = expanded
+        self._mark(job, step="validating_token_lengths", chunks=len(prepared), split_tables=split_tables)
         check_embedding_limits(self.embedder, ("passage: " + normalize(copy.quote) for _, copy in prepared),
                                check=self._check)
         previous = active_dense_index(self.db, job["corpus"]) if self.db.exists() else None

@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 
 from factory_validation import (check_embedding_limits, has_unconverted_office_math,
-                                source_name, verify_private_file, verify_encoder_pins)
+                                source_name, verify_private_file, verify_encoder_pins, table_passage_spans)
 
 
 class FactoryValidationTests(unittest.TestCase):
@@ -48,6 +48,27 @@ class FactoryValidationTests(unittest.TestCase):
         self.assertFalse(calls[0][1]['truncation'])
         with self.assertRaisesRegex(ValueError, 'embedding_block_too_long'):
             check_embedding_limits(model, ['passage: a b c'])
+
+    def test_table_row_spans_preserve_exact_text_and_budget(self):
+        def tokenizer(text, **options):
+            self.assertFalse(options["truncation"])
+            return {"input_ids": list(range(len(text.split()) + 2))}
+        model = SimpleNamespace(tokenizer=tokenizer, max_seq_length=16)
+        text = "| نمونه | عدد |\n| --- | --- |\n" + "".join(
+            f"| ردیف {i} | {100 + i} |\n" for i in range(12))
+        spans = table_passage_spans(model, text)
+        self.assertGreater(len(spans), 1)
+        self.assertEqual("".join(text[a:b] for a, b in spans), text)
+        self.assertTrue(all(b == len(text) or text[b-1] == "\n" for a, b in spans))
+        self.assertIn("| --- | --- |", text[slice(*spans[0])])
+        for a, b in spans:
+            check_embedding_limits(model, ["passage: " + text[a:b]])
+        with self.assertRaisesRegex(ValueError, "embedding_table_row_too_long"):
+            table_passage_spans(model, text + "| " + "واژه " * 25 + "| عدد |\n")
+        short = "| نمونه | عدد |\n| --- | --- |\n"
+        self.assertEqual(table_passage_spans(model, short), [(0, len(short))])
+        with self.assertRaisesRegex(ValueError, "embedding_table_structure_unverified"):
+            table_passage_spans(model, "not a table " * 30)
 
     def test_raw_office_math_not_validated_as_latex(self):
         self.assertTrue(has_unconverted_office_math([{"part": "paragraph:1:office-math:1", "text": "raw"}]))

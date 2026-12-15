@@ -15,6 +15,8 @@
     source_metadata_mismatch:'اطلاعات منشأ سند ناسازگار است.',
     duplicate_source_membership:'دو سند با مسیر منبع یکسان انتخاب شده‌اند. فقط نسخهٔ مدنظر را نگه دارید.',
     embedding_block_too_long:'یک بلوک از ظرفیت توکن مدل بزرگ‌تر است. ابتدا جدول یا متن را با حفظ ساختار در بازبینی بخش‌بندی کنید.',
+    embedding_table_row_too_long:'یک ردیف کامل جدول از ظرفیت مدل بزرگ‌تر است؛ با حفظ منشأ به بازبینی برگردید.',
+    embedding_table_structure_unverified:'مرز ردیف‌های جدول قابل تأیید نیست؛ ساخت دانش متوقف شد.',
     index_tokenizer_unavailable:'توکن‌ساز مدل برای کنترل طول بلوک در دسترس نیست.',
     office_math_correction_required:'فرمول Office Math هنوز به LaTeX تبدیل نشده است. ابتدا متن اصلاحی و یادداشت بازبینی ثبت کنید.',
     empty_document:'یکی از سندها قطعهٔ قابل ایندکس ندارد.',
