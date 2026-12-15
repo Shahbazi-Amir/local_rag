@@ -152,3 +152,5 @@
 
 - [رسید واقعی ممیزی و پاسخ چکیده ناشر](execution/2026-12-15_Q02_Q04_PUBLISHER_REVIEW_RECEIPT.json)
 - [رسید واقعی ممیزی نگاشت رقم](execution/2026-12-15_Q02_EMBEDDED_DIGIT_AUDIT_RECEIPT.json)
+
+- [Q04 — تشخیص Context و مقایسه شاهد چکیده ناشر](execution/2026-12-15_Q04_PUBLISHER_CONTEXT_DIAGNOSIS_FA.md)
