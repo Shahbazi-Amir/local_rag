@@ -189,7 +189,13 @@ def main():
                         raise AssertionError("stale factory draft was accepted")
                     page.screenshot(path=out / "knowledge-build.png", full_page=True)
                     page.get_by_role("link", name="رفتن به نسخه‌ها").click()
-                    page.get_by_role("button", name="فعال‌سازی آزمایشی").click()
+                    with page.expect_response(lambda r:r.url.endswith("/versions") and r.request.method=="POST") as activation:
+                        page.get_by_role("button", name="فعال‌سازی آزمایشی").click()
+                    response=activation.value
+                    origin=response.request.header_value("origin")
+                    fetch_site=response.request.header_value("sec-fetch-site")
+                    print("Native local form:",response.status,"origin_matches",origin==url,"fetch_site",fetch_site,flush=True)
+                    assert response.status==200 and origin==url and fetch_site=="same-origin"
                     expect(page.get_by_role("status")).to_contain_text("نسخهٔ فعال پایلوت تغییر کرد")
                     assert active_versions(db) == [{"corpus_id":"fixture", "active_id":draft["id"]}]
                     page.screenshot(path=out / "versions.png", full_page=True)

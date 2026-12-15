@@ -71,7 +71,8 @@ def factory_application(service, older, generator):
                         '<p class="muted">جست‌وجوی محلی فقط متن شاهد را نشان می‌دهد و جایگزین پاسخ مولد نیست.</p></section>' + body)
             elif path == "/versions":
                 body = body.replace("<table>", '<div class="scroll"><table>', 1).replace("</table>", "</table></div>", 1)
-            return reply(start, shell(path, token, body), status, "text/html")
+            return reply(start, shell(path, token, body), status, "text/html",
+                         headers=[("Referrer-Policy", "same-origin")])
         start(status, headers)
         return [raw]
 

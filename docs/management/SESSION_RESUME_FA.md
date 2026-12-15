@@ -301,3 +301,6 @@ PDF preview: 129/129 PASS؛ browser fixture فاقد wrapper امنیتی produc
 
 ## Q02 تشخیص نگاشت رقم
 [گزارش](../reports/execution/2026-12-15_Q02_EMBEDDED_DIGIT_AUDIT_FA.md)؛ CI NOT_RUN. probe مستقل دو مقاله؛ پس از نتیجه درباره هشدار محصول تصمیم بگیر. ارزیابی ناشر 49549642302 و مرورگر preview را بخوان. API صفر.
+
+## Q01/Q05 فرم بومی
+[گزارش](../reports/execution/2026-12-15_FACTORY_NATIVE_FORM_ORIGIN_FA.md)؛ 49550409800 تصویر و cross-site PASS ولی فرم فعال‌سازی 403؛ اصلاح same-origin فقط HTML فرم. CI NOT_RUN. اجرای ناشر 49549642302 SUCCESS، علمی 3/11؛ رسید بعدی. API صفر.

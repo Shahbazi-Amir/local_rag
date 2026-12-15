@@ -145,3 +145,5 @@
 - [مقابله اصل صفحه PDF در محصول](execution/2026-12-15_Q02_PDF_PAGE_COMPARISON_FA.md)
 
 - [ممیزی نگاشت رقم فونت PDF](execution/2026-12-15_Q02_EMBEDDED_DIGIT_AUDIT_FA.md)
+
+- [اصلاح فرم بومی و Origin محلی](execution/2026-12-15_FACTORY_NATIVE_FORM_ORIGIN_FA.md)

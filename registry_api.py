@@ -151,6 +151,11 @@ def application(db_path, generate=None, jobs=None, *, versions=None):
                             '<button>جست‌وجو در نسخهٔ فعال</button></form><table><thead><tr>'
                             '<th>پیکره</th><th>نسخهٔ مدل</th><th>قطعه‌ها</th><th>وضعیت</th>'
                             f'</tr></thead><tbody>{rows}</tbody></table></main></html>')
+        # A browser form POST from a no-referrer document can have Origin: null.
+        # Keep cross-origin referrers suppressed while preserving the local
+        # origin for native forms. The local boundary still rejects null.
+        if media == "text/html" and path in ("/versions", "/chat", "/import"):
+            headers.append(("Referrer-Policy", "same-origin"))
         headers.append(("Content-Type", f"{media}; charset=utf-8"))
         start_response(status, headers)
         return [body.encode()]

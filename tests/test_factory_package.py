@@ -89,6 +89,12 @@ class FactoryPackageTests(unittest.TestCase):
                 self.assertEqual(denied.exception.code, 403)
                 self.assertIn("جست‌وجوی شواهد", read("/chat").decode())
                 self.assertIn("نسخه", read("/versions").decode())
+                with urlopen(url + "/versions", timeout=10) as res:
+                    self.assertEqual(res.headers["Referrer-Policy"], "same-origin")
+                for invalid_origin in ("null", "https://not-local.example"):
+                    with self.assertRaises(HTTPError) as denied:
+                        urlopen(Request(url + "/versions", headers={"Origin":invalid_origin}),timeout=10)
+                    self.assertEqual(denied.exception.code,403)
                 api = "/factory/api/"
                 state = json.loads(read(api + "state"))
                 self.assertFalse(state["gemini"] or state["generation_configured"] or state["index_configured"] or state["reranker_configured"])
