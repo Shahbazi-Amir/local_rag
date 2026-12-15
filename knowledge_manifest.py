@@ -16,7 +16,7 @@ def build_txt_manifest(corpus_id, paths):
     return manifest_for_prepared(corpus_id, prepare_txt(corpus_id, paths))
 
 
-def manifest_for_prepared(corpus_id, prepared, schema="txt-membership.v1"):
+def manifest_for_prepared(corpus_id, prepared, schema="txt-membership.v1", normalization="persian.v1"):
     members = []
     for original, normalized in prepared:
         member = {
@@ -32,7 +32,7 @@ def manifest_for_prepared(corpus_id, prepared, schema="txt-membership.v1"):
         members.append(member)
     payload = {
         "schema_version": schema,
-        "normalization": "persian.v1",
+        "normalization": normalization,
         "corpus_id": corpus_id,
         "members": members,
     }

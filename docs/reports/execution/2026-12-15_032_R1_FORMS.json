@@ -1,0 +1,10 @@
+{
+  "exit": 0,
+  "policy": "persian.v2",
+  "ligature_span": [
+    5,
+    6
+  ],
+  "snapshot_sha256": "d13bf99043e25bdf13aa92620ed01658a02500531486e237cf7ed09ebf50ceb6",
+  "original_locator_preserved": true
+}

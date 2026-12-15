@@ -43,9 +43,10 @@ def _validate(index):
                 or chunk.start < 0 or chunk.end <= chunk.start
                 or chunk.end - chunk.start != len(chunk.quote)):
             raise ValueError("invalid snapshot locator")
-    prepared = [(chunk, replace(chunk, quote=normalize_persian(chunk.quote).text))
+    policy = index.manifest["normalization"]
+    prepared = [(chunk, replace(chunk, quote=normalize_persian(chunk.quote, policy).text))
                 for chunk in index.chunks]
-    if manifest_for_prepared(index.manifest["corpus_id"], prepared, schema) != index.manifest:
+    if manifest_for_prepared(index.manifest["corpus_id"], prepared, schema, policy) != index.manifest:
         raise ValueError("snapshot chunks differ from ordered membership manifest")
     vectors = index.vectors
     if (vectors.shape != (len(index.chunks), 384) or vectors.dtype.kind != "f"

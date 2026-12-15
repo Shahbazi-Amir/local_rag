@@ -12,7 +12,7 @@ from local_rag import Chunk, chunk_spans
 
 
 def build_part_index(embedder, model_revision, corpus_id, paths, previous=None, *,
-                     checkpoint=None, batch_size=32, quality_report=None, pdf_tables=False, pdf_ocr_language=None, pdf_order="native"):
+                     checkpoint=None, batch_size=32, quality_report=None, pdf_tables=False, pdf_ocr_language=None, pdf_order="native", normalization="persian.v1"):
     paths = sorted(paths, key=lambda path: path.name)
     if not corpus_id.strip() or len({path.name for path in paths}) != len(paths):
         raise ValueError("require a corpus identity and unique source names")
@@ -37,7 +37,7 @@ def build_part_index(embedder, model_revision, corpus_id, paths, previous=None, 
             ) if part in bounds else None
             for start, end in chunk_spans(text, 320, 48):
                 quote = text[start:end]
-                normalized = normalize_persian(quote).text
+                normalized = normalize_persian(quote, normalization).text
                 if not normalized:
                     continue
                 identity = [corpus_id, result.source, result.source_sha256,
@@ -54,5 +54,5 @@ def build_part_index(embedder, model_revision, corpus_id, paths, previous=None, 
                                                  "quality_rejected"))
     return (build_prepared_index(embedder, model_revision, corpus_id, prepared, previous,
                                  checkpoint=checkpoint, batch_size=batch_size,
-                                 schema="part-membership.v1"),
+                                 schema="part-membership.v1", normalization=normalization),
             tuple(quarantined))

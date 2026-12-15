@@ -19,7 +19,7 @@ class DenseIndex:
     def search(self, embedder, model_revision, questions, top_k):
         if model_revision != self.model_revision:
             raise ValueError("query encoder revision differs from index revision")
-        normalized = [normalize_persian(question).text for question in questions]
+        normalized = [normalize_persian(question, self.manifest["normalization"]).text for question in questions]
         if any(not question for question in normalized):
             raise ValueError("question is empty after normalization")
         queries = encode_e5(embedder, ["query: " + normalize(q) for q in normalized])
@@ -34,12 +34,12 @@ def build_dense_index(embedder, model_revision, corpus_id, paths, previous=None,
 
 
 def build_prepared_index(embedder, model_revision, corpus_id, prepared, previous=None, *,
-                         checkpoint=None, batch_size=32, schema="txt-membership.v1"):
+                         checkpoint=None, batch_size=32, schema="txt-membership.v1", normalization="persian.v1"):
     import numpy as np
 
     if not model_revision:
         raise ValueError("an encoder revision is required")
-    manifest = manifest_for_prepared(corpus_id, prepared, schema)
+    manifest = manifest_for_prepared(corpus_id, prepared, schema, normalization)
     chunks = tuple(original for original, _ in prepared)
     reusable = {}
     if previous is not None:
@@ -54,7 +54,7 @@ def build_prepared_index(embedder, model_revision, corpus_id, prepared, previous
                         zip(previous.chunks, previous.vectors, strict=True)
                         if chunk.id in unchanged and chunk.id in matching}
     if previous is not None and previous.model_revision == model_revision and schema == "part-membership.v1":
-        previous_by_text = {normalize(normalize_persian(chunk.quote).text): vector
+        previous_by_text = {normalize(normalize_persian(chunk.quote, normalization).text): vector
                             for chunk, vector in zip(previous.chunks, previous.vectors, strict=True)}
         for original, copy in prepared:
             key = normalize(copy.quote)

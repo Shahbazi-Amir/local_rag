@@ -12,8 +12,8 @@ from knowledge_manifest import compare_membership, verify_manifest
 TOKENIZER = "persian-lexical.v1"
 
 
-def tokens(text):
-    return re.findall(r"[^\W_]+", normalize_persian(text).text.casefold())
+def tokens(text, policy="persian.v1"):
+    return re.findall(r"[^\W_]+", normalize_persian(text, policy).text.casefold())
 
 
 @dataclass(frozen=True)
@@ -29,7 +29,7 @@ class SparseIndex:
         k1, b = 1.2, 0.30
         size = len(self.chunks)
         average = sum(self.lengths.values()) / size if size else 0
-        for term in sorted(set(tokens(question))):
+        for term in sorted(set(tokens(question, self.manifest["normalization"]))):
             postings = self.postings.get(term, {})
             df = len(postings)
             if not df:
@@ -54,7 +54,7 @@ def build_sparse_index(dense, previous=None):
         reusable = {chunk_id: old[chunk_id] for chunk_id in delta["unchanged"]}
     counts = {
         chunk.id: (previous.term_counts[chunk.id] if reusable.get(chunk.id) == chunk
-                   else Counter(tokens(chunk.quote)))
+                   else Counter(tokens(chunk.quote, dense.manifest["normalization"])))
         for chunk in dense.chunks
     }
     return _assemble(dense, counts)

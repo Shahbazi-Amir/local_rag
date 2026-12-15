@@ -86,8 +86,10 @@ class NormalizedText:
         return self.spans[start][0], self.spans[end - 1][1]
 
 
-def normalize_persian(text):
+def normalize_persian(text, policy="persian.v1"):
     """Normalize Persian text, leaving digits and original source text intact."""
+    if policy not in ("persian.v1", "persian.v2"):
+        raise ValueError("unknown Persian normalization policy")
     controls = "\ufeff\u200e\u200f\u2060"
     output = []
     spans = []
@@ -116,10 +118,13 @@ def normalize_persian(text):
         else:
             while index < len(text) and unicodedata.category(text[index]).startswith("M"):
                 index += 1
-            char = unicodedata.normalize("NFC", text[start:index]).translate(PERSIAN_LETTERS)
+            segment = text[start:index]
+            if policy == "persian.v2" and ("\ufb50" <= char <= "\ufdff" or "\ufe70" <= char <= "\ufefc"):
+                segment = unicodedata.normalize("NFKC", segment)
+            char = unicodedata.normalize("NFC", segment).translate(PERSIAN_LETTERS)
         output.extend(char)
         spans.extend([(start, index)] * len(char))
     if output and output[-1] == " ":
         output.pop()
         spans.pop()
-    return NormalizedText("".join(output), tuple(spans))
+    return NormalizedText("".join(output), tuple(spans), policy)
