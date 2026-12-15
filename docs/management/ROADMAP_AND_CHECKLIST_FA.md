@@ -28,15 +28,15 @@ DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد 
 | R2-05 | PARTIAL | Golden/qrel جدید، شاهد و داوری مستقل؛ split Dev/Test گروه‌بندی‌شده | F06/F21 |
 | R2-06 | PARTIAL | Recall/MRR/nDCG، پوشش Hybrid، کیفیت citation/claim، فارسی و no-answer | F15/F16 |
 | R2-07 | TODO | پژوهش گلوگاه و آزمایش منفی؛ regression مالی مجاز؛ گیت کیفیت | F16/F17 |
-| R3-01 | TODO | registry پیکره/نسخه، Stage/Confirm، job/checkpoint و idempotency | A30/A32/F16 |
+| R3-01 | PARTIAL | registry پیکره/نسخه، Stage/Confirm، job/checkpoint و idempotency | A30/A32/F16 |
 | R3-02 | TODO | افزودن/اصلاح/حذف، delta و cache invalidation | R1-06 |
 | R3-03 | TODO | publish اتمیک، job رقیب، شکست stage و حفظ active | R3-01/02 و G2 |
 | R3-04 | TODO | حذف از dense/sparse/context/citation/cache؛ retention و منع rollback داده ممنوع | R3-02/03 |
 | R3-05 | TODO | rollback مجاز و restore، consistency manifest | R3-03/04 |
-| R4-01 | TODO | API/DTO نسخه‌دار، errors، health/readiness/capability | A27/A28/F17 |
-| R4-02 | TODO | DB/migration/ledger، ownership/auth مطابق دامنه مصوب | A27/A32/A41 |
+| R4-01 | PARTIAL | API/DTO نسخه‌دار، errors، health/readiness/capability | A27/A28/F17 |
+| R4-02 | PARTIAL | DB/migration/ledger، ownership/auth مطابق دامنه مصوب | A27/A32/A41 |
 | R4-03 | TODO | UI چت RTL، تاریخچه، استناد، retry/cancel، mobile/keyboard | A24–A29 |
-| R4-04 | TODO | پنل ورود گروهی، پیشرفت واقعی، Stage/Confirm، dashboard و نسخه | A30/A31/R3 |
+| R4-04 | PARTIAL | پنل ورود گروهی، پیشرفت واقعی، Stage/Confirm، dashboard و نسخه | A30/A31/R3 |
 | R4-05 | TODO | journey browser→API→engine→citation→DB؛ خطا و isolation | R4-01..04 |
 | R5-01 | PARTIAL | backend بومی Mac، GGUF و مدل کاندیدا، hash/license/CPU؛ Qwen smoke موجود | K50/K51/PILOT_RUN |
 | R5-02 | PARTIAL | benchmark Mac: TTFT، tokens/s، p50/p95، RSS، context و فشار حافظه؛ دو اجرای کوچک قبلی کافی نیست | R5-01 |
@@ -91,4 +91,8 @@ R0 سپس R1/R2 با DTO مشترک، سپس R3/R4؛ UI/DB مستقل می‌ت�
 
 ## به‌روزرسانی ناظر پس از checkpoint 027 — ۱۵ دسامبر ۲۰۲۶
 مبنا 5e9c2d8a9026cb744f7bd5465aed6ec5ae32026e. R1-02/04/06 و R2-01/02/03 از TODO به PARTIAL: استخراج چندفرمتی، مقایسه پوشش chunking، rebuild دو پیکره داخلی، سه بازوی retrieval، rerank و Context محلی شواهد اجرایی محدود دارند. سایر موارد بدون تغییر. G0A/G1/G2 باز: رسید صورتحساب آروان، داوری PDF چندستونی/اسکن و جدول، qrels مستقل و کیفیت تولید مولد بازند. [گزارش مستقل تجمیعی چرخه‌های 012 تا 027](../reports/supervision/2026-12-15_028_FA.md).
+
+
+## به‌روزرسانی ناظر پس از checkpoint 030 — ۱۵ دسامبر ۲۰۲۶
+مبنا 3e077b2482b0eb4b466e3cac21752e8fb51cddcc. R3-01 و R4-01/02/04 به PARTIAL: ثبت پیش‌نویس معتبر در SQLite و API خواندنی و پیش‌نمایش RTL با آزمون WSGI ثبت شدند؛ Confirm، انتشار، نسخه فعال، migration/ownership و UI واقعی بازند. R1-02/03 و R2-01 همان PARTIAL: ترتیب هندسی PDF متقارن و علت افت B03 در cutoff RRF بررسی شدند. G0A/G1/G2/G3/G4 باز. [گزارش مستقل](../reports/supervision/2026-12-15_031_FA.md).
 
