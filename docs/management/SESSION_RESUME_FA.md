@@ -278,3 +278,5 @@ main کد 2005e6b31b26c3ead0caa14c19732c8f572420e9؛ [جمع‌بندی](../repo
 
 ## بازگشایی و مقاله کامل
 [گزارش](../reports/execution/2026-12-15_FACTORY_REOPEN_FULL_ARTICLE_FA.md)؛ CI NOT_RUN؛ دو PDF کامل پین‌شده تا مرز review واقعی، کنترل تألیفی با E5/GGUF و بازگشایی. نتیجه CI و اصلاح نخستین مانع؛ هیچ ارتقای گیت، API صفر.
+
+اصلاح fixture مرورگر: 49546886415 document closed به علت shadowing نام pdf؛ اصلاح شد. CI جدید و full offline 49547253175 را بررسی کن.

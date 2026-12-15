@@ -50,14 +50,14 @@ def main():
             doc.new_page().insert_text((72, 72), "Fixture measurement: 42 kg")
             doc.save(pdf)
         mixed=base/"mixed.pdf"
-        with pymupdf.open() as pdf,pymupdf.open() as raster:
-            pdf.new_page().insert_text((40,60),"Native measurement: 42 kg")
+        with pymupdf.open() as mixed_doc,pymupdf.open() as raster:
+            mixed_doc.new_page().insert_text((40,60),"Native measurement: 42 kg")
             source=raster.new_page()
             source.insert_text((40,60),"Missing scanned measurement: 999 kg")
-            page_image=pdf.new_page()
+            page_image=mixed_doc.new_page()
             page_image.insert_image(page_image.rect,pixmap=source.get_pixmap())
             assert not page_image.get_text().strip()
-            pdf.save(mixed)
+            mixed_doc.save(mixed)
         release = Event()
         entered = Event()
         loads, calls, rerank_loads = [], [], []
