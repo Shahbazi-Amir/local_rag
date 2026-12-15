@@ -228,3 +228,6 @@ Q06 پنج wheel replay PASS؛ کامل 49530093040 نصب و وزن PASS اما
 
 ## Q06 موفقیت کامل نصب Linux CPU و تثبیت قفل
 716fb51142d47e5275939c1d919719639606a745، 49530895195 SUCCESS، [رسید](../reports/execution/2026-12-15_Q06_FULL_OFFLINE_REAL_RECEIPT.json). 35 wheel قفل مستقل replay جدید؛ Q02 49531037815 یک ERROR delimiter fixture، اصلاح شد. Q04 49530895069 هنوز در اجرا در آخرین بررسی. ادامه: خواندن CI همه، Q07 ظرفیت/مقصد مستقل، Q08 A/B کامل، Q09. G1/G2/G5/G6/G7 باز، 0/8 گیت؛ هزینه جدید API صفر.
+
+## Q07 — حساسیت ظرفیت و checkpoint
+[گزارش](../reports/execution/2026-12-15_Q07_CAPACITY_ENVELOPE_FA.md)، CI NOT_RUN. رگرسیون Q02+Mac روی 4b107cf: 49531384720 SUCCESS و مرورگر 49531384735 SUCCESS. Q06 replay 49531384887 و Q04 49530895069 هنوز در اجرا در آخرین بررسی. ادامه: دریافت و تحلیل نتایج، benchmark چندنوبتی، Q08 A/B کامل مجاز و Q09. 0/8 گیت، هزینه جدید API صفر.

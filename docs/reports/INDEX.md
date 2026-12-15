@@ -111,3 +111,5 @@
 - [Q06 — پیش‌بررسی ورودی‌های Mac هدف](execution/2026-12-15_Q06_MAC_INPUT_PREFLIGHT_FA.md)
 
 - [Q06 — قفل کامل ۳۵ wheel از اجرای واقعی](execution/2026-12-15_Q06_FULL_LOCK_REPLAY_FA.md)
+
+- [Q07 — حساسیت ظرفیت مقصد مستقل](execution/2026-12-15_Q07_CAPACITY_ENVELOPE_FA.md)

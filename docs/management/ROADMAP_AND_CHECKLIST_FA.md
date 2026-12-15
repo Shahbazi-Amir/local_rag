@@ -232,3 +232,6 @@ Replay پنج wheel PASS؛ نصب ۳۵ wheel و acquisition مدل PASS، مسی
 
 ### Q06 شاهد واقعی
 49530895195 SUCCESS؛ نصب ۳۵ wheel و E5/GGUF، دو سند، HTTP local history، ENETUNREACH. قفل کامل ثبت شد؛ replay جدید باز. Q02 fixture delimiter اصلاح شد، CI جدید باز. G1/G5/G6 باز.
+
+Q07: [حساسیت ظرفیت](../reports/execution/2026-12-15_Q07_CAPACITY_ENVELOPE_FA.md)؛ CI NOT_RUN؛ R6-01/02 PARTIAL، R6-03/04 TODO و G6 باز.
+Q02 و preflight Mac رگرسیون نهایی 49531384720 و مرورگر 49531384735 موفق.
