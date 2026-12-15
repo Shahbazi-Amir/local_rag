@@ -4,6 +4,8 @@ from secrets import compare_digest, token_urlsafe
 from urllib.parse import parse_qs
 import json
 
+from ingest_jobs import MAX_UPLOAD_BYTES, MAX_UPLOAD_FILES
+
 
 def ingest_handler(jobs):
     token = token_urlsafe(24)
@@ -45,9 +47,10 @@ function read(file) {
 form.onsubmit = async ev => {
   ev.preventDefault();
   form.querySelector('button').disabled = true;
+  result.textContent = '';
   try {
     const files = Array.from(form.elements.files.files);
-    if (files.length > 8 || files.reduce((total, file) => total + file.size, 0) > 2000000)
+    if (files.length > MAX_FILES || files.reduce((total, file) => total + file.size, 0) > MAX_BYTES)
       throw new Error('حد مجاز فایل‌ها رعایت نشده است.');
     const response = await fetch('/api/v1/ingest', {method:'POST',
       headers:{'Content-Type':'application/json'},
@@ -67,11 +70,15 @@ form.onsubmit = async ev => {
     } while (true);
     if (job.result?.quarantine?.length)
       result.textContent += '\\nقرنطینه: ' + job.result.quarantine.map(row => row.source).join('، ');
+    if (job.result?.error === 'resource_limit')
+      result.textContent += '\\nکار به دلیل محدودیت منابع متوقف شد.';
   } catch (error) {
     result.textContent = error.message;
   } finally { form.querySelector('button').disabled = false; stop.disabled = true; }
 };
-</script>'''.replace("TOKEN", json.dumps(token))
+</script>'''
+            page = (page.replace("TOKEN", json.dumps(token)).replace("MAX_FILES", str(MAX_UPLOAD_FILES))
+                    .replace("MAX_BYTES", str(MAX_UPLOAD_BYTES)))
             return "200 OK", "text/html", page
         if not ((path == "/api/v1/ingest" and method in ("GET", "POST")) or
                 (path == "/api/v1/ingest/cancel" and method == "POST")):

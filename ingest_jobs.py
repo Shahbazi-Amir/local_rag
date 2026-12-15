@@ -12,8 +12,11 @@ from knowledge_ingest import EXTRACTORS
 from knowledge_part_index import build_part_index
 from knowledge_snapshot import save_dense_snapshot
 from knowledge_sparse import build_sparse_index, save_sparse_index
-from knowledge_versions import stage_version
+from knowledge_versions import active_dense_index, stage_version
 from light_runtime import ResourceStop
+
+MAX_UPLOAD_FILES = 200
+MAX_UPLOAD_BYTES = 2_000_000
 
 
 class IngestJobs:
@@ -40,7 +43,7 @@ class IngestJobs:
 
     def start(self, corpus, entries):
         if not isinstance(corpus, str) or not corpus.strip() or len(corpus) > 160 or (
-            not isinstance(entries, list) or not 1 <= len(entries) <= 8
+            not isinstance(entries, list) or not 1 <= len(entries) <= MAX_UPLOAD_FILES
         ):
             raise ValueError("invalid batch")
         files = {}
@@ -51,7 +54,7 @@ class IngestJobs:
                     or any(char in name for char in "\\/:\x00") or not isinstance(encoded, str)):
                 raise ValueError("invalid filename")
             files[name] = b64decode(encoded, validate=True)
-        if sum(map(len, files.values())) > 2_000_000:
+        if sum(map(len, files.values())) > MAX_UPLOAD_BYTES:
             raise ValueError("batch too large")
         identity = [corpus, self.revision, [(name, sha256(raw).hexdigest())
                                              for name, raw in sorted(files.items())]]
@@ -109,7 +112,13 @@ class IngestJobs:
                     path.write_bytes(raw)
                     paths.append(path)
                 with self.work():
+                    try:
+                        previous = active_dense_index(self.db, corpus)
+                    except (OSError, sqlite3.Error, ValueError):
+                        # Rebuild a draft even when the previous snapshot cannot be read.
+                        previous = None
                     dense, rejects = build_part_index(self.embedder, self.revision, corpus, paths,
+                                                      previous=previous,
                                                       checkpoint=self.runtime / "embedding.sqlite3",
                                                       normalization="persian.v2")
                     sparse = build_sparse_index(dense) if dense.chunks else None

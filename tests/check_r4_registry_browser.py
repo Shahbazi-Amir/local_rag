@@ -34,7 +34,10 @@ def main():
     backend.add_argument("--arvan-policy", type=Path)
     parser.add_argument("--arvan-policy-sha")
     parser.add_argument("--e5-upload", type=Path)
+    parser.add_argument("--scale-pquad", type=Path, help="pinned public validation sample for a fixture lifecycle")
     args = parser.parse_args()
+    if args.scale_pquad and (not args.e5_upload or args.gguf or args.arvan_policy):
+        parser.error("browser scale requires E5 and uses fixture generation")
     version = subprocess.check_output([str(args.browser), "--version"], text=True).strip()
     with ExitStack() as stack:
         generate = None
@@ -72,6 +75,10 @@ def main():
             model = SentenceTransformer(str(args.e5_upload.resolve()), device="cpu",
                                         local_files_only=True, trust_remote_code=False)
             jobs = IngestJobs(db, work_root / "runtime", model, args.e5_upload.name)
+        if args.scale_pquad:
+            from check_lr01_browser_scale import fixture_generate, run_scale
+
+            generate = fixture_generate
         server = stack.enter_context(make_server("127.0.0.1", 0, application(db, generate, jobs)))
         thread = Thread(target=server.serve_forever)
         thread.start()
@@ -110,17 +117,23 @@ def main():
                             while True:
                                 reply = json.loads(ws.recv())
                                 if reply.get("id") == counter:
+                                    error = reply.get("result", {}).get("exceptionDetails")
+                                    if error:
+                                        raise AssertionError(f"browser script failed: {error.get('text', 'unknown')}")
                                     return reply["result"]["result"].get("value", "")
 
-                        def wait_for(expression):
-                            deadline = monotonic() + 35
+                        def wait_for(expression, timeout=35):
+                            deadline = monotonic() + timeout
                             while monotonic() < deadline:
                                 if evaluate(expression):
                                     return
                                 sleep(0.1)
                             raise AssertionError("browser condition did not become true")
 
-                        if args.arvan_policy:
+                        if args.scale_pquad:
+                            wait_for("location.pathname === '/import' && !!document.querySelector('[name=files]')")
+                            upload_result = run_scale(args.scale_pquad, evaluate, wait_for, db, work_root, jobs)
+                        elif args.arvan_policy:
                             from knowledge_chat import chat_history
 
                             corpus = "synthetic-dev"

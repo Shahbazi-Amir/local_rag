@@ -207,6 +207,19 @@ def _load_active(db, corpus):
     return identifier, dense, sparse
 
 
+def active_dense_index(db_path, corpus):
+    """Return the validated active index for a versioned update, if one exists."""
+    with closing(sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        db.execute("BEGIN")
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='knowledge_active_v1'").fetchone():
+            return None
+        try:
+            _, dense, _ = _load_active(db, corpus)
+        except LookupError:
+            return None
+        return dense
+
+
 def active_epoch(db, corpus):
     row = db.execute("""SELECT a.id, (SELECT MAX(seq) FROM knowledge_events_v1 WHERE corpus=a.corpus)
                         FROM knowledge_active_v1 a WHERE a.corpus=?""", (corpus,)).fetchone()

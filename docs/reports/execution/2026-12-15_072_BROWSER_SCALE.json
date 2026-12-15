@@ -1,0 +1,44 @@
+{
+  "exit": 0,
+  "browser": "Google Chrome 150.0.7871.125",
+  "upload": {
+    "source": {
+      "revision": "b1724102bdb2f00a61c8ca9f81250ceff9db1872",
+      "blob": "e1f5675030a792de861b1d04ec290655ed03ca2c",
+      "path": "Dataset/Validation.json",
+      "sha256": "56bda77e921c233236ce960c12ac6d99aa6a4a6d7706573e885842d37ab67396",
+      "license": "CC BY-SA 4.0"
+    },
+    "split": "diagnostic validation lead paragraphs",
+    "stages": [
+      {
+        "documents": 100,
+        "chunks": 202,
+        "version_id": "6f4bccf102c0a6a679683dd0318947e05128134882f4e3669cd5c22b45bb1a61",
+        "stage_seconds": 10.189067074999912,
+        "new_encoder_inputs": 202
+      },
+      {
+        "documents": 120,
+        "chunks": 246,
+        "version_id": "debb6cdadcce64327d08a9fab62811e6be50134c51ceb215aaa3d40b1b3ce42a",
+        "stage_seconds": 3.883939389000261,
+        "new_encoder_inputs": 44
+      },
+      {
+        "documents": 20,
+        "chunks": 44,
+        "version_id": "85b985e6c8a9ea1dbd374d806871c4168ab00327a18758e494ef09f2188ed66e",
+        "stage_seconds": 0.6450689829998737,
+        "new_encoder_inputs": 0
+      }
+    ],
+    "file_limit": 200,
+    "too_many_files_rejected": true,
+    "two_citations_opened": true,
+    "old_history_hidden": true,
+    "retired_rollback_rejected": true,
+    "generation": "fixture",
+    "test_accessed": false
+  }
+}

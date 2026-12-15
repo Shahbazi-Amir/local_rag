@@ -18,7 +18,9 @@ def _render(corpus, turns, token, message, external):
         for claim in turn["result"]["claims"]:
             references = "".join(
                 f'<li><bdi>{escape(c["source"])}</bdi> · '
-                f'{escape(c["part"] or str(c["line"]))} · {c["start"]}–{c["end"]}</li>'
+                f'{escape(c["part"] or str(c["line"]))} · {c["start"]}–{c["end"]}'
+                f'<details><summary>متن شاهد</summary><blockquote dir="auto">'
+                f'{escape(c.get("quote", ""))}</blockquote></details></li>'
                 for c in claim["citations"]
             )
             blocks.append(f'<p dir="auto">{escape(claim["text"])}</p><ul>{references}</ul>')
