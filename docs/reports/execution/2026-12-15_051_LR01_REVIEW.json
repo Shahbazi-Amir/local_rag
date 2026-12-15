@@ -1,0 +1,10 @@
+{
+  "exit": 0,
+  "packet_sha256": "170b2d2ec4a78a3d2a1e53deacca3d991c2eb0ab695f3fd28e46905372d35bac",
+  "cases": 14,
+  "rtl": true,
+  "incomplete_rejected": true,
+  "json_export": true,
+  "human_reviews_received": 0,
+  "fixture_not_counted": true
+}

@@ -20,22 +20,18 @@ def main():
             or sha256(private).hexdigest() != receipt["key_sha256"]):
         parser.error("packet or ranking key SHA-256 mismatch")
     expected = json.loads(packet)
-    votes = json.load(args.review)
-    if not isinstance(votes.get("reviewer_reference"), str) or not votes["reviewer_reference"].strip():
-        parser.error("independent reviewer reference is required")
-    if votes.get("packet_sha256") != receipt["review_sha256"]:
-        parser.error("review targets a different packet")
+    from review_portal import validate_review
+
+    try:
+        votes = validate_review(expected, json.load(args.review), receipt["review_sha256"])
+    except (ValueError, KeyError) as exc:
+        parser.error(str(exc))
     source = json.loads(private)
-    if set(votes["cases"]) != {case["id"] for case in expected["cases"]}:
-        parser.error("review must cover every case")
     summaries, excluded = {}, {}
     for case in expected["cases"]:
         ident = case["id"]
         vote = votes["cases"][ident]
         grades = vote["grades"]
-        if (set(grades) != {item["handle"] for item in case["candidates"]}
-                or any(type(grade) is not int or grade not in (0, 1) for grade in grades.values())):
-            parser.error(f"{ident} requires a binary decision for every candidate")
         gold = {handle for handle, grade in grades.items() if grade == 1}
         status = vote["status"]
         if status == "unresolved" or (status == "no_evidence" and not gold):
