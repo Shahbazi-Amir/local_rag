@@ -100,7 +100,7 @@ def _rtl_two_columns(blocks, split):
     return ordered + right + left
 
 
-def _pdf(raw, tables=False, ocr_language=None, order="native", ocr_backend=None):
+def _pdf(raw, tables=False, ocr_language=None, order="native", ocr_backend=None, page_progress=None):
     import fitz
 
     parts, bounds, without_text = [], [], []
@@ -108,6 +108,8 @@ def _pdf(raw, tables=False, ocr_language=None, order="native", ocr_backend=None)
         if doc.needs_pass:
             raise ValueError("encrypted PDF")
         for number, page in enumerate(doc, 1):
+            if page_progress:
+                page_progress(number - 1, len(doc))
             count = len(parts)
             # Native content order avoids imposing a left-to-right column sort.
             blocks = page.get_text("blocks", sort=False)
@@ -155,6 +157,8 @@ def _pdf(raw, tables=False, ocr_language=None, order="native", ocr_backend=None)
                             part = f"page:{number}:table:{t}:row:{r}:column:{c}"
                             parts.append((part, text))
                             bounds.append((part, tuple(bbox)))
+        if page_progress:
+            page_progress(len(doc), len(doc))
     return tuple(parts), tuple(bounds), tuple(without_text)
 
 
@@ -170,6 +174,31 @@ def _docx(raw):
     return paragraphs + cells
 
 
+def _docx_structured(raw):
+    from docx import Document
+    from docx.text.paragraph import Paragraph
+    from lxml.etree import tostring
+
+    doc = Document(BytesIO(raw))
+    parts = []
+    paragraphs, tables = 0, 0
+    for item in doc.iter_inner_content():
+        if isinstance(item, Paragraph):
+            paragraphs += 1
+            part = f"paragraph:{paragraphs}"
+            style = item.style.name if item.style else ""
+            if style.startswith("Heading ") and style[-1:] in "123456":
+                part += f":heading:{style[-1]}"
+            parts.append((part, item.text))
+            for i, formula in enumerate(item._p.xpath(".//m:oMath"), 1):
+                parts.append((f"paragraph:{paragraphs}:office-math:{i}", tostring(formula, encoding="unicode")))
+        else:
+            tables += 1
+            parts.extend((f"table:{tables}:row:{r}:column:{c}", cell.text)
+                         for r, row in enumerate(item.rows, 1) for c, cell in enumerate(row.cells, 1))
+    return tuple(parts)
+
+
 def _txt(raw):
     return (("text:1", raw.decode("utf-8")),)
 
@@ -183,7 +212,7 @@ class OCRUnavailable(RuntimeError):
 
 
 def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None, pdf_order="native",
-                   pdf_ocr_backend=None, quarantine_scans=False):
+                   pdf_ocr_backend=None, quarantine_scans=False, page_progress=None, docx_structure=False):
     """Keep offsets relative to the extracted part identified by its locator."""
     if pdf_order not in ("native", "rtl-two-columns"):
         raise ValueError("unsupported PDF reading order")
@@ -197,10 +226,11 @@ def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None, pdf_order="
         return QuarantinedSource(path.name, digest, "unsupported_format")
     try:
         if extension == ".pdf":
-            parts, bounds, without_text = _pdf(raw, pdf_tables, pdf_ocr_language, pdf_order, pdf_ocr_backend)
+            parts, bounds, without_text = _pdf(raw, pdf_tables, pdf_ocr_language, pdf_order, pdf_ocr_backend, page_progress)
         else:
-            parts = tuple((locator, text) for locator, text in EXTRACTORS[extension](raw)
-                          if text.strip())
+            extractor = _docx_structured if docx_structure and extension == ".docx" else EXTRACTORS[extension]
+            parts = tuple((locator, text) for locator, text in extractor(raw)
+                          if text.strip() or (docx_structure and extension == ".docx" and ":column:" in locator))
             bounds, without_text = (), ()
     except ResourceStop:
         raise

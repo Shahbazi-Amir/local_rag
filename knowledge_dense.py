@@ -35,7 +35,7 @@ def build_dense_index(embedder, model_revision, corpus_id, paths, previous=None,
 
 
 def build_prepared_index(embedder, model_revision, corpus_id, prepared, previous=None, *,
-                         checkpoint=None, batch_size=BATCH_SIZE, schema="txt-membership.v1", normalization="persian.v1"):
+                         checkpoint=None, batch_size=BATCH_SIZE, schema="txt-membership.v1", normalization="persian.v1", progress=None):
     import numpy as np
 
     if not model_revision:
@@ -68,9 +68,12 @@ def build_prepared_index(embedder, model_revision, corpus_id, prepared, previous
                   for chunk_id, text in missing.items()}
     inputs = {group_keys[chunk_id]: text for chunk_id, text in missing.items()}
     inputs_list = list(inputs.values())
+    if progress is not None:
+        progress({"chunks": len(chunks), "reused_chunks": len(reusable), "inputs_total": len(inputs_list),
+                  "inputs_done": 0, "batches_done": 0, "cache_hits": 0})
     fresh = (encode_e5(embedder, inputs_list) if checkpoint is None else
              encode_passages(embedder, inputs_list, model_revision, manifest["version_sha256"],
-                             checkpoint, batch_size))
+                             checkpoint, batch_size, progress=progress))
     by_key = dict(zip(inputs, fresh, strict=True))
     vectors = np.stack([reusable[chunk.id] if chunk.id in reusable
                         else by_key[group_keys[chunk.id]] for chunk in chunks]) if chunks else fresh

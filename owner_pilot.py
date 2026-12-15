@@ -91,7 +91,7 @@ def own_workspace(workspace):
         yield
 
 
-def serve_foreground(server):
+def serve_foreground(server, entry="/versions"):
     stopping = False
 
     def stop(_signum, _frame):
@@ -102,7 +102,7 @@ def serve_foreground(server):
     previous = {sig: signal.signal(sig, stop) for sig in signals}
     try:
         server.timeout = 0.5
-        print(f"http://127.0.0.1:{server.server_port}/versions", flush=True)
+        print(f"http://127.0.0.1:{server.server_port}{entry}", flush=True)
         while not stopping:
             server.handle_request()
     finally:
@@ -185,6 +185,7 @@ def main():
     start.add_argument("--workspace", type=Path, required=True)
     start.add_argument("--e5", type=Path, required=True)
     start.add_argument("--port", type=int, default=8765)
+    start.add_argument("--factory", action="store_true", help="use Document Factory with lazy knowledge indexing")
     copy = actions.add_parser("restore-copy")
     copy.add_argument("--workspace", type=Path, required=True)
     copy.add_argument("--destination", type=Path, required=True)
@@ -199,7 +200,7 @@ def main():
         with own_workspace(args.workspace):
             registry_main(["--db", str(args.workspace / DB), "serve", "--port", str(args.port),
                            "--e5", str(args.e5), "--arvan-policy", str(args.workspace / POLICY),
-                           "--arvan-policy-sha", config["policy_sha256"]], owner_pilot=True)
+                           "--arvan-policy-sha", config["policy_sha256"]], owner_pilot=True, factory=args.factory)
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ from light_runtime import checkpoint
 from local_rag import encode_e5
 
 
-def encode_passages(embedder, inputs, revision, membership_sha, path, batch_size):
+def encode_passages(embedder, inputs, revision, membership_sha, path, batch_size, *, progress=None):
     import numpy as np
 
     if type(batch_size) is not int or batch_size < 1:
@@ -18,6 +18,7 @@ def encode_passages(embedder, inputs, revision, membership_sha, path, batch_size
     if not inputs:
         return encode_e5(embedder, [])
     batches = []
+    cache_hits = 0
     with closing(sqlite3.connect(path)) as db:
         with db:
             db.execute("""
@@ -32,6 +33,8 @@ def encode_passages(embedder, inputs, revision, membership_sha, path, batch_size
                                    ensure_ascii=False).encode()).hexdigest()
             row = db.execute("SELECT digest, vectors FROM embedding_batches_v1 WHERE key = ?",
                              (key,)).fetchone()
+            if row is not None:
+                cache_hits += len(batch)
             if row is None:
                 vectors = encode_e5(embedder, batch)
                 stream = BytesIO()
@@ -50,4 +53,7 @@ def encode_passages(embedder, inputs, revision, membership_sha, path, batch_size
                     or not np.isfinite(vectors).all()):
                 raise ValueError("invalid embedding checkpoint vectors")
             batches.append(vectors)
+            if progress is not None:
+                progress({"inputs_done": start + len(batch), "batches_done": len(batches),
+                          "cache_hits": cache_hits})
     return np.concatenate(batches)

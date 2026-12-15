@@ -183,10 +183,10 @@ def in_process_work():
     return getattr(_state, "session", None) is not None
 
 
-def checkpoint():
+def checkpoint(group=None):
     session = getattr(_state, "session", None)
     if session:
-        session.sample("running")
+        session.sample("running", group)
 
 
 def close_group(process):

@@ -121,7 +121,7 @@ def application(db_path, generate=None, jobs=None, *, versions=None):
     return app
 
 
-def main(argv=None, *, owner_pilot=False):
+def main(argv=None, *, owner_pilot=False, factory=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, required=True)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -162,7 +162,7 @@ def main(argv=None, *, owner_pilot=False):
         with ExitStack() as stack:
             generate = None
             jobs = None
-            if args.e5:
+            if args.e5 and not factory:
                 from ingest_jobs import IngestJobs
 
                 with local_work():
@@ -201,10 +201,19 @@ def main(argv=None, *, owner_pilot=False):
                 from owner_pilot import serve_foreground, version_handler
 
                 versions = version_handler(args.db, generate.versions)
-            with make_server("127.0.0.1", args.port, application(args.db, generate, jobs, versions=versions),
-                             handler_class=LocalRequestHandler) as server:
+            app = application(args.db, generate, jobs, versions=versions)
+            params = {"handler_class": LocalRequestHandler}
+            if factory:
+                from factory_http import FactoryServer, factory_application
+                from factory_jobs import FactoryJobs
+
+                factory_jobs = FactoryJobs(args.db.parent / "factory", args.db, args.e5, work=local_work)
+                stack.callback(factory_jobs.close)
+                app = factory_application(factory_jobs, app, generate)
+                params["server_class"] = FactoryServer
+            with make_server("127.0.0.1", args.port, app, **params) as server:
                 if owner_pilot:
-                    serve_foreground(server)
+                    serve_foreground(server, "/" if factory else "/versions")
                 else:
                     server.serve_forever()
 
