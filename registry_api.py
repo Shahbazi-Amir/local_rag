@@ -20,6 +20,43 @@ class LocalRequestHandler(WSGIRequestHandler):
         self.log_message("HTTP %s (%s bytes)", code, size)
 
 
+def local_http_boundary(app):
+    """Protect every served route, including the legacy read-only endpoints."""
+    import re
+
+    def protected(environ, start_response):
+        host = environ.get("HTTP_HOST", "")
+        port = environ.get("SERVER_PORT", "")
+        expected = {"127.0.0.1:" + port, "localhost:" + port}
+        if port == "80":
+            expected.update(("127.0.0.1", "localhost"))
+        origin = environ.get("HTTP_ORIGIN")
+        site = environ.get("HTTP_SEC_FETCH_SITE")
+        allowed = (environ.get("REMOTE_ADDR") == "127.0.0.1"
+                   and host in expected and re.fullmatch(r"[0-9]{1,5}", port)
+                   and (origin is None or origin == "http://" + host)
+                   and site in (None, "none", "same-origin"))
+        def secure_start(status, headers, exc_info=None):
+            names = {name.lower() for name, _ in headers}
+            defaults = {
+                "Cache-Control": "no-store",
+                "X-Content-Type-Options": "nosniff",
+                "X-Frame-Options": "DENY",
+                "Referrer-Policy": "no-referrer",
+                # Legacy import has inline script/style; Factory supplies its stricter CSP.
+                "Content-Security-Policy": "default-src 'none'; script-src 'self' 'unsafe-inline'; "
+                    "style-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; "
+                    "base-uri 'none'; frame-ancestors 'none'",
+            }
+            return start_response(status, [*headers, *((name, value) for name, value in defaults.items()
+                                                       if name.lower() not in names)], exc_info)
+        if not allowed:
+            secure_start("403 Forbidden", [("Content-Type", "application/json; charset=utf-8")])
+            return [b'{"error":"local_boundary"}']
+        return app(environ, secure_start)
+    return protected
+
+
 def application(db_path, generate=None, jobs=None, *, versions=None):
     from arvan_chat import ArvanChat
     from chat_http import chat_handler
@@ -226,7 +263,7 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
             app = application(args.db, generate, jobs, versions=versions)
             if factory_jobs:
                 app = factory_application(factory_jobs, app, generate)
-            with make_server("127.0.0.1", args.port, app, **params) as server:
+            with make_server("127.0.0.1", args.port, local_http_boundary(app), **params) as server:
                 if owner_pilot:
                     serve_foreground(server, "/" if factory else "/versions")
                 else:

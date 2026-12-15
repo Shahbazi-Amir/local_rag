@@ -12,6 +12,7 @@ import tempfile
 import time
 import unittest
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,6 +68,25 @@ class FactoryPackageTests(unittest.TestCase):
                 with urlopen(url + "/", timeout=10) as response:
                     page = response.read().decode()
                 token = re.search(r'name="factory-token" content="([^"]+)"', page)[1]
+                for route in ("/", "/versions", "/api/v1/readiness", "/api/v1/drafts",
+                              "/api/v1/active", "/api/v1/search", "/factory/api/state"):
+                    for headers in ({"Host": "not-local.example"},
+                                    {"Origin": "https://not-local.example"},
+                                    {"Sec-Fetch-Site": "cross-site"},
+                                    {"Sec-Fetch-Site": "same-site"}):
+                        with self.assertRaises(HTTPError) as denied:
+                            urlopen(Request(url + route, headers=headers), timeout=10)
+                        self.assertEqual(denied.exception.code, 403)
+                        self.assertNotIn(token.encode(), denied.exception.read())
+                with urlopen(Request(url + "/factory/api/state", headers={"Origin": url}), timeout=10) as res:
+                    self.assertEqual(res.headers["X-Frame-Options"], "DENY")
+                    self.assertEqual(res.headers["Referrer-Policy"], "no-referrer")
+                    self.assertEqual(res.headers["Cache-Control"], "no-store")
+                    self.assertNotIn("unsafe-inline", res.headers["Content-Security-Policy"])
+                with self.assertRaises(HTTPError) as denied:
+                    urlopen(Request(url + "/factory/api/corpora", data=b'{"id":"bad","label":"bad"}',
+                                    headers={"X-Factory": token, "Origin":"https://not-local.example"}), timeout=10)
+                self.assertEqual(denied.exception.code, 403)
                 self.assertIn("جست‌وجوی شواهد", read("/chat").decode())
                 self.assertIn("نسخه", read("/versions").decode())
                 api = "/factory/api/"
