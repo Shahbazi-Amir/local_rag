@@ -1,0 +1,534 @@
+{
+  "exit": 0,
+  "source": {
+    "revision": "b1724102bdb2f00a61c8ca9f81250ceff9db1872",
+    "blob": "e1f5675030a792de861b1d04ec290655ed03ca2c",
+    "path": "Dataset/Validation.json",
+    "sha256": "56bda77e921c233236ce960c12ac6d99aa6a4a6d7706573e885842d37ab67396",
+    "license": "CC BY-SA 4.0"
+  },
+  "groups": 16,
+  "passages": 48,
+  "chunks": 120,
+  "evaluated": 16,
+  "skipped_qa_scans": 2,
+  "known_answer_without_span_chunk": 0,
+  "candidate_k": 20,
+  "cutoff": 10,
+  "reranker_revision": "1427fd652930e4ba29e8149678df786c240d8825",
+  "membership_sha256": "a532a5e232e1b6052cdfa61ffccbe97ff8b44668611a841858ba0281dc7dd79c",
+  "peak_rss_bytes_macos": 933752832,
+  "summary": {
+    "dense": {
+      "recall": 1.0,
+      "mrr": 0.953125,
+      "ndcg": 0.9644172848795871,
+      "p50_ms": 19.047211004362907,
+      "p95_ms": 25.45638724041055
+    },
+    "sparse": {
+      "recall": 0.9375,
+      "mrr": 0.9375,
+      "ndcg": 0.9375,
+      "p50_ms": 0.21517000277526677,
+      "p95_ms": 0.26001400692621246
+    },
+    "hybrid": {
+      "recall": 1.0,
+      "mrr": 0.96875,
+      "ndcg": 0.9769331095982161,
+      "p50_ms": 19.310936506371945,
+      "p95_ms": 25.768724244699115
+    },
+    "hybrid_reranked": {
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "p50_ms": 892.1249499908299,
+      "p95_ms": 1115.3433357394533
+    }
+  },
+  "cases": [
+    {
+      "id": "1840009",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.2575850085122511,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 27.65914099290967,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 28.04185199784115,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 1305.8005880011478,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1836193",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.15623000217601657,
+          "recall": 0.0,
+          "mrr": 0,
+          "ndcg": 0.0
+        },
+        "dense": {
+          "latency_ms": 17.596022997167893,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 17.789955993066542,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 897.493153999676,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1878270",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.14413399912882596,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 18.43491499312222,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 18.606835990794934,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 886.7567459819838,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1940220",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.07745101174805313,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 17.78912398731336,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 17.890889997943304,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 840.2721279999241,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1941671",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.23293899721466005,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 19.129913009237498,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 19.401936006033793,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 852.9257339978358,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1907198",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.23593399964738637,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 22.150489006889984,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 22.42201800982002,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 878.9513920200989,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1968789",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.2240920002805069,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 19.806885000434704,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 20.08322400797624,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 1019.0423220046796,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1960627",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.2534389932407066,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 24.72213598957751,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 25.01101499365177,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 1051.8575849855551,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1810923",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.09355199290439487,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 18.691773002501577,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 18.81017698906362,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 835.7239829783794,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1891410",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.12096601130906492,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 18.836818999261595,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 18.9962560107233,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 823.0945650138892,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1881070",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.23005501134321094,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 24.16597200499382,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 24.43248401687015,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 941.8992570135742,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1917908",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.19149600120726973,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 19.017718004761264,
+          "recall": 1.0,
+          "mrr": 0.25,
+          "ndcg": 0.43067655807339306
+        },
+        "hybrid": {
+          "latency_ms": 19.24337500531692,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        "hybrid_reranked": {
+          "latency_ms": 885.2635110088158,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1847785",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.2673010021680966,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 19.07670400396455,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 19.37849800742697,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 885.5069559940603,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1981089",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.11405900295358151,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 18.99592900008429,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 19.139370997436345,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 941.6485080000712,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1945826",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.20624800527002662,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 18.59077399421949,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 18.830365006579086,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 1021.1113580153324,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "1936126",
+      "gold_count": 1,
+      "arms": {
+        "sparse": {
+          "latency_ms": 0.23630099894944578,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "dense": {
+          "latency_ms": 20.628458994906396,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid": {
+          "latency_ms": 20.899990006000735,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "hybrid_reranked": {
+          "latency_ms": 915.571681005531,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    }
+  ],
+  "test_accessed": false
+}

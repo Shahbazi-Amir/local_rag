@@ -1,0 +1,11 @@
+{
+  "base": "77a22d5",
+  "checkpoint": 62,
+  "exit": 0,
+  "test_accessed": false,
+  "sha256": {
+    "docs/reports/execution/2026-12-15_062_PQUAD.json": "a6a9d64c61e09f2e11215d88ea0f9250800c03966fc8f99bdd5b8f5a6d6cd524",
+    "tests/check_lr01_pquad_retrieval.py": "29df1347ef6599fccfe47fa61bbf601d0dcb911dec7f68d9086ebac4539e8c75",
+    "docs/reports/execution/2026-12-15_062_FA.md": "78ac0597f0292f2bb61d333684e23b20096ae59c65403d38158caf62486db5d1"
+  }
+}
