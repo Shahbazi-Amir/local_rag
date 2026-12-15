@@ -4,3 +4,6 @@
 49579764193 SUCCESS 136/136 و artifact بسته 16898513705؛ 49579764120 lifecycle/restore SUCCESS؛ 49579764203 مرورگر: pinned review حتی پس از draft جدید PASS، رد لینک retired و cross-site PASS؛ در انتها تصویر PDF: wait_for_function ابزار Playwright به‌دلیل CSP منع unsafe-eval خطا داد. هیچ کاهش CSP. تست به پاسخ PNG واقعی و img.decode تغییر یافت؛ آزمون ردیف/سرستون و ID/نسخه نادرست نیز اضافه شد. CI اصلاحی هنوز نتیجه‌گیری نشده.
 
 - Chromium run 49580169294: PASS، تصویر PNG واقعی و منشأ نسخه‌دار؛ سیاست CSP بدون تغییر. رگرسیون 49580169544: خطای fixture در ارسال دیکشنری legacy به جای شناسه آن پس از عبور از بررسی ردیف/سرستون؛ فقط آرگومان آزمون اصلاح شد و انتظار رد نسخهٔ قدیمی حفظ شد.
+
+## نتیجه نهایی نوبت
+رگرسیون نهایی 49580610964 SUCCESS (136/136)، artifact 16898729910؛ Chromium 49580169294 SUCCESS روی همان کد محصول، اجرای مجدد 49580610777 in_progress؛ lifecycle/restore 49579764120 SUCCESS. کنترل CSP، retirement و شناسه/بازه/سرستون حفظ شد.

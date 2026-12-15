@@ -297,3 +297,5 @@ Q04 49564761422: تشخیص رتبه/Context و 8/11 DEV reranker، هنوز ع�
 Q04: [Span QA و کالیبراسیون امتناع](../reports/execution/2026-12-15_Q04_PERSIAN_SPAN_QA_FA.md)؛ CI NOT_RUN؛ R2-04..07 PARTIAL؛ بدون تغییر معیار/G2.
 
 Q04 49578383478 SUCCESS اجرایی، علمی FAIL: holdout تألیفی 13/22 relevance (9 امتناع کاذب) و 9/22 QA (4 unsupported، 9 امتناع کاذب). هر دو رد؛ مدل/معیار ثابت. [مشاهده شاهد نسخه فعال](../reports/execution/2026-12-15_Q04_PINNED_WITNESS_VIEW_FA.md) CI NOT_RUN. R2/R4 PARTIAL، 0/8 گیت، API صفر.
+
+Q04/Q02 مشاهده شاهد پین‌شده: رگرسیون نهایی 49580610964 SUCCESS (136/136)، artifact 16898729910؛ Chromium 49580169294 SUCCESS روی همان کد محصول، اجرای مجدد 49580610777 in_progress؛ lifecycle/restore 49579764120 SUCCESS. کنترل CSP، retirement و شناسه/بازه/سرستون حفظ شد. R2/R4 PARTIAL؛ علمی FAIL، 0/8 گیت، API صفر.
