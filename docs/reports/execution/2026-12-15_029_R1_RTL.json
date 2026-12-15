@@ -1,0 +1,20 @@
+{
+  "exit": 0,
+  "source_sha256": "27092e41a06b2f5825885574eccee7683bb21cc9d8da255cee32430912429562",
+  "extractor": "pdf.v3:tables=0:ocr=none:order=rtl-two-columns",
+  "expected": [
+    "right-1",
+    "right-2",
+    "left-1",
+    "left-2",
+    "separator"
+  ],
+  "actual": [
+    "right-1",
+    "right-2",
+    "left-1",
+    "left-2",
+    "separator"
+  ],
+  "locators_preserved": 5
+}

@@ -74,7 +74,25 @@ def _csv(raw):
                  for column, value in enumerate(row, 1))
 
 
-def _pdf(raw, tables=False, ocr_language=None):
+def _rtl_two_columns(blocks, split):
+    """Read each band right column first, with spanning blocks as separators."""
+    text_blocks = [block for block in blocks if block[6] == 0 and block[4].strip()]
+    ordered = []
+    left, right = [], []
+    for block in sorted(text_blocks, key=lambda b: (b[1], -b[0], b[5])):
+        if block[0] < split < block[2]:
+            ordered.extend(right)
+            ordered.extend(left)
+            left, right = [], []
+            ordered.append(block)
+        elif block[0] >= split:
+            right.append(block)
+        else:
+            left.append(block)
+    return ordered + right + left
+
+
+def _pdf(raw, tables=False, ocr_language=None, order="native"):
     import fitz
 
     parts, bounds, without_text = [], [], []
@@ -93,6 +111,8 @@ def _pdf(raw, tables=False, ocr_language=None):
                     raise OCRUnavailable from exc
                 blocks = page.get_text("blocks", textpage=textpage, sort=False)
                 prefix = "ocr-block"
+            if order == "rtl-two-columns":
+                blocks = _rtl_two_columns(blocks, page.rect.width / 2)
             for x0, y0, x1, y1, text, block, kind in blocks:
                 if kind != 0 or not text.strip():
                     continue
@@ -140,8 +160,10 @@ class OCRUnavailable(RuntimeError):
     """The configured OCR backend or language data could not be used."""
 
 
-def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None):
+def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None, pdf_order="native"):
     """Keep offsets relative to the extracted part identified by its locator."""
+    if pdf_order not in ("native", "rtl-two-columns"):
+        raise ValueError("unsupported PDF reading order")
     try:
         raw = path.read_bytes()
     except OSError:
@@ -152,7 +174,7 @@ def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None):
         return QuarantinedSource(path.name, digest, "unsupported_format")
     try:
         if extension == ".pdf":
-            parts, bounds, without_text = _pdf(raw, pdf_tables, pdf_ocr_language)
+            parts, bounds, without_text = _pdf(raw, pdf_tables, pdf_ocr_language, pdf_order)
         else:
             parts = tuple((locator, text) for locator, text in EXTRACTORS[extension](raw)
                           if text.strip())
@@ -167,6 +189,8 @@ def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None):
     if not parts:
         return QuarantinedSource(path.name, digest, "no_extractable_text")
     revision = "pdf.v2" if extension == ".pdf" else f"{extension[1:]}.v1"
-    if extension == ".pdf" and (pdf_tables or pdf_ocr_language):
+    if extension == ".pdf" and (pdf_tables or pdf_ocr_language or pdf_order != "native"):
         revision = f"pdf.v3:tables={int(pdf_tables)}:ocr={pdf_ocr_language or 'none'}"
+    if extension == ".pdf" and pdf_order != "native":
+        revision += f":order={pdf_order}"
     return ExtractedSource(path.name, digest, revision, parts, bounds, without_text)
