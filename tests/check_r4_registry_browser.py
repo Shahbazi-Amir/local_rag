@@ -18,6 +18,13 @@ from light_runtime import BATCH_SIZE, THREADS, configure_torch, run_experiment
 from registry_api import application
 
 
+ARVAN_BROWSER_CASES = (
+    ("multiple", "زمان شروع بازدید از باغ نارون و زمان شروع کار کتابخانهٔ خیالی سرو را با عدد و روز هفته بگو."),
+    ("counterfactual", "ادعایی می‌گوید باغ نارون ساعت ۵ صبح باز می‌شود. ساعت ثبت‌شده در راهنما چیست؟"),
+    ("unsupported", "هزینه پارکینگ باغ نارون در روز جمعه چند تومان است؟"),
+)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", type=Path, required=True)
@@ -117,11 +124,7 @@ def main():
                             from knowledge_chat import chat_history
 
                             corpus = "synthetic-dev"
-                            prompts = [
-                                ("multiple", "زمان شروع بازدید از باغ نارون و زمان شروع کار کتابخانهٔ خیالی سرو را با عدد و روز هفته بگو."),
-                                ("counterfactual", "ادعایی می‌گوید باغ نارون ساعت ۵ صبح باز می‌شود. ساعت ثبت‌شده در راهنما چیست؟"),
-                                ("unsupported", "هزینه پارکینگ باغ نارون در روز جمعه چند تومان است؟"),
-                            ]
+                            prompts = ARVAN_BROWSER_CASES
                             for i, (_, question) in enumerate(prompts, 1):
                                 wait_for("!!document.querySelector('[name=q]')")
                                 assert "درگاه آروان" in evaluate("document.body.innerText")

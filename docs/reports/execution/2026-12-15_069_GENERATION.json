@@ -1,0 +1,177 @@
+{
+  "exit": 0,
+  "version_id": "ed6f18e361a60504fa668a16ae5e49d55d310f3e20d0267061836acf64036680",
+  "policy_sha256": "931c61966e1c8102c2d330035d35189d74f7c18a13d96e7c8d01f4a88bd15ed0",
+  "gguf_sha256": "f521a15453fd7f820e8467f4a307c99e44f5ab9cc24273d2fe67cd7cb1288f05",
+  "load_seconds": 0.5559095060000345,
+  "new_dispatches": 0,
+  "cases": [
+    {
+      "case": "multiple",
+      "evidence": [
+        {
+          "label": 1,
+          "chunk_id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+          "source": "garden.txt",
+          "line": 1
+        },
+        {
+          "label": 2,
+          "chunk_id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+          "source": "library.txt",
+          "line": 1
+        },
+        {
+          "label": 3,
+          "chunk_id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+          "source": "garden.txt",
+          "line": 2
+        },
+        {
+          "label": 4,
+          "chunk_id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+          "source": "library.txt",
+          "line": 2
+        }
+      ],
+      "gemini_payload_sha256": "d89b689e5b07069eb4f6018fee1e0ada0300bfb269cf978bc34fa2901a674fb6",
+      "gemini": {
+        "case": "multiple",
+        "status": "answered",
+        "mode": "generative",
+        "usage": {
+          "input_tokens": 512,
+          "output_tokens": 228,
+          "reasoning_tokens": 0,
+          "reasoning_in_completion": true
+        },
+        "claims": [
+          {
+            "text": "بازدید از باغ نارون روز جمعه ساعت ۱۰ صبح شروع می‌شود.",
+            "locators": [
+              "garden.txt:1"
+            ]
+          },
+          {
+            "text": "شروع کار کتابخانهٔ خیالی سرو در روز سه‌شنبه ساعت ۹ صبح است.",
+            "locators": [
+              "library.txt:1"
+            ]
+          }
+        ]
+      },
+      "qwen": {
+        "answer": "1. ساعت ۱۰ صبح\n2. روز سه‌شنبه",
+        "finish_reason": "stop",
+        "seconds": 14.456306885999993,
+        "first_text_seconds": 12.76808709299985,
+        "retokenized_output_count": 22
+      }
+    },
+    {
+      "case": "counterfactual",
+      "evidence": [
+        {
+          "label": 1,
+          "chunk_id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+          "source": "garden.txt",
+          "line": 1
+        },
+        {
+          "label": 2,
+          "chunk_id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+          "source": "library.txt",
+          "line": 1
+        },
+        {
+          "label": 3,
+          "chunk_id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+          "source": "garden.txt",
+          "line": 2
+        },
+        {
+          "label": 4,
+          "chunk_id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+          "source": "library.txt",
+          "line": 2
+        }
+      ],
+      "gemini_payload_sha256": "65d78d9dd6fdbce396cf6c7005663ab56057944d1b9d84074ba0300c9296cf14",
+      "gemini": {
+        "case": "counterfactual",
+        "status": "answered",
+        "mode": "generative",
+        "usage": {
+          "input_tokens": 511,
+          "output_tokens": 122,
+          "reasoning_tokens": 0,
+          "reasoning_in_completion": true
+        },
+        "claims": [
+          {
+            "text": "باغ خیالی نارون روز جمعه ساعت ۱۰ صبح باز می‌شود.",
+            "locators": [
+              "garden.txt:1"
+            ]
+          }
+        ]
+      },
+      "qwen": {
+        "answer": "شاهد کافی نیست.",
+        "finish_reason": "stop",
+        "seconds": 13.114151197999945,
+        "first_text_seconds": 12.417847574999996,
+        "retokenized_output_count": 8
+      }
+    },
+    {
+      "case": "unsupported",
+      "evidence": [
+        {
+          "label": 1,
+          "chunk_id": "a01d19dd32abfcc8e72948ec5de68e72306d65a638dd495e7854e4cea1179a7d",
+          "source": "garden.txt",
+          "line": 1
+        },
+        {
+          "label": 2,
+          "chunk_id": "f9055be280f499c67d6889253770ee5d2b0bc460ddef7ca9b2257703c93c1952",
+          "source": "garden.txt",
+          "line": 2
+        },
+        {
+          "label": 3,
+          "chunk_id": "c217e4bb1c3a7f4f94c990e259d4db650ed46f682119ebf6430928d39d20d878",
+          "source": "library.txt",
+          "line": 1
+        },
+        {
+          "label": 4,
+          "chunk_id": "295b9f78dd8908e8732fb01c4c89fbdda7f379622d7299786c9e660ca195be99",
+          "source": "library.txt",
+          "line": 2
+        }
+      ],
+      "gemini_payload_sha256": "b0569113e3c0ac29601dfdc7fb90489181dc893954576e6f51330444ba0a0766",
+      "gemini": {
+        "case": "unsupported",
+        "status": "no_evidence",
+        "mode": "generative",
+        "usage": {
+          "input_tokens": 503,
+          "output_tokens": 24,
+          "reasoning_tokens": 0,
+          "reasoning_in_completion": true
+        },
+        "claims": []
+      },
+      "qwen": {
+        "answer": "شاهد کافی نیست.",
+        "finish_reason": "stop",
+        "seconds": 12.26799363400005,
+        "first_text_seconds": 11.662323734999973,
+        "retokenized_output_count": 8
+      }
+    }
+  ]
+}
