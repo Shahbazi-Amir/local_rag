@@ -191,7 +191,13 @@ def _load_active(db, corpus):
     return identifier, dense, sparse
 
 
-def search_active(db_path, corpus, question, top_k=5, *, embedder=None, revision=None):
+def active_epoch(db, corpus):
+    row = db.execute("""SELECT a.id, (SELECT MAX(seq) FROM knowledge_events_v1 WHERE corpus=a.corpus)
+                        FROM knowledge_active_v1 a WHERE a.corpus=?""", (corpus,)).fetchone()
+    return row
+
+
+def search_active(db_path, corpus, question, top_k=5, *, embedder=None, revision=None, with_epoch=False):
     """Retrieve from one committed version, with optional local Hybrid encoding."""
     from knowledge_hybrid import HybridIndex
 
@@ -203,4 +209,4 @@ def search_active(db_path, corpus, question, top_k=5, *, embedder=None, revision
         else:
             hits = HybridIndex(dense, sparse).search(embedder, revision, question, top_k,
                                                     candidate_k=max(top_k, 20))
-        return identifier, hits
+        return (identifier, hits, active_epoch(db, corpus)) if with_epoch else (identifier, hits)

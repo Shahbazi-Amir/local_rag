@@ -7,7 +7,7 @@ import sqlite3
 
 from generation import GenerationResult, adapt_pilot
 from generation_context import select_local_context
-from knowledge_versions import search_active
+from knowledge_versions import active_epoch, search_active
 
 
 def local_backend(llm, model):
@@ -23,13 +23,12 @@ def local_backend(llm, model):
 
 
 def chat_turn(db_path, corpus, question, generate):
-    version, hits = search_active(db_path, corpus, question)
+    version, hits, epoch = search_active(db_path, corpus, question, with_epoch=True)
     result = generate(question, hits)
     receipt = {"version_id": version, "question": question, "result": asdict(result)}
     with closing(sqlite3.connect(db_path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
-        row = db.execute("SELECT id FROM knowledge_active_v1 WHERE corpus=?", (corpus,)).fetchone()
-        if row != (version,):
+        if active_epoch(db, corpus) != epoch:
             raise ValueError("active version changed during generation")
         db.execute("""CREATE TABLE IF NOT EXISTS chat_history_v1 (
                    seq INTEGER PRIMARY KEY, corpus TEXT NOT NULL, version TEXT NOT NULL,
