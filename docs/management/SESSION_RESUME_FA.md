@@ -155,3 +155,6 @@ Q03 شاهد جدول روی `f62538312154fb4fae75ed16a56e4cbb6ce76385`: Run 495
 
 ## Q04 — سنجش Qwen واقعی و چندشاهدی آزمایشی
 مرورگر قبلی 49515437629 SUCCESS. [گزارش](../reports/execution/2026-12-15_Q04_LOCAL_GENERATION_FA.md): multi=True آزمایشی با grammar حداکثر 3 شاهد عینی، بدون تغییر پیش‌فرض. 10 سؤال تألیفی DEV و Qwen/E5 واقعی، ثبت gold/context/claim/history، no-answer/عدد/دستور مخرب؛ CI NOT_RUN. ادامه: نتیجه و اصلاح و qrels مستقل؛ ۰/۸ گیت، هزینه جدید صفر.
+
+## Q04 — checkpoint Qwen و multi selector
+کد 6984430e63af4114d57137ab0034aa00e6b2c1a9، Run 49516490328 92/92 PASS، 49516490323 دو Chromium SUCCESS؛ مرورگر قبلی 49515437629 هم SUCCESS. Qwen واقعی Run 49516490603 in_progress/pending؛ نتیجه نهایی باید خوانده شود. [گزارش](../reports/execution/2026-12-15_Q04_LOCAL_GENERATION_FA.md). گزینه آزمایشی multi=True، پیش‌فرض ثابت. ادامه: ثبت نتیجه یا اصلاح CI، تحلیل خطاهای عدد/چندشاهدی/عدم پاسخ/injection، داوری مستقل و قفل پروتکل. 043/051 از پیش بسته داوری 14/220 دارد، رأی مستقل صفر. 2 DOCUMENTED/39 PARTIAL/2 TODO، 0/8 گیت، هزینه جدید صفر.
