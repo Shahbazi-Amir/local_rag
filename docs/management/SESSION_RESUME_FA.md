@@ -167,3 +167,6 @@ Q03 شاهد جدول روی `f62538312154fb4fae75ed16a56e4cbb6ce76385`: Run 495
 
 ## Q05 — شروع بازنشستگی منابع
 Q04 49521448925 SUCCESS ولی focused 1/16 vs multi 8/16، رد و عدم تغییر default؛ [رسید](../reports/execution/2026-12-15_Q04_FOCUSED_RECEIPT.json). 49521448764 دو Chromium SUCCESS. Q05: preview صریح بازنشستگی همه lineageهای حذف‌شده، pin مقید به target/base/epoch، ack و CAS اتمیک و رد rollback؛ اصل فیزیکی باقی می‌ماند. [گزارش](../reports/execution/2026-12-15_Q05_RETIREMENT_PREVIEW_FA.md)، CI NOT_RUN. ادامه: نتیجه CI، رقابت/lineage، restore و retention؛ Q04 علمی باز، 0/8 گیت، هزینه جدید صفر.
+
+## Q05 — checkpoint بازنشستگی صریح
+کد b3a34324f4e272ca8a23cecf50ae5bd1b909032f، 49522835711 95/95 PASS، preview/ABA/rollback/atomicity/restore fixture PASS؛ مرورگر 49522835661 completed/success. [گزارش](../reports/execution/2026-12-15_Q05_RETIREMENT_PREVIEW_FA.md). ادامه: بررسی مرورگر و اصلاح نقص احتمالی، پوشش alias/lineage و تعارض‌های preview، امنیت و رقابت انتشار، restore/retention محصول. محدودیت تشخیص lineage ناشناخته و حذف فیزیکی پابرجاست. Q04 مستقل علمی باز، 0/8 گیت، هزینه جدید صفر.
