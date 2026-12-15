@@ -1,6 +1,7 @@
 """Transactional experimental version pointers for validated local drafts."""
 
-from contextlib import closing
+from contextlib import closing, contextmanager
+import fcntl
 from hashlib import file_digest, sha256
 import json
 from pathlib import Path
@@ -31,6 +32,20 @@ def _pin(path, target, digest):
             raise ValueError("stored artifact SHA-256 mismatch")
 
 
+@contextmanager
+def _store_guard(store, db_path, *, initialize=False):
+    """Serialize stage and retention for one dedicated artifact store."""
+    owner = store / ".registry-owner"
+    with (store / ".store.lock").open("a+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        expected = str(db_path.resolve())
+        if initialize and not owner.exists():
+            publish_artifact(owner, lambda stream: stream.write(expected.encode()))
+        if owner.read_text(encoding="utf-8") != expected:
+            raise ValueError("artifact store belongs to a different registry")
+        yield
+
+
 def stage_version(db_path, store, dense_path, sparse_path, *, revision, dense_sha, sparse_sha, source_lineage=None):
     # Parse and check membership before storing either artifact.
     dense = load_dense_snapshot(dense_path, revision, dense_sha)
@@ -44,31 +59,32 @@ def stage_version(db_path, store, dense_path, sparse_path, *, revision, dense_sh
     lineage = {(name, source_lineage.get(name, name), digest) for name, digest in members}
     store = store.resolve()
     store.mkdir(mode=0o700, parents=True, exist_ok=True)
-    artifact_names = (store / f"{dense_sha}.zip", store / f"{sparse_sha}.json")
-    _pin(dense_path, artifact_names[0], dense_sha)
-    _pin(sparse_path, artifact_names[1], sparse_sha)
-    with closing(sqlite3.connect(db_path)) as db, db:
-        db.execute("BEGIN IMMEDIATE")
-        draft = register_draft(db, dense, dense_sha, sparse_sha)
-        db.execute("""CREATE TABLE IF NOT EXISTS knowledge_versions_v1 (
-                   id TEXT PRIMARY KEY, corpus TEXT NOT NULL, dense TEXT NOT NULL,
-                   sparse TEXT NOT NULL, confirmed INTEGER NOT NULL DEFAULT 0)""")
-        db.execute("""CREATE TABLE IF NOT EXISTS knowledge_active_v1 (
-                   corpus TEXT PRIMARY KEY, id TEXT NOT NULL)""")
-        db.execute("""CREATE TABLE IF NOT EXISTS knowledge_events_v1 (
-                   seq INTEGER PRIMARY KEY, corpus TEXT NOT NULL, previous TEXT,
-                   target TEXT NOT NULL, operation TEXT NOT NULL, evidence TEXT NOT NULL)""")
-        db.execute("""CREATE TABLE IF NOT EXISTS knowledge_source_lineage_v1 (
-                   version TEXT NOT NULL, source TEXT NOT NULL, lineage TEXT NOT NULL,
-                   sha TEXT NOT NULL, PRIMARY KEY(version, source, sha))""")
-        recorded = set(db.execute("SELECT source,lineage,sha FROM knowledge_source_lineage_v1 "
-                                  "WHERE version=?", (draft["id"],)))
-        if recorded and recorded != lineage:
-            raise ValueError("version lineage declaration differs from recorded identity")
-        db.executemany("INSERT OR IGNORE INTO knowledge_source_lineage_v1 VALUES (?, ?, ?, ?)",
-                       ((draft["id"], *entry) for entry in lineage))
-        db.execute("INSERT OR IGNORE INTO knowledge_versions_v1 VALUES (?, ?, ?, ?, 0)",
-                   (draft["id"], draft["corpus_id"], *(str(path) for path in artifact_names)))
+    with _store_guard(store, db_path, initialize=True):
+        artifact_names = (store / f"{dense_sha}.zip", store / f"{sparse_sha}.json")
+        _pin(dense_path, artifact_names[0], dense_sha)
+        _pin(sparse_path, artifact_names[1], sparse_sha)
+        with closing(sqlite3.connect(db_path)) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            draft = register_draft(db, dense, dense_sha, sparse_sha)
+            db.execute("""CREATE TABLE IF NOT EXISTS knowledge_versions_v1 (
+                       id TEXT PRIMARY KEY, corpus TEXT NOT NULL, dense TEXT NOT NULL,
+                       sparse TEXT NOT NULL, confirmed INTEGER NOT NULL DEFAULT 0)""")
+            db.execute("""CREATE TABLE IF NOT EXISTS knowledge_active_v1 (
+                       corpus TEXT PRIMARY KEY, id TEXT NOT NULL)""")
+            db.execute("""CREATE TABLE IF NOT EXISTS knowledge_events_v1 (
+                       seq INTEGER PRIMARY KEY, corpus TEXT NOT NULL, previous TEXT,
+                       target TEXT NOT NULL, operation TEXT NOT NULL, evidence TEXT NOT NULL)""")
+            db.execute("""CREATE TABLE IF NOT EXISTS knowledge_source_lineage_v1 (
+                       version TEXT NOT NULL, source TEXT NOT NULL, lineage TEXT NOT NULL,
+                       sha TEXT NOT NULL, PRIMARY KEY(version, source, sha))""")
+            recorded = set(db.execute("SELECT source,lineage,sha FROM knowledge_source_lineage_v1 "
+                                      "WHERE version=?", (draft["id"],)))
+            if recorded and recorded != lineage:
+                raise ValueError("version lineage declaration differs from recorded identity")
+            db.executemany("INSERT OR IGNORE INTO knowledge_source_lineage_v1 VALUES (?, ?, ?, ?)",
+                           ((draft["id"], *entry) for entry in lineage))
+            db.execute("INSERT OR IGNORE INTO knowledge_versions_v1 VALUES (?, ?, ?, ?, 0)",
+                       (draft["id"], draft["corpus_id"], *(str(path) for path in artifact_names)))
     return draft
 
 
@@ -225,3 +241,30 @@ def unreferenced_artifacts(db_path, store):
                       if not path.is_symlink() and path.is_file()
                       and re.fullmatch(r"[a-f0-9]{64}\.(zip|json)", path.name)
                       and path.resolve() not in refs)
+
+
+
+def purge_unreferenced_artifacts(db_path, store, candidates, *, older_than_ns, dry_run=True):
+    """Check selected immutable pins under the stage lock. Default: audit only."""
+    from time import time_ns
+
+    if type(older_than_ns) is not int or not 0 < older_than_ns <= time_ns():
+        raise ValueError("retention cutoff must be in the past")
+    store = store.resolve()
+    with _store_guard(store, db_path):
+        unused = set(unreferenced_artifacts(db_path, store))
+        result = []
+        for name in sorted(set(candidates)):
+            if name not in unused:
+                continue
+            path = store / name
+            if path.stat().st_mtime_ns >= older_than_ns:
+                continue
+            with path.open("rb") as stream:
+                if file_digest(stream, "sha256").hexdigest() != path.stem:
+                    raise ValueError("orphan content does not match its pin")
+            result.append(path)
+        if not dry_run:
+            for path in result:
+                path.unlink()
+        return [path.name for path in result]

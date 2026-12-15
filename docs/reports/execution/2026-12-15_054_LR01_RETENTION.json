@@ -1,0 +1,9 @@
+{
+  "exit": 0,
+  "orphan_purged_in_fixture": true,
+  "dry_run_intact": true,
+  "shared_retained": true,
+  "draft_reference_retained": true,
+  "active_search_healthy": true,
+  "other_registry_rejected": true
+}
