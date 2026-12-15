@@ -1,0 +1,21 @@
+{
+  "exit": 0,
+  "source_sha256": "852fe2474051c1a63df367e625dc754e5d2f8ecd0b9976b384cfd88bfc04d8d7",
+  "reference_sha256": "52431356a0064c1d177c367509863ccbec3e760908c70ac11cb8d059adbc4233",
+  "backend": "tessjs6.0.1-fas-best-b5847360e25f646c55449f1fe93eee57d53e406a265ead2374e7320bf0b82025-300dpi",
+  "reference": "کتابخانه امروز باز است مرکز مرمت نسخه های خطی باغ فردا تعطیل است ساعت کاری از هشت تا چهار",
+  "ocr": "کتابخانه امروز باز است مرکز مرمت نسخه های خطی باغ فردا تعطیل است ساعت کاری از هشت تا چهار",
+  "whole_page_cer": 0.38202247191011235,
+  "whole_page_wer": 0.42105263157894735,
+  "cer": 0.0,
+  "wer": 0.0,
+  "column_order": [
+    "right",
+    "right",
+    "left",
+    "left"
+  ],
+  "locators": 4,
+  "elapsed_seconds": 4.408,
+  "synthetic_scan": true
+}

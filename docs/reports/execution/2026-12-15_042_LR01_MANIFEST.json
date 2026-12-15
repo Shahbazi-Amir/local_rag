@@ -1,0 +1,10 @@
+{
+  "base": "191ebbb",
+  "exit": 0,
+  "network_denied": true,
+  "test_accessed": false,
+  "files": {
+    "package-lock.json": "eb697478a8a1b607ab7953c29d1d5abc9e21e5c0275a2365d3e518eff35d33c6",
+    "2026-12-15_042_LR01_OCR.json": "6cea6d99019c35633661c9eb35655b905d10843ff73c7e3e67943d96eec39482"
+  }
+}

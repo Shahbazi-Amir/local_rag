@@ -1,0 +1,52 @@
+"""Isolated Tesseract.js worker for Persian PDF image pages."""
+
+from dataclasses import dataclass
+from hashlib import file_digest
+import json
+from pathlib import Path
+import subprocess
+
+
+@dataclass(frozen=True)
+class TesseractPersian:
+    runtime: Path
+    traineddata_sha256: str
+    dpi: int = 300
+
+    @property
+    def revision(self):
+        return f"tessjs6.0.1-fas-best-{self.traineddata_sha256}-{self.dpi}dpi"
+
+    def __call__(self, page, language, order):
+        import fitz
+
+        if language != "fas":
+            raise ValueError("isolated worker requires fas")
+        data = self.runtime / "node_modules/@tesseract.js-data/fas/4.0.0_best_int/fas.traineddata.gz"
+        with data.open("rb") as stream:
+            if file_digest(stream, "sha256").hexdigest() != self.traineddata_sha256:
+                raise ValueError("OCR language SHA-256 mismatch")
+        if self.dpi <= 0 or page.rect.get_area() * (self.dpi / 72) ** 2 > 25_000_000:
+            raise ValueError("OCR page exceeds pixel budget")
+        engine = Path(__file__).with_name("tesseract_page.cjs")
+        split = (page.rect.x0 + page.rect.x1) / 2
+        clips = (page.rect,)
+        if order == "rtl-two-columns":
+            clips = (fitz.Rect(split, page.rect.y0, page.rect.x1, page.rect.y1),
+                     fitz.Rect(page.rect.x0, page.rect.y0, split, page.rect.y1))
+        blocks = []
+        for clip in clips:
+            rendered = page.get_pixmap(dpi=self.dpi, alpha=False, clip=clip)
+            result = subprocess.run(["node", str(engine), str(self.runtime.resolve()), language],
+                                    input=rendered.tobytes("png"), capture_output=True,
+                                    timeout=45, check=True)
+            scale = 72 / self.dpi
+            for row in json.loads(result.stdout):
+                bounds = row["bounds"]
+                rect = fitz.Rect((bounds["x0"] + rendered.x) * scale,
+                                 (bounds["y0"] + rendered.y) * scale,
+                                 (bounds["x1"] + rendered.x) * scale,
+                                 (bounds["y1"] + rendered.y) * scale)
+                box = rect * page.derotation_matrix
+                blocks.append((*box, row["text"], len(blocks), 0))
+        return blocks

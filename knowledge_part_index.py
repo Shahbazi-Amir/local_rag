@@ -12,14 +12,14 @@ from local_rag import Chunk, chunk_spans
 
 
 def build_part_index(embedder, model_revision, corpus_id, paths, previous=None, *,
-                     checkpoint=None, batch_size=32, quality_report=None, pdf_tables=False, pdf_ocr_language=None, pdf_order="native", normalization="persian.v1"):
+                     checkpoint=None, batch_size=32, quality_report=None, pdf_tables=False, pdf_ocr_language=None, pdf_order="native", normalization="persian.v1", pdf_ocr_backend=None):
     paths = sorted(paths, key=lambda path: path.name)
     if not corpus_id.strip() or len({path.name for path in paths}) != len(paths):
         raise ValueError("require a corpus identity and unique source names")
     prepared, quarantined = [], []
     for path in paths:
         result = extract_source(path, pdf_tables=pdf_tables, pdf_ocr_language=pdf_ocr_language,
-                                pdf_order=pdf_order)
+                                pdf_order=pdf_order, pdf_ocr_backend=pdf_ocr_backend)
         if isinstance(result, QuarantinedSource):
             quarantined.append(result)
             continue

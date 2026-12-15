@@ -6,6 +6,7 @@ from hashlib import sha256
 from html.parser import HTMLParser
 from io import BytesIO, StringIO
 from math import isfinite
+from subprocess import SubprocessError
 
 
 @dataclass(frozen=True)
@@ -92,7 +93,7 @@ def _rtl_two_columns(blocks, split):
     return ordered + right + left
 
 
-def _pdf(raw, tables=False, ocr_language=None, order="native"):
+def _pdf(raw, tables=False, ocr_language=None, order="native", ocr_backend=None):
     import fitz
 
     parts, bounds, without_text = [], [], []
@@ -106,12 +107,15 @@ def _pdf(raw, tables=False, ocr_language=None, order="native"):
             prefix = "block"
             if ocr_language and not any(b[6] == 0 and b[4].strip() for b in blocks):
                 try:
-                    textpage = page.get_textpage_ocr(language=ocr_language, dpi=300, full=True)
-                except (RuntimeError, ValueError) as exc:
+                    if ocr_backend is None:
+                        textpage = page.get_textpage_ocr(language=ocr_language, dpi=300, full=True)
+                        blocks = page.get_text("blocks", textpage=textpage, sort=False)
+                    else:
+                        blocks = ocr_backend(page, ocr_language, order)
+                except (OSError, RuntimeError, SubprocessError, ValueError) as exc:
                     raise OCRUnavailable from exc
-                blocks = page.get_text("blocks", textpage=textpage, sort=False)
                 prefix = "ocr-block"
-            if order == "rtl-two-columns":
+            if order == "rtl-two-columns" and (prefix == "block" or ocr_backend is None):
                 blocks = _rtl_two_columns(blocks, page.rect.width / 2)
             for x0, y0, x1, y1, text, block, kind in blocks:
                 if kind != 0 or not text.strip():
@@ -160,7 +164,7 @@ class OCRUnavailable(RuntimeError):
     """The configured OCR backend or language data could not be used."""
 
 
-def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None, pdf_order="native"):
+def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None, pdf_order="native", pdf_ocr_backend=None):
     """Keep offsets relative to the extracted part identified by its locator."""
     if pdf_order not in ("native", "rtl-two-columns"):
         raise ValueError("unsupported PDF reading order")
@@ -174,7 +178,7 @@ def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None, pdf_order="
         return QuarantinedSource(path.name, digest, "unsupported_format")
     try:
         if extension == ".pdf":
-            parts, bounds, without_text = _pdf(raw, pdf_tables, pdf_ocr_language, pdf_order)
+            parts, bounds, without_text = _pdf(raw, pdf_tables, pdf_ocr_language, pdf_order, pdf_ocr_backend)
         else:
             parts = tuple((locator, text) for locator, text in EXTRACTORS[extension](raw)
                           if text.strip())
@@ -193,4 +197,6 @@ def extract_source(path, *, pdf_tables=False, pdf_ocr_language=None, pdf_order="
         revision = f"pdf.v3:tables={int(pdf_tables)}:ocr={pdf_ocr_language or 'none'}"
     if extension == ".pdf" and pdf_order != "native":
         revision += f":order={pdf_order}"
+    if extension == ".pdf" and pdf_ocr_language and pdf_ocr_backend is not None:
+        revision += f":backend={pdf_ocr_backend.revision}"
     return ExtractedSource(path.name, digest, revision, parts, bounds, without_text)
