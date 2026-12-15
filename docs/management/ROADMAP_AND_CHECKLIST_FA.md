@@ -273,3 +273,5 @@ Q01/Q06/Q08: [بازگشایی واقعی و مقاله کامل](../reports/exe
 Q02/Q04: [ممیزی مقاله و چکیده ناشر](../reports/execution/2026-12-15_Q02_Q04_PUBLISHER_REVIEW_FA.md)؛ CI NOT_RUN؛ کیفیت PDF کامل و داوری مستقل باز، هیچ ارتقای گیت.
 
 Q02/Q01: [مقابله اصل صفحه در رابط](../reports/execution/2026-12-15_Q02_PDF_PAGE_COMPARISON_FA.md)؛ CI NOT_RUN، G1 باز.
+
+Q02: [ممیزی نگاشت رقم فونت](../reports/execution/2026-12-15_Q02_EMBEDDED_DIGIT_AUDIT_FA.md)؛ CI NOT_RUN، تشخیص آزمایشی، G1 باز.

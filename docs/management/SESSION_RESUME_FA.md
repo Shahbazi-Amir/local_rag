@@ -298,3 +298,6 @@ main کد 2005e6b31b26c3ead0caa14c19732c8f572420e9؛ [جمع‌بندی](../repo
 [گزارش](../reports/execution/2026-12-15_Q02_PDF_PAGE_COMPARISON_FA.md)؛ CI NOT_RUN. تصویر محلی و sidecar صفحه برای بازبینی واقعی؛ منتظر نتیجه ارزیابی ناشر 49549642302، هیچ تأیید انسانی/علمی ادعا نشده. API صفر.
 
 PDF preview: 129/129 PASS؛ browser fixture فاقد wrapper امنیتی production بود و Origin assertion FAIL، اصلاح هر دو harness. ادامه CI جدید و ارزیابی ناشر.
+
+## Q02 تشخیص نگاشت رقم
+[گزارش](../reports/execution/2026-12-15_Q02_EMBEDDED_DIGIT_AUDIT_FA.md)؛ CI NOT_RUN. probe مستقل دو مقاله؛ پس از نتیجه درباره هشدار محصول تصمیم بگیر. ارزیابی ناشر 49549642302 و مرورگر preview را بخوان. API صفر.

@@ -1,0 +1,36 @@
+name: Q02 embedded font decimal glyph diagnostic
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pdf_digit_audit.py'
+      - 'tests/q02_digit_audit_articles.py'
+      - '.github/workflows/q02-digit-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: '.'
+      PYTHONDONTWRITEBYTECODE: '1'
+      ARVAN_GATEWAY_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pymupdf==1.26.4
+      - run: python -B -m unittest discover -s tests -p test_pdf_digit_audit.py -v
+      - run: python -B tests/q02_digit_audit_articles.py --receipt "$RUNNER_TEMP/q02-digit-audit.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q02-digit-audit-metrics
+          path: ${{ runner.temp }}/q02-digit-audit.json
+          retention-days: 7
+          if-no-files-found: warn
