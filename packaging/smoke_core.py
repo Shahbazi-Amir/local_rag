@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from knowledge_registry import list_drafts
-from knowledge_versions import stage_version
+from knowledge_versions import move_active, search_active, stage_version
 from registry_api import application
 
 
@@ -55,9 +55,15 @@ def main():
         draft = stage_version(db, root / "store", args.artifacts / "dense.zip",
                               args.artifacts / "sparse.json", **pins)
         assert list_drafts(db) == [draft]
+        move_active(db, draft["id"], None, lambda *_: "isolated packaging fixture")
+        version, hits = search_active(db, draft["corpus_id"], "کتابخانه")
+        assert version == draft["id"] and hits
+        response = app({"REQUEST_METHOD": "GET", "PATH_INFO": "/api/v1/readiness"},
+                       lambda status, _: statuses.append(status))
+        assert json.loads(b"".join(response))["ready"] and statuses[-1] == "200 OK"
         print(json.dumps({"exit": 0, "numpy": np.__version__, "python": sys.version.split()[0],
                           "venv": sys.prefix != sys.base_prefix, "network_denied": True,
-                          "ready_without_active": False, "artifact_tamper_rejected": True,
+                          "ready_without_active": False, "ready_with_fixture_active": True, "artifact_tamper_rejected": True,
                           "draft_members": draft["members"], "install_profile": "snapshot-core"},
                          indent=2))
 

@@ -1,0 +1,24 @@
+[
+  {
+    "zip_sha256": "daee87e1efa08b30d9aaa1bd9b932bb69a2cda844101dd319b4ca289a3c83b31",
+    "files": 27,
+    "archive_bytes": 45379
+  },
+  {
+    "zip_sha256": "daee87e1efa08b30d9aaa1bd9b932bb69a2cda844101dd319b4ca289a3c83b31",
+    "files": 27,
+    "archive_bytes": 45379
+  },
+  {
+    "exit": 0,
+    "numpy": "1.24.3",
+    "python": "3.11.3",
+    "venv": true,
+    "network_denied": true,
+    "ready_without_active": false,
+    "ready_with_fixture_active": true,
+    "artifact_tamper_rejected": true,
+    "draft_members": 4,
+    "install_profile": "snapshot-core"
+  }
+]
