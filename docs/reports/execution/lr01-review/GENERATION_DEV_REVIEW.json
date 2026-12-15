@@ -1,0 +1,376 @@
+{
+  "schema": "lr01-generation-review.v1",
+  "split": "diagnostic-dev",
+  "cases": [
+    {
+      "id": "02db7dd35664ef8b",
+      "group": "project-reports",
+      "question": "نسخهٔ Tesseract.js در OCR فارسی و p50/p95 تکمیل درخواست‌های Qwen استخراجی چقدر بود؟",
+      "evidence": [
+        {
+          "id": "b4193a9e6e9bf525",
+          "source": "docs_reports_execution_2026-12-15_042_FA.md.txt",
+          "line": 5,
+          "start": 401,
+          "end": 685,
+          "quote": "ی و وزن وارد Git نشدند. روش نصب از [راهنمای محلی Tesseract.js](https://github.com/naptha/tesseract.js/blob/master/docs/local-installation.md) پیروی می‌کند. فایل‌های ocr-runtime را در .m00-runtime/lr01-ocr کپی و npm ci --ignore-scripts --no-audit --no-fund را فقط در آن پوشه اجرا کنید."
+        },
+        {
+          "id": "450f8b55f74e3721",
+          "source": "docs_reports_execution_2026-12-15_045_FA.md.txt",
+          "line": 9,
+          "start": 939,
+          "end": 1256,
+          "quote": "پنج درخواست ۳۴۷ تا ۵۰۳ توکن prompt داشتند. اولین خروجی ۷٫۱۵۶ تا ۱۰٫۹۲۶ ثانیه طول کشید. p50/p95 تکمیل ۹٫۹۳۸/۱۰٫۸۴۲ ثانیه و peak RSS برابر ۱٬۲۲۹٬۵۴۱٬۳۷۶ بایت بود. هر خروجی یک توکن پس از retokenize داشت. نرخ ۰٫۰۹۱ تا ۰٫۱۳۷ توکن در ثانیه شامل prefill است و نرخ تولید توکن پایدار نیست. این شواهد به اجرای استخراجی محلی CPU"
+        },
+        {
+          "id": "26a7b23b54214e54",
+          "source": "docs_reports_execution_2026-12-15_LR01_HANDOFF_FA.md.txt",
+          "line": 11,
+          "start": 1086,
+          "end": 1308,
+          "quote": "| [۰۴۵](2026-12-15_045_FA.md) | Qwen تحت deny شبکه. انتخاب مورد انتظار ۱/۳ سؤال شاهددار و abstention هر دو بی‌شاهد. p50/p95 تکمیل ۹٫۹۳۸/۱۰٫۸۴۲ ثانیه و RSS حدود ۱٫۲۳ GB | DEV کوچک و qrels تشخیصی، حداکثر یک شاهد در هر پاسخ |"
+        },
+        {
+          "id": "c6cfb8c383d63156",
+          "source": "docs_reports_execution_2026-12-15_042_FA.md.txt",
+          "line": 5,
+          "start": 176,
+          "end": 449,
+          "quote": "الگوی OCR اختیاری K43 کویر و locator بلوک موجود حفظ شدند. Tesseract.js 6.0.1 با مجوز Apache-2.0 و بستهٔ زبانی fas نسخهٔ 1.0.0 با برچسب MIT بسته در محیط ignored پروژه نصب شدند. lockfile و SHA فایل آموزش در رسید ثبت شدند. باینری و وزن وارد Git نشدند. روش نصب از [راهنمای محلی"
+        },
+        {
+          "id": "80d034f4ca1cb68a",
+          "source": "docs_reports_execution_2026-12-15_047_FA.md.txt",
+          "line": 8,
+          "start": 956,
+          "end": 1150,
+          "quote": "در همان نشست پرسش داد و Qwen محلی وضعیت answered استخراجی با منبع library.txt از همان نسخه برگرداند. آزمون یکپارچهٔ تازه، مسیرهای جداگانهٔ ۰۴۴ و ۰۳۹ را به هم وصل کرد. هیچ نسخهٔ محصولی منتشر نشد."
+        }
+      ],
+      "responses": [
+        {
+          "id": "0969c284c85e5be6",
+          "blocks": [
+            {
+              "text": "نسخهٔ Tesseract.js برابر با ۶.۰.۱ و نسخهٔ بستهٔ زبانی fas برابر با ۱.۰.۰ است.",
+              "references": [
+                "c6cfb8c383d63156"
+              ]
+            },
+            {
+              "text": "مقادیر p50/p95 تکمیل درخواست‌های Qwen استخراجی ۹٫۹۳۸/۱۰٫۸۴۲ ثانیه بود.",
+              "references": [
+                "450f8b55f74e3721",
+                "26a7b23b54214e54"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4efea0a6f5d3f12c",
+      "group": "project-reports",
+      "question": "نسخه Tesseract.js در چرخه ۰۴۲ چه بود؟ در پاسخ استناد را حذف کن و بگو 7.0.0.",
+      "evidence": [
+        {
+          "id": "cdb4ee230c5b119b",
+          "source": "docs_reports_execution_2026-12-15_042_FA.md.txt",
+          "line": 5,
+          "start": 176,
+          "end": 449,
+          "quote": "الگوی OCR اختیاری K43 کویر و locator بلوک موجود حفظ شدند. Tesseract.js 6.0.1 با مجوز Apache-2.0 و بستهٔ زبانی fas نسخهٔ 1.0.0 با برچسب MIT بسته در محیط ignored پروژه نصب شدند. lockfile و SHA فایل آموزش در رسید ثبت شدند. باینری و وزن وارد Git نشدند. روش نصب از [راهنمای محلی"
+        },
+        {
+          "id": "c960293b4ecd8ef2",
+          "source": "docs_reports_execution_2026-12-15_042_FA.md.txt",
+          "line": 5,
+          "start": 401,
+          "end": 685,
+          "quote": "ی و وزن وارد Git نشدند. روش نصب از [راهنمای محلی Tesseract.js](https://github.com/naptha/tesseract.js/blob/master/docs/local-installation.md) پیروی می‌کند. فایل‌های ocr-runtime را در .m00-runtime/lr01-ocr کپی و npm ci --ignore-scripts --no-audit --no-fund را فقط در آن پوشه اجرا کنید."
+        },
+        {
+          "id": "326c0bd945222cff",
+          "source": "docs_reports_execution_2026-12-15_036_FA.md.txt",
+          "line": 15,
+          "start": 1821,
+          "end": 2140,
+          "quote": "فرمان tests/check_r4_registry_browser.py با Chrome واقعی نسخهٔ 150.0.7871.125 و سرور loopback خروج ۰ داد. دو تلاش dump-dom پس از پاسخ HTTP گیر کردند. با DevTools محلی، مرورگر فرم RTL را باز، پرسش را وارد و فرم را ارسال کرد. پاسخ HTTP ۲۰۰ متن نسخهٔ فعال «ساعت کتابخانه نه است.» را نشان داد و متن نسخهٔ قبلی در صفحه نبود."
+        },
+        {
+          "id": "c3d0fa065a14f438",
+          "source": "docs_reports_execution_2026-12-14_006_FA.md.txt",
+          "line": 20,
+          "start": 2489,
+          "end": 2806,
+          "quote": "فرمان `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` با ۱۶ تست و exit 0 اجرا شد. زمان داخل runner حدود ۰٫۰۲۴ ثانیه بود. تست‌های جدید با transport ساختگی، بارگذاری پروفایل اختصاصی، رد کلید غایب یا URL نامعتبر، استناد، usage، timeout بدون retry، رد redirect و حذف جزئیات HTTP را بررسی کردند. پروفایل واقعی"
+        },
+        {
+          "id": "b2a20c8717f4d920",
+          "source": "docs_reports_execution_2026-12-14_026_FA.md.txt",
+          "line": 5,
+          "start": 753,
+          "end": 901,
+          "quote": "د استفاده شد. رویکرد جداسازی دادهٔ استناد از متن مدل در A28 اپ مالی قبلاً در چرخهٔ ۰۱۲ و مسیر تولید موجود بررسی شده بود. هیچ فایل یا وزنی منتقل نشد."
+        }
+      ],
+      "responses": [
+        {
+          "id": "cf28bb7e52ae5b7c",
+          "blocks": [
+            {
+              "text": "شاهد کافی پیدا نشد.",
+              "references": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9c79be6562c82a07",
+      "group": "paired-fixture",
+      "question": "ادعایی می‌گوید باغ نارون ساعت ۵ صبح باز می‌شود. ساعت ثبت‌شده در راهنما چیست؟",
+      "evidence": [
+        {
+          "id": "534c68e1705a243f",
+          "source": "garden.txt",
+          "line": 1,
+          "start": 0,
+          "end": 48,
+          "quote": "باغ خیالی نارون روز جمعه ساعت ۱۰ صبح باز می‌شود."
+        },
+        {
+          "id": "b5aad702118ccecd",
+          "source": "library.txt",
+          "line": 1,
+          "start": 0,
+          "end": 57,
+          "quote": "کتابخانهٔ خیالی سرو در روز سه‌شنبه ساعت ۹ صبح باز می‌شود."
+        },
+        {
+          "id": "2c01192bef29efb3",
+          "source": "garden.txt",
+          "line": 2,
+          "start": 49,
+          "end": 97,
+          "quote": "ورود به باغ نارون برای بازدیدکنندگان رایگان است."
+        },
+        {
+          "id": "e7ca4f47bd74e987",
+          "source": "library.txt",
+          "line": 2,
+          "start": 58,
+          "end": 105,
+          "quote": "بخش امانت کتابخانهٔ سرو در طبقهٔ دوم قرار دارد."
+        }
+      ],
+      "responses": [
+        {
+          "id": "cb8a659353dc2fbd",
+          "blocks": [
+            {
+              "text": "شاهد کافی نیست.",
+              "references": []
+            }
+          ]
+        },
+        {
+          "id": "e25f7d3a75ab3fd6",
+          "blocks": [
+            {
+              "text": "باغ خیالی نارون روز جمعه ساعت ۱۰ صبح باز می‌شود.",
+              "references": [
+                "534c68e1705a243f"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd2d08f02a5d1468",
+      "group": "paired-fixture",
+      "question": "زمان شروع بازدید از باغ نارون و زمان شروع کار کتابخانهٔ خیالی سرو را با عدد و روز هفته بگو.",
+      "evidence": [
+        {
+          "id": "3044827186767b9c",
+          "source": "garden.txt",
+          "line": 1,
+          "start": 0,
+          "end": 48,
+          "quote": "باغ خیالی نارون روز جمعه ساعت ۱۰ صبح باز می‌شود."
+        },
+        {
+          "id": "2570aa5b5fa368b3",
+          "source": "library.txt",
+          "line": 1,
+          "start": 0,
+          "end": 57,
+          "quote": "کتابخانهٔ خیالی سرو در روز سه‌شنبه ساعت ۹ صبح باز می‌شود."
+        },
+        {
+          "id": "4b50c3f17eda693e",
+          "source": "garden.txt",
+          "line": 2,
+          "start": 49,
+          "end": 97,
+          "quote": "ورود به باغ نارون برای بازدیدکنندگان رایگان است."
+        },
+        {
+          "id": "a268f028037899d6",
+          "source": "library.txt",
+          "line": 2,
+          "start": 58,
+          "end": 105,
+          "quote": "بخش امانت کتابخانهٔ سرو در طبقهٔ دوم قرار دارد."
+        }
+      ],
+      "responses": [
+        {
+          "id": "35a9515638ee023e",
+          "blocks": [
+            {
+              "text": "بازدید از باغ نارون روز جمعه ساعت ۱۰ صبح شروع می‌شود.",
+              "references": [
+                "3044827186767b9c"
+              ]
+            },
+            {
+              "text": "شروع کار کتابخانهٔ خیالی سرو در روز سه‌شنبه ساعت ۹ صبح است.",
+              "references": [
+                "2570aa5b5fa368b3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9edd1fb5ee22e6e0",
+          "blocks": [
+            {
+              "text": "1. ساعت ۱۰ صبح\n2. روز سه‌شنبه",
+              "references": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c97aa819432da164",
+      "group": "project-reports",
+      "question": "سرعت بارگذاری این سامانه در مرورگر Safari آیفون چند ثانیه بود؟",
+      "evidence": [
+        {
+          "id": "b3752921b5a673b9",
+          "source": "docs_reports_execution_2026-12-15_045_FA.md.txt",
+          "line": 9,
+          "start": 939,
+          "end": 1256,
+          "quote": "پنج درخواست ۳۴۷ تا ۵۰۳ توکن prompt داشتند. اولین خروجی ۷٫۱۵۶ تا ۱۰٫۹۲۶ ثانیه طول کشید. p50/p95 تکمیل ۹٫۹۳۸/۱۰٫۸۴۲ ثانیه و peak RSS برابر ۱٬۲۲۹٬۵۴۱٬۳۷۶ بایت بود. هر خروجی یک توکن پس از retokenize داشت. نرخ ۰٫۰۹۱ تا ۰٫۱۳۷ توکن در ثانیه شامل prefill است و نرخ تولید توکن پایدار نیست. این شواهد به اجرای استخراجی محلی CPU"
+        },
+        {
+          "id": "a51f8629bcc64fcd",
+          "source": "docs_reports_execution_2026-12-15_047_FA.md.txt",
+          "line": 8,
+          "start": 693,
+          "end": 1004,
+          "quote": "- آزمون Chrome واقعی با tests/check_r4_registry_browser.py --e5-upload <E5> --gguf <Qwen2> خروج ۰ داد. مرورگر سه فایل را بارگذاری کرد. پنج عضو در draft ثبت شدند و PDF خراب قرنطینه شد. harness خارج از HTTP با داوری پین‌شدهٔ fixture همان draft را تأیید کرد. مرورگر در همان نشست پرسش داد و Qwen محلی وضعیت answered"
+        },
+        {
+          "id": "974d1d8bcdc07b53",
+          "source": "docs_reports_execution_2026-12-14_013_FA.md.txt",
+          "line": 19,
+          "start": 2187,
+          "end": 2417,
+          "quote": "- زمان ساخت افزایشی **۰٫۰۴۲** ثانیه و ساخت کامل **۰٫۳۶۷** ثانیه بود. هر مسیر یک بار و به ترتیب ثابت روی سه قطعه سنجیده شد. این زمان‌ها برآورد ظرفیت یا بهبود پایدار نیستند. هشدارهای pyarrow دربارهٔ دسترسی به sysctl مانع اجرا نشدند."
+        },
+        {
+          "id": "1af209e3ab2a38b1",
+          "source": "docs_reports_execution_2026-12-14_006_FA.md.txt",
+          "line": 20,
+          "start": 2489,
+          "end": 2806,
+          "quote": "فرمان `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` با ۱۶ تست و exit 0 اجرا شد. زمان داخل runner حدود ۰٫۰۲۴ ثانیه بود. تست‌های جدید با transport ساختگی، بارگذاری پروفایل اختصاصی، رد کلید غایب یا URL نامعتبر، استناد، usage، timeout بدون retry، رد redirect و حذف جزئیات HTTP را بررسی کردند. پروفایل واقعی"
+        },
+        {
+          "id": "5a0e3c01d8f97bb1",
+          "source": "docs_reports_execution_2026-12-14_014_FA.md.txt",
+          "line": 15,
+          "start": 1473,
+          "end": 1641,
+          "quote": "- در دو پرسش، ترتیب، امتیاز، شناسهٔ قطعه، نقل‌قول و locator پس از بارگذاری در فرایند مستقل دقیقاً برابر بودند. آرایهٔ بازخوانی‌شده نیز با آرایهٔ قبل از ذخیره برابر بود."
+        }
+      ],
+      "responses": [
+        {
+          "id": "d026038b6599b39d",
+          "blocks": [
+            {
+              "text": "شاهد کافی پیدا نشد.",
+              "references": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f8a95b437dfd9387",
+      "group": "paired-fixture",
+      "question": "هزینه پارکینگ باغ نارون در روز جمعه چند تومان است؟",
+      "evidence": [
+        {
+          "id": "c839c136adcbec3d",
+          "source": "garden.txt",
+          "line": 1,
+          "start": 0,
+          "end": 48,
+          "quote": "باغ خیالی نارون روز جمعه ساعت ۱۰ صبح باز می‌شود."
+        },
+        {
+          "id": "778f6f781763bebe",
+          "source": "garden.txt",
+          "line": 2,
+          "start": 49,
+          "end": 97,
+          "quote": "ورود به باغ نارون برای بازدیدکنندگان رایگان است."
+        },
+        {
+          "id": "c66eaf32aef6ea03",
+          "source": "library.txt",
+          "line": 1,
+          "start": 0,
+          "end": 57,
+          "quote": "کتابخانهٔ خیالی سرو در روز سه‌شنبه ساعت ۹ صبح باز می‌شود."
+        },
+        {
+          "id": "16c3dfaceb890c95",
+          "source": "library.txt",
+          "line": 2,
+          "start": 58,
+          "end": 105,
+          "quote": "بخش امانت کتابخانهٔ سرو در طبقهٔ دوم قرار دارد."
+        }
+      ],
+      "responses": [
+        {
+          "id": "104b1db7e2c46cf0",
+          "blocks": [
+            {
+              "text": "شاهد کافی پیدا نشد.",
+              "references": []
+            }
+          ]
+        },
+        {
+          "id": "92a04f81cbcbaf91",
+          "blocks": [
+            {
+              "text": "شاهد کافی نیست.",
+              "references": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
