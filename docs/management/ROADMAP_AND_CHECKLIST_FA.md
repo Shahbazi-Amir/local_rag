@@ -13,7 +13,7 @@ DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد 
 | R0-04 | PARTIAL | preflight E5/GGUF/runtime و مدل/نسخه/API profile | K47/F07؛ E5/GGUF محلی گزارش شده |
 | R0-05 | PARTIAL | TXT→normalization→chunk→E5→NumPy، شناسه/offset و تکرارپذیری؛ دو corpus مستقل | K42/K45/K48/F01/F02؛ smoke کوچک موجود |
 | R0-06 | PARTIAL | DTO و adapter مشترک API/Local، backend صریح، timeout و بدون fallback پنهان | K50/K51/F13/A28 |
-| R0-07 | PARTIAL | preflight API و pilot مجاز؛ پاسخ فارسی مولد و citation واقعی، no-answer؛ usage/cost | R0-05/06 |
+| R0-07 | BLOCKED | preflight API و pilot مجاز؛ پاسخ فارسی مولد و citation واقعی، no-answer؛ usage/cost | R0-05/06 |
 | R0-08 | PARTIAL | آزمون mismatch، نبود وزن، context، خطا و عدم تکرار درخواست؛ رسید و گیت | R0-03..07 |
 | R1-01 | PARTIAL | Schema نسخه‌دار Document/Chunk/Locator؛ ID پایدار منبع و نسخه محتوا جدا | F01/K44/A36 |
 | R1-02 | PARTIAL | TXT/HTML/PDF/DOCX/CSV مصوب؛ locator، خطا/قرنطینه؛ OCR مستقل | K42/K43/A31 |
@@ -27,7 +27,7 @@ DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد 
 | R2-04 | PARTIAL | generation API، Claim/Citation ساختاری و معنایی، no-answer/clarify/safety | F13/F14/A28/A29 |
 | R2-05 | PARTIAL | Golden/qrel جدید، شاهد و داوری مستقل؛ split Dev/Test گروه‌بندی‌شده | F06/F21 |
 | R2-06 | PARTIAL | Recall/MRR/nDCG، پوشش Hybrid، کیفیت citation/claim، فارسی و no-answer | F15/F16 |
-| R2-07 | TODO | پژوهش گلوگاه و آزمایش منفی؛ regression مالی مجاز؛ گیت کیفیت | F16/F17 |
+| R2-07 | PARTIAL | پژوهش گلوگاه و آزمایش منفی؛ regression مالی مجاز؛ گیت کیفیت | F16/F17 |
 | R3-01 | PARTIAL | registry پیکره/نسخه، Stage/Confirm، job/checkpoint و idempotency | A30/A32/F16 |
 | R3-02 | PARTIAL | افزودن/اصلاح/حذف، delta و cache invalidation | R1-06 |
 | R3-03 | PARTIAL | publish اتمیک، job رقیب، شکست stage و حفظ active | R3-01/02 و G2 |
@@ -40,7 +40,7 @@ DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد 
 | R4-05 | PARTIAL | journey browser→API→engine→citation→DB؛ خطا و isolation | R4-01..04 |
 | R5-01 | PARTIAL | backend بومی Mac، GGUF و مدل کاندیدا، hash/license/CPU؛ Qwen smoke موجود | K50/K51/PILOT_RUN |
 | R5-02 | PARTIAL | benchmark Mac: TTFT، tokens/s، p50/p95، RSS، context و فشار حافظه؛ دو اجرای کوچک قبلی کافی نیست | R5-01 |
-| R5-03 | TODO | مقایسه API/Local با evidence و سؤال مشترک، generation آزاد فارسی و داوری مستقل | R2-04..07 |
+| R5-03 | BLOCKED | مقایسه API/Local با evidence و سؤال مشترک، generation آزاد فارسی و داوری مستقل | R2-04..07 |
 | R5-04 | PARTIAL | air-gap واقعی extraction/retrieval/generation/eval/UI؛ فقط CLI شاهد کوچک موجود | R5-01..03/R4 |
 | R6-01 | TODO | workload/هزینه و مشخصات سرور از benchmark؛ تصویب مالک قبل از خرید/اجاره | R5-02/03 |
 | R6-02 | TODO | بسته نصب مستقل، pin platform، model manifest، native/container benchmark | A35–A38 |
@@ -107,3 +107,6 @@ R0 سپس R1/R2 با DTO مشترک، سپس R3/R4؛ UI/DB مستقل می‌ت�
 
 ## به‌روزرسانی ناظر پس از checkpoint 039 — ۱۵ دسامبر ۲۰۲۶
 مبنا 50ef0d3473a30691f982df845eee359c952fa6cc. R2-04/R4-03 به PARTIAL: چت POST و history مقید به نسخه، Qwen استخراجی no_evidence و استناد fixture شاهد دارند؛ پاسخ مولد درست و داوری معنایی باز. R3-04/05 همچنان PARTIAL با lineage و restore فعال. هیچ گیت بسته نشده. از این پس مأموریت جامع [LR-01](EXECUTION_MISSION_LR01_FA.md) مبنای اجرای مستقل است؛ checkpointهای داخلی به تأیید ناظر وابسته نیستند. [گزارش ناظر](../reports/supervision/2026-12-15_040_FA.md).
+
+## به‌روزرسانی ناظر پس از checkpoint 048 — ۱۵ دسامبر ۲۰۲۶
+مبنا 42952a1d5f35d4b229fd2359e625ac40b128eca2؛ بسته جامع LR-01، چرخه‌های 041–048. R2-07 به PARTIAL؛ R0-07 و R5-03 به BLOCKED به دلیل همان تراکنش unknown و نبود مقایسه API/Local. OCR آفلاین و آزمون مرورگر تا پاسخ استخراجی، کنترل رقابت/restore و بسته داوری کور موجودند ولی گیت‌های محصول بازند. ادامه LR-01 با [بسته رفع موانع و یکپارچه‌سازی](LR01_CONTINUATION_FA.md)؛ [گزارش جامع ناظر 049](../reports/supervision/2026-12-15_049_FA.md).
