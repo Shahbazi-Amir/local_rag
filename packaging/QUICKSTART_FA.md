@@ -24,3 +24,17 @@
 پروفایل قابل انتقال Linux مدل‌-آزاد: `packaging/factory-linux-py311.txt` پنج نسخه صریح دارد. CI در q06-offline-factory ابتدا wheelهای باینری را می‌گیرد و SHA ثبت می‌کند؛ سپس نصب تازه در network namespace فقط loopback با `--no-index --require-hashes --no-deps` و `pip check` و آزمون بسته واقعی اجرا می‌شود. هش‌ها رسید دریافت‌اند، نه مرجع تأیید مستقل. این پروفایل جایگزین lock macOS Intel یا آزمون کامل مدل‌ها نیست.
 
 مسیر آزمایشی کامل Linux CPU: workflow q06-full-offline از index جدا برای Torch CPU 2.5.1+cpu و llama-cpp 0.3.29 و نسخه‌های صریح full-linux-py311.txt استفاده می‌کند. ابتدا دریافت و receipt و سپس نصب تازه از wheelhouse در namespace فقط loopback؛ E5 و Qwen پین‌شده، HTTP Factory و history واقعی. آزمون جدید هنوز نتیجه ندارد؛ فایل OCR و reranker در این پروفایل نصب نمی‌شوند؛ wheel/model بازتوزیع نمی‌شوند.
+
+## پیش‌بررسی یک نوبت Mac هدف
+
+روی checkout متفاوت یا محیط موجود نصب نکنید. ZIP source-only را با SHA کل آرشیو از شاهد CI همان commit تطبیق دهید و در پوشه تازه باز کنید. SHA فایل SOURCE_SHA256.json را از آرشیو مورد اعتماد ثبت کنید؛ پین را از فایل مشکوک دوباره تولید نکنید. بعد از آماده بودن wheelhouse و runtime OCR طبق lock قبلی، با Python سیستم 3.11 و مسیرهای واقعی خواندنی:
+
+```bash
+python3 -B packaging/mac_target_preflight.py \
+  --wheelhouse /path/to/wheels --e5 /path/to/pinned/revision \
+  --gguf /path/to/pinned.gguf --ocr-runtime /path/to/ocr-runtime \
+  --source-manifest-sha PIN_FROM_TRUSTED_BUNDLE \
+  --receipt /path/to/new-receipts/mac-preflight.json
+```
+
+این فقط کنترل ورودی است؛ PASS نصب نیست. در پوشه تازه venv بسازید، با --no-index --only-binary=:all: --require-hashes از lock کامل نصب و pip check کنید. آزمون smoke_full.py در deny-network سیستم‌عامل، سپس smoke_factory_local.py در محیط فقط loopback با منع اتصال خارجی مستقل، تحت محدودیت سبک. آزمون دوم در محیط فاقد اثبات منع egress به عنوان air-gap ثبت نشود. TTFT، نرخ توکن، p50/p95، RSS، Swap، حرارت و UI روی مک واقعی هنوز لازم‌اند. فایل‌های خصوصی، مرجع‌ها و دفتر هزینه تغییر نکنند.

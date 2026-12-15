@@ -107,3 +107,5 @@
 - [Q04 — مقایسه دو وزن واقعی با شاهد و بودجه یکسان](execution/2026-12-15_Q04_PAIRED_MODELS_FA.md)
 
 - [Q02 — ممیزی تغییر عدد و نقش نماد](execution/2026-12-15_Q02_NUMERIC_NOTATION_FA.md)
+
+- [Q06 — پیش‌بررسی ورودی‌های Mac هدف](execution/2026-12-15_Q06_MAC_INPUT_PREFLIGHT_FA.md)

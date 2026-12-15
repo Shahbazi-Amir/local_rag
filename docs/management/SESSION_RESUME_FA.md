@@ -222,3 +222,6 @@ Q06 پنج wheel replay PASS؛ کامل 49530093040 نصب و وزن PASS اما
 
 ## Q02 — ممیزی notation علمی
 [گزارش](../reports/execution/2026-12-15_Q02_NUMERIC_NOTATION_FA.md)؛ نگهبان v2 و تست تغییر نقش عدد در PDF fixture، CI NOT_RUN. محدودیت OCR، جدول و فرمول واقعی و داوری مستقل باقی است. ادامه آماده‌سازی Mac و نتیجه CI Q04/Q06. 0/8 گیت، هزینه جدید API صفر.
+
+## Q06 — پیش‌بررسی Mac هدف
+[گزارش](../reports/execution/2026-12-15_Q06_MAC_INPUT_PREFLIGHT_FA.md)؛ preflight ورودی مستقل، بسته source-only و راهنما، CI NOT_RUN؛ Mac واقعی/ABI/حرارت/air-gap/داوری باز. بعد از نتیجه CI Q04/Q06/Q02، Q07 اجرای مستقل مجاز؛ Q08 100+100 مقاله کامل مجاز؛ Q09 ماتریس نهایی. 0/8 گیت، هزینه جدید API صفر.

@@ -226,3 +226,6 @@ Replay پنج wheel PASS؛ نصب ۳۵ wheel و acquisition مدل PASS، مسی
 
 ### Q02 ممیزی notation
 [R1 شواهد جدید](../reports/execution/2026-12-15_Q02_NUMERIC_NOTATION_FA.md)؛ اصلاح عدد/توان/زیرنویس و تأیید صریح، CI NOT_RUN؛ R1 PARTIAL/G1 باز.
+
+### Q06 پیش‌بررسی Mac
+[گزارش](../reports/execution/2026-12-15_Q06_MAC_INPUT_PREFLIGHT_FA.md)؛ preflight hash/host/read-only و قرارداد، CI NOT_RUN. R5/R6 PARTIAL، G5 باز.
