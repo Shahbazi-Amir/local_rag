@@ -1,2 +1,7 @@
 # Q05 — گام ۲ از پنج: مرز ارسال خارجی
 مبنا 4f610ef665e4a64577dd2028db14da058415d5d7. قرارداد F13/F14 و A28 و Q04 boundary و Arvan موجود بازاستفاده شده. قبل از context/payload/ledger و بعد بررسی pin همه نامزدها، هر split table شامل row/header/legacy صریحاً رد می‌شود؛ حتی همراه header مجاز. قرارداد provider قدیمی و policy SHA، مدل، بودجه، transport، payload و dispatch key مسیر عادی تغییر نکرد. هیچ اضافه کردن header یا حذف نامزد پنهان، هیچ ارسال یا replay پولی. پاسخ cache قبل و بعد numeric filter با boundary ساختاری اعتبارسنجی می‌شود؛ استناد تکراری یا status نامعتبر قبل filter رد. کنترل اعداد همچنان entailment/علامت/واحد را تضمین نمی‌کند. تست fixture transport/run_once عدم فراخوانی، ledger ایجاد نمی‌شود، pin دستکاری، حفظ مسیر عادی و cache نامعتبر. CI NOT_RUN؛ R2-04..07/R4 PARTIAL. هزینه جدید API صفر.
+
+## شواهد اجرایی
+کد 34e0106cbad57077cde869a2f9dd576b35181eb9؛ [Run 49527246100](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49527246100) job 152481912190، 102/102 OK در 6.584s؛ test_external_split_tables_rejected_before_budget_or_transport و test_cache_structural_validation_before_numeric_filter موفق؛ transport و run_once فراخوانی نشدند، ledger تازه ایجاد نشد؛ fixture، نه تماس واقعی. browser 49527245595 SUCCESS. بسته 153627 bytes، SHA 149f13a1c888e2ca015548908ed79e8f14d0018bfbd15512d82a16ddd37a4b31، artifact 16872835070.
+
+هزینه جدید API صفر؛ گیت رسمی پذیرفته نشده است. هیچ فایل واقعی مالک یا Frozen V4 تغییر نکرد.

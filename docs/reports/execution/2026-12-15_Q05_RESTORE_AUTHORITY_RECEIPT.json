@@ -1,0 +1,69 @@
+{
+  "tested_sha": "f91f4bfea82cc436e248bc34b0756766bc3ad1da",
+  "run_id": 49527485177,
+  "job_id": 152482723909,
+  "artifact_id": 16871589000,
+  "scope": "disposable independent Ed25519 keys, not owner approval",
+  "lifecycle": {
+    "exit": 0,
+    "memberships": [
+      "02f324320ea36c573d9acef8fc97921cfcce61d941b1befd91da0336486454be",
+      "f70a1aaa717bc59a1a1b7b0686b4e52884968d5e576cf349ccdf9e29bd682eca",
+      "4403a937b1ab3543fafec6c285d9832bd9e93bd606d0a2c257960ce70777b336"
+    ],
+    "active_id": "1dc10145546268ecfcad5f14a1b67300b9c3c2d3782267a71b759da3fe782aba",
+    "add_and_rollback": true,
+    "interrupted_commit_rejected": true,
+    "retired_rollback_rejected": true,
+    "separate_process_reopen": true,
+    "api_corpus": "lifecycle-dev",
+    "database": "/home/runner/work/_temp/lifecycle/registry.sqlite3"
+  },
+  "lineage": {
+    "exit": 0,
+    "manifest_sha256": "584aa8467d28ce25879ea01467f7ccf6e972a8e3cee3557797a10202f0e46413",
+    "active_id": "939002a634c572326e0851776c79f0ed3bc3aa908a02c19a2c26feedee930446",
+    "rollback_of_changed_revision_rejected": true,
+    "restore_fresh_success": true,
+    "retirement_enforced_after_restore": true,
+    "bad_manifest_rejected": true,
+    "old_valid_backup_rejected": true,
+    "trusted_retirement_sha256": "4ef4b4b9d09d3cc11020249a263c01d7ffcc08401a3e82e22fa6baed713de2b4"
+  },
+  "race": {
+    "exit": 0,
+    "race_outcomes": [
+      "confirmed",
+      "conflict"
+    ],
+    "wrong_target_review_rejected": true,
+    "aba_inference_discarded": true,
+    "history_rows": 0,
+    "gate_evidence": "fixture only"
+  },
+  "restore": {
+    "exit": 0,
+    "restored_corpora": [
+      {
+        "corpus_id": "A",
+        "active_id": "2ddae267f6d3542c747afbe38efcaf8938c0f345a9d936fb481b43f65e9b4048"
+      },
+      {
+        "corpus_id": "B",
+        "active_id": "4c68e0973f58cdd3a492f41023570abbf5305177b887ccead8da0917ce373334"
+      }
+    ],
+    "stale_manifest_rejected": true,
+    "wrong_signed_review_rejected": true,
+    "separate_restore_authority": true,
+    "wrong_restore_target_rejected": true,
+    "restore_authority_pins_recorded": true,
+    "no_registry_on_partial_failure": true,
+    "retry_on_same_path": true,
+    "restored_store_accepts_staging": true,
+    "retirement_survives_restore": true,
+    "fixture_inactive_rows_pruned": 1,
+    "active_and_other_corpus_history_preserved": true,
+    "backup_scope": "active only"
+  }
+}

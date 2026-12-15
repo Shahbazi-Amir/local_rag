@@ -204,3 +204,6 @@ Q04 49521448925 SUCCESS ولی focused 1/16 vs multi 8/16، رد و عدم تغ�
 گام 4/5: [پین GGUF](../reports/execution/2026-12-15_Q06_GGUF_PINS_FA.md)؛ CI NOT_RUN. ادامه: نصب تازه بسته و تست منع egress.
 
 گام 5/5: [نصب تازه بسته با منع egress](../reports/execution/2026-12-15_Q06_OFFLINE_INSTALL_FA.md)؛ CI NOT_RUN. ادامه: جمع‌آوری نتیجه پنج گام و اصلاح، سپس Q06 وابستگی/مجوز و benchmark هدف و مک واقعی. 0/8 گیت؛ هزینه جدید API صفر.
+
+## جمع‌بندی پنج گام Q05/Q06
+۱ کد 4f610ef665e4a64577dd2028db14da058415d5d7 100/100؛ ۲ 34e0106 102/102 و no dispatch؛ ۳ f91f4bf 102/102 و 49527485177 چهار قرارداد با مرجع مستقل fixture؛ ۴ 2c15af8 104/104 و GGUF guard fixture؛ ۵ 2b2f6c350e7e0af42f4b976184096d348300c1e9 104/104 و 49528015135 SUCCESS نصب تازه Linux model-free با namespace فقط lo، [رسید](../reports/execution/2026-12-15_Q06_OFFLINE_INSTALL_RECEIPT.json). مرورگر گام۳ cancelled به دلیل commit بعد و گام۴ SUCCESS؛ نهایی 49528015335 completed/success. گام بعد: اگر مرورگر pending نتیجه را بخوان؛ Q06 تکمیل lock/حقوق/نصب واقعی مدل‌های پین‌شده در Linux با قطع egress، آزمون GGUF loader جدید و آماده‌سازی یک نوبت Mac هدفمند؛ Q04 علمی و G3/G4/G5 باز، مرجع اعتماد عملیاتی مالک و پذیرش مستقل باقی. 2 DOCUMENTED/39 PARTIAL/2 TODO، 0/8 گیت، هزینه جدید API صفر؛ debit احتیاطی تاریخی 10420.80 IRR و قبض واقعی نامعلوم.

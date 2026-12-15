@@ -1,2 +1,7 @@
 # Q06 — گام ۴ از پنج: احراز وزن GGUF پیش از بارگذاری
 مبنا f91f4bfea82cc436e248bc34b0756766bc3ad1da. بازاستفاده K50/F16 و مدل Qwen پین‌شده در رسید Q03 واقعی و Q04. repository/revision/license/bytes و SHA دقیق ثبت شد. registry_api مسیر local load اکنون فقط پس از بررسی regular file، اندازه، magic، SHA256 جریانی و ثبات stat و checkpoint، llama_cpp را import/parse می‌کند. symlink HF blob فقط پس از resolve/hash پذیرفته است. smoke_full از همان loader استفاده می‌کند. نام مدل پاسخ ثابت؛ مدل دیگر بدون تصمیم و پین جدید مجاز نیست. حافظه/زمان hashing تازه و اجرای مک واقعی هنوز اندازه‌گیری نشده؛ فرایند محلی دارای امکان تغییر فایل بعد از hash و قبل parse خارج threat model تک‌مالک است. آزمون fixture اندازه/magic/hash/عدم فراخوانی native و pin manifest. کیفیت مدل Qwen محدود قبلی، نه انتخاب نهایی علمی. CI NOT_RUN؛ R5/R6 PARTIAL، G5 باز. هزینه جدید API صفر.
+
+## شواهد اجرایی
+کد 2c15af8889351fa75bbf45f61de5cf8a40013ad0؛ [Run 49527682138](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49527682138) job 152483411958، 104/104 OK در 5.725s؛ test_exact_stream_and_pre_native_rejection و test_manifest_known_identity موفق. browser 49527682189 SUCCESS. بسته 155506 bytes، SHA a56e0bcd73a80d283974692492f51a6e05a55fcd58ae310ec1df561641555bd7، artifact 16871288586. verifier جدید با fixture اثبات شده، وزن کامل واقعی در این گام دوباره دانلود/بارگذاری نشده؛ شواهد مدل واقعی قبلی جای آزمون loader جدید را نمی‌گیرد.
+
+هزینه جدید API صفر؛ گیت رسمی پذیرفته نشده است. هیچ فایل واقعی مالک یا Frozen V4 تغییر نکرد.
