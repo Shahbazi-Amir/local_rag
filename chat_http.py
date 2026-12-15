@@ -10,7 +10,7 @@ from generation import GenerationError
 from knowledge_chat import chat_history, chat_turn
 
 
-def _render(corpus, turns, token, message):
+def _render(corpus, turns, token, message, external):
     sections = []
     for turn in turns:
         blocks = []
@@ -31,7 +31,8 @@ def _render(corpus, turns, token, message):
             'label{display:block;margin:.5rem 0}textarea{width:95%;min-height:4rem}'
             'button{padding:.5rem 1rem}</style><main><h1>چت دانش محلی</h1>'
             + (f'<p role="status">{escape(message)}</p>' if message else "") + "".join(sections)
-            + '<form action="/chat" method="post">'
+            + ('<p>پرسش و شواهد مجاز برای پاسخ به درگاه آروان ارسال می‌شوند. فقط پرسش عمومی وارد کنید.</p>'
+               if external else "") + '<form action="/chat" method="post">'
             f'<input type="hidden" name="token" value="{token}">'
             f'<label>پیکره <input name="corpus" value="{escape(corpus)}" required></label>'
             '<label>پرسش <textarea name="q" maxlength="1024" required dir="auto"></textarea></label>'
@@ -39,7 +40,10 @@ def _render(corpus, turns, token, message):
 
 
 def chat_handler(db_path, generate):
+    from arvan_chat import ArvanChat
+
     token = token_urlsafe(24)
+    external = isinstance(generate, ArvanChat)
 
     def handle(environ):
         method, path = environ["REQUEST_METHOD"], environ["PATH_INFO"]
@@ -48,7 +52,7 @@ def chat_handler(db_path, generate):
 
         def reply(status, corpus="", turns=(), error=None):
             body = json.dumps({"turns": turns, "error": error}, ensure_ascii=False) if is_api else (
-                _render(corpus, turns, token, error)
+                _render(corpus, turns, token, error, external)
             )
             return status, content_type, body
 

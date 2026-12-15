@@ -7,6 +7,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
+    "arvan.py", "arvan_chat.py", "arvan_pilot.py", "pilot_budget.py",
     "registry_api.py", "chat_http.py", "generation.py", "generation_context.py",
     "ingest_http.py", "ingest_jobs.py", "embedding_checkpoint.py", "knowledge.py",
     "knowledge_chat.py", "knowledge_dense.py", "knowledge_hybrid.py", "knowledge_ingest.py",

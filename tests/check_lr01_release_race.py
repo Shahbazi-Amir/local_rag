@@ -76,7 +76,7 @@ def main():
         pointer = active_versions(db)[0]["active_id"]
         winner = next(row for row in (b, c) if row["id"] == pointer)
 
-        def interrupt(_question, _hits):
+        def interrupt(_question, _hits, _version):
             move_active(db, a["id"], pointer, attest(a, "rollback"), rollback=True)
             move_active(db, pointer, a["id"], attest(winner, "rollback"), rollback=True)
             return GenerationResult("fixture", "contract", "no_evidence", (), "extractive")

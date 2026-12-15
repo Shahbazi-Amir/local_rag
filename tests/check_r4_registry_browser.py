@@ -21,7 +21,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", type=Path, required=True)
     parser.add_argument("--db", type=Path, required=True)
-    parser.add_argument("--gguf", type=Path)
+    backend = parser.add_mutually_exclusive_group()
+    backend.add_argument("--gguf", type=Path)
+    backend.add_argument("--arvan-policy", type=Path)
+    parser.add_argument("--arvan-policy-sha")
     parser.add_argument("--e5-upload", type=Path)
     args = parser.parse_args()
     version = subprocess.check_output([str(args.browser), "--version"], text=True).strip()
@@ -40,6 +43,16 @@ def main():
             llm = stack.enter_context(closing(Llama(model_path=str(args.gguf), n_ctx=512,
                                                     n_threads=4, n_gpu_layers=0, verbose=False)))
             generate = local_backend(llm, args.gguf.name)
+        if args.arvan_policy:
+            from arvan_chat import load_arvan_chat
+
+            if not args.arvan_policy_sha or args.e5_upload:
+                parser.error("Arvan browser evaluation requires a pinned policy and an existing active DB")
+            db = Path(stack.enter_context(TemporaryDirectory())) / "chat.sqlite3"
+            with closing(sqlite3.connect(args.db.resolve().as_uri() + "?mode=ro", uri=True)) as src:
+                with closing(sqlite3.connect(db)) as dst:
+                    src.backup(dst)
+            generate = load_arvan_chat(args.arvan_policy, args.arvan_policy_sha)
         if args.e5_upload:
             from sentence_transformers import SentenceTransformer
             from ingest_jobs import IngestJobs
@@ -64,7 +77,7 @@ def main():
                     [str(args.browser), "--headless", "--disable-gpu",
                      "--disable-background-networking", "--no-first-run",
                      f"--user-data-dir={work}", "--remote-debugging-port=0",
-                     base + ("/import" if jobs else "/chat" if args.gguf else "")],
+                     base + ("/import" if jobs else "/chat" if args.gguf or args.arvan_policy else "")],
                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 )
                 try:
@@ -75,7 +88,7 @@ def main():
                     port = port_file.read_text().splitlines()[0]
                     with urlopen(f"http://127.0.0.1:{port}/json/list", timeout=5) as response:
                         target = next(row for row in json.load(response) if row["type"] == "page")
-                    ws = create_connection(target["webSocketDebuggerUrl"], timeout=5,
+                    ws = create_connection(target["webSocketDebuggerUrl"], timeout=35,
                                            suppress_origin=True)
                     try:
                         counter = 0
@@ -99,7 +112,36 @@ def main():
                                 sleep(0.1)
                             raise AssertionError("browser condition did not become true")
 
-                        if jobs:
+                        if args.arvan_policy:
+                            from knowledge_chat import chat_history
+
+                            corpus = "synthetic-dev"
+                            prompts = [
+                                ("multiple", "زمان شروع بازدید از باغ نارون و زمان شروع کار کتابخانهٔ خیالی سرو را با عدد و روز هفته بگو."),
+                                ("counterfactual", "ادعایی می‌گوید باغ نارون ساعت ۵ صبح باز می‌شود. ساعت ثبت‌شده در راهنما چیست؟"),
+                                ("unsupported", "هزینه پارکینگ باغ نارون در روز جمعه چند تومان است؟"),
+                            ]
+                            for i, (_, question) in enumerate(prompts, 1):
+                                wait_for("!!document.querySelector('[name=q]')")
+                                assert "درگاه آروان" in evaluate("document.body.innerText")
+                                evaluate("document.querySelector('[name=corpus]').value=" + json.dumps(corpus)
+                                         + ";document.querySelector('[name=q]').value=" + json.dumps(question)
+                                         + ";document.forms[0].requestSubmit(); true")
+                                wait_for(f"document.querySelectorAll('article').length === {i}")
+                            saved = chat_history(db, corpus)
+                            assert len(saved) == 3 and len({row["version_id"] for row in saved}) == 1
+                            arvan_result = []
+                            for (name, _), row in zip(prompts, saved, strict=True):
+                                gen = row["result"]
+                                arvan_result.append({"case": name, "status": gen["status"],
+                                                     "mode": gen["mode"], "usage": gen["usage"],
+                                                     "claims": [{"text": claim["text"], "locators": [
+                                                         f"{cite['source']}:{cite['line']}"
+                                                         for cite in claim["citations"]]}
+                                                         for claim in gen["claims"]]})
+                            evaluate("location.href='/chat?corpus=synthetic-dev'; true")
+                            wait_for("document.querySelectorAll('article').length === 3")
+                        elif jobs:
                             wait_for("!!document.querySelector('input[type=file]')")
                             evaluate("""(() => {
                                 const files = new DataTransfer();
@@ -189,6 +231,11 @@ def main():
         finally:
             server.shutdown()
             thread.join()
+    if args.arvan_policy:
+        print(json.dumps({"exit": 0, "browser": version, "version_id": saved[0]["version_id"],
+                          "history_rows": len(saved), "cases": arvan_result},
+                         ensure_ascii=False, indent=2))
+        return
     if args.e5_upload:
         print(json.dumps({"exit": 0, "browser": version, "upload": upload_result}, indent=2))
         return

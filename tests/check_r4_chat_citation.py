@@ -17,7 +17,7 @@ from registry_api import application
 
 
 def main():
-    def fixture_generator(question, hits):
+    def fixture_generator(question, hits, _version):
         quote = next(chunk for chunk, _ in hits if chunk.source == "revised.txt")
         return GenerationResult("fixture", "contract", "answered", (Claim(quote.quote, (quote,)),),
                                 "extractive")

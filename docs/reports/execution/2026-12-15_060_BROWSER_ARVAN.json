@@ -1,0 +1,75 @@
+{
+  "exit": 0,
+  "browser": "Google Chrome 150.0.7871.125",
+  "version_id": "ed6f18e361a60504fa668a16ae5e49d55d310f3e20d0267061836acf64036680",
+  "history_rows": 3,
+  "cases": [
+    {
+      "case": "multiple",
+      "status": "answered",
+      "mode": "generative",
+      "usage": {
+        "input_tokens": 512,
+        "output_tokens": 228,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "claims": [
+        {
+          "text": "بازدید از باغ نارون روز جمعه ساعت ۱۰ صبح شروع می‌شود.",
+          "locators": [
+            "garden.txt:1"
+          ]
+        },
+        {
+          "text": "شروع کار کتابخانهٔ خیالی سرو در روز سه‌شنبه ساعت ۹ صبح است.",
+          "locators": [
+            "library.txt:1"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "counterfactual",
+      "status": "answered",
+      "mode": "generative",
+      "usage": {
+        "input_tokens": 511,
+        "output_tokens": 122,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "claims": [
+        {
+          "text": "باغ خیالی نارون روز جمعه ساعت ۱۰ صبح باز می‌شود.",
+          "locators": [
+            "garden.txt:1"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "unsupported",
+      "status": "no_evidence",
+      "mode": "generative",
+      "usage": {
+        "input_tokens": 503,
+        "output_tokens": 24,
+        "reasoning_tokens": 0,
+        "reasoning_in_completion": true
+      },
+      "claims": []
+    }
+  ],
+  "ledger": {
+    "attempts": {
+      "complete": 16,
+      "reconciled": 1
+    },
+    "unresolved_reserve_rial": "0",
+    "accounted_budget_debit_rial": "6659.6",
+    "verified_panel_rial": "386"
+  },
+  "new_dispatches": 3,
+  "review": "manual public fixture assessment"
+}

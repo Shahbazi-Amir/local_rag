@@ -7,10 +7,16 @@ from pathlib import Path
 from urllib.parse import parse_qs
 from dataclasses import asdict
 import sqlite3
-from wsgiref.simple_server import make_server
+from wsgiref.simple_server import WSGIRequestHandler, make_server
 
 from knowledge_registry import list_drafts
 from knowledge_versions import active_versions, search_active, stage_version
+
+
+class LocalRequestHandler(WSGIRequestHandler):
+    def log_request(self, code="-", size="-"):
+        # Don't emit user input or arbitrary paths in the server access log.
+        self.log_message("HTTP %s (%s bytes)", code, size)
 
 
 def application(db_path, generate=None, jobs=None):
@@ -121,7 +127,10 @@ def main():
     stage.add_argument("--sparse-sha", required=True)
     serve = sub.add_parser("serve")
     serve.add_argument("--port", type=int, default=8765)
-    serve.add_argument("--gguf", type=Path)
+    backend = serve.add_mutually_exclusive_group()
+    backend.add_argument("--gguf", type=Path)
+    backend.add_argument("--arvan-policy", type=Path)
+    serve.add_argument("--arvan-policy-sha")
     serve.add_argument("--e5", type=Path)
     args = parser.parse_args()
     if args.command == "stage":
@@ -132,16 +141,24 @@ def main():
     else:
         from contextlib import ExitStack, closing
 
+        if bool(args.arvan_policy) != bool(args.arvan_policy_sha):
+            parser.error("--arvan-policy and --arvan-policy-sha are required together")
         with ExitStack() as stack:
             generate = None
             jobs = None
             if args.e5:
+                import torch
+                torch.set_num_threads(2)
                 from sentence_transformers import SentenceTransformer
                 from ingest_jobs import IngestJobs
 
                 embedder = SentenceTransformer(str(args.e5.resolve()), device="cpu",
                                                 local_files_only=True, trust_remote_code=False)
                 jobs = IngestJobs(args.db, args.db.parent / "ingest", embedder, args.e5.name)
+            if args.arvan_policy:
+                from arvan_chat import load_arvan_chat
+
+                generate = load_arvan_chat(args.arvan_policy, args.arvan_policy_sha)
             if args.gguf:
                 from llama_cpp import Llama
                 from knowledge_chat import local_backend
@@ -149,7 +166,8 @@ def main():
                 llm = stack.enter_context(closing(Llama(model_path=str(args.gguf), n_ctx=2048,
                                                         n_threads=4, n_gpu_layers=0, verbose=False)))
                 generate = local_backend(llm, args.gguf.name)
-            with make_server("127.0.0.1", args.port, application(args.db, generate, jobs)) as server:
+            with make_server("127.0.0.1", args.port, application(args.db, generate, jobs),
+                             handler_class=LocalRequestHandler) as server:
                 server.serve_forever()
 
 

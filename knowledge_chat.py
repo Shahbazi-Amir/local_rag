@@ -13,7 +13,7 @@ from knowledge_versions import active_epoch, search_active
 def local_backend(llm, model):
     generator = adapt_pilot(llm, model)
 
-    def generate(question, hits):
+    def generate(question, hits, _version):
         context = select_local_context(llm, question, (chunk for chunk, _ in hits))
         if context.request is None:
             return GenerationResult("local", model, "no_evidence", (), "extractive")
@@ -24,7 +24,7 @@ def local_backend(llm, model):
 
 def chat_turn(db_path, corpus, question, generate):
     version, hits, epoch = search_active(db_path, corpus, question, with_epoch=True)
-    result = generate(question, hits)
+    result = generate(question, hits, version)
     receipt = {"version_id": version, "question": question, "result": asdict(result)}
     with closing(sqlite3.connect(db_path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
