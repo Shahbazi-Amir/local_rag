@@ -87,3 +87,6 @@ Run 49498650839، job 152383140251 روی `acd5d464301757a5cda8ee0aa945fcfa9a698
 
 ## Q01/Q02 — شواهد علمی و چرخه
 روی `a9178a5`: [رگرسیون 49499266015](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49499266015) ۶۷ تست OK و [مرورگر 49499266077](https://github.com/Shahbazi-Amir/local_rag/actions/runs/49499266077) هر دو journey PASS؛ لغو/ادامه، index fixture، Confirm، شواهد واقعی BM25 و چت fixture/SQL. [گزارش علمی](../reports/execution/2026-12-15_DF01_SCIENCE_FA.md) مقایسه واقعی سبک و پیاده‌سازی parser v2 محافظه‌کارانه را ثبت می‌کند. تست جدید علمی هنوز باید از CI همان SHA بررسی شود. ادامه: رفع نقص واقعی CI و بسته source-only/CLI مستقل؛ Q02 نمایندگی علمی و مدل پیچیده باز، گیت‌ها پذیرفته نشده‌اند.
+
+## DF-01 — بسته مستقل
+روی 070505b: Run 49499803283 هر دو Chromium PASS؛ Run 49499803224 یک شکست جداکننده LaTeX در ۷۰ تست. اصلاح، راهنمای فارسی و بسته source-only/CLI افزوده شد. [گزارش تحویل](../reports/execution/2026-12-15_DF01_DELIVERY_FA.md). ادامه از CI همین تغییر؛ اگر موفق، بررسی مستقل علم/مدل واقعی و آزمون سخت‌افزار طبق صف. پذیرش رسمی صفر.

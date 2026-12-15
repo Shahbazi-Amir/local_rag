@@ -205,6 +205,11 @@ def main():
         if args.workspace.is_symlink():
             raise ValueError("factory workspace must not be a symlink")
         args.workspace.mkdir(mode=0o700, parents=True, exist_ok=True)
+        marker = args.workspace / "factory-pilot.json"
+        if marker.is_symlink() or (not marker.exists() and any(p.name != ".pilot.lock" for p in args.workspace.iterdir())):
+            raise ValueError("use a new dedicated factory workspace")
+        if marker.exists() and json.loads(marker.read_text()) != {"schema": "local-rag-factory-pilot.v1"}:
+            raise ValueError("invalid factory workspace marker")
         os.environ["LOCAL_RAG_PILOT_PRESSURE"] = "1"
         with own_workspace(args.workspace):
             marker = args.workspace / "factory-pilot.json"

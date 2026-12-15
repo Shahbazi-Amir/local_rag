@@ -22,7 +22,7 @@ FILES = (
     "persian_ocr.py", "tesseract_page.cjs", "ocr-runtime/package.json", "ocr-runtime/package-lock.json",
     "docs/m00/e5-snapshot.sha256", "packaging/model-manifest.json", "packaging/smoke_core.py",
     "packaging/core-macos-intel-py311.txt", "packaging/full-macos-intel-py311.txt",
-    "packaging/smoke_full.py", "packaging/QUICKSTART_FA.md", "packaging/OWNER_PILOT_FA.md",
+    "packaging/smoke_full.py", "packaging/QUICKSTART_FA.md", "packaging/OWNER_PILOT_FA.md", "packaging/FACTORY_PILOT_FA.md",
 )
 
 

@@ -1,0 +1,97 @@
+"""Exercise the actual CLI and conversion API from a fresh source-only bundle."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import select
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from urllib.request import Request, urlopen
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class FactoryPackageTests(unittest.TestCase):
+    def test_isolated_package_launch_and_conversion(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            bundles = [root / "one.zip", root / "two.zip"]
+            for bundle in bundles:
+                subprocess.run([sys.executable, "-B", str(ROOT / "packaging/build_core.py"),
+                                "--output", str(bundle)], check=True, capture_output=True, timeout=30)
+            self.assertEqual(bundles[0].read_bytes(), bundles[1].read_bytes())
+            extracted = root / "source"
+            with ZipFile(bundles[0]) as archive:
+                manifest = json.loads(archive.read("SOURCE_SHA256.json"))
+                self.assertEqual(set(archive.namelist()), set(manifest) | {"SOURCE_SHA256.json"})
+                for path, digest in manifest.items():
+                    self.assertEqual(hashlib.sha256(archive.read(path)).hexdigest(), digest)
+                archive.extractall(extracted)
+            self.assertIn("packaging/FACTORY_PILOT_FA.md", manifest)
+            env = dict(os.environ, LOCAL_RAG_ARVAN_POLICY="/not-present",
+                       LOCAL_RAG_ARVAN_POLICY_SHA="invalid", ARVAN_GATEWAY_API_KEY="",
+                       HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+            command = [sys.executable, "-B", "owner_pilot.py", "factory", "--workspace"]
+            existing = root / "existing"
+            existing.mkdir()
+            (existing / "unrelated.txt").write_text("unchanged")
+            rejected = subprocess.run(command + [str(existing), "--port", "0"], cwd=extracted,
+                                      env=env, capture_output=True, timeout=15)
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertEqual([p.name for p in existing.iterdir()], ["unrelated.txt"])
+            work = root / "factory"
+            proc = subprocess.Popen(command + [str(work), "--port", "0"], cwd=extracted, env=env,
+                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            try:
+                self.assertTrue(select.select([proc.stdout], [], [], 20)[0], "CLI startup timeout")
+                url = proc.stdout.readline().decode().strip().rstrip("/")
+                self.assertRegex(url, r"^http://127\.0\.0\.1:\d+$")
+
+                def read(path, body=None, raw=None):
+                    payload = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
+                    headers = {"X-Factory": token} if payload is not None else {}
+                    with urlopen(Request(url + path, data=payload, headers=headers), timeout=10) as response:
+                        return response.read()
+
+                with urlopen(url + "/", timeout=10) as response:
+                    page = response.read().decode()
+                token = re.search(r'name="factory-token" content="([^"]+)"', page)[1]
+                self.assertIn("جست‌وجوی شواهد", read("/chat").decode())
+                self.assertIn("نسخه", read("/versions").decode())
+                api = "/factory/api/"
+                state = json.loads(read(api + "state"))
+                self.assertFalse(state["gemini"] or state["generation_configured"] or state["index_configured"])
+                read(api + "corpora", {"id": "fixture", "label": "آزمایش بسته"})
+                job = json.loads(read(api + "jobs", {"corpus": "fixture"}))["id"]
+                source = "# آزمون\n\nاین متن صرفاً آزمایشی است.\n".encode()
+                read(api + f"jobs/{job}/files?name=fixture.md", raw=source)
+                read(api + f"jobs/{job}/start", {})
+                deadline = time.monotonic() + 20
+                while time.monotonic() < deadline:
+                    current = json.loads(read(api + f"jobs/{job}"))
+                    if current["phase"] in ("converted", "failed", "cancelled", "interrupted"):
+                        break
+                    time.sleep(.1)
+                self.assertEqual(current["phase"], "converted", current)
+                state = json.loads(read(api + "state"))
+                self.assertEqual(len(state["documents"]), 1)
+                ident = state["documents"][0]["id"]
+                self.assertEqual(read(api + f"docs/{ident}/markdown"), source)
+                self.assertFalse(state["model_loaded"])
+                self.assertFalse((work / "registry.sqlite3").exists())
+            finally:
+                if proc.poll() is None:
+                    proc.send_signal(signal.SIGINT)
+                try:
+                    stdout, stderr = proc.communicate(timeout=10)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.communicate()
+                    raise
+                self.assertEqual(proc.returncode, 0, (stdout, stderr))

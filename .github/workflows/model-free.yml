@@ -5,6 +5,7 @@ on:
     paths:
       - '**.py'
       - 'factory_assets/**'
+      - 'packaging/**'
       - '.github/workflows/model-free.yml'
   workflow_dispatch:
 permissions:
@@ -45,3 +46,11 @@ jobs:
           node --check factory_assets/factory.js
       - name: Run unit and factory regression tests
         run: python -B -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Build source-only Factory pilot
+        run: python -B packaging/build_core.py --output "$RUNNER_TEMP/local-rag-factory.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-rag-factory-source
+          path: ${{ runner.temp }}/local-rag-factory.zip
+          retention-days: 7
+          if-no-files-found: error

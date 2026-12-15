@@ -79,6 +79,12 @@ def factory_application(service, older, generator):
         host = env.get("HTTP_HOST", "").split(":")[0]
         if host not in ("127.0.0.1", "localhost"):
             return reply(start, {"error": "local_only"}, "403 Forbidden")
+        if path == "/chat" and method == "GET" and generator is None:
+            corpus = parse_qs(env.get("QUERY_STRING", "")).get("corpus", [""])[0]
+            link = "/factory/evidence" + ("?corpus=" + quote(corpus, safe="") if corpus else "")
+            body = ('<section class="panel"><h1>چت محلی</h1><p>مدل پاسخ پیکربندی نشده است. برای جست‌وجوی متن شواهد، به مدل مولد یا اتصال خارجی نیاز نیست.</p>'
+                    f'<a class="button" href="{escape(link, quote=True)}">جست‌وجوی شواهد</a></section>')
+            return reply(start, shell(path, token, body), media="text/html")
         if path in ("/chat", "/versions"):
             return old_page(env, start, path)
         if path == "/import":

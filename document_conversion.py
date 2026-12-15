@@ -152,7 +152,7 @@ def structured_parts(parts, bounds):
         latex = office_math_latex(native_math) if native_math is not None else None
         if native_math is not None:
             kind = "formula" if latex else "code"
-            value = "$" + latex + "$" if latex else "```xml\n" + value + "\n```"
+            value = "$$" + latex + "$$" if latex else "```xml\n" + value + "\n```"
         row = base_row(kind, value, part, bounds.get(part))
         if native_math is not None:
             row.update(original_range=None, native_text=native_math, native_range=[0, len(native_math)],
