@@ -309,7 +309,7 @@ def main():
                     page.get_by_role("button",name="شروع تبدیل",exact=True).click()
                     expect(page.get_by_text("آمادهٔ بازبینی",exact=True)).to_be_visible(timeout=60000)
                     page.get_by_role("link",name="بازبینی سندها").click()
-                    page.get_by_role("link",name="بازبینی",exact=True).click()
+                    page.get_by_role("row",name="mixed.pdf").get_by_role("link",name="بازبینی",exact=True).click()
                     page.locator("#reviewer").fill("Fixture review")
                     page.locator("#review-note").fill("Page one only")
                     page.get_by_text("متن Markdown و ثبت اصلاح",exact=True).click()
