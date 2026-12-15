@@ -257,3 +257,5 @@ Q02: [OCR عددی آفلاین Linux](../reports/execution/2026-12-15_Q02_OFFLI
 
 ### پایان نوبت ۹ گام
 [گزارش و شواهد](../reports/execution/2026-12-15_SESSION_NEXT_NINE_STEPS_FA.md)؛ 124 تست، completed/success؛ OCR واقعی عددی FAIL علمی، Q04 in_progress/pending؛ هیچ ارتقای پذیرش، 0/8.
+
+Q01/Q05: [رفع race پایان کار](../reports/execution/2026-12-15_FACTORY_TERMINAL_HANDOFF_FA.md)؛ CI NOT_RUN. Q04 49532270927 اجرای موفق، 3/12 exact هر دو مدل محدود، کیفیت رد. G2/G3/G4 باز.

@@ -26,6 +26,7 @@
     pdf_glyph_correction_required:'پیش از تأیید، نویسه‌های نامعتبر را با اصل سند مقابله و تصحیح کنید.',
     office_math_transcribed_review_required:'فرمول ساختاری Office Math به LaTeX تبدیل شده؛ مقابله با اصل لازم است.',
     pdf_reading_order_candidate:'ترتیب جایگزین راست‌به‌چپ پیشنهاد شده؛ با صفحه اصلی مقایسه کنید.',
+    ocr_page_transcription_required:'صفحهٔ بدون متن از دانش کنار گذاشته شده است. ابتدا متن کامل صفحه را با اصل سند مقابله و در Markdown ثبت کنید؛ سپس دوباره تأیید کنید.',
     unreadable_parts_correction_required:'بخش ناخوانا حذف شده است؛ ابتدا Markdown را با اصل سند مقابله و اصلاح کنید.',
     numeric_change_confirmation_required:'توالی عددها تغییر کرده است. اعداد را با اصل سند مقابله و تأیید جداگانه کنید.',
     invalid_numeric_confirmation:'وضعیت تأیید اعداد معتبر نیست.',

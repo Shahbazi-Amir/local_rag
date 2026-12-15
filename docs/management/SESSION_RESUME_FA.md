@@ -261,3 +261,6 @@ Q07 49532367773 SUCCESS [رسید](../reports/execution/2026-12-15_Q07_SERIAL_LA
 
 ## checkpoint نهایی نوبت ۹ گام
 main کد 2005e6b31b26c3ead0caa14c19732c8f572420e9؛ [جمع‌بندی](../reports/execution/2026-12-15_SESSION_NEXT_NINE_STEPS_FA.md). رگرسیون 49533125184 completed/success، browser 49533125192 completed/success، OCR 49533125290 SUCCESS و کیفیت عدد FAIL، مدل Q04 49532270927 in_progress/pending. شروع بعدی از HEAD واقعی و نتایج CI. ادامه OCR/تولید فارسی و پرسش‌های متفاوت ظرفیت، Q08 واقعی و Mac/مقصد؛ 0/8 گیت، API صفر.
+
+## ادامه مسیر واقعی Factory
+[رفع race پایان کار](../reports/execution/2026-12-15_FACTORY_TERMINAL_HANDOFF_FA.md)؛ CI NOT_RUN. Q04 49532270927 SUCCESS اجرا، bounded 3/12 هر دو و false abstention 9/8، مدل محصول ثابت. ادامه آزمون نصب واقعی با سوال متفاوت، بازگشایی کامل و خروج؛ API صفر.

@@ -210,7 +210,7 @@ class FactoryJobs:
                 if ((row := read_json(path))["corpus"] == corpus or corpus is None)]
 
     def _launch(self, job, phase, run):
-        if self.closed or (self.worker is not None and self.worker.is_alive()):
+        if self.closed or self.current is not None:
             raise ValueError("factory_busy")
         self.stop.clear()
         self.current = job["id"]
@@ -238,21 +238,29 @@ class FactoryJobs:
             return self._launch(job, "building", self._index)
 
     def _run(self, job, run):
+        # A terminal state is a promise that the resource context has exited.
+        # Publish it and release the logical worker slot under the same lock.
+        terminal = {"phase": "failed", "error": "processing_failed"}
         try:
             with self.work():
-                run(job)
+                terminal = run(job)
         except Cancelled:
-            self._mark(job, phase="cancelled")
+            terminal = {"phase": "cancelled"}
         except ResourceStop:
-            if job["phase"] in ACTIVE_PHASES:
-                self._mark(job, phase="failed", error="resource_limit")
+            terminal = {"phase": "failed", "error": "resource_limit"}
         except TimeoutError:
-            self._mark(job, phase="failed", error="processing_timeout")
+            terminal = {"phase": "failed", "error": "processing_timeout"}
         except (ValueError, OSError, RuntimeError) as exc:
             code = str(exc)
-            self._mark(job, phase="failed", error=code if re.fullmatch(r"[a-z_]{1,60}", code) else "processing_failed")
+            terminal = {"phase": "failed", "error": code if re.fullmatch(r"[a-z_]{1,60}", code) else "processing_failed"}
         except Exception:
-            self._mark(job, phase="failed", error="processing_failed")
+            terminal = {"phase": "failed", "error": "processing_failed"}
+        finally:
+            with self.lock:
+                try:
+                    self._mark(job, **terminal)
+                finally:
+                    self.current = None
 
     def _check(self, group=None):
         if self.stop.is_set():
@@ -329,8 +337,8 @@ class FactoryJobs:
             except (TimeoutError, ValueError) as exc:
                 rejected.append({**source, "reason": str(exc)})
             self._mark(job, documents=completed, files_done=i + 1, blocks_done=total_blocks, rejected=rejected)
-        self._mark(job, phase="converted" if completed else "failed", current_file=None,
-                   error=None if completed else "no_converted_documents")
+        return {"phase": "converted" if completed else "failed", "current_file": None,
+                "error": None if completed else "no_converted_documents"}
 
     def _convert_one(self, job, directory, path, source, ident):
         if self.usage() + 16 * 1024**2 > PRIVATE_LIMIT:
@@ -505,7 +513,7 @@ class FactoryJobs:
                 previous = active_dense_index(self.db, corpus) if active and mode == "replace" else None
                 if previous is None or not any(role(c) == LEGACY for c in previous.chunks):
                     raise ValueError("empty_or_unchanged_membership")
-            if self.worker and self.worker.is_alive():
+            if self.closed or self.current is not None:
                 raise ValueError("factory_busy")
             job = self._new_job(corpus, "index", phase="pending", mode=mode, membership=items, expected=expected)
             return self._launch(job, "building", self._index)
@@ -620,7 +628,7 @@ class FactoryJobs:
             draft = stage_version(self.db, self.root / "artifacts", d, s, revision=self.e5.name,
                                   dense_sha=a, sparse_sha=b, source_lineage=lineage)
         write_json(self.root / "memberships" / f'{draft["id"]}.json', job["membership"])
-        self._mark(job, phase="staged", draft=draft)
+        return {"phase": "staged", "draft": draft}
 
     def search_evidence(self, corpus, question, mode="sparse", top_k=5):
         """Explicit local evidence search; never call a generator or fall back."""
@@ -646,7 +654,7 @@ class FactoryJobs:
         # Serialize model load and inference against Factory worker startup.
         # A long index job is not silently interrupted, and no fallback occurs.
         with self.lock:
-            if self.closed or (self.worker is not None and self.worker.is_alive()):
+            if self.closed or self.current is not None:
                 raise ValueError("factory_busy")
             self.stop.clear()
             if not any(row["id"] == corpus and row.get("active") for row in self.corpora()):
