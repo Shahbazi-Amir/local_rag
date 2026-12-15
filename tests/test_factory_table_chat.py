@@ -67,9 +67,9 @@ class TableChatIntegration(TestCase):
                 write_json(service.root/"memberships"/f'{legacy["id"]}.json',membership)
                 move_active(service.db,legacy["id"],current,lambda *_:"fixture legacy snapshot")
                 q="مقدار نمونه یکتا 108 چیست؟"
-                generate=local_backend(Budget(2048),"fixture-selector")
-                # No selector call for unsafe legacy groups.
+                # Bind the selector inside the patch; adapt_pilot captures it.
                 with patch("local_rag.select_evidence",side_effect=AssertionError("legacy must abstain")):
+                    generate=local_backend(Budget(2048),"fixture-selector")
                     before=chat_turn(service.db,"lab",q,generate)
                 self.assertEqual(before["result"]["status"],"no_evidence")
                 job=service.build("lab","replace",list(docs.values()),legacy["id"])
@@ -82,6 +82,7 @@ class TableChatIntegration(TestCase):
                 def select(_llm,_q,candidates):
                     return str(next(i for i,(c,_) in enumerate(candidates,1) if c.id==gold.id))
                 with patch("local_rag.select_evidence",side_effect=select):
+                    generate=local_backend(Budget(2048),"fixture-selector")
                     after=chat_turn(service.db,"lab",q,generate)
                 claims=after["result"]["claims"]
                 self.assertEqual(len(claims),1)
