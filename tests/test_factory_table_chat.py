@@ -94,7 +94,7 @@ class TableChatIntegration(TestCase):
                     self.assertEqual(detail["before"]+detail["quote"]+detail["after"],text)
                     self.assertEqual(detail["part"],selected.part)
                 with self.assertRaises(LookupError):
-                    service.witness_detail("lab",legacy,gold.id)
+                    service.witness_detail("lab",legacy["id"],gold.id)
                 with self.assertRaises(LookupError):
                     service.witness_detail("lab",new,"f"*64)
                 self.assertEqual(len(chat_history(service.db,"lab")),1)
