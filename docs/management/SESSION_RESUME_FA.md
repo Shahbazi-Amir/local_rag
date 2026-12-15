@@ -336,3 +336,6 @@ Q04 span QA: 49577819688 FAIL preflight required/size بدون دانلود وز
 
 ## checkpoint پایان نوبت — شاهد نسخه‌دار و تصمیم علمی
 HEAD اجرایی c35d94a9349496b445dc18fa3384e2f970efd2ee؛ رگرسیون نهایی 49580610964 SUCCESS (136/136)، artifact 16898729910؛ Chromium 49580169294 SUCCESS روی همان کد محصول، اجرای مجدد 49580610777 in_progress؛ lifecycle/restore 49579764120 SUCCESS. کنترل CSP، retirement و شناسه/بازه/سرستون حفظ شد. [گزارش](../reports/execution/2026-12-15_Q04_PINNED_WITNESS_VIEW_FA.md). QA 49578383478: relevance 13/22، QA 9/22 روی holdout تألیفی گروهی؛ هر دو رد، بدون تغییر پیش‌فرض. گام بعد: نتیجه مرورگر جاری را فقط بخوان؛ سپس مسیر مستقل Q02/Q08 با منبع کامل مجاز و داوری بصری واقعی، یا رویکرد علمی متمایز با DEV جدا و بدون تنظیم holdout؛ نه تکرار همین مدل‌ها. 2 PDF کامل هنوز تأیید نشده. API صفر، 0/8 گیت، Mac مالک و سه repo مرجع دست‌نخورده.
+
+## Q08 ورود مقالات کامل
+49580610777 Chromium نهایی SUCCESS. [گزارش](../reports/execution/2026-12-15_Q08_PUBLISHER_FULL_PDF_INTAKE_FA.md)؛ CI NOT_RUN، گروه دوره‌های مستقل، 10+10 هدف نمونه، inventory 24 شماره، license/DOI/range/SHA، Factory offline و review queue بدون تصویب/ایندکس، اندازه واقعی quota. بعد از دریافت نتیجه، مانع ظرفیت و review را طبق اندازه واقعی حل کن؛ 100+100 و داوری علمی باز. API صفر.

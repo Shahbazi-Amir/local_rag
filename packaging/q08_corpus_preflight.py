@@ -15,7 +15,10 @@ import sys
 sys.path.insert(0,str(ROOT))
 from conversion_archive import ArchiveLimits
 
-LICENSES={"CC-BY-4.0","CC-BY-SA-4.0","CC0-1.0"}
+LICENSE_URLS={"CC-BY-4.0":"https://creativecommons.org/licenses/by/4.0",
+              "CC-BY-SA-4.0":"https://creativecommons.org/licenses/by-sa/4.0",
+              "CC0-1.0":"https://creativecommons.org/publicdomain/zero/1.0"}
+LICENSES=set(LICENSE_URLS)
 FIELDS={"group","doi","filename","sha256","bytes","pages","source_url",
         "license","license_url","review_reference","full_article_attested"}
 
@@ -42,7 +45,8 @@ def preflight(rows, folder, *, per_group=100):
             raise ValueError("invalid_article_record")
         if row["full_article_attested"] is not True or not isinstance(row["review_reference"],str) or not row["review_reference"].strip():
             raise ValueError("article_review_missing")
-        if row["license"] not in LICENSES or not all(https(row[k]) for k in ("source_url","license_url")):
+        if (row["license"] not in LICENSES or not all(https(row[k]) for k in ("source_url","license_url"))
+                or row["license_url"].rstrip("/")!=LICENSE_URLS[row["license"]]):
             raise ValueError("license_or_source_not_eligible")
         doi=row["doi"].strip().lower() if isinstance(row["doi"],str) else ""
         name=row["filename"]

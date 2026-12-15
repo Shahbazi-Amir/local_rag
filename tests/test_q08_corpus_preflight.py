@@ -22,7 +22,7 @@ class CorpusPreflightTests(TestCase):
                 rows.append(dict(group=g,doi=f"10.9999/fixture-{g}",filename=path.name,
                     sha256=sha256(raw).hexdigest(),bytes=len(raw),pages=1,
                     source_url="https://example.invalid/fixture",license="CC-BY-4.0",
-                    license_url="https://example.invalid/license",review_reference="synthetic test",
+                    license_url="https://creativecommons.org/licenses/by/4.0/",review_reference="synthetic test",
                     full_article_attested=True))
             result=preflight(rows,folder,per_group=1)
             self.assertEqual(result["groups"]["A"]["articles"],1)
@@ -34,6 +34,8 @@ class CorpusPreflightTests(TestCase):
                 ("sha256",rows[0]["sha256"],"duplicate_article_identity"),
                 ("full_article_attested",False,"article_review_missing"),
                 ("license","UNKNOWN","license_or_source_not_eligible"),
+                ("license_url","https://example.invalid/license","license_or_source_not_eligible"),
+                ("license_url","https://creativecommons.org/licenses/by-sa/4.0/","license_or_source_not_eligible"),
                 ("filename","../escape.pdf","invalid_article_identity"),
                 ("pages",2,"article_pdf_structure_mismatch")):
                 with self.subTest(key=key):

@@ -167,3 +167,5 @@
 
 - [رسید واقعی Span QA و کالیبراسیون](execution/2026-12-15_Q04_PERSIAN_SPAN_QA_RECEIPT.json)
 - [مشاهدهٔ شاهد نسخه فعال و بازبینی پین‌شده](execution/2026-12-15_Q04_PINNED_WITNESS_VIEW_FA.md)
+
+- [Q08 — ورود PDF کامل ناشر و صف بازبینی](execution/2026-12-15_Q08_PUBLISHER_FULL_PDF_INTAKE_FA.md)
