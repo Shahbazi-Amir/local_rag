@@ -64,7 +64,7 @@ class ArvanChat:
                                 Usage(**data["usage"]), data["provider_response_id"])
 
 
-def load_arvan_chat(path, expected_sha):
+def load_arvan_chat(path, expected_sha, *, ledger=None):
     raw = path.read_bytes()
     if sha256(raw).hexdigest() != expected_sha:
         raise ValueError("Arvan chat policy SHA-256 mismatch")
@@ -82,5 +82,9 @@ def load_arvan_chat(path, expected_sha):
     if (type(doc["wire_limit"]) is not int or not 1 <= doc["wire_limit"] <= budget.input_limit
             or budget.output_limit < 512 or not doc["approved_versions"]):
         raise ValueError("invalid Arvan context policy")
-    return ArvanChat(adapter, LEDGER, budget, canary_checkpoint_key(payload_sha, label),
+    if ledger is not None:
+        ledger = ledger.resolve(strict=True)
+        if not ledger.is_file():
+            raise ValueError("the dedicated Arvan ledger must be an existing file")
+    return ArvanChat(adapter, ledger or LEDGER, budget, canary_checkpoint_key(payload_sha, label),
                      doc["approved_versions"], doc["wire_limit"])

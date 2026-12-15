@@ -1,0 +1,45 @@
+{
+  "base": "aa98297",
+  "bundle": {
+    "zip_sha256": "028274326cbc7448b807ebe30bd41d9c43e976f26e988c05556fe215185a910a",
+    "files": 45,
+    "archive_bytes": 76328
+  },
+  "repeat_byte_identical": true,
+  "python_wheels": 35,
+  "python_wheel_bytes": 285224721,
+  "python_lock_sha256": "233063b39a3e430d56abdcfe1b76a4e55186ca5a7520cdb456277b44f9d2e90f",
+  "pip_check_exit": 0,
+  "npm_packages": 14,
+  "npm_install_exit": 0,
+  "core_smoke": {
+    "exit": 0,
+    "numpy": "1.24.3",
+    "python": "3.11.3",
+    "venv": true,
+    "network_denied": true,
+    "ready_without_active": false,
+    "ready_with_fixture_active": true,
+    "artifact_tamper_rejected": true,
+    "draft_members": 4,
+    "install_profile": "snapshot-core",
+    "generation_profile": "arvan-gemini",
+    "arvan_policy_loaded": true
+  },
+  "full_smoke": {
+    "exit": 0,
+    "network_denied": true,
+    "fresh_venv": true,
+    "members": 2,
+    "hybrid_first_source": "library.txt",
+    "gguf_status": "answered",
+    "ocr_locators": 1,
+    "cpu_threads": 2,
+    "batch_size": 4
+  },
+  "full_smoke_wall_seconds": 127.33,
+  "full_smoke_resource_samples": 234,
+  "full_smoke_peak_rss_bytes": 1500315648,
+  "full_smoke_swap_growth_bytes": 0,
+  "new_paid_dispatches": 0
+}

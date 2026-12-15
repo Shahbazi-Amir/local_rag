@@ -171,7 +171,9 @@ def main():
             if args.arvan_policy:
                 from arvan_chat import load_arvan_chat
 
-                generate = load_arvan_chat(args.arvan_policy, args.arvan_policy_sha)
+                ledger = os.environ.get("LOCAL_RAG_ARVAN_LEDGER")
+                generate = load_arvan_chat(args.arvan_policy, args.arvan_policy_sha,
+                                           ledger=Path(ledger) if ledger else None)
             if args.gguf:
                 from knowledge_chat import local_backend
 

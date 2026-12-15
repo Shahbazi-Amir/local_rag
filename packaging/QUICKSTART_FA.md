@@ -10,3 +10,11 @@
 برای راه‌اندازی snapshot، registry_api.py --db <local-db> stage فایل‌های Dense و Sparse و revision و SHA آن‌ها را می‌پذیرد. serve به loopback وصل می‌شود. /api/v1/readiness وضعیت وجود نسخهٔ فعال و پیکربندی backendها را نشان می‌دهد. Stage به معنی تأیید انتشار نیست. SHAها از رسید مورد اعتماد گرفته شوند. وزن مدل، تاریخچه، فایل زبان OCR و دفتر آروان نباید همراه کد منتشر شوند.
 
 پروفایل کامل با E5 و Qwen محلی روی محیط موجود شواهد ۰۴۴ تا ۰۴۷ دارد. نسخهٔ E5 و هش فایل‌های آن در docs/m00/e5-snapshot.sha256، مدل Qwen و SHA آن در docs/m00/MAC_ASSETS.md و آماده‌سازی OCR در گزارش ۰۴۲ ثبت شده‌اند. نصب تازهٔ پروفایل کامل و نقش سرور R6 جداگانه ارزیابی می‌شوند.
+
+## نصب کامل Intel Mac با wheelhouse و مدل‌های پین‌شده
+
+برای نصب کامل، در مرحلهٔ ۳ از `packaging/full-macos-intel-py311.txt` استفاده کنید. lock شامل wheel بومی `llama-cpp-python` نسخهٔ ۰٫۲٫۹۰ برای macOS 12 Intel است و SHA آن را کنترل می‌کند. wheelها و مدل‌ها جدا نگه داشته شوند. در مسیر `ocr-runtime` با cache معتبر npm، `npm ci --offline --ignore-scripts --no-audit` را اجرا کنید. فایل زبان و وزن‌ها با `packaging/model-manifest.json` و `docs/m00/e5-snapshot.sha256` تطبیق داده می‌شوند. سپس `packaging/smoke_full.py` را با `--e5`، `--gguf` و `--ocr-runtime` در محیطی که شبکهٔ payload مسدود است اجرا کنید. سرپرست سبک را بیرون از سیاست مسدودکنندهٔ شبکه برای ثبت CPU/RSS نگه دارید.
+
+## پیکربندی Gemini در نصب تازه
+
+`.env.example` الگوی کلید محلی، نام مدل و URL است. `.env` را فقط در مسیر نصب خصوصی بسازید. `LOCAL_RAG_ARVAN_POLICY` و `LOCAL_RAG_ARVAN_POLICY_SHA` به سیاست بررسی‌شده اشاره می‌کنند. در نصب مستقل، `LOCAL_RAG_ARVAN_LEDGER` را به همان فایل موجود دفتر تجمعی پروژه تنظیم کنید تا canary و سابقهٔ هزینه حفظ شوند. دفتر را reset یا برای اجرای موازی کپی نکنید. `smoke_core.py` با `--arvan-policy`، `--arvan-policy-sha` و `--arvan-ledger` می‌تواند بارگذاری پیکربندی را در محیط بدون شبکه احراز کند. تولید پاسخ Gemini به شبکه نیاز دارد.
