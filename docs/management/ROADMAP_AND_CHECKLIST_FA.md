@@ -200,3 +200,5 @@ Q05: [حفظ تاریخچه هویت](../reports/execution/2026-12-15_Q05_IDENTI
 Q05: c322a8dafad4f86cf085b04e23247b8f29de3d66، 49525769276 98/98 PASS، 49525769449 چهار قرارداد lifecycle/restore امضاشده SUCCESS، v2 identity history و freshness fixture؛ مرورگر completed/success. [شواهد](../reports/execution/2026-12-15_Q05_IDENTITY_RESTORE_FA.md). R3-01..05/R4-04..05 PARTIAL، G3/G4 باز.
 
 Q05: [ممیزی orphan](../reports/execution/2026-12-15_Q05_ORPHAN_RETENTION_FA.md)، audit/explicit apply پین‌شده و حفظ ارجاعات و هویت، تست خودبسنده؛ CI NOT_RUN. R3-01..05/R4-04..05 PARTIAL، G3/G4 باز.
+
+Q05: 905433d8e521c0f8c9d1238cdf290b9ce0b5fbb3، 49526340083 99/99 PASS؛ CLI retention fixture و حفظ همه ارجاعات/هویت، 49526340153 چهار قرارداد SUCCESS؛ مرورگر completed/success. [شواهد](../reports/execution/2026-12-15_Q05_ORPHAN_RETENTION_FA.md). R3-01..05/R4-04..05 PARTIAL، G3/G4 باز.

@@ -191,3 +191,6 @@ Q04 49521448925 SUCCESS ولی focused 1/16 vs multi 8/16، رد و عدم تغ�
 
 ## Q05 — ممیزی orphan
 [گزارش](../reports/execution/2026-12-15_Q05_ORPHAN_RETENTION_FA.md)، CLI audit-orphans فقط workspace بسته و اختصاصی، cutoff و pin پیش‌نمایش و اعتبارسنجی مجدد و حفظ active/inactive/draft/identity؛ پاک‌سازی صرفاً fixture و بدون حذف اصل. CI NOT_RUN؛ ادامه نتیجه CI و اصلاح سپس local security و اعتماد عملیاتی. Q04 علمی و G3/G4 باز، 0/8 گیت، هزینه جدید صفر.
+
+## Q05 — checkpoint نگهداشت orphan
+کد 905433d8e521c0f8c9d1238cdf290b9ce0b5fbb3، 49526340083 99/99 PASS، CLI audit/apply و نگهداشت active/inactive/draft/identity، دو orphan fixture حذف؛ 49526340153 چهار قرارداد SUCCESS. مرورگر 49526340007 completed/success. [گزارش](../reports/execution/2026-12-15_Q05_ORPHAN_RETENTION_FA.md). ادامه: بررسی نهایی مرورگر، local-only security و pre-dispatch external table، اعتماد عملیاتی و سپس Q06. هیچ حذف داده مالک، secure erase یا چندکاربره ادعا نشده. Q04 علمی و G3/G4 باز، 0/8 گیت، هزینه جدید صفر.
