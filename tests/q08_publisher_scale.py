@@ -22,6 +22,55 @@ ROOT=Path(__file__).resolve().parents[1]
 PILOT=ROOT/"docs/reports/execution/2026-12-15_Q08_PUBLISHER_FULL_PDF_INTAKE_RECEIPT.json"
 VOLUMES={"A":(44,43,42,41,40),"B":(46,45,47,48)}
 TARGET=100
+BASELINE=ROOT/"docs/reports/execution/2026-12-17_Q08_SCALE_BASELINE.json"
+SUPPLEMENT_TARGETS={"A":35,"B":0}
+SUPPLEMENT_VOLUMES={"A":(48,47),"B":()}
+PIN_FIELDS=("group","doi","filename","sha256","pages")
+MANIFEST_FIELDS=("group","doi","filename","sha256","bytes","pages","source_url",
+                 "license","license_url","review_reference","full_article_attested")
+
+
+def supplement_plan():
+    """Frozen previous real run; reserve only untouched publisher issues."""
+    baseline=json.loads(BASELINE.read_text(encoding="utf-8"))
+    assert baseline["schema"]=="q08-scale-baseline.v1" and baseline["run_id"]==49588138161
+    rows=baseline["rows"]
+    good=[r for r in rows if r["status"]=="publisher_pdf_verified"]
+    assert Counter(r["group"] for r in good)=={"A":65,"B":100}
+    assert len({r["doi"] for r in good})==len({r["sha256"] for r in good})==len({r["filename"].casefold() for r in good})==165
+    assert all(r["full_article_attested"] is False and r["review_reference"] is None for r in good)
+    pins=baseline["conversion_pins"]
+    assert len(pins)==165 and all(r["scientific_review"]=="NOT_REVIEWED" and r["build_denied"] in
+        ("document_not_approved","pdf_page_repair_required","ocr_page_transcription_required") for r in pins)
+    ident=lambda r:tuple(r[k] for k in PIN_FIELDS)
+    assert {ident(r) for r in good}=={ident(r) for r in pins}
+    assert not DEV_DOIS.intersection(r["doi"] for r in good)
+    summary=baseline["summary"]
+    assert summary["converted"]=={"A":65,"B":100}
+    assert summary["pages_converted"]==sum(r["pages"] for r in good)==1762
+    assert summary["gate_denials"]==165 and not summary["conversion_rejected"] and not summary["preview_failures"]
+    assert summary["reopened"] and not summary["index_created"] and not summary["model_loaded"]
+    assert sum(r["bytes"] for r in good)==summary["raw_acquisition_bytes"]
+    assert not summary["new_api_dispatches"]
+    candidates=baseline["supplement_candidates"]
+    assert len(candidates)==90 and len({r["slug"] for r in candidates})==90
+    assert not {r["slug"] for r in rows}.intersection(r["slug"] for r in candidates)
+    assert not {(r["volume"],r["issue"]) for r in rows}.intersection(
+        (r["volume"],r["issue"]) for r in candidates)
+    assert all((r["volume"]==48 and 1<=r["issue"]<=5) or
+               (r["volume"]==47 and 2<=r["issue"]<=6) for r in candidates)
+    candidates=sorted(candidates,key=lambda r:(0 if r["volume"]==48 else 1,r["issue"],int(r["slug"].split("-")[1])))
+    return baseline,good,candidates
+
+
+def cumulative_manifest(previous,current):
+    rows=previous+current
+    assert len({r["doi"] for r in rows})==len({r["sha256"] for r in rows})==len({r["filename"].casefold() for r in rows})==len(rows)
+    assert not DEV_DOIS.intersection(r["doi"] for r in rows)
+    assert all(r["review_reference"] is None and r["full_article_attested"] is False for r in rows)
+    counts=Counter(r["group"] for r in rows)
+    assert set(counts)<={"A","B"} and all(counts[g]<=TARGET for g in counts)
+    return [{k:r[k] for k in MANIFEST_FIELDS} for r in rows]
 CANDIDATE_LIMIT=220
 MAX_RAW=640*1024**2
 QUOTA_MIB=1024
@@ -48,23 +97,26 @@ def prior_pins():
     return {r["slug"]:r for r in rows}
 
 
-def acquire(work):
+def acquire(work,supplement=False):
     import pymupdf
     from urllib.error import HTTPError
     work.mkdir(parents=True,exist_ok=True)
     papers=work/"papers"
     papers.mkdir(mode=0o700)
-    assert set(VOLUMES["A"]).isdisjoint(VOLUMES["B"])
-    pins=prior_pins()
+    volumes=SUPPLEMENT_VOLUMES if supplement else VOLUMES
+    targets=SUPPLEMENT_TARGETS if supplement else {g:TARGET for g in VOLUMES}
+    baseline,previous,candidates=supplement_plan() if supplement else (None,[],[])
+    assert set(volumes["A"]).isdisjoint(volumes["B"])
+    pins={} if supplement else prior_pins()
     deadline=monotonic()+ACQUIRE_SECONDS
     rows=[]
     issues=[]
     groups={g:[] for g in VOLUMES}
     counts=Counter()
     used=0
-    known_doi=set()
-    known_sha=set()
-    known_names=set()
+    known_doi={r["doi"] for r in baseline["rows"] if "doi" in r} if supplement else set()
+    known_sha={r["sha256"] for r in previous}
+    known_names={r["filename"].casefold() for r in previous}
     stop=None
 
     def stop_reason():
@@ -78,7 +130,8 @@ def acquire(work):
 
     def save():
         receipt={"schema":"q08-publisher-scale-acquisition.v1",
-                 "target_each":TARGET,"volumes":VOLUMES,
+                 "target_each":None if supplement else TARGET,"target_counts":targets,"volumes":volumes,
+                 "baseline_run":baseline["run_id"] if supplement else None,
                  "candidate_limit_each":CANDIDATE_LIMIT,
                  "candidate_counts":{g:len(v) for g,v in groups.items()},
                  "accepted":{g:counts[g] for g in VOLUMES},
@@ -148,9 +201,12 @@ def acquire(work):
 
     # Inventory all fixed issue pages first, without querying any unknown host.
     # An article link is only a candidate, not an accepted full paper.
-    for group,volumes in VOLUMES.items():
+    if supplement:
+        # Use the verified archive inventory from the earlier immutable artifact.
+        groups["A"]=[(r["slug"],r["volume"],r["issue"]) for r in candidates]
+    for group,group_volumes in ({} if supplement else volumes).items():
         seen=set()
-        for volume in volumes:
+        for volume in group_volumes:
             for issue in range(1,7):
                 stop=stop or stop_reason()
                 if stop:
@@ -179,7 +235,8 @@ def acquire(work):
                 break
         if stop:
             break
-    inventory={"scope":"candidate links only","volumes":VOLUMES,"issues":issues,
+    inventory={"scope":"candidate links only","volumes":volumes,"issues":issues,
+               "baseline_run":baseline["run_id"] if supplement else None,
                "groups":{g:[{"slug":s,"volume":v,"issue":i} for s,v,i in rows_g]
                          for g,rows_g in groups.items()}}
     atomic_json(work/"inventory.json",inventory)
@@ -193,9 +250,9 @@ def acquire(work):
     # group's entire time budget before attempting the other. No Test tuning.
     iterators={g:iter([x for x in groups[g] if x[0] not in pins][:CANDIDATE_LIMIT]) for g in VOLUMES}
     exhausted=set()
-    while not stop and any(counts[g]<TARGET and g not in exhausted for g in VOLUMES):
+    while not stop and any(counts[g]<targets[g] and g not in exhausted for g in VOLUMES):
         for group in VOLUMES:
-            if stop or counts[group]>=TARGET or group in exhausted:
+            if stop or counts[group]>=targets[group] or group in exhausted:
                 continue
             try:
                 slug,volume,issue=next(iterators[group])
@@ -203,7 +260,7 @@ def acquire(work):
                 exhausted.add(group)
                 continue
             handle(group,slug,volume,issue)
-    if not stop and any(counts[g]<TARGET for g in VOLUMES):
+    if not stop and any(counts[g]<targets[g] for g in VOLUMES):
         stop="eligible_candidates_exhausted"
     receipt=save()
     print("Q08_SCALE_ACQUISITION "+json.dumps({k:v for k,v in receipt.items() if k!="rows"}),flush=True)
@@ -215,7 +272,7 @@ def bounded_batches(rows):
             yield batch[start:start+BATCH_DOCUMENTS]
 
 
-def run(work,host_namespace):
+def run(work,host_namespace,supplement=False):
     import pymupdf
     from factory_jobs import FactoryJobs,digest as file_sha
     from factory_storage import quota_bytes,PRIVATE_LIMIT
@@ -230,13 +287,20 @@ def run(work,host_namespace):
     assert len(rows)==len({r["doi"] for r in rows})==len({r["sha256"] for r in rows})==len({r["filename"].casefold() for r in rows})
     assert not DEV_DOIS.intersection(r["doi"] for r in rows)
     assert all(r["full_article_attested"] is False and r["review_reference"] is None for r in rows)
-    assert all(r["volume"] in VOLUMES[r["group"]] for r in rows)
-    assert all(sum(r["group"]==g for r in rows)<=TARGET for g in VOLUMES)
+    volumes=SUPPLEMENT_VOLUMES if supplement else VOLUMES
+    targets=SUPPLEMENT_TARGETS if supplement else {g:TARGET for g in VOLUMES}
+    assert acquisition.get("target_counts")==targets
+    assert all(r["volume"] in volumes[r["group"]] for r in rows)
+    assert all(sum(r["group"]==g for r in rows)<=targets[g] for g in VOLUMES)
+    if supplement:
+        baseline,previous,candidates=supplement_plan()
+        assert acquisition["baseline_run"]==baseline["run_id"]
+        available={(r["slug"],r["volume"],r["issue"]) for r in candidates}
+        assert all((r["slug"],r["volume"],r["issue"]) in available for r in rows)
+        atomic_json(work/"cumulative-review-manifest-unattested.json",cumulative_manifest(previous,rows))
     # Exact official manifest shape, with honest missing review. Verify that
     # even 200 complete publisher PDFs cannot bypass the human review gate.
-    fields=("group","doi","filename","sha256","bytes","pages","source_url",
-            "license","license_url","review_reference","full_article_attested")
-    manifest=[{k:r[k] for k in fields} for r in rows]
+    manifest=[{k:r[k] for k in MANIFEST_FIELDS} for r in rows]
     atomic_json(work/"review-manifest-unattested.json",manifest)
     try:
         preflight(manifest,work/"papers")
@@ -265,7 +329,8 @@ def run(work,host_namespace):
         assert not db.exists() and service.embedder is None
         summary={"schema":"q08-publisher-scale-intake.v1",
                  "scope":"full publisher PDF intake only; scientific review, indexing and acceptance NOT_RUN",
-                 "isolation":isolation,"candidate_counts":acquisition["candidate_counts"],
+                 "isolation":isolation,"candidate_counts":acquisition["candidate_counts"],"target_counts":targets,
+                 "baseline_run":baseline["run_id"] if supplement else None,
                  "acquired":acquisition["accepted"],
                  "prior_pilot_pins_verified":acquisition["prior_pilot_pins_verified"],
                  "new_distinct_pdfs":acquisition["new_distinct_pdfs"],
@@ -394,9 +459,19 @@ def run(work,host_namespace):
         reopened=True
         summary=save()
         print("Q08_SCALE_INTAKE "+json.dumps(summary),flush=True)
-        # Passing this run means intake of 100+100, not scientific acceptance.
-        if (any(summary["converted"][g]!=TARGET for g in VOLUMES)
-                or summary["gate_denials"]!=2*TARGET or summary["preview_failures"]
+        if supplement:
+            historical=baseline["summary"]
+            cumulative={"scope":"historical intake plus additional intake in separate disposable workspaces; NOT simultaneous 200, review or index",
+                        "baseline_run":baseline["run_id"],
+                        "converted":{g:historical["converted"][g]+summary["converted"][g] for g in VOLUMES},
+                        "pages_converted":historical["pages_converted"]+summary["pages_converted"],
+                        "gate_denials":historical["gate_denials"]+summary["gate_denials"],
+                        "new_api_dispatches":0,"scientific_review":"NOT_REVIEWED","index_created":False}
+            atomic_json(work/"cumulative-intake-metrics.json",cumulative)
+            print("Q08_SCALE_SUPPLEMENT_CUMULATIVE "+json.dumps(cumulative),flush=True)
+        # Passing means intake target, not scientific acceptance.
+        if (any(summary["converted"][g]!=targets[g] for g in VOLUMES)
+                or summary["gate_denials"]!=sum(targets.values()) or summary["preview_failures"]
                 or not reopened):
             raise SystemExit(2)
     finally:
@@ -408,8 +483,9 @@ if __name__=="__main__":
     p.add_argument("action",choices=("acquire","run"))
     p.add_argument("--work",type=Path,required=True)
     p.add_argument("--host-namespace")
+    p.add_argument("--supplement",action="store_true")
     a=p.parse_args()
     if a.action=="acquire":
-        acquire(a.work)
+        acquire(a.work,a.supplement)
     else:
-        run(a.work,a.host_namespace)
+        run(a.work,a.host_namespace,a.supplement)

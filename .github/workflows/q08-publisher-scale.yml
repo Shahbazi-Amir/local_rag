@@ -1,11 +1,19 @@
-name: Q08 100 plus 100 licensed full PDF intake
+name: Q08 bounded licensed full PDF intake
 on:
   push:
     branches: [main]
     paths:
       - 'tests/q08_publisher_scale.py'
+      - 'tests/test_q08_scale_supplement.py'
+      - 'docs/reports/execution/2026-12-17_Q08_SCALE_BASELINE.json'
       - '.github/workflows/q08-publisher-scale.yml'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Supplement the 35-document gap, or explicitly replay full original scope'
+        type: choice
+        options: [supplement, full]
+        default: supplement
 permissions:
   contents: read
 jobs:
@@ -18,6 +26,7 @@ jobs:
       MKL_NUM_THREADS: '2'
       PYTHONDONTWRITEBYTECODE: '1'
       ARVAN_GATEWAY_API_KEY: ''
+      Q08_MODE: ${{ inputs.mode || 'supplement' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,22 +44,28 @@ jobs:
           "$work/venv/bin/python" -m pip install --no-index --no-deps --require-hashes --find-links "$work/wheels" -r packaging/factory-linux-py311.sha256.txt
           "$work/venv/bin/python" -m pip install beautifulsoup4==4.13.4 soupsieve==2.7
           "$work/venv/bin/python" -m pip check
-      - name: Acquire two bounded disjoint groups up to 100 each
+      - name: Verify pinned selection and duplicate/rate limit guards (mocked network)
+        run: |
+          PYTHONPATH=. "$RUNNER_TEMP/q08-scale/venv/bin/python" -B tests/test_q08_scale_supplement.py
+      - name: Acquire targeted gap or explicitly selected full scope
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/q08-scale"
-          PYTHONPATH=. "$work/venv/bin/python" -B tests/q08_publisher_scale.py acquire --work "$work"
-      - name: Offline 100 plus 100 Factory intake and review guard
+          case "$Q08_MODE" in supplement) args=(--supplement);; full) args=();; *) exit 2;; esac
+          PYTHONPATH=. "$work/venv/bin/python" -B tests/q08_publisher_scale.py acquire --work "$work" "${args[@]}"
+      - name: Offline Factory intake and review guard
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/q08-scale"
           host_ns="$(readlink /proc/self/ns/net)"
+          case "$Q08_MODE" in supplement) args=(--supplement);; full) args=();; *) exit 2;; esac
           sudo unshare --net -- bash -c '
             set -euo pipefail
             ip link set lo up
             cd "$1"
-            exec runuser -u "$2" -- env PYTHONPATH=. ARVAN_GATEWAY_API_KEY= "$3/venv/bin/python" -B tests/q08_publisher_scale.py run --work "$3" --host-namespace "$4"
-          ' _ "$GITHUB_WORKSPACE" "$(id -un)" "$work" "$host_ns"
+            runner="$2"; work="$3"; ns="$4"; shift 4
+            exec runuser -u "$runner" -- env PYTHONPATH=. ARVAN_GATEWAY_API_KEY= "$work/venv/bin/python" -B tests/q08_publisher_scale.py run --work "$work" --host-namespace "$ns" "$@"
+          ' _ "$GITHUB_WORKSPACE" "$(id -un)" "$work" "$host_ns" "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -60,5 +75,7 @@ jobs:
             ${{ runner.temp }}/q08-scale/acquisition.json
             ${{ runner.temp }}/q08-scale/review-manifest-unattested.json
             ${{ runner.temp }}/q08-scale/scale-intake-receipt.json
+            ${{ runner.temp }}/q08-scale/cumulative-review-manifest-unattested.json
+            ${{ runner.temp }}/q08-scale/cumulative-intake-metrics.json
           retention-days: 7
           if-no-files-found: warn
