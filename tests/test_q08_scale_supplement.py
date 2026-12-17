@@ -49,12 +49,14 @@ class SupplementTests(unittest.TestCase):
             with patch.object(scale,"BASELINE",p), self.assertRaises(AssertionError):
                 scale.supplement_plan()
 
-    def exercise(self,duplicate=False,rate_limited=False):
+    def exercise(self,duplicate=False,rate_limited=False,timeout_at=()):
         first=self.candidates[0]["slug"]
         second=self.candidates[1]["slug"]
         requests=[]
         def fetch(url,limit):
             requests.append(url)
+            if len(requests) in timeout_at:
+                raise TimeoutError("publisher timed out")
             if rate_limited:
                 raise HTTPError(url,429,"rate limited",None,None)
             return ("%PDF-"+url).encode()
@@ -91,6 +93,20 @@ class SupplementTests(unittest.TestCase):
         self.assertEqual(result["accepted"],{"A":35,"B":0})
         self.assertEqual([r["reason"] for r in result["rows"][:2]],["duplicate_doi","invalid_or_duplicate_pdf"])
         self.assertEqual(len(result["rows"]),37)
+
+    def test_stops_after_two_consecutive_transport_failures(self):
+        result,requests=self.exercise(timeout_at=(1,2))
+        self.assertEqual(len(requests),2)
+        self.assertEqual(result["accepted"],{"A":0,"B":0})
+        self.assertEqual(result["stop_reason"],"publisher_transport_unavailable")
+        self.assertEqual(result["consecutive_transport_failures"],2)
+        self.assertEqual([r["failure_stage"] for r in result["rows"]],["article_metadata"]*2)
+
+    def test_successful_candidate_resets_transport_failure_streak(self):
+        result,requests=self.exercise(timeout_at=(1,4))
+        self.assertEqual(result["accepted"],{"A":35,"B":0})
+        self.assertIsNone(result["stop_reason"])
+        self.assertEqual(result["consecutive_transport_failures"],0)
 
     def test_stops_on_rate_limit(self):
         result,requests=self.exercise(rate_limited=True)

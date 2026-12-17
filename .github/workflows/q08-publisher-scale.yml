@@ -1,12 +1,7 @@
 name: Q08 bounded licensed full PDF intake
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'tests/q08_publisher_scale.py'
-      - 'tests/test_q08_scale_supplement.py'
-      - 'docs/reports/execution/2026-12-17_Q08_SCALE_BASELINE.json'
-      - '.github/workflows/q08-publisher-scale.yml'
+  # External publisher timed out on 65 consecutive attempts. Manual only;
+  # a code push must not repeat network acquisition during an outage.
   workflow_dispatch:
     inputs:
       mode:

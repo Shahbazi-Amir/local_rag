@@ -320,3 +320,6 @@ Q08: [نتیجه 165 PDF واقعی و تکمیل هدفمند کسری](../repo
 Q08: CI تکمیلی 50099490698 in_progress (mock guards SUCCESS، acquisition جاری)، regression 50099490619 و Chromium 50099490490 جاری. R1/R7 PARTIAL؛ 0/8 گیت.
 
 به‌روزرسانی شاهد: 50099490619 completed/success، لاگ 147/147 OK، artifact 17137049535؛ 50099490490 completed/success، artifact 17136444113 (Chromium واقعی fixture). 50099490698 هنوز in_progress در acquisition، نتیجه 35 جدید احراز نشده. R1/R7 PARTIAL؛ صفر API و 0/8 گیت.
+
+
+Q08/Q02: 50099490698 completed/failure؛ 65/65 TimeoutError در landing page، A0/B0 تازه، تجمعی A65/B100، 1762 صفحه NOT_REVIEWED، 165 منع build. [گزارش بازیابی انتخابی و circuit breaker](../reports/execution/2026-12-17_Q08_PINNED_REVIEW_REPLAY_FA.md)، 5/5+8/8 آزمون هدفمند محلی، CI جدید NOT_RUN. R1/R4/R7 PARTIAL؛ 0/8 گیت، API صفر.

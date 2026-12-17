@@ -75,6 +75,7 @@ CANDIDATE_LIMIT=220
 MAX_RAW=640*1024**2
 QUOTA_MIB=1024
 ACQUIRE_SECONDS=25*60
+TRANSPORT_FAILURE_LIMIT=2
 CONVERT_SECONDS=32*60
 BATCH_DOCUMENTS=12
 DEV_DOIS={"10.34172/mj.026.35318","10.34172/mj.2023.017"}
@@ -99,7 +100,7 @@ def prior_pins():
 
 def acquire(work,supplement=False):
     import pymupdf
-    from urllib.error import HTTPError
+    from urllib.error import HTTPError, URLError
     work.mkdir(parents=True,exist_ok=True)
     papers=work/"papers"
     papers.mkdir(mode=0o700)
@@ -118,6 +119,19 @@ def acquire(work,supplement=False):
     known_sha={r["sha256"] for r in previous}
     known_names={r["filename"].casefold() for r in previous}
     stop=None
+    consecutive_transport_failures=0
+
+    def transport_outcome(exc=None):
+        nonlocal stop,consecutive_transport_failures
+        if isinstance(exc,HTTPError) and exc.code in (403,429):
+            stop="publisher_HTTP_"+str(exc.code)
+            return
+        transient=(isinstance(exc,HTTPError) and 500<=exc.code<=599
+                   or isinstance(exc,(TimeoutError,ConnectionError))
+                   or isinstance(exc,URLError) and not isinstance(exc,HTTPError))
+        consecutive_transport_failures=consecutive_transport_failures+1 if transient else 0
+        if consecutive_transport_failures>=TRANSPORT_FAILURE_LIMIT:
+            stop="publisher_transport_unavailable"
 
     def stop_reason():
         if monotonic()>deadline:
@@ -141,6 +155,8 @@ def acquire(work,supplement=False):
                                          for r in rows if r["status"]=="publisher_pdf_verified"),
                  "acquired_bytes":used,"raw_byte_limit":MAX_RAW,
                  "stop_reason":stop,"scientific_review":"NOT_REVIEWED",
+                 "consecutive_transport_failures":consecutive_transport_failures,
+                 "transport_failure_limit":TRANSPORT_FAILURE_LIMIT,
                  "rows":rows}
         atomic_json(work/"acquisition.json",receipt)
         return receipt
@@ -151,6 +167,7 @@ def acquire(work,supplement=False):
         if stop:
             return
         row={"group":group,"slug":slug,"volume":volume,"issue":issue}
+        stage="article_metadata"
         try:
             meta=article_metadata(fetch(f"{BASE}/fa/Article/{slug}",2*1024**2),slug,volume,issue)
             row.update(meta)
@@ -165,7 +182,9 @@ def acquire(work,supplement=False):
             limit=min(LIMITS.member_bytes,MAX_RAW-used)
             if limit<1:
                 raise ValueError("raw_byte_budget")
+            stage="pdf_download"
             pdf=fetch(meta["pdf_url"],limit)
+            stage="pdf_validation"
             pin=digest(pdf)
             if old and (pin!=old["sha256"] or len(pdf)!=old["bytes"]):
                 raise ValueError("prior_pilot_bytes_changed")
@@ -191,10 +210,10 @@ def acquire(work,supplement=False):
                        persian_text_signal_pages=persian_pages,
                        status="publisher_pdf_verified",prior_pilot_pin_verified=old is not None,
                        full_article_attested=False,review_reference=None)
+            transport_outcome()
         except Exception as exc:
-            row.update(status="BLOCKED",reason=reason(exc))
-            if isinstance(exc,HTTPError) and exc.code in (403,429):
-                stop="publisher_HTTP_"+str(exc.code)
+            row.update(status="BLOCKED",reason=reason(exc),failure_stage=stage)
+            transport_outcome(exc)
         rows.append(row)
         save()
         print("Q08_SCALE_ACQUIRE_CASE "+json.dumps(row),flush=True)
@@ -226,10 +245,10 @@ def acquire(work,supplement=False):
                             unique.append(slug)
                     entry.update(status="verified_archive_links",sha256=digest(html),
                                  candidate_links=len(ids),new_candidates=len(unique))
+                    transport_outcome()
                 except Exception as exc:
                     entry.update(status="BLOCKED",reason=reason(exc))
-                    if isinstance(exc,HTTPError) and exc.code in (403,429):
-                        stop="publisher_HTTP_"+str(exc.code)
+                    transport_outcome(exc)
                 issues.append(entry)
             if stop:
                 break

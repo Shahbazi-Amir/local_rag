@@ -179,3 +179,5 @@
 - [رسید رگرسیون 20 مقاله پس از سهمیه](execution/2026-12-15_Q08_STORAGE_REAL_INTAKE_REGRESSION_RECEIPT.json)
 - [Q08 — پیکرهٔ 100+100 PDF کامل](execution/2026-12-15_Q08_FULL_CORPUS_INTAKE_FA.md)
 - [Q08 — رسید پایدار 165 PDF واقعی، صف بازبینی و نامزدهای کسری](execution/2026-12-17_Q08_SCALE_BASELINE.json)
+
+- [Q08/Q02 — بازیابی انتخابی پین‌شده و توقف در خرابی ناشر](execution/2026-12-17_Q08_PINNED_REVIEW_REPLAY_FA.md)
