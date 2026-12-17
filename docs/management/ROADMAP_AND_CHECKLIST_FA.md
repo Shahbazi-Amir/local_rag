@@ -316,3 +316,5 @@ Q08: رگرسیون ورود 20 مقاله 49586107762 SUCCESS. [ورود دو �
 Q08: 141/141 رگرسیون SUCCESS، اجرای 100+100 49588138161 in_progress/pending؛ Chromium completed/success. R1/R7 PARTIAL؛ G7 باز، API صفر.
 
 Q08: [نتیجه 165 PDF واقعی و تکمیل هدفمند کسری](../reports/execution/2026-12-15_Q08_FULL_CORPUS_INTAKE_FA.md)، 49588138161 completed/failure (هدف شمار A ناقص A65/B100 نه خطای تبدیل)، 165/165 تبدیل و منع build، 1762 صفحه، repair 67 سند/401 صفحه، همه NOT_REVIEWED، فضای خصوصی 323,282,641 bytes؛ [پین metadata-only](../reports/execution/2026-12-17_Q08_SCALE_BASELINE.json). اصلاح کسری 35: 6/6 آزمون mock محلی، CI واقعی تکمیلی NOT_RUN؛ R1/R7 PARTIAL، هیچ ارتقای گیت، API صفر.
+
+Q08: CI تکمیلی 50099490698 in_progress (mock guards SUCCESS، acquisition جاری)، regression 50099490619 و Chromium 50099490490 جاری. R1/R7 PARTIAL؛ 0/8 گیت.
