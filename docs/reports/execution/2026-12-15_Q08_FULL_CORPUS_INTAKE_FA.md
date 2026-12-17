@@ -16,3 +16,5 @@ SHA 31e1e274bf6b660016dfb399a972214c358e3c6a. 49588138297 SUCCESS 141/141، arti
 
 ## checkpoint CI تکمیلی
 SHA اجرایی 4e35a6e86c0910036423123347b9c6f6ed079fdf روی main تأیید شد. [50099490698](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50099490698)، job 154466995039، in_progress: نصب و 6 آزمون mock موفق؛ acquisition در جریان و تبدیل هنوز pending. رگرسیون [50099490619](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50099490619) و Chromium [50099490490](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50099490490) جاری؛ نتیجه نهایی ادعا نشده. رسید پایدار 165 با blob محلی/remote منطبق. dispatch تکراری انجام نشد. قدم بعد: همین سه run را بررسی کن، نه تکرار کلی؛ شمار 35 تازه و 200 تجمعی هنوز احراز نشده. صفر API، 0/8 گیت.
+
+به‌روزرسانی شاهد: 50099490619 completed/success، لاگ 147/147 OK، artifact 17137049535؛ 50099490490 completed/success، artifact 17136444113 (Chromium واقعی fixture). 50099490698 هنوز in_progress در acquisition، نتیجه 35 جدید احراز نشده. R1/R7 PARTIAL؛ صفر API و 0/8 گیت.
