@@ -323,3 +323,7 @@ Q08: CI تکمیلی 50099490698 in_progress (mock guards SUCCESS، acquisition 
 
 
 Q08/Q02: 50099490698 completed/failure؛ 65/65 TimeoutError در landing page، A0/B0 تازه، تجمعی A65/B100، 1762 صفحه NOT_REVIEWED، 165 منع build. [گزارش بازیابی انتخابی و circuit breaker](../reports/execution/2026-12-17_Q08_PINNED_REVIEW_REPLAY_FA.md)، 5/5+8/8 آزمون هدفمند محلی، CI جدید NOT_RUN. R1/R4/R7 PARTIAL؛ 0/8 گیت، API صفر.
+
+
+### شاهد نهایی همین بسته
+کد آزموده `01fe6bd822e6101d6f3b5648af9b3f501cf3ba02`، [50106392445](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50106392445) completed/success، job 154491375864، لاگ 154/154 OK (شامل هر 7 تست افزوده)، artifact 17141296972. [50106392731](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50106392731) completed/success، job 154491379158، 12 PASS ثبت شده مرورگر Chromium واقعی روی fixture (از PDF/اصلاح/پین تا فعال‌سازی/تاریخچه)، artifact 17141247569. هر دو خودکار در push، نه dispatch مجدد؛ Q08 publisher-scale به عمد NOT_RUN پس از guard جدید، outage واقعی 50099490698 هنوز مانع بیرونی است. شمار 165 و 0/8 گیت ثابت؛ API صفر. ادامه از بازسازی PDF واقعی در cache یا دسترسی ناشر/منبع مستقل، نه تکرار همین CI.
