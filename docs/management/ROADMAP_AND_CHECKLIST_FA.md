@@ -330,3 +330,6 @@ Q08/Q02: 50099490698 completed/failure؛ 65/65 TimeoutError در landing page، 
 
 
 Q08: [منبع مستقل مجاز، مجله علوم طبی غالب](../reports/execution/2026-12-18_Q08_ALTERNATE_PUBLISHER_FA.md)، مسیر محدود 35 جدید A، تکرار 165 انجام نشد، 6+8 آزمون هدفمند محلی PASS، CI واقعی NOT_RUN؛ R1/R7 PARTIAL؛ G1/G7 باز، API صفر.
+
+
+Q08 — شاهد نهایی کد `f4fb882bf1407ffa83b7ebb915b51fb7ddefe918`: [50210815981](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50210815981) completed/failure، 2 URLError در issueهای 2 و 3، توقف publisher_transport_unavailable؛ A0/B0 تازه، 0 bytes، مجموع A65/B100 و 1762 صفحه NOT_REVIEWED. [رسید artifact با SHA تطبیق‌یافته](../reports/execution/2026-12-18_Q08_ALTERNATE_PUBLISHER_RECEIPT.json). [50210815877](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50210815877) completed/success (160/160)، [50210815878](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50210815878) completed/success (12 PASS مرورگر fixture). هر دو workflow ناشر فقط دستی؛ بدون replay در outage. 35 کسری، workspace مشترک 200، بازبینی و Q04/E5 باز؛ R1/R7 PARTIAL، 0/8 گیت، API صفر. ادامه از cache اصل PDFهای پین‌شده برای review یا شواهد جدید رفع دسترسی/منبع مجاز؛ نه تکرار تست سبز.

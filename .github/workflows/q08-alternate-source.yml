@@ -1,11 +1,6 @@
 name: Q08 independent publisher gap intake
 on:
-  # Narrow one-time execution on introduction of this workflow. No trigger
-  # on ordinary product/test changes; further acquisition is explicit.
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/q08-alternate-source.yml'
+  # Acquisition is explicit; never repeat an unavailable publisher on push.
   workflow_dispatch:
 permissions:
   contents: read

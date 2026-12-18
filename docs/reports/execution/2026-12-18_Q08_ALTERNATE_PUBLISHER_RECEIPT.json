@@ -1,0 +1,153 @@
+{
+  "inventory": {
+    "publisher": "ghalib-medical-journal",
+    "issues": [
+      {
+        "volume": 1,
+        "issue": 1,
+        "issue_id": 2,
+        "url": "https://www.mj.ghalib.edu.af/index.php/mj/issue/view/2",
+        "status": "BLOCKED",
+        "reason": "URLError"
+      },
+      {
+        "volume": 1,
+        "issue": 2,
+        "issue_id": 3,
+        "url": "https://www.mj.ghalib.edu.af/index.php/mj/issue/view/3",
+        "status": "BLOCKED",
+        "reason": "URLError"
+      }
+    ],
+    "candidates": []
+  },
+  "acquisition": {
+    "schema": "q08-publisher-scale-acquisition.v1",
+    "publisher": "ghalib-medical-journal",
+    "baseline_run": 49588138161,
+    "target_counts": {
+      "A": 35,
+      "B": 0
+    },
+    "candidate_counts": {
+      "A": 0,
+      "B": 0
+    },
+    "accepted": {
+      "A": 0,
+      "B": 0
+    },
+    "prior_pilot_pins_verified": 0,
+    "new_distinct_pdfs": 0,
+    "acquired_bytes": 0,
+    "stop_reason": "publisher_transport_unavailable",
+    "scientific_review": "NOT_REVIEWED",
+    "consecutive_transport_failures": 2,
+    "rows": []
+  },
+  "review-manifest-unattested": [],
+  "scale-intake-receipt": {
+    "schema": "q08-publisher-scale-intake.v1",
+    "scope": "full publisher PDF intake only; scientific review, indexing and acceptance NOT_RUN",
+    "isolation": {
+      "namespace": "net:[4026532750]",
+      "acquisition_namespace": "net:[4026531833]",
+      "network_devices": [
+        "lo"
+      ],
+      "nonloopback_probe": "ENETUNREACH",
+      "loopback_bind": true
+    },
+    "candidate_counts": {
+      "A": 0,
+      "B": 0
+    },
+    "target_counts": {
+      "A": 35,
+      "B": 0
+    },
+    "baseline_run": 49588138161,
+    "acquired": {
+      "A": 0,
+      "B": 0
+    },
+    "prior_pilot_pins_verified": 0,
+    "new_distinct_pdfs": 0,
+    "converted": {
+      "A": 0,
+      "B": 0
+    },
+    "converted_documents": 0,
+    "pages_converted": 0,
+    "repair_documents": 0,
+    "repair_pages": 0,
+    "unreviewed_pages": 0,
+    "gate_denials": 0,
+    "conversion_rejected": 0,
+    "preview_failures": 0,
+    "actual_private_bytes": 106,
+    "private_quota_bytes": 1073741824,
+    "default_quota_bytes": 268435456,
+    "raw_acquisition_bytes": 0,
+    "converted_derivative_bytes": 0,
+    "storage": {
+      "policy": "factory-admission.v1",
+      "limit_bytes": 1073741824,
+      "used_bytes": 106,
+      "disk_free_bytes": 94233399296,
+      "disk_reserve_bytes": 134217728,
+      "admissible_bytes": 1073741718,
+      "over_quota": false,
+      "disk_low": false
+    },
+    "review_manifest_preflight_denial": "requires_two_complete_groups",
+    "reopened": true,
+    "index_created": false,
+    "model_loaded": false,
+    "stop_reason": null,
+    "elapsed_seconds": 0.0016854480000034755,
+    "peak_parent_rss_kib": 66788,
+    "peak_child_rss_kib": 0,
+    "new_api_dispatches": 0,
+    "results": [],
+    "batches": []
+  },
+  "cumulative-intake-metrics": {
+    "scope": "historical intake plus additional intake in separate disposable workspaces; NOT simultaneous 200, review or index",
+    "baseline_run": 49588138161,
+    "converted": {
+      "A": 65,
+      "B": 100
+    },
+    "pages_converted": 1762,
+    "gate_denials": 165,
+    "new_api_dispatches": 0,
+    "scientific_review": "NOT_REVIEWED",
+    "index_created": false
+  },
+  "schema": "q08-alternate-source-run-receipt.v1",
+  "run_id": 50210815981,
+  "tested_sha": "f4fb882bf1407ffa83b7ebb915b51fb7ddefe918",
+  "conclusion": "failure",
+  "artifact_id": 17187294557,
+  "artifact_sha256": "372ac12a362e0664390696ca25c83723920a820caab83af7a3a51fec8835ab78",
+  "cumulative_manifest": {
+    "count": 165,
+    "pages": 1762,
+    "all_unattested": true,
+    "sha256": "07b65837552f1c103bef237a7f08fd5ea3bfc8a95095940aa1bdc7820b0d40d7"
+  },
+  "regression": {
+    "run_id": 50210815877,
+    "job_id": 154854585600,
+    "tests_passed": 160,
+    "artifact_id": 17187559135
+  },
+  "browser": {
+    "run_id": 50210815878,
+    "job_id": 154854585017,
+    "journey_passes": 12,
+    "artifact_id": 17186859839,
+    "scope": "fixture"
+  }
+}
