@@ -1,0 +1,5788 @@
+{
+  "schema": "q04-pquad-semantic.v1",
+  "source": {
+    "repository": "AUT-NLP/PQuAD",
+    "revision": "b1724102bdb2f00a61c8ca9f81250ceff9db1872",
+    "path": "Dataset/Validation.json",
+    "blob": "e1f5675030a792de861b1d04ec290655ed03ca2c",
+    "sha256": "56bda77e921c233236ce960c12ac6d99aa6a4a6d7706573e885842d37ab67396",
+    "bytes": 3487669,
+    "license": "CC-BY-SA-4.0",
+    "citation": "10.1016/j.csl.2023.101486"
+  },
+  "frozen": {
+    "model_pin": "736b72970ed8b73e80126b796264bec0685dd056e946141b5e47ff861de1819a",
+    "protocol": {
+      "max_tokens": 512,
+      "stride": 96,
+      "max_windows": 8,
+      "max_answer_tokens": 24,
+      "grid": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        12,
+        16,
+        20,
+        24,
+        32,
+        null
+      ],
+      "strict_offset_ground_truth": true,
+      "calibration_rule": "min unsupported then max exact span then lowest cutoff"
+    },
+    "selection": {
+      "title_sha256_sorted_half_open": {
+        "excluded_prior": [
+          0,
+          104
+        ],
+        "train": [
+          104,
+          104
+        ],
+        "calibration": [
+          104,
+          112
+        ],
+        "holdout": [
+          112,
+          120
+        ],
+        "reserved": [
+          120,
+          120
+        ]
+      },
+      "groups": {
+        "excluded_prior": [
+          "03eeade149463eb22c0a76cb335c03c05a6a4f71da009af6f787e590a1942e1e",
+          "041938e9c91fd227e691b3abe78a96ede89085339626e6e49ea1f87145428e7c",
+          "054164afc1ffc710f131f8044e3749977e7d1f140342eab033690343c408c673",
+          "06502813cdc10d883138084130bf6b747f0725fedf4fad29346cc36716d118bd",
+          "07cdf964e77703869214d701b2ea570f5779ec06b42a94de5115159144ca2c1a",
+          "09406e0966f47e713b79826021eda01d167f9a1f28be4f2ed3f80a5fa302ff4f",
+          "0ed2e56e379b5c879ccedf640414ad606b4b65505f0acafd17ebc7163e78732c",
+          "12d15b71336e8e1e853861de6cc2595eb27676c735d3e1844a5037cc3d51e323",
+          "17a5a5d7f4c7fb61118ca1727eefcf33fa8493c5d65ce0b6ccff18f5d862bf30",
+          "18ee756fe477a3a13115c0cdfb39b66ffa88e373ece54ac278575d3a05d3d56f",
+          "19a68c2ce47ab964be1a2a48d16b9622370c217d58686a8d8fbe153d46f93cca",
+          "1b43cb15ceccf93a0efdeb9bb7a86a7bc668fc7d9baa1197d50042e8d04e28a8",
+          "1d630aff0c13be46172a5406ae8143f7d1df90793700a9f6f76ee9a8d1b75663",
+          "1f7803084d6bb68bf5602742b31ffacd35c07226da9931fc974a99425117bdf3",
+          "24dfd415e98268975c7b636e589f7dac0634148413c543e42525467b4f0bdc3b",
+          "253a7ad6477b61884989286ddd1dffc8dbc7c3096b14f9628630180d177ce61b",
+          "25e8aacf323c2bdc96324585cf6139fe08223b1d6b4139711530e96b752f64ce",
+          "28c07e0e1d3b1e53d8489ccd2bfaa54b9054ef63169a95044441d6a736723967",
+          "29d6c3239e1cdf256db329a0a6581da885c51090d14c249c379c11f414a8fbde",
+          "2acd1bfa08de66001fc974d200365a3028093db434aaf89e07eadc00aac75e77",
+          "358f36122a1b9ae652c8d2a0b0447ec65149be8988d42ffe02f84e8f6a95d2a4",
+          "3859661647a416f3e718734c8a0ce06666b47df4681eab7dfb95c46b2e62680b",
+          "39c8a5824b3659ba2c0645f433bea17d21c2bfcb8cd554a5805d4b8b565fc364",
+          "410b9147c9e7df801ec79e4c7a2640da277792fe41e02aca3799f981db703fb0",
+          "4d0f9c4b20ec046f497baeb428ef0ea7eaf84d6637781f2d81f5b80edff931be",
+          "51875e8274a21dbe60ecd72fed006225a26cac86492ad482a72da4a9e133b0f8",
+          "5441f5181797523123c8cc9018c36f94690753b1382571cbc3b51bcdf76333f4",
+          "568cfae8c2cab68b9db45263dd1633862ace71eac976ee4741029ec3ce613667",
+          "57fb17605613fbc4cb8971e4fc5f6d8d29ba4b1a63c3dc6fb03e364ac87f0eb4",
+          "592eb2ba3c1fb574d45a08c32ac00d9fe1072ef6967f4f924b6b0e9d02a4f358",
+          "5af8bbd18f3dc89b2ab0883a98ab60f7479e30e3a1b917ac749f69f7a063014e",
+          "5b71cb0da17b792797b02dbef4785c42c9dda27c8a9b6ba0f21d4e98a323b06d",
+          "5d009dbeb4c31f34673c0e461e14431747babbc22639a1f26b1dc0a76cb7f761",
+          "6080dd46ddface6c915fd49ac85d04ee4a0e4551c988297f66c18158a5689c77",
+          "6426b1f62ec18aec421daf13acb0210c39b70fd2c968b9cbefbc401a4fd9b15e",
+          "64a62253c420ff484c0881e4c6b1a93cf0eaf342feec7f91733f49748e4d015f",
+          "65b75126e7678c678b33ce9c1909ac8aa1317032a0a0e12a94dd68218e359b87",
+          "6856894a6e3b9fb87fcb760a7172835f144d3c8a6797e629d0cdd2044c3df4b9",
+          "69a587299e0554f1f0af54fed7e88797c97d885da03178ee644a50679f497b39",
+          "6d5296ad06b518a4bd233ad6049b1d8032b340288acb6c873dfb5e57a130e838",
+          "6d64495cc3a63eeee61f605ba7c1af95dc8b01e875f7aff3a56d58fe019682c6",
+          "6f8ee4091be57a8108068d188c3643c0d50d12697749de03d5caf57682779bbc",
+          "729383da47008fe79d157cee0e410ff50cb3cb76dadf3df3b8c1ce2919dfd0b5",
+          "74329ee2be64f00eac2c00235af77daf2f5572c42dbbc22096e6b7488dc3bef4",
+          "75ee00058e6e07d0dd33534636b0dbbb18be235b6939ac381505cd2c65da3383",
+          "78217182791650416abfe28664bf376b9d04a7cb229fb4cdd10eb66d0cda35fe",
+          "79f2b92d22222b69db5488c4fb5e19491f9879da3704d6d535b59db53f43ff1f",
+          "7e6973f1f4795c0662cf559420d32ce6ef597d7b825b5c4669a305b6503446e2",
+          "804d08224ecb063c336152275b942a6ac236f196d8a96228b4cd0553c861ef87",
+          "807bd0d5956edcea0c6276a582801627c2a16b71effab437b81ac69b7019ec3b",
+          "809ff79566348eefcf7977524ee194c84fbf161f2100cbb4657952e9edf61ea8",
+          "80c10f8f8f2e22cc327b0c6e0f6304c012c2535f41e501745690bdaa40fd8683",
+          "848ae6b2ad9cbb8d0d527e2487dec43181eca2b1349d408407ee4559814ef7a8",
+          "881c80750ec50b1fe53a32c474e13704061c73b662ef3af81eea9210b8e836f7",
+          "89254e9578d58fc374f23f2c6f67bb78dd3763fbc1a250857da1b94f4ec9f110",
+          "8edf4bf79de2775f3eaf101c5fb2eaa0ad7d327a7ef03f465cdbd4a593b7bf21",
+          "92f9874cd85832654fdb1acf67a7adca6acb7b11d926b7216ed4a32b541a4362",
+          "939ed2dcdd7cc40cbfbd481c20f530567ebc3f7c322100ac1e5e298031be8c1f",
+          "93ff51fc463359a7878999f46488b3881a8bb612627394f62b99a373c302fa0c",
+          "95b3f79967b313d6119098a7a582671b3a877230690b83f03c80a3edff2d010f",
+          "975610867fe68c0406bc7e621d657625ecad85801e4000dd1268f45264ab254f",
+          "985813b928f40493cc2af34e262bc773a0692b63303b8716101fbfb8dbf95e8c",
+          "99558c467cd8e83b2bb1c76f507f91c02a7804a20dcdf06ce2ded48344fd9314",
+          "9986a6f7c12f58990834c9e8f657e9678e2c81abfea03a30f72cc37ea19dc6d2",
+          "9de8c239f56fe04df875b754c7b00c7a8a6dadc9e1bff0028236916715c00501",
+          "9e52845be3aae4fafced95a3971a6fadd97ec8baf2e1dc546ab3fb493e13564e",
+          "a017d28294ad444ec6222f16663c3cf0bcbe1e564c38e154ffbc6fd41f8beaa1",
+          "a023b99a2e662c34967a6307d2be3b81485c2f57e1d024fac4c04b27e9696f3d",
+          "a298e59191b133695dc331ac747460c241c6397ee5c5f2fe30d1eb221ae3e645",
+          "a352a16d869ee5c4aed7f99b497fa06474eea2e11c19da267e55d6c3654cb689",
+          "a437b02d0d940690ac1c9994034b369cd42c3c7688869bf268604c956d60ab43",
+          "a9463690143fd1459cb4a14de7fb2888d787f146556bc37d07fc84071d3791ba",
+          "a9b563e08b09f1c5d9a6d56b57ae4606a66013fd79c1a4bc2d92c176b793eb0f",
+          "ac7243dca87d03117249c0df94329e337c3cd52a79ad602924cf2792b514fddc",
+          "b0d9e41cd9eab44eceec4aed38efdda41ec0d875014f946eb3250d986bef4a05",
+          "b19a4bd23c6bfa45a97cf55268b88bbeb58c057bfefdef81e4c876ec15faa133",
+          "b2883a720b3833b2c4b7e40491ae1a112391cea565e65e0f4993ac30bd3ea978",
+          "b510db219b1659261c4fcbdeb46bd285a089393218f1025397748575ad0fc337",
+          "b5aa06b0c0ebc5e3253c21e75106e158c639991d148d63488fa70e3a4841bd6e",
+          "b7271eb6fd280978f26c1bf8b57fb8d26262312aabf8476ee595ffc791e3e106",
+          "b84c403dd3459c20a6238a8b56d85f9799365425e75aaacc582eacb82e25bf6b",
+          "b8881ce1aef76e6bc7908acbc34694b5f68220e8963f80e7ea205ec739600224",
+          "b9420e4b72aedc505bf6ddfae14585a94becc3ad827bc170eedb823575a63c3e",
+          "c7b343e31e779cc74a31be8a96d1146a4483ab56310d100a9e909fd9661d23d0",
+          "cdb566689830e3e06b3428ced4bb3c5d54a379f2c32d9b28a3e29021a5f84198",
+          "cee57b3c0ff3733b4a28b5b0cd3e790a77836b41fd68cf6b93ce632745d381ab",
+          "cf65d506b376584d764507fca8ae1c5385b568c2b6e79cbf06f2970738618ca9",
+          "d0a1ed78d6ab41473de56befa1fbf18246508ec94248b2fe2a38232b2ae11d5d",
+          "d157e113c4de3392d2f137533ec64807fbf9c7205159c3f8f7771d08c35bbdb2",
+          "d442ca0ff24577eff4f571d79ee4b826639ca2c6d5bdbbaa4d27196403b84e1f",
+          "d5d63a6e58c09154718edcb198c093b54f1309a7703293ee053523c008d59111",
+          "d7bba6b06890b3c0d5ee87f78fb23afa8f5ecf8c600dc57950a6a1605b570eec",
+          "d7e213b973f3293e452ee76e603f6703e8e78716b939464bb7d269d4ba39891b",
+          "d955e5e51c4164e4b88a0b5a22d2e957963a2b962c6ea3cb8d3337796585b6fb",
+          "dbb36b6885831193c8154b594a8f819eb5b0951f8438555555fece62812deb3e",
+          "de0e7e5b98dcf4fc59deb8727a36dd60bfc6fc8179881f542ace53caf27fb1f8",
+          "de3cce1d03a0395e39ec1802b9218f2f39f92436abb7cd5e1c7d6e289f33e3a1",
+          "e02b965427e3860f8ba6f5f18ff2ac43cfc22eb5be8d83eac33a051f7dc6838b",
+          "e29f091d0c61e2a3eeeba38f8743b73214ffba18304c16e5b7340159c7f919db",
+          "e332d4a34b76a4db4d74b75ba50a1d8180609f506c09e04960b3481faff998ae",
+          "e3420c6f828f6e11e5e340964631fd88a5f05b425c9134b36f8245b64e7e9d81",
+          "e34b8aa5bde28a90270601c745a2c53afc3d8d2780afbae4f3342b86fa91f89d",
+          "e5fe5ae622e3c2ea36ed548e6c9f3d04e6b110bcc3e1b797518c9518b25d0d0b",
+          "e696e5313bd23ef5e9d02dd37d13dbb94dfa218b8cc2ace215de273186aa65c5"
+        ],
+        "train": [],
+        "calibration": [
+          "eb6737e7eabdcac1a1de1e678f0fbfc67cac00385ccfabfe6262ed1f8a904e73",
+          "ec9830339d52ed352946f52ea57bfeb083a6e601c6cb41b2282cd842d6499747",
+          "ecfb13b64dfa6276f617b5fb31b71ab912f966cd560d1d2c59192c5d2c67c712",
+          "f00c73ead133bb8ae668c02e3b784ebaa6e4d32b3de40b52357bbe0a076ea7ea",
+          "f28de2c671b73a64ef9cce05d267d82609a725c9c112b367e2ce4e4819d91138",
+          "f3b7d28ed78f41fac9bc51f8fdbb5c5a8a13fc58f095424fae997d5a9e4aac7b",
+          "f60ac0fee123396f1ce2b9724d24be1ef9a227745b54286e271cef78135d82ac",
+          "f72ec145961b4720286d3adaa5c978fb1cc5db97574071211d32fca6a80c6a70"
+        ],
+        "holdout": [
+          "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+          "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+          "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+          "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+          "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+          "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+          "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+          "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54"
+        ],
+        "reserved": []
+      },
+      "duplicate_contexts_and_caps": {
+        "train": {
+          "duplicate_contexts_excluded": 0,
+          "question_cap_excluded": 0
+        },
+        "calibration": {
+          "duplicate_contexts_excluded": 0,
+          "question_cap_excluded": 30
+        },
+        "holdout": {
+          "duplicate_contexts_excluded": 0,
+          "question_cap_excluded": 9
+        }
+      },
+      "first_paragraphs": 5,
+      "first_qid_sha256_per_paragraph": 12,
+      "prior_groups_excluded": 104,
+      "training_cases": 0,
+      "official_train_test_accessed": false
+    },
+    "calibration": {
+      "cutoff": 24,
+      "metrics": {
+        "total": 275,
+        "scorable": 275,
+        "positive": 199,
+        "negative": 76,
+        "exact_span": 0,
+        "text_em": 0,
+        "correct_abstention": 76,
+        "wrong_span": 0,
+        "false_answer": 0,
+        "false_abstention": 199,
+        "reference_unmapped": 0,
+        "unsupported": 0,
+        "matches": 76,
+        "answer_precision": null,
+        "match_rate": 0.27636363636363637,
+        "inference_status": {
+          "scored": 275
+        },
+        "windows": 275,
+        "tokens": 60544,
+        "latency_p50_ms": 252.29417599996395,
+        "latency_p95_ms": 391.9927442999893
+      },
+      "grid": [
+        {
+          "cutoff": 0,
+          "unsupported": 87,
+          "exact_span": 94,
+          "correct_abstention": 57,
+          "false_abstention": 37
+        },
+        {
+          "cutoff": 1,
+          "unsupported": 85,
+          "exact_span": 90,
+          "correct_abstention": 59,
+          "false_abstention": 41
+        },
+        {
+          "cutoff": 2,
+          "unsupported": 81,
+          "exact_span": 88,
+          "correct_abstention": 61,
+          "false_abstention": 45
+        },
+        {
+          "cutoff": 3,
+          "unsupported": 74,
+          "exact_span": 83,
+          "correct_abstention": 63,
+          "false_abstention": 55
+        },
+        {
+          "cutoff": 4,
+          "unsupported": 68,
+          "exact_span": 80,
+          "correct_abstention": 66,
+          "false_abstention": 61
+        },
+        {
+          "cutoff": 5,
+          "unsupported": 61,
+          "exact_span": 76,
+          "correct_abstention": 68,
+          "false_abstention": 70
+        },
+        {
+          "cutoff": 6,
+          "unsupported": 54,
+          "exact_span": 74,
+          "correct_abstention": 70,
+          "false_abstention": 77
+        },
+        {
+          "cutoff": 8,
+          "unsupported": 41,
+          "exact_span": 65,
+          "correct_abstention": 75,
+          "false_abstention": 94
+        },
+        {
+          "cutoff": 10,
+          "unsupported": 28,
+          "exact_span": 52,
+          "correct_abstention": 76,
+          "false_abstention": 119
+        },
+        {
+          "cutoff": 12,
+          "unsupported": 16,
+          "exact_span": 35,
+          "correct_abstention": 76,
+          "false_abstention": 148
+        },
+        {
+          "cutoff": 16,
+          "unsupported": 5,
+          "exact_span": 11,
+          "correct_abstention": 76,
+          "false_abstention": 183
+        },
+        {
+          "cutoff": 20,
+          "unsupported": 1,
+          "exact_span": 3,
+          "correct_abstention": 76,
+          "false_abstention": 195
+        },
+        {
+          "cutoff": 24,
+          "unsupported": 0,
+          "exact_span": 0,
+          "correct_abstention": 76,
+          "false_abstention": 199
+        },
+        {
+          "cutoff": 32,
+          "unsupported": 0,
+          "exact_span": 0,
+          "correct_abstention": 76,
+          "false_abstention": 199
+        },
+        {
+          "cutoff": null,
+          "unsupported": 0,
+          "exact_span": 0,
+          "correct_abstention": 76,
+          "false_abstention": 199
+        }
+      ]
+    }
+  },
+  "frozen_sha256": "1d641c2e724fe4379d5ce06497a667173a57c5d67ea9ba4874c7829dd4d4e597",
+  "holdout": {
+    "total": 279,
+    "scorable": 279,
+    "positive": 215,
+    "negative": 64,
+    "exact_span": 0,
+    "text_em": 0,
+    "correct_abstention": 64,
+    "wrong_span": 0,
+    "false_answer": 0,
+    "false_abstention": 215,
+    "reference_unmapped": 0,
+    "unsupported": 0,
+    "matches": 64,
+    "answer_precision": null,
+    "match_rate": 0.22939068100358423,
+    "inference_status": {
+      "scored": 279
+    },
+    "windows": 279,
+    "tokens": 59582,
+    "latency_p50_ms": 245.52953300008085,
+    "latency_p95_ms": 357.7775079000502,
+    "cases": [
+      {
+        "id": "1866802",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          22,
+          37,
+          12.54267079
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 224,
+        "latency_ms": 264.88178699992204
+      },
+      {
+        "id": "1866804",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 3,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          102,
+          106,
+          18.47693348
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 225,
+        "latency_ms": 264.504124000041
+      },
+      {
+        "id": "1866814",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          335,
+          337,
+          0.62010241
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 226,
+        "latency_ms": 264.78118900001846
+      },
+      {
+        "id": "1866805",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          0,
+          15,
+          9.13694429
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 223,
+        "latency_ms": 270.2112169999964
+      },
+      {
+        "id": "1866813",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          335,
+          337,
+          -5.39331889
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 224,
+        "latency_ms": 261.120933999905
+      },
+      {
+        "id": "1866807",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          149,
+          153,
+          12.79805359
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 230,
+        "latency_ms": 268.40430599997944
+      },
+      {
+        "id": "1866806",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          46,
+          56,
+          15.85535163
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 227,
+        "latency_ms": 267.33814400006395
+      },
+      {
+        "id": "1866808",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          335,
+          363,
+          -13.3745929
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 228,
+        "latency_ms": 267.7001570000357
+      },
+      {
+        "id": "1866803",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          84,
+          94,
+          6.6068567
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 226,
+        "latency_ms": 266.73494199997094
+      },
+      {
+        "id": "1866810",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          479,
+          506,
+          11.9863835
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 230,
+        "latency_ms": 271.02334999995037
+      },
+      {
+        "id": "1866812",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          335,
+          337,
+          -18.5706737
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 227,
+        "latency_ms": 267.82668900000317
+      },
+      {
+        "id": "1866809",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          372,
+          386,
+          18.03546056
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 233,
+        "latency_ms": 274.96880000001056
+      },
+      {
+        "id": "1866870",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          375,
+          386,
+          1.01900623
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 190,
+        "latency_ms": 229.293734999942
+      },
+      {
+        "id": "1866866",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          35,
+          50,
+          10.08324909
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 185,
+        "latency_ms": 224.1013909999765
+      },
+      {
+        "id": "1866873",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 1,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          103,
+          114,
+          1.18784153
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 176,
+        "latency_ms": 212.6605359999303
+      },
+      {
+        "id": "1866868",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          183,
+          219,
+          12.40986872
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 193,
+        "latency_ms": 232.52624600002036
+      },
+      {
+        "id": "1866871",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          375,
+          386,
+          4.87748688
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 202,
+        "latency_ms": 240.8034290000387
+      },
+      {
+        "id": "1866869",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          235,
+          247,
+          15.41209191
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 189,
+        "latency_ms": 228.49485000006098
+      },
+      {
+        "id": "1866865",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          15,
+          19,
+          3.06444108
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 191,
+        "latency_ms": 234.2133439999543
+      },
+      {
+        "id": "1866874",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 1,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          351,
+          364,
+          -16.99616718
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 183,
+        "latency_ms": 226.35962000003929
+      },
+      {
+        "id": "1866867",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          125,
+          140,
+          15.77203435
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 188,
+        "latency_ms": 227.99948900001255
+      },
+      {
+        "id": "1866872",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          432,
+          468,
+          4.35921711
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 197,
+        "latency_ms": 235.44829100001152
+      },
+      {
+        "id": "1866925",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 3,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          29,
+          38,
+          13.65648079
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 209,
+        "latency_ms": 247.48471199995947
+      },
+      {
+        "id": "1866932",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 2,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          0,
+          15,
+          -4.10294557
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 201,
+        "latency_ms": 239.42427400004362
+      },
+      {
+        "id": "1866929",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          195,
+          200,
+          7.18179021
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 216,
+        "latency_ms": 255.01933299995017
+      },
+      {
+        "id": "1866930",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          607,
+          615,
+          14.2239247
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 212,
+        "latency_ms": 248.76352000001134
+      },
+      {
+        "id": "1866931",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          398,
+          403,
+          13.4405328
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 205,
+        "latency_ms": 247.48473199997534
+      },
+      {
+        "id": "1866928",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          0,
+          15,
+          8.13967156
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 213,
+        "latency_ms": 251.59892199997103
+      },
+      {
+        "id": "1866933",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          0,
+          15,
+          5.48746026
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 212,
+        "latency_ms": 250.85579100004907
+      },
+      {
+        "id": "1866926",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          73,
+          80,
+          6.75355983
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 211,
+        "latency_ms": 250.96173800000088
+      },
+      {
+        "id": "1866927",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 2,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          0,
+          15,
+          9.86146641
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 202,
+        "latency_ms": 239.39624199999798
+      },
+      {
+        "id": "1866984",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 3,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          44,
+          51,
+          -8.24036109
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 326,
+        "latency_ms": 377.8900639999847
+      },
+      {
+        "id": "1866987",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 3,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          700,
+          712,
+          -16.40936232
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 326,
+        "latency_ms": 380.34927599994717
+      },
+      {
+        "id": "1866986",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          423,
+          437,
+          7.77899218
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 332,
+        "latency_ms": 382.9921510000531
+      },
+      {
+        "id": "1866985",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          60,
+          75,
+          5.14130485
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 345,
+        "latency_ms": 402.3050939999848
+      },
+      {
+        "id": "1867044",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 4,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          20,
+          35,
+          -17.41292882
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 189,
+        "latency_ms": 229.47702699991623
+      },
+      {
+        "id": "1867038",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          97,
+          114,
+          13.01911575
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 212,
+        "latency_ms": 247.62258900000234
+      },
+      {
+        "id": "1867040",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 3,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          213,
+          217,
+          11.84374261
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 211,
+        "latency_ms": 250.88046700000177
+      },
+      {
+        "id": "1867042",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          563,
+          591,
+          8.89207751
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 211,
+        "latency_ms": 252.3788029999423
+      },
+      {
+        "id": "1867041",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 3,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          420,
+          451,
+          14.3806413
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 194,
+        "latency_ms": 230.78140299992356
+      },
+      {
+        "id": "1867039",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          106,
+          114,
+          11.70084745
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 202,
+        "latency_ms": 239.49520899998333
+      },
+      {
+        "id": "1867043",
+        "group_sha256": "f7b26d90e237243f798a5732eb3cdd4c24dab93ddb9a189b0d893571d623dfbf",
+        "paragraph": 4,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          46,
+          57,
+          -14.89175677
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 190,
+        "latency_ms": 228.2050490000529
+      },
+      {
+        "id": "1927336",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          399,
+          403,
+          12.78023958
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 167,
+        "latency_ms": 210.21770099991954
+      },
+      {
+        "id": "1927341",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          84,
+          87,
+          9.36061788
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 153,
+        "latency_ms": 193.8177459999224
+      },
+      {
+        "id": "1927335",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          133,
+          156,
+          2.18000973
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 170,
+        "latency_ms": 207.73989199994958
+      },
+      {
+        "id": "1927338",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          439,
+          457,
+          11.59249293
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 165,
+        "latency_ms": 203.89642200007074
+      },
+      {
+        "id": "1927334",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          229,
+          234,
+          0.8783752
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 159,
+        "latency_ms": 199.5806040000616
+      },
+      {
+        "id": "1927333",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          84,
+          91,
+          5.61713511
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 158,
+        "latency_ms": 194.90201199994317
+      },
+      {
+        "id": "1927339",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          461,
+          486,
+          10.93708372
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 163,
+        "latency_ms": 204.06794200005152
+      },
+      {
+        "id": "1927340",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          173,
+          184,
+          -0.63146544
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 152,
+        "latency_ms": 186.60192400000142
+      },
+      {
+        "id": "1927337",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          445,
+          457,
+          -3.66817448
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 164,
+        "latency_ms": 199.53099299993937
+      },
+      {
+        "id": "1927394",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          222,
+          231,
+          12.47866026
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 169,
+        "latency_ms": 206.73397099994872
+      },
+      {
+        "id": "1927398",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          489,
+          498,
+          9.93361086
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 173,
+        "latency_ms": 211.9651719999638
+      },
+      {
+        "id": "1927395",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          194,
+          198,
+          9.39958779
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 171,
+        "latency_ms": 213.44838100003471
+      },
+      {
+        "id": "1927392",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          26,
+          57,
+          15.58088082
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 170,
+        "latency_ms": 207.1054320000485
+      },
+      {
+        "id": "1927397",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          289,
+          301,
+          6.26355594
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 173,
+        "latency_ms": 211.90734399999656
+      },
+      {
+        "id": "1927400",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 1,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          148,
+          153,
+          -9.45808583
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 165,
+        "latency_ms": 203.31619299997783
+      },
+      {
+        "id": "1927399",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 1,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          148,
+          153,
+          -2.51620033
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 166,
+        "latency_ms": 203.32732399992892
+      },
+      {
+        "id": "1927396",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          148,
+          153,
+          -0.78648611
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 182,
+        "latency_ms": 221.42728200003603
+      },
+      {
+        "id": "1927393",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          91,
+          164,
+          8.67728245
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 176,
+        "latency_ms": 212.81216700003824
+      },
+      {
+        "id": "1927465",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 2,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          28,
+          32,
+          -10.00408006
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 258,
+        "latency_ms": 300.3873330000033
+      },
+      {
+        "id": "1927456",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          329,
+          338,
+          11.92281818
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 259,
+        "latency_ms": 305.0001430000293
+      },
+      {
+        "id": "1927458",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          392,
+          396,
+          11.56259727
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 262,
+        "latency_ms": 306.6724840000461
+      },
+      {
+        "id": "1927451",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          55,
+          81,
+          18.35632533
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 265,
+        "latency_ms": 307.8688890000194
+      },
+      {
+        "id": "1927464",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 2,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          446,
+          535,
+          -3.62627609
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 253,
+        "latency_ms": 295.51846499998646
+      },
+      {
+        "id": "1927463",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 2,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          446,
+          512,
+          -15.01682723
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 255,
+        "latency_ms": 324.2850079999471
+      },
+      {
+        "id": "1927453",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          126,
+          136,
+          1.99669752
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 266,
+        "latency_ms": 308.980050999935
+      },
+      {
+        "id": "1927462",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          669,
+          737,
+          -3.81517267
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 255,
+        "latency_ms": 301.4353830000118
+      },
+      {
+        "id": "1927459",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          375,
+          380,
+          8.17559627
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 258,
+        "latency_ms": 302.80905600000096
+      },
+      {
+        "id": "1927461",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          329,
+          338,
+          9.69190067
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 257,
+        "latency_ms": 300.1531379999278
+      },
+      {
+        "id": "1927455",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          256,
+          270,
+          5.85891432
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 273,
+        "latency_ms": 316.9933400000673
+      },
+      {
+        "id": "1927457",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          375,
+          380,
+          -0.45782459
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 258,
+        "latency_ms": 300.1322389999359
+      },
+      {
+        "id": "1927518",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          301,
+          306,
+          3.95584202
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 209,
+        "latency_ms": 250.97472499999185
+      },
+      {
+        "id": "1927519",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          287,
+          339,
+          -0.09975707
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 207,
+        "latency_ms": 250.245259000053
+      },
+      {
+        "id": "1927528",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 3,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          27,
+          31,
+          -17.14236283
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 197,
+        "latency_ms": 235.8119309999438
+      },
+      {
+        "id": "1927527",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          594,
+          646,
+          -2.92509282
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 196,
+        "latency_ms": 232.76540799997747
+      },
+      {
+        "id": "1927520",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          97,
+          130,
+          -12.75545698
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 200,
+        "latency_ms": 238.23572899993906
+      },
+      {
+        "id": "1927531",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 3,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          594,
+          646,
+          -6.92723227
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 197,
+        "latency_ms": 234.72600299999158
+      },
+      {
+        "id": "1927526",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          577,
+          586,
+          10.54585195
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 199,
+        "latency_ms": 241.2623260000828
+      },
+      {
+        "id": "1927522",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          27,
+          31,
+          12.31132364
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 202,
+        "latency_ms": 239.32726800001092
+      },
+      {
+        "id": "1927523",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          491,
+          506,
+          14.69339526
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 208,
+        "latency_ms": 245.62077999996745
+      },
+      {
+        "id": "1927517",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          301,
+          306,
+          3.18537664
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 208,
+        "latency_ms": 244.0635640000437
+      },
+      {
+        "id": "1927524",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          516,
+          519,
+          14.59766197
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 214,
+        "latency_ms": 251.04699899998195
+      },
+      {
+        "id": "1927521",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          377,
+          390,
+          -1.27366707
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 202,
+        "latency_ms": 239.15922499998032
+      },
+      {
+        "id": "1927591",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 4,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          237,
+          242,
+          -7.44270563
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 205,
+        "latency_ms": 247.0471719999523
+      },
+      {
+        "id": "1927589",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          453,
+          462,
+          18.13127297
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 214,
+        "latency_ms": 251.61274099991715
+      },
+      {
+        "id": "1927590",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          237,
+          242,
+          -1.3078874
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 205,
+        "latency_ms": 243.4166020000248
+      },
+      {
+        "id": "1927592",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 4,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          208,
+          242,
+          -1.79168928
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 202,
+        "latency_ms": 239.02800099995147
+      },
+      {
+        "id": "1927593",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 4,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          237,
+          242,
+          -6.93963099
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 202,
+        "latency_ms": 241.20381699992777
+      },
+      {
+        "id": "1927585",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          258,
+          273,
+          1.96946317
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 210,
+        "latency_ms": 247.75629099997332
+      },
+      {
+        "id": "1927587",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          215,
+          219,
+          8.04279178
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 211,
+        "latency_ms": 250.521502999959
+      },
+      {
+        "id": "1927588",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          490,
+          494,
+          1.60813223
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 208,
+        "latency_ms": 242.29735999995228
+      },
+      {
+        "id": "1927584",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          237,
+          242,
+          14.55076826
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 206,
+        "latency_ms": 245.58736799997405
+      },
+      {
+        "id": "1927586",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          327,
+          349,
+          14.54366478
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 209,
+        "latency_ms": 246.78596699993705
+      },
+      {
+        "id": "1927583",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          45,
+          49,
+          13.12492561
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 205,
+        "latency_ms": 244.32375800006412
+      },
+      {
+        "id": "1927582",
+        "group_sha256": "f930345e52f39e98404c4ce73e5fe5d0a12409f5c431e9c2b26a85ee5cc6b711",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          35,
+          38,
+          10.36699158
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 206,
+        "latency_ms": 242.70449699997698
+      },
+      {
+        "id": "1801001",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 3,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          46,
+          71,
+          10.29517472
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 80,
+        "latency_ms": 112.75973200008593
+      },
+      {
+        "id": "1801002",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          182,
+          187,
+          13.4264946
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 82,
+        "latency_ms": 115.87997399999495
+      },
+      {
+        "id": "1801004",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          182,
+          187,
+          15.68093491
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 82,
+        "latency_ms": 119.0389180000011
+      },
+      {
+        "id": "1801005",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          182,
+          187,
+          12.07795572
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 81,
+        "latency_ms": 115.62401700007285
+      },
+      {
+        "id": "1801006",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          25,
+          29,
+          -13.44361138
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 84,
+        "latency_ms": 116.74880900000062
+      },
+      {
+        "id": "1801003",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          182,
+          187,
+          5.93293377
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 82,
+        "latency_ms": 115.66465399994286
+      },
+      {
+        "id": "1801062",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          487,
+          524,
+          8.1736089
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 189,
+        "latency_ms": 227.96487100004015
+      },
+      {
+        "id": "1801059",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          204,
+          208,
+          5.99835536
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 181,
+        "latency_ms": 219.58305599991945
+      },
+      {
+        "id": "1801063",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 1,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          413,
+          437,
+          -9.23247468
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 179,
+        "latency_ms": 221.13773700004913
+      },
+      {
+        "id": "1801060",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          212,
+          227,
+          6.00288612
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 182,
+        "latency_ms": 220.55300900001384
+      },
+      {
+        "id": "1801061",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          380,
+          386,
+          12.92095757
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 196,
+        "latency_ms": 231.1475579999751
+      },
+      {
+        "id": "1801058",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          77,
+          114,
+          11.58151484
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 179,
+        "latency_ms": 223.7984040000356
+      },
+      {
+        "id": "1801057",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          56,
+          66,
+          5.85573292
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 188,
+        "latency_ms": 224.52223000004778
+      },
+      {
+        "id": "1801117",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          474,
+          517,
+          11.48485559
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 202,
+        "latency_ms": 244.2196370000147
+      },
+      {
+        "id": "1801114",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          148,
+          152,
+          15.15701938
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 195,
+        "latency_ms": 235.28965299999527
+      },
+      {
+        "id": "1801116",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          548,
+          594,
+          10.90187687
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 205,
+        "latency_ms": 243.00718200004212
+      },
+      {
+        "id": "1801118",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 2,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          11,
+          25,
+          9.20191371
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 199,
+        "latency_ms": 241.219208000075
+      },
+      {
+        "id": "1801115",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          330,
+          344,
+          12.89694762
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 196,
+        "latency_ms": 234.63998499994432
+      },
+      {
+        "id": "1801174",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 3,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          24,
+          34,
+          7.85452092
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 194,
+        "latency_ms": 230.48541100001785
+      },
+      {
+        "id": "1801172",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 3,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          319,
+          369,
+          9.39119124
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 193,
+        "latency_ms": 229.89441100003205
+      },
+      {
+        "id": "1801169",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 4,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          24,
+          80,
+          9.98720425
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 199,
+        "latency_ms": 241.34893899997678
+      },
+      {
+        "id": "1801173",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 3,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          47,
+          52,
+          -0.4508459
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 195,
+        "latency_ms": 237.64571399999568
+      },
+      {
+        "id": "1801171",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          118,
+          139,
+          7.63534486
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 204,
+        "latency_ms": 239.63090500001272
+      },
+      {
+        "id": "1801170",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          24,
+          34,
+          9.73824471
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 191,
+        "latency_ms": 235.66479000010077
+      },
+      {
+        "id": "1801226",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          473,
+          478,
+          9.93787886
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 163,
+        "latency_ms": 205.20769900008418
+      },
+      {
+        "id": "1801227",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          64,
+          132,
+          7.74753758
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 167,
+        "latency_ms": 209.06974999991235
+      },
+      {
+        "id": "1801229",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 4,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          394,
+          442,
+          -5.66840851
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 167,
+        "latency_ms": 212.37620800002333
+      },
+      {
+        "id": "1801225",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          37,
+          49,
+          11.6894896
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 165,
+        "latency_ms": 204.63996400008
+      },
+      {
+        "id": "1801228",
+        "group_sha256": "fdfbf0e952175e1dfe14e04efd98cf1ac8931e7d5463ad3cf413a6370303bfd4",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          190,
+          230,
+          16.01952869
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 177,
+        "latency_ms": 216.30569399997057
+      },
+      {
+        "id": "1868097",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          108,
+          132,
+          6.54822206
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 134,
+        "latency_ms": 171.0119469998972
+      },
+      {
+        "id": "1868095",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 3,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          26,
+          32,
+          5.43937898
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 128,
+        "latency_ms": 161.15218300001288
+      },
+      {
+        "id": "1868098",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          202,
+          219,
+          0.2032373
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 134,
+        "latency_ms": 172.4518739999894
+      },
+      {
+        "id": "1868096",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          52,
+          60,
+          8.99929142
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 133,
+        "latency_ms": 169.40028900000925
+      },
+      {
+        "id": "1868099",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          358,
+          366,
+          12.29100227
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 132,
+        "latency_ms": 165.04324800007453
+      },
+      {
+        "id": "1868152",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          51,
+          55,
+          2.66767383
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 224,
+        "latency_ms": 259.80662899996787
+      },
+      {
+        "id": "1868150",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          24,
+          26,
+          9.44618478
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 215,
+        "latency_ms": 259.5135139999911
+      },
+      {
+        "id": "1868153",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          267,
+          271,
+          4.52133346
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 216,
+        "latency_ms": 255.70250800001304
+      },
+      {
+        "id": "1868154",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          204,
+          217,
+          9.21836567
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 209,
+        "latency_ms": 247.28766200007612
+      },
+      {
+        "id": "1868151",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          502,
+          528,
+          -6.03191352
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 227,
+        "latency_ms": 267.74669200005974
+      },
+      {
+        "id": "1868207",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          292,
+          312,
+          7.82085752
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 214,
+        "latency_ms": 251.67102199998226
+      },
+      {
+        "id": "1868205",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          12,
+          23,
+          6.64183974
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 211,
+        "latency_ms": 254.43963899999744
+      },
+      {
+        "id": "1868209",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 2,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          30,
+          91,
+          -5.89985891
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 211,
+        "latency_ms": 250.0662080000211
+      },
+      {
+        "id": "1868206",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          12,
+          23,
+          9.36012292
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 215,
+        "latency_ms": 258.2426489999534
+      },
+      {
+        "id": "1868208",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 2,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          30,
+          48,
+          -6.22761726
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 205,
+        "latency_ms": 243.9299289999326
+      },
+      {
+        "id": "1868263",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 3,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          249,
+          254,
+          -4.64482266
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 182,
+        "latency_ms": 222.2304309999572
+      },
+      {
+        "id": "1868264",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 3,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          237,
+          264,
+          -2.66964924
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 183,
+        "latency_ms": 226.0105799999792
+      },
+      {
+        "id": "1868261",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          458,
+          465,
+          2.81191063
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 203,
+        "latency_ms": 242.70303699995566
+      },
+      {
+        "id": "1868262",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          230,
+          264,
+          3.36546707
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 207,
+        "latency_ms": 249.49736999997185
+      },
+      {
+        "id": "1868265",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 3,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          230,
+          264,
+          -8.79009326
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 181,
+        "latency_ms": 222.88102300001356
+      },
+      {
+        "id": "1868260",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          266,
+          273,
+          8.7501955
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 201,
+        "latency_ms": 238.23990900007175
+      },
+      {
+        "id": "1868318",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          335,
+          342,
+          -17.02573395
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 265,
+        "latency_ms": 307.8532570000334
+      },
+      {
+        "id": "1868317",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          257,
+          274,
+          3.88061136
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 266,
+        "latency_ms": 308.62378899996656
+      },
+      {
+        "id": "1868319",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          309,
+          313,
+          2.01214695
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 282,
+        "latency_ms": 328.9044669999157
+      },
+      {
+        "id": "1868316",
+        "group_sha256": "fe71b89f16e055b440ff5af88d732cf36ca65af2e83fb61df78487f102e4707c",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          28,
+          31,
+          8.92908943
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 267,
+        "latency_ms": 313.72364100002414
+      },
+      {
+        "id": "1817004",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          13,
+          17,
+          5.62865287
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 205,
+        "latency_ms": 243.82133699998576
+      },
+      {
+        "id": "1817006",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          174,
+          196,
+          -14.08522165
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 205,
+        "latency_ms": 244.27475899994988
+      },
+      {
+        "id": "1817002",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          13,
+          17,
+          6.12153792
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 200,
+        "latency_ms": 237.26061800005027
+      },
+      {
+        "id": "1816999",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          74,
+          90,
+          6.92466503
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 201,
+        "latency_ms": 238.81341600008454
+      },
+      {
+        "id": "1817000",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          267,
+          273,
+          9.2091535
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 203,
+        "latency_ms": 242.47185800004445
+      },
+      {
+        "id": "1817003",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          482,
+          534,
+          13.09664822
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 205,
+        "latency_ms": 244.33834799992837
+      },
+      {
+        "id": "1817001",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          296,
+          301,
+          10.84018767
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 200,
+        "latency_ms": 237.24056099990776
+      },
+      {
+        "id": "1817005",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 3,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          603,
+          605,
+          -4.60221618
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 203,
+        "latency_ms": 241.92995999987943
+      },
+      {
+        "id": "1817007",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          508,
+          539,
+          -16.25946856
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 207,
+        "latency_ms": 249.67739600015193
+      },
+      {
+        "id": "1817062",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 1,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          588,
+          601,
+          1.03200984
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 208,
+        "latency_ms": 244.92870499989294
+      },
+      {
+        "id": "1817061",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          573,
+          601,
+          8.27364838
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 206,
+        "latency_ms": 246.94002499995804
+      },
+      {
+        "id": "1817058",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          10,
+          43,
+          9.43447578
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 201,
+        "latency_ms": 238.2965140000124
+      },
+      {
+        "id": "1817060",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          517,
+          536,
+          2.6617887
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 208,
+        "latency_ms": 245.52953300008085
+      },
+      {
+        "id": "1817059",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          275,
+          293,
+          6.26077294
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 203,
+        "latency_ms": 242.86830500000178
+      },
+      {
+        "id": "1817063",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 1,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          27,
+          43,
+          -1.84011242
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 215,
+        "latency_ms": 260.93122099996435
+      },
+      {
+        "id": "1817115",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          0,
+          4,
+          -0.78593969
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 274,
+        "latency_ms": 318.3754010001394
+      },
+      {
+        "id": "1817117",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          0,
+          4,
+          -1.23391485
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 274,
+        "latency_ms": 317.7725200000623
+      },
+      {
+        "id": "1817118",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 2,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          676,
+          709,
+          -12.54282725
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 268,
+        "latency_ms": 312.0817890001035
+      },
+      {
+        "id": "1817116",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          0,
+          4,
+          1.72235203
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 270,
+        "latency_ms": 313.20887499987293
+      },
+      {
+        "id": "1817114",
+        "group_sha256": "ff5cbd34da8b7ebe62aa9e410635a11adc44ae351faf1e85153ed58e9d65630f",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 3,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          12,
+          16,
+          12.91224205
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 270,
+        "latency_ms": 312.0817989999978
+      },
+      {
+        "id": "1974617",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          376,
+          391,
+          0.65576625
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 154,
+        "latency_ms": 190.0594630001251
+      },
+      {
+        "id": "1974613",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          336,
+          340,
+          6.92977738
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 165,
+        "latency_ms": 205.74502799991023
+      },
+      {
+        "id": "1974614",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          385,
+          391,
+          3.54595745
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 157,
+        "latency_ms": 194.36416700000336
+      },
+      {
+        "id": "1974615",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          355,
+          364,
+          -7.73567736
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 153,
+        "latency_ms": 189.20015499998044
+      },
+      {
+        "id": "1974610",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          0,
+          22,
+          -4.72454774
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 152,
+        "latency_ms": 186.55995599988273
+      },
+      {
+        "id": "1974611",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          77,
+          102,
+          -1.51190095
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 154,
+        "latency_ms": 189.51396900001782
+      },
+      {
+        "id": "1974612",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          226,
+          260,
+          5.22295058
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 152,
+        "latency_ms": 186.64844199997788
+      },
+      {
+        "id": "1974616",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          376,
+          391,
+          0.24584636
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 154,
+        "latency_ms": 191.74291500007712
+      },
+      {
+        "id": "1974676",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 1,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          277,
+          296,
+          -2.29450059
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 197,
+        "latency_ms": 235.43748999986747
+      },
+      {
+        "id": "1974671",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          298,
+          308,
+          12.85898829
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 195,
+        "latency_ms": 234.56231299996944
+      },
+      {
+        "id": "1974672",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          5,
+          16,
+          11.26695693
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 224,
+        "latency_ms": 259.7104129999934
+      },
+      {
+        "id": "1974675",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 1,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          355,
+          362,
+          8.18212473
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 191,
+        "latency_ms": 237.0685030000459
+      },
+      {
+        "id": "1974668",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          112,
+          116,
+          3.47802097
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 194,
+        "latency_ms": 231.28944700010834
+      },
+      {
+        "id": "1974669",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          232,
+          242,
+          6.06969047
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 200,
+        "latency_ms": 234.69433900004333
+      },
+      {
+        "id": "1974674",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          369,
+          391,
+          8.79947519
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 220,
+        "latency_ms": 257.44256699999823
+      },
+      {
+        "id": "1974730",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          485,
+          497,
+          9.43318152
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 229,
+        "latency_ms": 272.12052900017625
+      },
+      {
+        "id": "1974729",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          466,
+          474,
+          7.9443028
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 215,
+        "latency_ms": 260.0415190001968
+      },
+      {
+        "id": "1974732",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 2,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          441,
+          446,
+          -3.38060355
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 216,
+        "latency_ms": 252.4519359999431
+      },
+      {
+        "id": "1974728",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          305,
+          380,
+          6.69960043
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 218,
+        "latency_ms": 256.24988899994605
+      },
+      {
+        "id": "1974727",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          85,
+          105,
+          1.98265362
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 207,
+        "latency_ms": 252.87289999982931
+      },
+      {
+        "id": "1974787",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 3,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          37,
+          43,
+          -0.19274914
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 211,
+        "latency_ms": 251.58006499987096
+      },
+      {
+        "id": "1974784",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          202,
+          228,
+          5.40505368
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 205,
+        "latency_ms": 244.02082100004918
+      },
+      {
+        "id": "1974785",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          37,
+          43,
+          4.62234199
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 198,
+        "latency_ms": 235.21861399990485
+      },
+      {
+        "id": "1974786",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          354,
+          358,
+          -8.19937372
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 222,
+        "latency_ms": 263.0568150000272
+      },
+      {
+        "id": "1974783",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          51,
+          65,
+          5.46200228
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 211,
+        "latency_ms": 251.6156320000391
+      },
+      {
+        "id": "1974842",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          44,
+          58,
+          6.91403449
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 337,
+        "latency_ms": 387.5487850000354
+      },
+      {
+        "id": "1974847",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 4,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          641,
+          646,
+          6.35955387
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 321,
+        "latency_ms": 372.5915229999828
+      },
+      {
+        "id": "1974848",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 4,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          203,
+          223,
+          -3.18450049
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 309,
+        "latency_ms": 357.43846700006543
+      },
+      {
+        "id": "1974840",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          181,
+          186,
+          15.2188414
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 322,
+        "latency_ms": 371.481618999951
+      },
+      {
+        "id": "1974838",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          44,
+          58,
+          8.90384346
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 325,
+        "latency_ms": 378.05542299997796
+      },
+      {
+        "id": "1974843",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          468,
+          478,
+          12.70334177
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 331,
+        "latency_ms": 385.51995199986777
+      },
+      {
+        "id": "1974839",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          124,
+          137,
+          10.38681203
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 321,
+        "latency_ms": 369.53639300008945
+      },
+      {
+        "id": "1974844",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          44,
+          58,
+          7.02595735
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 324,
+        "latency_ms": 375.2450370000133
+      },
+      {
+        "id": "1974845",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          863,
+          892,
+          1.86208309
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 334,
+        "latency_ms": 386.05899499998486
+      },
+      {
+        "id": "1974841",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          203,
+          223,
+          6.38674641
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 324,
+        "latency_ms": 371.56081700004506
+      },
+      {
+        "id": "1974846",
+        "group_sha256": "ff75090cbb8d0c6bf43447b10a97043052585bbfa38cb44d678cb7e5a214c875",
+        "paragraph": 4,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          31,
+          36,
+          10.22576952
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 307,
+        "latency_ms": 360.8288759999141
+      },
+      {
+        "id": "1952148",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          260,
+          266,
+          -3.27904011
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 228,
+        "latency_ms": 264.882112000123
+      },
+      {
+        "id": "1952147",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          176,
+          227,
+          -18.53615427
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 194,
+        "latency_ms": 231.53919700007464
+      },
+      {
+        "id": "1952144",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          152,
+          156,
+          12.65265203
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 190,
+        "latency_ms": 230.53765399981785
+      },
+      {
+        "id": "1952149",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          477,
+          481,
+          2.68033195
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 200,
+        "latency_ms": 235.72577300001285
+      },
+      {
+        "id": "1952153",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          152,
+          156,
+          0.60076141
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 193,
+        "latency_ms": 229.7062879999885
+      },
+      {
+        "id": "1952150",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          427,
+          436,
+          6.98380041
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 194,
+        "latency_ms": 231.05468499989001
+      },
+      {
+        "id": "1952152",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          427,
+          436,
+          -5.38146096
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 193,
+        "latency_ms": 229.64400099999693
+      },
+      {
+        "id": "1952146",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          201,
+          205,
+          8.90448046
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 192,
+        "latency_ms": 228.3656129998235
+      },
+      {
+        "id": "1952151",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          260,
+          272,
+          -4.38391149
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 193,
+        "latency_ms": 229.43705700004102
+      },
+      {
+        "id": "1952145",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          152,
+          156,
+          9.95609689
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 189,
+        "latency_ms": 228.48338299991156
+      },
+      {
+        "id": "1952205",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          63,
+          76,
+          5.73253202
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 215,
+        "latency_ms": 258.92030399995747
+      },
+      {
+        "id": "1952207",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          213,
+          245,
+          4.2507028
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 199,
+        "latency_ms": 244.63601599995854
+      },
+      {
+        "id": "1952206",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          178,
+          195,
+          -7.44046587
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 206,
+        "latency_ms": 244.47223100014526
+      },
+      {
+        "id": "1952204",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          5,
+          25,
+          2.90893814
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 201,
+        "latency_ms": 240.01344800012703
+      },
+      {
+        "id": "1952208",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          235,
+          245,
+          11.22317433
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 210,
+        "latency_ms": 248.15435000004982
+      },
+      {
+        "id": "1952209",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          309,
+          325,
+          9.11289561
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 203,
+        "latency_ms": 245.84536499992282
+      },
+      {
+        "id": "1952210",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 1,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          206,
+          210,
+          -6.60988832
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 202,
+        "latency_ms": 239.0102819999811
+      },
+      {
+        "id": "1952262",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          42,
+          60,
+          12.00721347
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 248,
+        "latency_ms": 285.8286510002017
+      },
+      {
+        "id": "1952261",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          12,
+          16,
+          9.17227334
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 258,
+        "latency_ms": 299.03640599991377
+      },
+      {
+        "id": "1952264",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 2,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          454,
+          465,
+          -7.33729672
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 233,
+        "latency_ms": 275.95027800020944
+      },
+      {
+        "id": "1952263",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          174,
+          188,
+          14.43489772
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 244,
+        "latency_ms": 288.43552400007866
+      },
+      {
+        "id": "1952316",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          94,
+          98,
+          12.21082368
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 289,
+        "latency_ms": 336.4890259999811
+      },
+      {
+        "id": "1952318",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          186,
+          192,
+          16.04316586
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 295,
+        "latency_ms": 349.71440799995435
+      },
+      {
+        "id": "1952319",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 3,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          121,
+          133,
+          -12.24782169
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 293,
+        "latency_ms": 340.3949390001344
+      },
+      {
+        "id": "1952315",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          72,
+          76,
+          9.71074506
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 292,
+        "latency_ms": 337.92683999990913
+      },
+      {
+        "id": "1952317",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          149,
+          160,
+          12.23247337
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 294,
+        "latency_ms": 342.7416730000914
+      },
+      {
+        "id": "1952372",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          514,
+          518,
+          17.6629082
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 196,
+        "latency_ms": 232.07871300019178
+      },
+      {
+        "id": "1952373",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 4,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          448,
+          456,
+          6.76429951
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 198,
+        "latency_ms": 235.8062149999114
+      },
+      {
+        "id": "1952371",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          448,
+          456,
+          11.10633826
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 197,
+        "latency_ms": 234.32370299997274
+      },
+      {
+        "id": "1952370",
+        "group_sha256": "ff84f14720236925a3cffbce9ec8bd4e2c9334d18764cd78d9d208a772290305",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          285,
+          291,
+          11.74110925
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 197,
+        "latency_ms": 237.3549279998315
+      },
+      {
+        "id": "1852996",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          120,
+          131,
+          12.53337663
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 93,
+        "latency_ms": 131.11626900013107
+      },
+      {
+        "id": "1852997",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          139,
+          149,
+          14.79606467
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 92,
+        "latency_ms": 124.80550600002971
+      },
+      {
+        "id": "1853000",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          139,
+          149,
+          -4.78829265
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 91,
+        "latency_ms": 128.36526299997786
+      },
+      {
+        "id": "1853001",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 0,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          139,
+          149,
+          -2.65686417
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 93,
+        "latency_ms": 129.27708000006533
+      },
+      {
+        "id": "1852999",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          199,
+          215,
+          6.99717355
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 97,
+        "latency_ms": 132.01559000003726
+      },
+      {
+        "id": "1852995",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          0,
+          16,
+          2.9973194
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 91,
+        "latency_ms": 127.90409700005512
+      },
+      {
+        "id": "1852994",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 3,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          60,
+          71,
+          12.51704657
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 97,
+        "latency_ms": 131.8564950001928
+      },
+      {
+        "id": "1852998",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 0,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          150,
+          158,
+          4.70598865
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 89,
+        "latency_ms": 126.45213800010424
+      },
+      {
+        "id": "1853064",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 1,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          391,
+          396,
+          -10.1525082
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 268,
+        "latency_ms": 308.5171299999274
+      },
+      {
+        "id": "1853061",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          622,
+          639,
+          3.23354912
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 264,
+        "latency_ms": 304.84707799996613
+      },
+      {
+        "id": "1853056",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          315,
+          320,
+          -2.5454231
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 268,
+        "latency_ms": 309.30992399999013
+      },
+      {
+        "id": "1853059",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          515,
+          558,
+          -7.76609564
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 270,
+        "latency_ms": 316.2595930000407
+      },
+      {
+        "id": "1853053",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          150,
+          180,
+          1.22444057
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 271,
+        "latency_ms": 320.1031190001231
+      },
+      {
+        "id": "1853060",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          622,
+          639,
+          2.99485791
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 265,
+        "latency_ms": 308.8041740002154
+      },
+      {
+        "id": "1853058",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          460,
+          487,
+          3.71507549
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 272,
+        "latency_ms": 315.7460089998949
+      },
+      {
+        "id": "1853057",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          387,
+          396,
+          8.49642539
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 276,
+        "latency_ms": 316.9706349999615
+      },
+      {
+        "id": "1853052",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          15,
+          25,
+          4.40837371
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 283,
+        "latency_ms": 330.32506199992895
+      },
+      {
+        "id": "1853055",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          297,
+          305,
+          -2.23933506
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 278,
+        "latency_ms": 324.6981209999831
+      },
+      {
+        "id": "1853054",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 1,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          150,
+          157,
+          -1.34275544
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 278,
+        "latency_ms": 321.45169599994006
+      },
+      {
+        "id": "1853062",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 1,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          404,
+          457,
+          -15.17117643
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 265,
+        "latency_ms": 308.3079010000347
+      },
+      {
+        "id": "1853120",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          595,
+          621,
+          11.85758156
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 301,
+        "latency_ms": 351.64482599998337
+      },
+      {
+        "id": "1853121",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 2,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          403,
+          413,
+          -9.57842898
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 278,
+        "latency_ms": 321.7781229998309
+      },
+      {
+        "id": "1853115",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          18,
+          28,
+          -8.21128125
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 276,
+        "latency_ms": 316.99283699981606
+      },
+      {
+        "id": "1853116",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          78,
+          109,
+          -2.52328873
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 287,
+        "latency_ms": 340.060289999883
+      },
+      {
+        "id": "1853117",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          78,
+          109,
+          9.2823
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 288,
+        "latency_ms": 329.0919490000306
+      },
+      {
+        "id": "1853122",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 2,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          443,
+          448,
+          -16.46147919
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 275,
+        "latency_ms": 319.8041809998813
+      },
+      {
+        "id": "1853118",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          234,
+          260,
+          -4.33772558
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 282,
+        "latency_ms": 328.7536249999903
+      },
+      {
+        "id": "1853119",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 2,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          302,
+          345,
+          -2.31454921
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 289,
+        "latency_ms": 336.262146000081
+      },
+      {
+        "id": "1853173",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          203,
+          209,
+          -8.58881015
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 264,
+        "latency_ms": 303.9780149999842
+      },
+      {
+        "id": "1853174",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          417,
+          457,
+          4.72922254
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 250,
+        "latency_ms": 290.38678400002027
+      },
+      {
+        "id": "1853177",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          620,
+          676,
+          -12.56559277
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 234,
+        "latency_ms": 275.5609259997982
+      },
+      {
+        "id": "1853175",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          505,
+          512,
+          10.40328526
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 247,
+        "latency_ms": 293.28275799980474
+      },
+      {
+        "id": "1853178",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 3,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          557,
+          572,
+          -18.42161942
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 233,
+        "latency_ms": 273.6654620000536
+      },
+      {
+        "id": "1853179",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 3,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          203,
+          204,
+          -12.03860378
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 231,
+        "latency_ms": 278.6727249999785
+      },
+      {
+        "id": "1853176",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 3,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          576,
+          587,
+          11.05587149
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 243,
+        "latency_ms": 285.92215300000134
+      },
+      {
+        "id": "1853233",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          163,
+          166,
+          -8.72513884
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 263,
+        "latency_ms": 311.4896019999378
+      },
+      {
+        "id": "1853236",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 4,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          320,
+          380,
+          -10.77269065
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 252,
+        "latency_ms": 292.13738900011776
+      },
+      {
+        "id": "1853237",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 4,
+        "impossible": true,
+        "gold_span_count": 0,
+        "outcome": "correct_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          369,
+          380,
+          -7.90089429
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 257,
+        "latency_ms": 302.8278470001169
+      },
+      {
+        "id": "1853230",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          29,
+          52,
+          2.73605776
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 261,
+        "latency_ms": 304.650434999985
+      },
+      {
+        "id": "1853231",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 3,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          83,
+          85,
+          -7.74830341
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 263,
+        "latency_ms": 311.5610449999622
+      },
+      {
+        "id": "1853232",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          122,
+          135,
+          -10.36034274
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 261,
+        "latency_ms": 307.19720100000814
+      },
+      {
+        "id": "1853235",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 1,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          425,
+          427,
+          -15.37702179
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 259,
+        "latency_ms": 302.99980700010565
+      },
+      {
+        "id": "1853234",
+        "group_sha256": "ffe324b638813be26c9c5a5ca59396ace078a4f064a41acf9936d9be3b87fe54",
+        "paragraph": 4,
+        "impossible": false,
+        "gold_span_count": 2,
+        "outcome": "false_abstention",
+        "text_em": false,
+        "status": "scored",
+        "candidate": [
+          231,
+          246,
+          -6.72534444
+        ],
+        "selected": false,
+        "windows": 1,
+        "tokens": 261,
+        "latency_ms": 303.34943699995165
+      }
+    ]
+  },
+  "ungated_holdout_diagnostic": {
+    "total": 279,
+    "scorable": 279,
+    "positive": 215,
+    "negative": 64,
+    "exact_span": 116,
+    "text_em": 121,
+    "correct_abstention": 0,
+    "wrong_span": 99,
+    "false_answer": 64,
+    "false_abstention": 0,
+    "reference_unmapped": 0,
+    "unsupported": 163,
+    "matches": 116,
+    "answer_precision": 0.4157706093189964,
+    "match_rate": 0.4157706093189964,
+    "inference_status": {
+      "scored": 279
+    },
+    "windows": 279,
+    "tokens": 59582,
+    "latency_p50_ms": 245.52953300008085,
+    "latency_p95_ms": 357.7775079000502
+  },
+  "null_zero_holdout_diagnostic": {
+    "total": 279,
+    "scorable": 279,
+    "positive": 215,
+    "negative": 64,
+    "exact_span": 103,
+    "text_em": 108,
+    "correct_abstention": 50,
+    "wrong_span": 74,
+    "false_answer": 14,
+    "false_abstention": 38,
+    "reference_unmapped": 0,
+    "unsupported": 88,
+    "matches": 153,
+    "answer_precision": 0.5392670157068062,
+    "match_rate": 0.5483870967741935,
+    "inference_status": {
+      "scored": 279
+    },
+    "windows": 279,
+    "tokens": 59582,
+    "latency_p50_ms": 245.52953300008085,
+    "latency_p95_ms": 357.7775079000502
+  },
+  "scope": "exact answer span and no-answer relative to original passage, not scientific G2 or corpus-wide answer",
+  "model_fine_tuned": false,
+  "official_train_test_accessed": false,
+  "api_dispatches": 0,
+  "model": {
+    "repository": "deutsche-telekom/bert-multi-english-german-squad2",
+    "revision": "5111b462dee79e37b10425b7d5b4bd5eafa8e7fd",
+    "license": "mit",
+    "pipeline": "question-answering",
+    "files": {
+      "README.md": {
+        "bytes": 3145,
+        "git_blob": "00867294a98c526537532ae66a0a1686ba374a97"
+      },
+      "config.json": {
+        "bytes": 817,
+        "git_blob": "273e4cc2b0d4087479d01b217d86a22cdf6215ac"
+      },
+      "model.safetensors": {
+        "bytes": 709085090,
+        "sha256": "7170abfaf3aa3199b477ebe51eea4d2f123ef8563917041ece7c567060ac1399"
+      },
+      "special_tokens_map.json": {
+        "bytes": 112,
+        "git_blob": "e7b0375001f109a6b8873d756ad4f7bbb15fbaa5"
+      },
+      "tokenizer_config.json": {
+        "bytes": 264,
+        "git_blob": "18969cfeac350fee1a2876af2efa516510989d6c"
+      },
+      "vocab.txt": {
+        "bytes": 995526,
+        "git_blob": "e837bab60a5d204e29622d127c2dafe508aa0731"
+      }
+    },
+    "total_bytes": 710084954,
+    "weight_sha256": "7170abfaf3aa3199b477ebe51eea4d2f123ef8563917041ece7c567060ac1399",
+    "provenance": "HF pinned revision API; observed main safetensors SHA independently pinned before download",
+    "observed_sha256": {
+      "README.md": "545779516b4b181fddeca5473673ca8ced82cdf8cad4b9ca14f8b5e4217b311b",
+      "config.json": "47701550a7192abe107c25678911b37afea66d7304d344de246c0310bad5c0c4",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "tokenizer_config.json": "91ac1b72b75113bf4d6ea69cf70932484fc4bc28394a6be4069f10f123293398",
+      "vocab.txt": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
+      "model.safetensors": "7170abfaf3aa3199b477ebe51eea4d2f123ef8563917041ece7c567060ac1399"
+    },
+    "training_card": "Publisher reports English SQuAD 2.0 plus German deQuAD 2.0; no Persian quality or pretraining disjointness claim",
+    "verification": "exact pinned LFS weight hash, Git blob for all allowed small files, card/config verified"
+  },
+  "isolation": {
+    "namespace": "net:[4026532217]",
+    "acquisition_namespace": "net:[4026531833]",
+    "network_devices": [
+      "lo"
+    ],
+    "nonloopback_probe": "ENETUNREACH",
+    "loopback_bind": true
+  },
+  "model_load_seconds": 3.9446036049999975,
+  "elapsed_seconds": 147.20913535399995,
+  "peak_rss_kib": 1065960,
+  "torch": "2.5.1+cpu",
+  "python": "3.11.18",
+  "threads": 2
+}

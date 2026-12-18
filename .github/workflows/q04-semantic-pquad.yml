@@ -1,9 +1,6 @@
 name: Q04 fixed semantic no-answer and exact-span probe
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/q04-semantic-pquad.yml'
+  # Explicit only: do not replay this completed holdout on push.
   workflow_dispatch:
 permissions:
   contents: read
