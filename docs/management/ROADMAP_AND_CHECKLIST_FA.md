@@ -32,7 +32,7 @@ DOCUMENTED=مدرک طراحی، PARTIAL=بخشی از شاهد، TODO=شاهد 
 | R3-02 | PARTIAL | افزودن/اصلاح/حذف، delta و cache invalidation | R1-06 |
 | R3-03 | PARTIAL | publish اتمیک، job رقیب، شکست stage و حفظ active | R3-01/02 و G2 |
 | R3-04 | PARTIAL | حذف از dense/sparse/context/citation/cache؛ retention و منع rollback داده ممنوع | R3-02/03 |
-| R3-05 | PARTIAL | rollback مجاز و restore، consistency manifest | R3-03/04 |
+| R3-05 | VERIFIED | rollback مجاز و restore، consistency manifest؛ آزمون کامل Factory دو پیکره Linux + امضا/پین جاری fixture، شاهد Q05 پایین | R3-03/04 |
 | R4-01 | PARTIAL | API/DTO نسخه‌دار، errors، health/readiness/capability | A27/A28/F17 |
 | R4-02 | PARTIAL | DB/migration/ledger، ownership/auth مطابق دامنه مصوب | A27/A32/A41 |
 | R4-03 | PARTIAL | UI چت RTL، تاریخچه، استناد، retry/cancel، mobile/keyboard | A24–A29 |
@@ -373,3 +373,7 @@ Q08 — شاهد نهایی کد `f4fb882bf1407ffa83b7ebb915b51fb7ddefe918`: [50
 
 ### شاهد نهایی اصلاح تحویل
 کد `93b95b218eef2f6e22c0d9ec343aae5f1628da17` روی main و محتوای 14 فایل تغییرکرده تأیید شد. [CI 50220507676](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50220507676)، job 154886631591، 198/198 OK (7 آزمون جدید، 14.897s)؛ [CI مرورگر 50220507831](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50220507831)، job 154886631706، 12 PASS fixture شامل لینک جدید (پیش‌پر سؤال بدون درخواست retrieval یا dispatch). [بستهٔ جدید source-only](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50220507676/artifacts/17192567706) با دریافت ZIP و اعتبارسنجی SHA بیرونی `604934ab896480fd91804178290f72c3856bbffa11acd94cbdeb051e680313e3`، ZIP داخلی 190,404 bytes SHA256 `544aea7f56070e59d6bd1dcfce33229618ae23b50cfd5a1ff66374d1cc9600fe` و 71 فایل مطابق manifest؛ 5 فایل کد/JS اصلاح‌شده داخل بسته با بایت محلی برابر. این بستهٔ اصلاح‌شده با رگرسیون model-free و مرورگر fixture آزموده شد؛ نصب مدل واقعی قبلی روی eab4bdfe شاهد مستقل است، عمداً تکرار نشد. Gemini واقعی هنوز NOT_RUN، کیفیت Qwen FAIL 2/4. R4-04/R4-05 VERIFIED فنی؛ 0/8 پذیرش. ادامه ثبت‌شده Q05/G3 بازیابی کامل workspace Factory و اعتماد؛ API واقعی فقط با policy/کلید/ledger خصوصی معتبر در محیط مجاز. هیچ هزینه یا PDF تازه.
+
+
+## Q05/G3 — بازیابی کامل Factory (۱۸ دسامبر)
+[گزارش](../reports/execution/2026-12-18_Q05_FACTORY_WORKSPACE_RESTORE_FA.md)، مبنا `ed9b81167e1764fa72bb889b67e9688982dfc21b`. 3/3 تست هدفمند واقعی مسیر CLI/DB/تبدیل با دو سند پروژه و encoder/generator و review fixture؛ دو corpus، A+B→B retirement، backup/restore کامل با پین جاری مستقل و امضای OpenSSH آزمایشی، تاریخچه/اصل/بازبینی/job/version و witness حفظ، rollback retired ممنوع و rollback سازگار مجاز، ZIP/WAL و کنترل فایل/مقصد/قفل. R3-05 VERIFIED فنی تک‌کاربره Linux؛ R3-04 PARTIAL (حذف فیزیکی و alias تبدیل‌شده عمومی اثبات نشده)، G3 ناقص: رجیستر جاری مرجع واقعی مالک و چرخه مقیاس A100+B100→B تأیید نشده. 0/8 ACCEPTED؛ این قابلیت کیفیت مدل یا پذیرش مالک را اثبات نمی‌کند. CI خودکار در لحظه ثبت NOT_RUN؛ پس از نتیجه، ادامه Q06 بسته نصب، G4 و API مشروط به دسترسی واقعی.

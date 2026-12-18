@@ -252,12 +252,34 @@ def main():
     retention.add_argument("--workspace", type=Path, required=True)
     retention.add_argument("--older-than-ns", type=int, required=True)
     retention.add_argument("--apply-preview", help="explicit SHA256 of an unchanged audit; default is read-only")
+    backup = actions.add_parser("backup-factory", help="offline private full Factory workspace backup")
+    backup.add_argument("--workspace", type=Path, required=True)
+    backup.add_argument("--destination", type=Path, required=True)
+    restore = actions.add_parser("restore-factory", help="restore full Factory with independently pinned current authorization")
+    restore.add_argument("--backup", type=Path, required=True)
+    restore.add_argument("--destination", type=Path, required=True)
+    restore.add_argument("--authorization", type=Path, required=True)
+    restore.add_argument("--signature", type=Path, required=True)
+    restore.add_argument("--allowed-signers", type=Path, required=True)
+    restore.add_argument("--authorization-sha", required=True)
+    restore.add_argument("--signer-policy-sha", required=True)
+    restore.add_argument("--restore-policy-sha", required=True)
+    restore.add_argument("--principal", required=True)
     copy = actions.add_parser("restore-copy")
     copy.add_argument("--workspace", type=Path, required=True)
     copy.add_argument("--destination", type=Path, required=True)
     args = parser.parse_args()
     if args.action == "prepare":
         print(json.dumps(prepare(args.workspace, args.artifacts, args.policy, args.policy_sha, args.revision)))
+    elif args.action == "backup-factory":
+        from factory_workspace import backup_factory
+        print(json.dumps(backup_factory(args.workspace, args.destination)))
+    elif args.action == "restore-factory":
+        from factory_workspace import restore_factory
+        print(json.dumps(restore_factory(
+            args.backup, args.destination, args.authorization, args.signature, args.allowed_signers,
+            authorization_sha=args.authorization_sha, signer_policy_sha=args.signer_policy_sha,
+            principal=args.principal, restore_policy_sha=args.restore_policy_sha)))
     elif args.action == "restore-copy":
         restore_copy(args.workspace, args.destination)
     elif args.action == "audit-orphans":

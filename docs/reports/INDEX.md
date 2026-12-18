@@ -201,3 +201,5 @@
 
 - [تحویل اولویت ۱–۲: نصب واقعی Factory و مسیر پاسخ](execution/2026-12-18_DELIVERY_PRODUCT_FA.md)
 - [رسید واقعی نصب و مرورگر محصول](execution/2026-12-18_DELIVERY_PRODUCT_RECEIPT.json)
+
+- [Q05 — بازیابی کامل workspace خصوصی Factory و مرجع اعتماد](execution/2026-12-18_Q05_FACTORY_WORKSPACE_RESTORE_FA.md)

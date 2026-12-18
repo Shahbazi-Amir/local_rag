@@ -87,3 +87,38 @@ python -B packaging/q08_review_replay.py stage --doi 10.34172/mj.2022.015 --pape
 python -B owner_pilot.py factory --workspace .m00-runtime/q08-review-one --port 0
 ```
 انتظار: پین اصل 5 صفحه، هشدار تاریخی صفحه 5؛ همه صفحات نیازمند بررسی. هر SHA/اندازه/تعداد صفحه ناسازگار قبل تبدیل رد می‌شود. در receipt خصوصی `q08-replay-receipt.json` شناسه سند و job، وضعیت تطبیق مشتقات و نتیجه بازگشایی ثبت می‌شود. اختلاف مشتق به معنای نیاز به بررسی نسخه تازه است؛ هیچ review قدیمی منتقل نمی‌شود. stage به quota پیش‌فرض256MiB مقید است، گزینه صریح `--quota-mib` فقط طبق ظرفیت سنجیده و همان مقدار برای بازگشایی. تا داوری مستند هیچ تأیید علمی یا ساخت دانش انجام نشود. تکرار DOI یا workspace موجود رد می‌شود. `--doi` را تا 12 بار برای برش کوچک مستقل تکرار کنید.
+
+
+## پشتیبان و بازیابی کامل خصوصی Factory (Q05)
+
+`restore-copy` پیشین فقط نسخهٔ active پایلوت عمومی را منتقل می‌کند. برای workspace اختصاصی Factory، ابتدا سرور را با Ctrl-C متوقف کنید و منتظر پایان آن بمانید. مقصدهای تازه و خارج workspace و Git لازم‌اند. فایل‌ها در یک پوشهٔ خصوصی (بدون رمزگذاری در خود برنامه) نگهداری می‌شوند؛ پوشه و رسانه را با کنترل دسترسی/رمزگذاری میزبان حفاظت کنید. نمونه:
+
+```bash
+python -B owner_pilot.py backup-factory --workspace /private/factory \
+  --destination /private/backups/factory-01
+```
+
+این فرمان قفل همان پایلوت را می‌گیرد؛ پوشهٔ backup قابل start مستقیم نیست. اصل، ZIP و اعضای استخراج‌شده، مشتقات و نسخه‌های بازبینی، job و membership، cache embedding، رجیستر SQLite (با صفحات committed WAL)، نسخه‌های فعال/غیرفعال و رخدادها/چت‌های تاریخی حفظ می‌شوند. مسیر artifactهای ثبت‌شده portable می‌شود؛ SHA و اندازهٔ تک‌تک فایل‌ها، فهرست دقیق، head هر پیکره و SHA manifest در خروجی ثبت می‌شوند. فایل ناشناخته، symlink/hardlink، worker فعال/توقف ناقص و workspace بیش از 4096 MiB رد می‌شوند؛ فایل‌های lock و journal/WAL خام کپی نمی‌شوند. از فضای خارجی مدل، کلید، .env، ledger یا policy هزینه نسخه پشتیبان نگیرید. این فرایند دادهٔ بازنشسته را فیزیکی پاک نمی‌کند؛ بازنشستگی فقط مسیر فعال و rollback را محدود می‌کند.
+
+مرجع مجاز مستقل باید بعد از احراز آخرین وضعیت توقف‌یافته (به‌خصوص هر تغییر active، retirement، identity یا تاریخچه) خروجی `manifest_sha256` و `states_sha256` را از منبع معتبر دریافت و مجوز زیر را در خارج backup ایجاد/امضا کند. نمونه شکل سند (مقادیر در زاویه باید با مقادیر واقعی جایگزین شوند):
+
+```json
+{"schema":"factory-workspace-restore.v1","reviewer_principal":"<principal>","policy_sha256":"<approved-policy-sha256>","manifest_sha256":"<current-manifest-sha256>","states_sha256":"<current-states-sha256>"}
+```
+
+```bash
+# فقط مرجع مستقل، با کلید امضای موجود خود:
+ssh-keygen -Y sign -f /private/trust/reviewer-key \
+  -n local-rag-factory-restore-v1 /private/trust/current-restore.json
+# مالک/مجری: پین‌های جاری را از مرجع مستقل بگیرد، نه از backup.
+python -B owner_pilot.py restore-factory --backup /private/backups/factory-01 \
+  --destination /private/factory-restored \
+  --authorization /private/trust/current-restore.json \
+  --signature /private/trust/current-restore.json.sig \
+  --allowed-signers /private/trust/allowed-signers \
+  --authorization-sha "$CURRENT_AUTH_SHA" \
+  --signer-policy-sha "$TRUSTED_SIGNERS_SHA" \
+  --restore-policy-sha "$APPROVED_RESTORE_POLICY_SHA" --principal "$TRUSTED_PRINCIPAL"
+```
+
+پین جاری authorization، signer policy، policy و principal از مرجع مستقل؛ امضای معتبر قدیمی به‌تنهایی کافی نیست. اگر مالک عمداً پین منسوخ را انتخاب کند، برنامه نمی‌تواند مستقل از آن تازگی را حدس بزند. بررسی تمام فایل‌ها، رجیستر، membership و headها پیش از انتشار marker جدید انجام می‌شود؛ مقصد موجود هرگز overwrite نمی‌شود. سپس با همان فرمان عادی `owner_pilot.py factory --workspace /private/factory-restored` و گزینه‌های مجاز قبلی باز کنید (وزن مدل و quota و policy/ledger خارجی مستقل). هیچ active تازه یا release رسمی ایجاد نمی‌شود؛ مقصد را پیش از استفاده وارسی کنید. اگر قطع برق/فرایند وسط عملیات رخ داد، پوشهٔ ناقص را به عنوان مقصد تازه استفاده نکنید؛ بازیابی فقط از manifest معتبر و مقصد تازه. کلید آزمایشی در CI فقط fixture است و جای مرجع عملیاتی مالک را نمی‌گیرد.
