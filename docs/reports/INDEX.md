@@ -191,3 +191,5 @@
 
 - [Q04 — رتبه‌بند نظارت‌شده و verifier OOF روی گروه‌های مستقل](execution/2026-12-18_Q04_SUPERVISED_WITNESS_FA.md)
 - [رسید واقعی Q04 رتبه‌بند و امتناع نظارت‌شده](execution/2026-12-18_Q04_SUPERVISED_WITNESS_RECEIPT.json)
+
+- [Q04 — probe مدل معنایی no-answer و exact span روی گروه‌های رزرو](execution/2026-12-18_Q04_SEMANTIC_PQUAD_FA.md)
