@@ -188,3 +188,6 @@
 
 - [Q04 — انتخاب شاهد جمله و امتناع روی مرجع انسانی PQuAD](execution/2026-12-18_Q04_PQUAD_WITNESS_FA.md)
 - [رسید واقعی Q04 PQuAD، DEV/holdout مستقل](execution/2026-12-18_Q04_PQUAD_WITNESS_RECEIPT.json)
+
+- [Q04 — رتبه‌بند نظارت‌شده و verifier OOF روی گروه‌های مستقل](execution/2026-12-18_Q04_SUPERVISED_WITNESS_FA.md)
+- [رسید واقعی Q04 رتبه‌بند و امتناع نظارت‌شده](execution/2026-12-18_Q04_SUPERVISED_WITNESS_RECEIPT.json)
