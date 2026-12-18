@@ -185,3 +185,6 @@
 - [Q08 — منبع مستقل مجله غالب برای کسری ۳۵ مقاله](execution/2026-12-18_Q08_ALTERNATE_PUBLISHER_FA.md)
 
 - [رسید واقعی Q08 منبع مستقل: توقف ارتباط و رگرسیون](execution/2026-12-18_Q08_ALTERNATE_PUBLISHER_RECEIPT.json)
+
+- [Q04 — انتخاب شاهد جمله و امتناع روی مرجع انسانی PQuAD](execution/2026-12-18_Q04_PQUAD_WITNESS_FA.md)
+- [رسید واقعی Q04 PQuAD، DEV/holdout مستقل](execution/2026-12-18_Q04_PQUAD_WITNESS_RECEIPT.json)
