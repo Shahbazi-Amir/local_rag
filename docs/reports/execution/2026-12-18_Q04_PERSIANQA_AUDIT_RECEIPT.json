@@ -1,0 +1,74 @@
+{
+  "audit": {
+    "case_exclusions_exclusive": {
+      "prior_group_overlap": 239,
+      "prior_question_overlap": 2,
+      "source_empty_normalized_question": 1,
+      "source_repeated_question": 39
+    },
+    "excluded_prior_groups": 23,
+    "groups_matching_prior": {
+      "prior_near_context": 19,
+      "prior_title": 19
+    },
+    "partitions": {
+      "calibration": {
+        "cases": 160,
+        "groups": 16
+      },
+      "holdout": {
+        "cases": 159,
+        "groups": 16
+      },
+      "reserved": {
+        "cases": 8408,
+        "groups": 838
+      }
+    },
+    "passages_matching_prior": {
+      "prior_near_context": 19,
+      "prior_title": 20
+    },
+    "prior_articles": 120,
+    "prior_passages": 1103,
+    "prior_questions_screened": 7976,
+    "source_articles": 901,
+    "source_component_groups": 894,
+    "source_normalized_titles": 898,
+    "source_passages": 901,
+    "source_questions": 9008,
+    "within_source_passages_matching_earlier_exact": 1,
+    "within_source_passages_matching_earlier_near": 4
+  },
+  "calibration_label_status": {
+    "negative_valid": 48,
+    "positive_valid": 112
+  },
+  "holdout_gold_accessed": false,
+  "lexical_policy": "normalized title/exact context/5-word shingles >=12 shared and containment >=0.6 or Jaccard >=0.3; duplicate normalized questions excluded",
+  "limitations": [
+    "prior PQuAD Validation only; no PQuAD Train/Test or model pretraining audit",
+    "lexical filter is not semantic independence proof",
+    "no dataset redistribution or production rights asserted"
+  ],
+  "membership_sha256": "3d7eb7a6cef1d53ace50ebd8029a0faefe4866f97694e106fa311f6896dd83fb",
+  "model_run": false,
+  "policy": "q04-persianqa-private-audit-v1",
+  "prior": {
+    "bytes": 3487669,
+    "git_blob": "e1f5675030a792de861b1d04ec290655ed03ca2c",
+    "path": "PQuAD Validation",
+    "sha256": "56bda77e921c233236ce960c12ac6d99aa6a4a6d7706573e885842d37ab67396"
+  },
+  "publisher_test_downloaded": false,
+  "reserved_gold_accessed": false,
+  "scope": "private source and lexical overlap audit only; no scientific acceptance",
+  "source": {
+    "bytes": 5269074,
+    "git_blob": "3a2554fe104bc536efae0571ac408a3a75e28e61",
+    "path": "dataset/pqa_train.json",
+    "repository": "sajjjadayobi/PersianQA",
+    "revision": "ba4806eb7894b1e78e214e16e7e717840c129450",
+    "sha256": "bc46d666925a9bf3956f2330c06a069e7311e523feac22905191fa3d61bf4b48"
+  }
+}

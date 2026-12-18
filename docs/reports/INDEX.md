@@ -195,3 +195,6 @@
 - [Q04 — probe مدل معنایی no-answer و exact span روی گروه‌های رزرو](execution/2026-12-18_Q04_SEMANTIC_PQUAD_FA.md)
 
 - [رسید واقعی CI مدل معنایی Q04 و نتیجه holdout](execution/2026-12-18_Q04_SEMANTIC_PQUAD_RECEIPT.json)
+
+- [Q04 — ممیزی منبع PersianQA و تثبیت split مستقل نامزد](execution/2026-12-18_Q04_PERSIANQA_AUDIT_FA.md)
+- [رسید واقعی Q04 ممیزی PersianQA](execution/2026-12-18_Q04_PERSIANQA_AUDIT_RECEIPT.json)
