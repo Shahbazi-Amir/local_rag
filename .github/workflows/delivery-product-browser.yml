@@ -1,0 +1,87 @@
+name: Delivery-first installed real-model browser
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/delivery_product_browser.py'
+      - '.github/workflows/delivery-product-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  product:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+      ARVAN_GATEWAY_API_KEY: ''
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_ETAG_TIMEOUT: '20'
+      HF_HUB_DOWNLOAD_TIMEOUT: '90'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Acquire previously verified fixed CPU wheel set
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/delivery"
+          mkdir -m 700 "$work"
+          mkdir "$work/wheels"
+          grep '^torch==' packaging/full-linux-py311.sha256.txt > "$work/torch-lock.txt"
+          grep '^llama-cpp-python==' packaging/full-linux-py311.sha256.txt > "$work/llama-lock.txt"
+          grep -Ev '^(torch|llama-cpp-python)==' packaging/full-linux-py311.sha256.txt > "$work/pypi-lock.txt"
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" --index-url https://download.pytorch.org/whl/cpu -r "$work/torch-lock.txt"
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" --index-url https://abetlen.github.io/llama-cpp-python/whl/cpu -r "$work/llama-lock.txt"
+          python -m pip download --timeout 60 --only-binary=:all: --no-deps --require-hashes --dest "$work/wheels" -r "$work/pypi-lock.txt"
+          python -B tests/check_q06_full_offline.py prepare --work "$work"
+          python -m venv "$work/acquire"
+          "$work/acquire/bin/python" -m pip install --no-index --no-deps --require-hashes --find-links "$work/wheels" -r "$work/full-wheel-lock.txt"
+          "$work/acquire/bin/python" -m pip check
+      - name: Acquire only approved pinned E5 and Qwen weights
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/delivery"
+          PYTHONPATH=. "$work/acquire/bin/python" -B tests/factory_e5_cloud.py download --target "$work/model"
+          PYTHONPATH=. "$work/acquire/bin/python" -B tests/factory_q04_generation_cloud.py download --target "$work/model" --qwen "$work/qwen"
+      - name: Install separate browser driver (not a product dependency)
+        run: |
+          python -m pip install --timeout 60 playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Fresh install and actual browser from packaged product with egress denied
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/delivery"
+          host_ns="$(readlink /proc/self/ns/net)"
+          sudo unshare --net -- bash -c '
+            set -euo pipefail
+            ip link set lo up
+            exec runuser -u "$1" -- env HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ARVAN_GATEWAY_API_KEY= OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 bash -c '\''
+              set -euo pipefail
+              work="$1"; src="$2"; host_ns="$3"; py="$4"
+              "$py" -m venv "$work/fresh"
+              "$work/fresh/bin/python" -m pip --disable-pip-version-check install --no-index --no-deps --require-hashes --find-links "$work/wheels" -r "$work/full-wheel-lock.txt"
+              "$work/fresh/bin/python" -m pip check
+              "$work/fresh/bin/python" -B "$src/packaging/build_core.py" --output "$work/full-source.zip"
+              "$work/fresh/bin/python" -m zipfile -e "$work/full-source.zip" "$work/product"
+              "$py" -B "$src/tests/delivery_product_browser.py" --work "$work" --product "$work/product" --python "$work/fresh/bin/python" --host-namespace "$host_ns"
+            '\'' _ "$2" "$3" "$4" "$5"
+          ' _ "$(id -un)" "$work" "$GITHUB_WORKSPACE" "$host_ns" "$(command -v python)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: delivery-real-product-receipt
+          path: |
+            ${{ runner.temp }}/delivery/delivery.json
+            ${{ runner.temp }}/delivery/full-source.zip
+            ${{ runner.temp }}/delivery/chat-public-docs.png
+          if-no-files-found: warn
+          retention-days: 7
