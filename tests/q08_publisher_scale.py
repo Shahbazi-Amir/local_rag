@@ -291,7 +291,7 @@ def bounded_batches(rows):
             yield batch[start:start+BATCH_DOCUMENTS]
 
 
-def run(work,host_namespace,supplement=False):
+def run(work,host_namespace,supplement=False,alternate=False):
     import pymupdf
     from factory_jobs import FactoryJobs,digest as file_sha
     from factory_storage import quota_bytes,PRIVATE_LIMIT
@@ -309,13 +309,19 @@ def run(work,host_namespace,supplement=False):
     volumes=SUPPLEMENT_VOLUMES if supplement else VOLUMES
     targets=SUPPLEMENT_TARGETS if supplement else {g:TARGET for g in VOLUMES}
     assert acquisition.get("target_counts")==targets
-    assert all(r["volume"] in volumes[r["group"]] for r in rows)
+    assert not alternate or supplement
+    if not alternate:
+        assert all(r["volume"] in volumes[r["group"]] for r in rows)
     assert all(sum(r["group"]==g for r in rows)<=targets[g] for g in VOLUMES)
     if supplement:
         baseline,previous,candidates=supplement_plan()
         assert acquisition["baseline_run"]==baseline["run_id"]
-        available={(r["slug"],r["volume"],r["issue"]) for r in candidates}
-        assert all((r["slug"],r["volume"],r["issue"]) in available for r in rows)
+        if alternate:
+            from q08_alternate_publisher import validate_rows
+            validate_rows(acquisition,rows,baseline,previous)
+        else:
+            available={(r["slug"],r["volume"],r["issue"]) for r in candidates}
+            assert all((r["slug"],r["volume"],r["issue"]) in available for r in rows)
         atomic_json(work/"cumulative-review-manifest-unattested.json",cumulative_manifest(previous,rows))
     # Exact official manifest shape, with honest missing review. Verify that
     # even 200 complete publisher PDFs cannot bypass the human review gate.

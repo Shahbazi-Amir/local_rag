@@ -378,3 +378,7 @@ HEAD مبنا `a830559e0c400d4476385a5a6ab4c7b69bb68d37`. [50099490698](https://
 
 ### شاهد نهایی همین بسته
 کد آزموده `01fe6bd822e6101d6f3b5648af9b3f501cf3ba02`، [50106392445](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50106392445) completed/success، job 154491375864، لاگ 154/154 OK (شامل هر 7 تست افزوده)، artifact 17141296972. [50106392731](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50106392731) completed/success، job 154491379158، 12 PASS ثبت شده مرورگر Chromium واقعی روی fixture (از PDF/اصلاح/پین تا فعال‌سازی/تاریخچه)، artifact 17141247569. هر دو خودکار در push، نه dispatch مجدد؛ Q08 publisher-scale به عمد NOT_RUN پس از guard جدید، outage واقعی 50099490698 هنوز مانع بیرونی است. شمار 165 و 0/8 گیت ثابت؛ API صفر. ادامه از بازسازی PDF واقعی در cache یا دسترسی ناشر/منبع مستقل، نه تکرار همین CI.
+
+
+## Q08 — تکمیل کسری از ناشر مستقل (۱۸ دسامبر)
+[گزارش](../reports/execution/2026-12-18_Q08_ALTERNATE_PUBLISHER_FA.md). مبنا `226d2d2bc6a39d590b8e55dcf52cb67bf55736fd`؛ به جای تکرار timeoutهای تبریز، 35 کسری با منبع پزشکی مستقل Ghalib، کنترل DOI/license/range/PDF و زبان و duplicate در برابر 165؛ 6/6 mock و 8/8 supplement پس از تغییر مشترک، AST/YAML PASS. CI جدید NOT_RUN در لحظه ثبت. قدم بعد: Run همین SHA و لاگ Q08_SCALE_ACQUISITION/CONVERT_CASE/INTAKE/SUPPLEMENT_CUMULATIVE، artifact metadata-only؛ شمار تازه و علل رد واقعی. اگر تکمیل شد 200 تجمعی نه workspace همزمان، سپس داوری واقعی و E5/Q04؛ کسری را فقط هدفمند حل کن. هیچ PDF واقعی تأیید نشده، 0/8 گیت، API صفر.

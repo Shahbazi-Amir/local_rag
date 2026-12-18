@@ -181,3 +181,5 @@
 - [Q08 — رسید پایدار 165 PDF واقعی، صف بازبینی و نامزدهای کسری](execution/2026-12-17_Q08_SCALE_BASELINE.json)
 
 - [Q08/Q02 — بازیابی انتخابی پین‌شده و توقف در خرابی ناشر](execution/2026-12-17_Q08_PINNED_REVIEW_REPLAY_FA.md)
+
+- [Q08 — منبع مستقل مجله غالب برای کسری ۳۵ مقاله](execution/2026-12-18_Q08_ALTERNATE_PUBLISHER_FA.md)

@@ -327,3 +327,6 @@ Q08/Q02: 50099490698 completed/failure؛ 65/65 TimeoutError در landing page، 
 
 ### شاهد نهایی همین بسته
 کد آزموده `01fe6bd822e6101d6f3b5648af9b3f501cf3ba02`، [50106392445](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50106392445) completed/success، job 154491375864، لاگ 154/154 OK (شامل هر 7 تست افزوده)، artifact 17141296972. [50106392731](https://github.com/Shahbazi-Amir/local_rag/actions/runs/50106392731) completed/success، job 154491379158، 12 PASS ثبت شده مرورگر Chromium واقعی روی fixture (از PDF/اصلاح/پین تا فعال‌سازی/تاریخچه)، artifact 17141247569. هر دو خودکار در push، نه dispatch مجدد؛ Q08 publisher-scale به عمد NOT_RUN پس از guard جدید، outage واقعی 50099490698 هنوز مانع بیرونی است. شمار 165 و 0/8 گیت ثابت؛ API صفر. ادامه از بازسازی PDF واقعی در cache یا دسترسی ناشر/منبع مستقل، نه تکرار همین CI.
+
+
+Q08: [منبع مستقل مجاز، مجله علوم طبی غالب](../reports/execution/2026-12-18_Q08_ALTERNATE_PUBLISHER_FA.md)، مسیر محدود 35 جدید A، تکرار 165 انجام نشد، 6+8 آزمون هدفمند محلی PASS، CI واقعی NOT_RUN؛ R1/R7 PARTIAL؛ G1/G7 باز، API صفر.
