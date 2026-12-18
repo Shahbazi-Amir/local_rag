@@ -363,6 +363,11 @@
     banner('جست‌وجوی شواهد محلی','روش واژگانی، معنایی یا ترکیبی را از نسخهٔ فعال انتخاب کنید. هیچ پرسش یا متن سندی به API خارجی ارسال نمی‌شود.');
     const select=corpusSelect({...state,corpora:state.corpora.filter(c=>c.active)},qs.get('corpus'));
     const question=el('textarea',{id:'evidence-question',maxlength:1024,required:true,dir:'auto',placeholder:'عبارت مورد جست‌وجو'});
+    // A chat link carries the user's question in a fragment, not a server
+    // request. No search or external dispatch happens until the user submits.
+    const chatQuestion=new URLSearchParams(location.hash.slice(1)).get('q');
+    if(chatQuestion && chatQuestion.length<=1024) question.value=chatQuestion;
+
     const modes={sparse:'واژگانی (BM25)',dense:'معنایی (E5)',hybrid:'ترکیبی (E5 + BM25)',reranked:'ترکیبی + بازرتبه‌بندی (mMARCO)'};
     const method=el('select',{id:'evidence-mode'},Object.entries(modes).map(([value,label])=>
       el('option',{value,disabled:(value!=='sparse'&&!state.index_configured)||(value==='reranked'&&!state.reranker_configured)},label)));

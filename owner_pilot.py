@@ -6,6 +6,7 @@ import fcntl
 from hashlib import sha256
 from html import escape
 import json
+import re
 from pathlib import Path
 import signal
 import sqlite3
@@ -234,11 +235,15 @@ def main():
     start.add_argument("--e5", type=Path, required=True)
     start.add_argument("--port", type=int, default=8765)
     start.add_argument("--factory", action="store_true", help="use Document Factory with lazy knowledge indexing")
-    factory = actions.add_parser("factory", help="isolated local document factory; no external API")
+    factory = actions.add_parser("factory", help="isolated document factory; external generation only with explicit approved policy and ledger")
     factory.add_argument("--workspace", type=Path, required=True)
     factory.add_argument("--e5", type=Path)
     factory.add_argument("--reranker", type=Path)
-    factory.add_argument("--gguf", type=Path)
+    backend = factory.add_mutually_exclusive_group()
+    backend.add_argument("--gguf", type=Path)
+    backend.add_argument("--arvan-policy", type=Path, help="explicit approved external policy; default is offline")
+    factory.add_argument("--arvan-policy-sha", help="trusted SHA-256 of the approved policy")
+    factory.add_argument("--arvan-ledger", type=Path, help="existing shared cumulative ledger (never create a new ledger)")
     factory.add_argument("--local-context-candidates", type=int, choices=(5, 9), default=5)
     factory.add_argument("--port", type=int, default=8765)
     factory.add_argument("--private-quota-mib", type=int, default=256,
@@ -283,6 +288,16 @@ def main():
             parser.error("--private-quota-mib must be an integer from 256 to 4096")
         if args.local_context_candidates != 5 and not args.gguf:
             parser.error("--local-context-candidates 9 requires --gguf")
+        arvan_args = (args.arvan_policy, args.arvan_policy_sha, args.arvan_ledger)
+        if any(arvan_args):
+            if not all(arvan_args):
+                parser.error("--arvan-policy, --arvan-policy-sha and --arvan-ledger are required together")
+            if not args.e5:
+                parser.error("explicit Factory Arvan mode requires --e5")
+            if not re.fullmatch(r"[a-f0-9]{64}", args.arvan_policy_sha):
+                parser.error("--arvan-policy-sha must be a lowercase SHA-256")
+            if not args.arvan_policy.is_file() or not args.arvan_ledger.is_file():
+                parser.error("approved policy and existing cumulative ledger must be files")
         if args.workspace.is_symlink():
             raise ValueError("factory workspace must not be a symlink")
         args.workspace.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -311,6 +326,10 @@ def main():
                 command += ["--gguf", str(args.gguf), "--local-context-candidates", str(args.local_context_candidates)]
             if args.reranker:
                 command += ["--reranker", str(args.reranker)]
+            if args.arvan_policy:
+                command += ["--arvan-policy", str(args.arvan_policy),
+                            "--arvan-policy-sha", args.arvan_policy_sha,
+                            "--arvan-ledger", str(args.arvan_ledger)]
             registry_main(command, owner_pilot=True, factory=True, allow_env_policy=False)
     else:
         config = read_manifest(args.workspace)

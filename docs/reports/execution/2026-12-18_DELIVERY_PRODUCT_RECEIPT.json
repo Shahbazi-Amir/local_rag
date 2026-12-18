@@ -1,0 +1,154 @@
+{
+  "scope": "installed Linux CPU real-browser/public project Markdown, not independent scientific acceptance",
+  "source_revision": "Shahbazi-Amir/local_rag@28f8a05c7aa06cdda5d86660998d9566bf6aa720",
+  "inputs": {
+    "QUICKSTART_FA.md": {
+      "blob": "d90774ef1bb621a3ff8b5f63b11c4ef95acbf206",
+      "sha256": "fe3f79049656c4abf674752857534ddacec6c3d9db3cadd51b0d475e7c65a935",
+      "bytes": 7052
+    },
+    "REVIEWER_FA.md": {
+      "blob": "dd99e2425a6eff0d823a69ed93a7ac2bc1fd1fd2",
+      "sha256": "0301664c6871a4964aeac7d8db2f5e00e1c3c260077dfee82bcfa7aca0b7a83b",
+      "bytes": 3861
+    }
+  },
+  "new_api_dispatches": 0,
+  "api": "NOT_RUN_no_approved_policy_key_shared_ledger",
+  "cases": [
+    {
+      "case": "review_port",
+      "expected": "answered",
+      "seconds": 17.380507080999962,
+      "status": "answered",
+      "backend": "local",
+      "model": "Qwen2-1.5B-Instruct-Q4_K_M",
+      "mode": "extractive",
+      "citation_count": 1,
+      "exact_offsets": true,
+      "expected_answer_or_abstention": false,
+      "citation_sources": [
+        "REVIEWER_FA.md"
+      ]
+    },
+    {
+      "case": "mac_lock",
+      "expected": "answered",
+      "seconds": 15.399284280000018,
+      "status": "answered",
+      "backend": "local",
+      "model": "Qwen2-1.5B-Instruct-Q4_K_M",
+      "mode": "extractive",
+      "citation_count": 1,
+      "exact_offsets": true,
+      "expected_answer_or_abstention": false,
+      "citation_sources": [
+        "QUICKSTART_FA.md"
+      ]
+    },
+    {
+      "case": "related_unknown",
+      "expected": "no_evidence",
+      "seconds": 12.630226321999999,
+      "status": "no_evidence",
+      "backend": "local",
+      "model": "Qwen2-1.5B-Instruct-Q4_K_M",
+      "mode": "extractive",
+      "citation_count": 0,
+      "exact_offsets": true,
+      "expected_answer_or_abstention": true,
+      "citation_sources": []
+    },
+    {
+      "case": "unrelated_unknown",
+      "expected": "no_evidence",
+      "seconds": 0.07443486300002178,
+      "status": "no_evidence",
+      "backend": "local",
+      "model": "Qwen2-1.5B-Instruct-Q4_K_M",
+      "mode": "extractive",
+      "citation_count": 0,
+      "exact_offsets": true,
+      "expected_answer_or_abstention": true,
+      "citation_sources": []
+    }
+  ],
+  "steps": {
+    "installed_package": {
+      "bytes": 188528,
+      "sha256": "73a6bdbbfa9b26125b7ef6003fae2f1d37ca72bb9ce4b6382d4eb8c18194d41b",
+      "source_files": 71
+    },
+    "native_conversion": {
+      "documents": 2,
+      "blocks": {
+        "QUICKSTART_FA.md": 16,
+        "REVIEWER_FA.md": 13
+      },
+      "original_bytes_match": true
+    },
+    "unapproved_build_guard": "PASS",
+    "review": "two byte-identical native Markdown originals approved by automated integrity comparison",
+    "real_e5_stage": {
+      "seconds": 5.907073244999992,
+      "version": "0e2234d087c70dbc54a954906acdcec9644ec17751221bba2db60a93d6fb4709",
+      "documents": 2,
+      "chunks": 43
+    },
+    "confirm": {
+      "active": "0e2234d087c70dbc54a954906acdcec9644ec17751221bba2db60a93d6fb4709",
+      "previous_active": null
+    },
+    "real_e5_visible_evidence": [
+      {
+        "case": "review_port",
+        "mode": "dense",
+        "first_expected_rank": null,
+        "hits": 5,
+        "exact_offsets": true,
+        "seconds": 0.08222647600001665
+      },
+      {
+        "case": "review_port",
+        "mode": "hybrid",
+        "first_expected_rank": 3,
+        "hits": 5,
+        "exact_offsets": true,
+        "seconds": 0.09759976100002632
+      },
+      {
+        "case": "mac_lock",
+        "mode": "hybrid",
+        "first_expected_rank": 1,
+        "hits": 5,
+        "exact_offsets": true,
+        "seconds": 0.07799336799996581
+      }
+    ],
+    "chat_cases_completed": 4,
+    "cold_reopen": {
+      "history": 4,
+      "same_active_version": true,
+      "model_lazy": true
+    }
+  },
+  "status": "COMPLETE",
+  "isolation": {
+    "namespace": "net:[4026532751]",
+    "acquisition_namespace": "net:[4026531833]",
+    "network_devices": [
+      "lo"
+    ],
+    "nonloopback_probe": "ENETUNREACH",
+    "loopback_bind": true
+  },
+  "package": {
+    "bytes": 188528,
+    "sha256": "73a6bdbbfa9b26125b7ef6003fae2f1d37ca72bb9ce4b6382d4eb8c18194d41b",
+    "source_files": 71
+  },
+  "answer_checks_passed": 2,
+  "answer_checks_total": 4,
+  "quality": "FAIL",
+  "elapsed_seconds": 57.12845903499999
+}

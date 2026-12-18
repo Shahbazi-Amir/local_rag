@@ -30,10 +30,16 @@ def _render(corpus, turns, token, message, external, candidate_limit=5, witness_
                 for c in claim["citations"]
             )
             blocks.append(f'<p dir="auto">{escape(claim["text"])}</p><ul>{references}</ul>')
+        locally_search = ""
+        if witness_links:
+            # Keep the question out of the server request URL and logs. A
+            # deliberate click only prefills the local evidence form.
+            url = "/factory/evidence?" + urlencode({"corpus": corpus}) + "#" + urlencode({"q": turn["question"]})
+            locally_search = f'<p><a href="{escape(url, quote=True)}">جست‌وجوی دوبارهٔ شواهد همین پرسش</a></p>'
         sections.append(f'<article><h2 dir="auto">{escape(turn["question"])}</h2>'
                         + ('<p>نمایه آزمایشی بازیابی: ۹ نامزد واژگانی</p>' if turn.get("retrieval_profile", {}).get("policy") == "expanded-context.dev1" else "")
                         + ("".join(blocks) or "<p>شاهد کافی در شواهد بررسی‌شده پیدا نشد.</p>")
-                        + ('<p class="notice">این نقل‌قول انتخاب‌شده از پیکره است؛ صحت ارتباط آن با پرسش نیازمند بررسی است.</p>' if witness_links and blocks and turn["result"]["mode"]=="extractive" else "") + "</article>")
+                        + ('<p class="notice">این نقل‌قول انتخاب‌شده از پیکره است؛ صحت ارتباط آن با پرسش نیازمند بررسی است.</p>' if witness_links and blocks and turn["result"]["mode"]=="extractive" else "") + locally_search + "</article>")
     return ('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>چت دانش محلی</title><style>body{font:1rem system-ui;max-width:48rem;'

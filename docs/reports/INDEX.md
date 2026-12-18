@@ -198,3 +198,6 @@
 
 - [Q04 — ممیزی منبع PersianQA و تثبیت split مستقل نامزد](execution/2026-12-18_Q04_PERSIANQA_AUDIT_FA.md)
 - [رسید واقعی Q04 ممیزی PersianQA](execution/2026-12-18_Q04_PERSIANQA_AUDIT_RECEIPT.json)
+
+- [تحویل اولویت ۱–۲: نصب واقعی Factory و مسیر پاسخ](execution/2026-12-18_DELIVERY_PRODUCT_FA.md)
+- [رسید واقعی نصب و مرورگر محصول](execution/2026-12-18_DELIVERY_PRODUCT_RECEIPT.json)

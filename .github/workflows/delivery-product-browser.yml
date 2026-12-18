@@ -1,10 +1,5 @@
 name: Delivery-first installed real-model browser
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'tests/delivery_product_browser.py'
-      - '.github/workflows/delivery-product-browser.yml'
   workflow_dispatch:
 permissions:
   contents: read

@@ -180,6 +180,7 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
     backend.add_argument("--gguf", type=Path)
     backend.add_argument("--arvan-policy", type=Path)
     serve.add_argument("--arvan-policy-sha")
+    serve.add_argument("--arvan-ledger", type=Path, help="explicit existing shared cumulative ledger")
     serve.add_argument("--e5", type=Path)
     serve.add_argument("--reranker", type=Path)
     serve.add_argument("--private-quota-mib", type=int, help="Factory workspace admission limit; 256..4096 MiB")
@@ -205,6 +206,12 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
             parser.error("--local-context-candidates 9 requires --gguf")
         if bool(args.arvan_policy) != bool(args.arvan_policy_sha):
             parser.error("--arvan-policy and --arvan-policy-sha are required together")
+        if args.arvan_ledger is not None and not args.arvan_policy:
+            parser.error("--arvan-ledger requires --arvan-policy and --arvan-policy-sha")
+        if factory and not allow_env_policy and args.arvan_policy and args.arvan_ledger is None:
+            parser.error("explicit Factory Arvan policy requires --arvan-ledger")
+        if args.arvan_ledger is not None and not args.arvan_ledger.is_file():
+            parser.error("--arvan-ledger must be an existing file")
         from factory_storage import PRIVATE_LIMIT,quota_bytes
         if args.private_quota_mib is not None and not factory:
             parser.error("--private-quota-mib requires Factory mode")
@@ -232,9 +239,14 @@ def main(argv=None, *, owner_pilot=False, factory=False, allow_env_policy=True):
             if args.arvan_policy:
                 from arvan_chat import load_arvan_chat
 
-                ledger = os.environ.get("LOCAL_RAG_ARVAN_LEDGER")
-                generate = load_arvan_chat(args.arvan_policy, args.arvan_policy_sha,
-                                           ledger=Path(ledger) if ledger else None)
+                env_ledger = os.environ.get("LOCAL_RAG_ARVAN_LEDGER")
+                ledger = args.arvan_ledger or (Path(env_ledger) if env_ledger else None)
+                generate = load_arvan_chat(args.arvan_policy, args.arvan_policy_sha, ledger=ledger)
+                if args.arvan_ledger is not None:
+                    # Explicit new Factory path may not silently start a fresh or
+                    # unrelated ledger. Run_once still checks this transactionally.
+                    from arvan_chat import verify_existing_chat_ledger
+                    verify_existing_chat_ledger(generate.ledger, generate.canary_key)
             if args.gguf:
                 from knowledge_chat import local_backend
 

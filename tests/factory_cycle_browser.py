@@ -265,6 +265,20 @@ def main():
                     assert calls == [("جرم آزمایش", draft["id"])]
                     assert history[0]["result"]["backend"] == "fixture"
                     page.screenshot(path=out / "fixture-chat.png", full_page=True)
+                    # The correction route for an unhelpful selected quote is local
+                    # evidence search, with the original question prefilled and no
+                    # implicit retrieval or remote dispatch.
+                    evidence_requests = []
+                    def watch_evidence(request):
+                        if request.url.endswith("/api/evidence"):
+                            evidence_requests.append(request.url)
+                    page.on("request", watch_evidence)
+                    page.get_by_role("link", name="جست‌وجوی دوبارهٔ شواهد همین پرسش").click()
+                    expect(page.locator("#evidence-question")).to_have_value("جرم آزمایش")
+                    assert "#q=" in page.url and "q=" not in page.url.split("#")[0]
+                    assert evidence_requests == [] and calls == [("جرم آزمایش", draft["id"])]
+                    page.remove_listener("request", watch_evidence)
+                    page.goto(url + "/chat?corpus=fixture")
                     page.get_by_role("link",name="بررسی منشأ همین شاهد").click()
                     expect(page.get_by_role("heading",name="منشأ شاهد در نسخهٔ فعال")).to_be_visible()
                     expect(page.locator("pre mark")).to_have_text(TEXT)

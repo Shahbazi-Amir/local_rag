@@ -1,9 +1,11 @@
 """Approved, budgeted Arvan generation from version-bound chat evidence."""
 
+from contextlib import closing
 from dataclasses import asdict, dataclass, replace
 from hashlib import sha256
 import json
 import re
+import sqlite3
 from types import SimpleNamespace
 
 from arvan import ArvanGemini, ArvanSettings, MODEL, post_arvan
@@ -113,6 +115,33 @@ class ArvanChat:
             claims = retain_numeric_support(claims)
         status = "answered" if claims else "no_evidence"
         return validate_result_evidence(replace(result, status=status, claims=claims), request.evidence)
+
+
+
+def verify_existing_chat_ledger(ledger, canary_key):
+    """Read-only startup check for an explicitly selected cumulative ledger.
+
+    A real matching completed canary must already exist. Never migrate, create,
+    reset, reconcile or reserve here. run_once rechecks the prerequisite,
+    pending/overrun and cumulative envelope in its dispatch transaction.
+    """
+    try:
+        path = ledger.resolve(strict=True)
+        if not path.is_file():
+            raise ValueError("the dedicated Arvan ledger must be an existing file")
+        with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+            row = db.execute("SELECT state, reserved, rated, receipt FROM attempts WHERE key = ?",
+                             (canary_key,)).fetchone()
+            if (not row or row[0] != "complete" or type(row[1]) is not int or row[1] < 0
+                    or type(row[2]) is not int or row[2] < 0 or not row[3]):
+                raise ValueError("reviewed canary checkpoint is missing")
+            receipt = json.loads(row[3])
+            if not isinstance(receipt, dict) or receipt.get("backend") != "arvan" or (
+                    receipt.get("model", "").casefold() != MODEL.casefold()
+                    or receipt.get("version") != VERSION or not receipt.get("provider_response_id")):
+                raise ValueError("reviewed canary receipt is incompatible")
+    except (OSError, sqlite3.Error, TypeError, AttributeError) as exc:
+        raise ValueError("the existing Arvan ledger is unreadable or incompatible") from exc
 
 
 def load_arvan_chat(path, expected_sha, *, ledger=None):
